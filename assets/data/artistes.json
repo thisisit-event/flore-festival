@@ -49,5 +49,26 @@
       "Ce festival sera l'occasion de faire découvrir des morceaux encore inédits, mais aussi de retrouver des reprises de chansons connues, revisitées à sa manière, avec l'envie de faire chanter et danser le public. Elle espère offrir un moment de partage et faire vibrer le festival."
     ],
     "coup_de_coeur": "Une voix qu'on reconnaît dès les premières notes : MARGO fait de chaque reprise un moment bien à elle, et on a hâte de découvrir ses premières chansons sur la scène de FLORE."
+  },
+  {
+    "slug": "lily",
+    "nom": "Lily",
+    "photo_url": "/assets/artistes/lily-flore-festival.jpg",
+    "heure": "Horaire à venir",
+    "scene": "La Scène Schär",
+    "genres": [
+      "Pop française"
+    ],
+    "spotify_url": "",
+    "spotify_titre": "",
+    "instagram_url": "https://www.instagram.com/lily.toutcourt/",
+    "tiktok_url": "https://www.tiktok.com/@lily_toutcourt",
+    "youtube_url": "",
+    "bio": [
+      "Lily, 18 ans, est étudiante en deuxième année de prépa droit et économie. Sur le papier, cela fait beaucoup de cours, de révisions et de dissertations. Mais dès qu'elle en a l'occasion, c'est à la musique qu'elle se consacre.",
+      "Elle a commencé à chanter sur les réseaux sociaux, où elle rassemble aujourd'hui une communauté de plus de 100 000 personnes. Désormais autrice-compositrice-interprète, elle s'apprête à sortir son premier single en décembre et prépare déjà un premier EP.",
+      "Sur la scène de FLORE, Lily présentera ses propres chansons, dont plusieurs morceaux encore inédits, ainsi que des reprises de titres que vous connaissez tous. Au programme : de quoi chanter, danser et peut-être même verser une petite larme !"
+    ],
+    "coup_de_coeur": "Une pop pétillante et un brin sensible, à son image : Lily arrive avec ses premières chansons et une vraie envie de partage. On a hâte de voir ses inédits fleurir sur la scène de FLORE."
   }
 ]
