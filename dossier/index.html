@@ -161,13 +161,13 @@
         <strong>Dossier de présentation 2027</strong>
         <span>PDF · 7 Mo</span>
       </span>
-      <a class="dvh-dl" href="/dossier/FLORE_2027_Presentation.pdf" download="FLORE_2027_Presentation.pdf">
+      <a class="dvh-dl" href="/dossier/FLORE_2027_Presentation.pdf?v=20261130" download="FLORE_2027_Presentation.pdf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
         <span>Télécharger</span>
       </a>
     </div>
     <div class="slide-stage" id="slideStage">
-      <img id="slideImg" src="/dossier/pages/page-01.jpg" alt="Dossier de présentation FLORE Festival 2027, page 1 sur 21" width="1640" height="922">
+      <img id="slideImg" src="/dossier/pages/page-01.jpg?v=20261130" alt="Dossier de présentation FLORE Festival 2027, page 1 sur 21" width="1640" height="922">
       <button class="slide-arrow slide-prev" id="slidePrev" type="button" aria-label="Page précédente" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
@@ -194,7 +194,7 @@
   var nextBtn = document.getElementById('slideNext');
   var stage = document.getElementById('slideStage');
 
-  function srcFor(n){ return '/dossier/pages/page-' + String(n).padStart(2,'0') + '.jpg'; }
+  function srcFor(n){ return '/dossier/pages/page-' + String(n).padStart(2,'0') + '.jpg?v=20261130'; }
 
   function preload(n){
     if(n < 1 || n > TOTAL) return;
