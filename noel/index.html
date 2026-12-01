@@ -48,16 +48,7 @@
   .nl-card a:hover,.nl-card a:focus-visible{transform:rotate(0) translateY(-6px)}
   .nl-card img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 34px 70px rgba(5,12,30,.55),0 0 0 1px rgba(255,255,255,.08)}
 
-  /* étoiles à quatre branches, comme sur la carte */
-  .nl-star{position:absolute;width:22px;height:22px;color:#fff;opacity:.85;animation:nlTwinkle 3.4s ease-in-out infinite;pointer-events:none;z-index:1}
-  .nl-star svg{width:100%;height:100%;display:block;fill:currentColor}
-  .nl-star.s1{top:16%;left:52%;animation-delay:.2s}
-  .nl-star.s2{top:64%;left:47%;width:14px;height:14px;animation-delay:1.3s}
-  .nl-star.s3{top:12%;right:6%;width:16px;height:16px;animation-delay:2.1s}
-  .nl-star.s4{bottom:14%;right:10%;width:26px;height:26px;animation-delay:.9s}
-  .nl-star.s5{top:30%;left:4%;width:12px;height:12px;animation-delay:1.8s}
-  @keyframes nlTwinkle{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
-  @media(prefers-reduced-motion:reduce){.nl-star{animation:none}.nl-card a{transition:none}}
+  @media(prefers-reduced-motion:reduce){.nl-card a{transition:none}}
 
   /* ===== Étapes ===== */
   .nl-head{text-align:center;max-width:640px;margin:0 auto 32px}
@@ -86,8 +77,6 @@
   @media(max-width:720px){
     .nl-hero-grid{grid-template-columns:minmax(0,1fr)}
     .nl-card a{width:min(300px,82%)}
-    .nl-star.s1{left:auto;right:8%;top:8%}
-    .nl-star.s2,.nl-star.s5{display:none}
     .nl-deja{grid-template-columns:minmax(0,1fr);padding:32px 24px;gap:22px}
     .nl-deja .btn{justify-self:start}
   }
@@ -129,10 +118,7 @@
         <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(315)"/>
       </g>
       <circle cx="50" cy="50" r="13.5" fill="#DAEF52"/>
-    </symbol>    <symbol id="etoile" viewBox="0 0 24 24">
-      <path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z"/>
-    </symbol>
-  </defs>
+    </symbol>  </defs>
 </svg>
 
 <!-- ===================== NAV ===================== -->
@@ -142,15 +128,10 @@
 
 <!-- ===================== HERO ===================== -->
 <header class="page-hero nl-hero" style="padding-bottom:80px">
-  <span class="nl-star s1" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#etoile"/></svg></span>
-  <span class="nl-star s2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#etoile"/></svg></span>
-  <span class="nl-star s3" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#etoile"/></svg></span>
-  <span class="nl-star s4" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#etoile"/></svg></span>
-  <span class="nl-star s5" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#etoile"/></svg></span>
   <div class="wrap">
     <div class="nl-hero-grid">
       <div data-aos="fade-up">
-        <span class="kicker on-dark"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Idée cadeau</span>
+        <span class="kicker on-dark">Idée cadeau</span>
         <h1>Offrez <em>FLORE</em> à Noël</h1>
         <p>Une journée de musique, de bons plats et de belles rencontres, le samedi 17 avril 2027. Et une carte à glisser sous le sapin, pour que la surprise soit complète.</p>
         <div class="nl-cta">
@@ -176,7 +157,7 @@
 <section class="sec" id="comment" style="padding-top:72px">
   <div class="wrap">
     <div class="sec-head center nl-head" data-aos="fade-up">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>En trois étapes</span>
+      <span class="kicker center">En trois étapes</span>
       <h2>Un cadeau prêt en quelques minutes</h2>
     </div>
     <ol class="nl-steps">
