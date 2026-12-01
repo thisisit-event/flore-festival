@@ -296,4 +296,8 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/inscription/"/>
   </url>
+  <url>
+    <loc>https://flore-festival.fr/noel/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
 </urlset>
