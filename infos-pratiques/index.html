@@ -395,7 +395,7 @@
   <div class="wrap" style="text-align:center">
     <div class="sec-head center" data-aos="fade-up" style="margin-bottom:24px">
       <h2>Prêt·e à <span class="hl">éclore</span> avec nous ?</h2>
-      <p style="margin:0 auto">Samedi 17 avril 2027, à Ainterexpo (Bourg-en-Bresse). Le Pass Journée est disponible en tarif Prévente tant que les places durent.</p>
+      <p style="margin:0 auto">Samedi 17 avril 2027, à Ainterexpo (Bourg-en-Bresse). La billetterie est ouverte : Pass Journée (11h-22h) ou Pass Soirée (18h-22h).</p>
     </div>
     <button type="button" class="btn btn-sun" data-open-drawer data-aos="fade-up">Réserver ma place
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
@@ -410,6 +410,10 @@
   <div class="ticket-drawer-inner">
     <div class="weez-widget-block" id="billetterie-widget">
       <div class="weez-skeleton" id="weez-skeleton" aria-hidden="true">
+        <div class="weez-progress">
+          <p class="weez-progress-label">Chargement des billets…</p>
+          <div class="weez-progress-track"><div class="weez-progress-fill" id="weez-progress-fill"></div></div>
+        </div>
         <div class="weez-skeleton-bar" style="width:45%"></div>
         <div class="weez-skeleton-card"></div>
         <div class="weez-skeleton-card"></div>
@@ -427,40 +431,110 @@
          data-type="neo"
          target="_blank">Billetterie Weezevent</a>
     </div>
+    <div class="drawer-extras">
+      <a class="drawer-noel" href="/noel/carte-noel-flore.pdf" download="Carte-cadeau-FLORE-Noel.pdf">
+        <span><strong>Un cadeau pour Noël ?</strong>La carte à glisser sous le sapin avec le billet</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      </a>
+      <a class="drawer-schar" href="/partenaires/schar/">
+        <span>Avec le soutien de</span>
+        <img src="https://enjoylife.b-cdn.net/Flore/schar-logo-off-flore-festival.png" alt="Schär" width="1000" height="1000" loading="lazy">
+      </a>
+    </div>
   </div>
 </div>
-<script type="text/javascript" src="https://widget.weezevent.com/weez.js"></script>
-<script>
-  (function(){
-    var skeleton = document.getElementById('weez-skeleton');
-    var container = document.getElementById('billetterie-widget');
-    if (!skeleton || !container) return;
-    var hidden = false;
-    function hideSkeleton(){
-      if (hidden) return;
-      hidden = true;
-      skeleton.classList.add('is-hidden');
-      setTimeout(function(){ skeleton.remove(); }, 300);
-    }
-    // Le postMessage "resize" du widget correspond a son propre ecran de
-    // chargement interne (memes dimensions que le vrai contenu), pas au vrai
-    // contenu (billets) : ne pas s'y fier. "WEEZ_GAT_QUESTION" (leur sync
-    // Analytics interne) se declenche en revanche a quelques dizaines de ms
-    // du vrai contenu affiche, verifie empiriquement sur plusieurs essais :
-    // c'est un signal fiable de fin de rendu, contrairement a resize.
-    window.addEventListener('message', function(e){
-      if (typeof e.origin !== 'string' || e.origin.indexOf('weezevent.com') === -1) return;
-      if (e.data && e.data.message === 'WEEZ_GAT_QUESTION') hideSkeleton();
-    });
-    setTimeout(hideSkeleton, 10000);
-  })();
-</script>
+<style>
+  #ticketDrawer .ticket-drawer-inner{flex-direction:column;justify-content:center;align-items:stretch}
+  /* Tiroirs fermés : pas d'ombre (elle débordait en bande grise sur le bord droit de l'écran) */
+  .ticket-drawer{box-shadow:none}
+  .weez-progress{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+  .weez-progress-label{margin:0;font-family:'Telegraf',sans-serif;font-weight:800;font-size:.95rem;color:var(--ink)}
+  .weez-progress-track{height:8px;border-radius:100px;background:#eef2f6;overflow:hidden}
+  .weez-progress-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--sky),var(--sky-deep));transform:scaleX(0);transform-origin:left center;transition:transform .25s linear}
+  @media(prefers-reduced-motion:reduce){.weez-progress-fill{transition:none}}
+  .ticket-drawer.open{box-shadow:-28px 0 70px rgba(11,24,50,.32)}
+  .drawer-extras{display:flex;flex-direction:column;gap:18px;margin-top:22px}
+  .drawer-noel{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--sky-pale);border-radius:18px;padding:16px 20px;color:var(--ink);text-decoration:none;transition:background .2s var(--ease)}
+  .drawer-noel:hover{background:var(--sky-soft)}
+  .drawer-noel span{font-size:.92rem;line-height:1.4;color:var(--ink-soft)}
+  .drawer-noel strong{display:block;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1rem;color:var(--ink)}
+  .drawer-noel svg{width:22px;height:22px;flex-shrink:0;color:var(--sky-deep)}
+  .drawer-schar{display:flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;color:rgba(255,255,255,.88);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .drawer-schar img{width:78px;height:auto;display:block}
+</style>
 <script>
   (function(){
     var drawer = document.getElementById('ticketDrawer');
     var backdrop = document.getElementById('ticketDrawerBackdrop');
     var closeBtn = document.getElementById('ticketDrawerClose');
+    // Le widget Weezevent embarque ses propres traceurs (Google Analytics, pixel Meta) :
+    // il ne se charge qu'à l'ouverture du tiroir, ou juste avant quand on approche
+    // d'un bouton Billetterie, jamais au chargement de la page (même principe que HelloAsso).
+    var weezLoaded = false;
+    var skeleton = document.getElementById('weez-skeleton');
+    // Barre de progression : l'avancement réel d'un cadre Weezevent n'est pas mesurable depuis le site.
+    // Elle avance vers 90 % au rythme d'un chargement normal, puis passe à 100 % quand les billets sont prêts.
+    var fill = document.getElementById('weez-progress-fill');
+    var progres = 0, rafProgres = null, debutProgres = 0;
+    function poserProgres(v){
+      progres = Math.max(progres, v);
+      if (fill) fill.style.transform = 'scaleX(' + (progres / 100) + ')';
+    }
+    function animerProgres(){
+      var t = (performance.now() - debutProgres) / 1000;
+      poserProgres(90 * (1 - Math.exp(-t / 1.5)));
+      rafProgres = requestAnimationFrame(animerProgres);
+    }
+    function hideSkeleton(){
+      if (!skeleton) return;
+      var sk = skeleton; skeleton = null;
+      if (rafProgres) cancelAnimationFrame(rafProgres);
+      poserProgres(100);
+      setTimeout(function(){
+        sk.classList.add('is-hidden');
+        setTimeout(function(){ sk.remove(); }, 300);
+      }, 300);
+    }
+    // "WEEZ_GAT_QUESTION" arrive quelques dizaines de ms avant l'affichage réel des billets
+    // (le message "resize" correspond à leur propre écran de chargement : ne pas s'y fier).
+    window.addEventListener('message', function(e){
+      if (typeof e.origin !== 'string' || e.origin.indexOf('weezevent.com') === -1) return;
+      if (e.data && e.data.message === 'WEEZ_GAT_QUESTION') hideSkeleton();
+    });
+    function loadWeez(){
+      if (weezLoaded) return;
+      weezLoaded = true;
+      debutProgres = performance.now();
+      rafProgres = requestAnimationFrame(animerProgres);
+      var sc = document.createElement('script');
+      sc.src = 'https://widget.weezevent.com/weez.js';
+      sc.async = true;
+      document.body.appendChild(sc);
+      setTimeout(hideSkeleton, 10000);
+    }
+    ['pointerover', 'touchstart', 'focusin'].forEach(function(ev){
+      document.addEventListener(ev, function(e){
+        if (e.target.closest && e.target.closest('[data-open-drawer]')) loadWeez();
+      }, { passive: true });
+    });
+    // Visiteur qui a accepté les cookies (mesure d'audience + publicité, cf. legal.js) : le widget
+    // se prépare en arrière-plan dès la fin du chargement de la page, pour s'afficher instantanément
+    // au clic. Sans ce consentement, il ne se charge qu'à l'approche d'un bouton ou à l'ouverture.
+    function consentementOK(){
+      try {
+        var c = JSON.parse(localStorage.getItem('flore_cookie_consent_v3') || 'null');
+        return !!(c && c.analytics && c.marketing && c.ts && Date.now() - c.ts < 1000 * 60 * 60 * 24 * 182);
+      } catch (err) { return false; }
+    }
+    function prechargerSiConsentement(){ if (consentementOK()) loadWeez(); }
+    if (document.readyState === 'complete') setTimeout(prechargerSiConsentement, 600);
+    else window.addEventListener('load', function(){ setTimeout(prechargerSiConsentement, 600); });
+    // Au moment même où le visiteur accepte sur le bandeau cookies
+    document.addEventListener('click', function(e){
+      if (e.target.closest && e.target.closest('.ck-ok, #ck-save-btn')) setTimeout(prechargerSiConsentement, 150);
+    });
     function openDrawer(){
+      loadWeez();
       drawer.classList.add('open');
       backdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -472,6 +546,9 @@
       backdrop.classList.remove('open');
       document.body.style.overflow = '';
     }
+    // Délégation (plutôt que querySelectorAll + forEach) : capte aussi les
+    // boutons injectés après coup par nav.js (bouton Billetterie du header,
+    // bouton flottant mobile), sans dépendre de l'ordre d'exécution des scripts.
     document.addEventListener('click', function(e){
       var trigger = e.target.closest('[data-open-drawer]');
       if (!trigger) return;
@@ -482,6 +559,24 @@
     if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape') closeDrawer();
+    });
+    // Arrivée depuis une autre page via un lien "/#billetterie" (ex. guide,
+    // sans-gluten-sans-lactose, exposants...) : ouvre directement le tiroir
+    // au lieu de laisser le navigateur scroller vers la section. On agit
+    // immédiatement (pas d'attente du "load" complet, qui peut prendre
+    // plusieurs secondes sur cette page pleine d'images) et on annule le
+    // scroll natif du navigateur vers l'ancre, pour ne jamais montrer la
+    // section billetterie derrière le tiroir.
+    if (location.hash === '#billetterie') {
+      window.scrollTo(0, 0);
+      openDrawer();
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    // Sur l'accueil même, le lien « Billetterie » du pied de page change juste l'ancre : on ouvre le tiroir
+    window.addEventListener('hashchange', function(){
+      if (location.hash !== '#billetterie') return;
+      openDrawer();
+      history.replaceState(null, '', location.pathname + location.search);
     });
   })();
 </script>

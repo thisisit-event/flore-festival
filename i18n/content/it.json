@@ -95,7 +95,7 @@
     "items": [
       {
         "q": "Cos'è esattamente il FLORE Festival?",
-        "a": "FLORE è un festival di musica e gastronomia di una giornata, interamente senza glutine e senza lattosio: concerti, food court, boutique e spazi benessere, tutto sullo stesso sito, con ogni stand alimentare controllato prima dell'apertura."
+        "a": "FLORE è il primo festival di musica e gastronomia senza glutine e senza lattosio: una giornata di concerti, food court, boutique e spazi benessere, tutto sullo stesso sito, con ogni stand alimentare controllato prima dell'apertura."
       },
       {
         "q": "È un festival solo per intolleranti o celiaci?",
@@ -107,7 +107,7 @@
       },
       {
         "q": "I biglietti sono già in vendita?",
-        "a": "Le prevendite sono esaurite. La vendita generale apre sabato 5 dicembre alle 10:00 (ora di Parigi), con un Pass Giornata e un Pass Serata (18-22). Iscriviti alla lista d'attesa con il pulsante Prendi il biglietto per essere avvisato per primo."
+        "a": "Sì. Le prevendite sono esaurite e la vendita generale è aperta: Pass Giornata (11-22), Pass Serata (18-22), biglietti per gruppi e bambini, e ingresso gratuito sotto i 6 anni. Basta usare il pulsante Prendi il biglietto."
       },
       {
         "q": "Il biglietto include cibo e bevande?",
@@ -156,7 +156,9 @@
     "wl_submit": "Avvisami il 5 dicembre",
     "wl_legal": "La tua email serve solo ad avvisarti dell'apertura della biglietteria e delle novità di FLORE. Puoi annullare l'iscrizione in qualsiasi momento.",
     "wl_success": "Sei in lista! Ci vediamo il 5 dicembre alle 10:00.",
-    "wl_error": "Spiacenti, l'invio non è riuscito. Riprova tra poco o scrivi a contact@flore-festival.fr."
+    "wl_error": "Spiacenti, l'invio non è riuscito. Riprova tra poco o scrivi a contact@flore-festival.fr.",
+    "support": "Con il sostegno di",
+    "loading": "Caricamento dei biglietti…"
   },
   "pro": {
     "title": "Un'azienda fuori dalla Francia?",

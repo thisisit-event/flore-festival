@@ -102,11 +102,21 @@
           "@type": "Offer",
           "name": "Pass Journée · Prévente",
           "description": "Accès 11h-22h, dans la limite des 1000 premiers billets",
-          "availability": "https://schema.org/InStock",
+          "availability": "https://schema.org/SoldOut",
           "url": "https://flore-festival.fr/#billetterie",
           "price": "29.99",
           "priceCurrency": "EUR",
           "validFrom": "2026-08-22T10:00:00+02:00"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pass Journée · Classique",
+          "description": "Accès 11h-22h",
+          "availability": "https://schema.org/InStock",
+          "url": "https://flore-festival.fr/#billetterie",
+          "price": "35.00",
+          "priceCurrency": "EUR",
+          "validFrom": "2026-12-05T10:00:00+01:00"
         },
         {
           "@type": "Offer",
@@ -300,7 +310,7 @@
           </button>
           <a href="#festival" class="btn btn-ghost-w">Découvrir le festival</a>
         </div>
-        <div class="hero-urgency" data-aos="fade-up" data-aos-delay="80">⚠️ Préventes épuisées</div>
+        <a class="hero-urgency" href="/noel/" data-aos="fade-up" data-aos-delay="80">Offrez FLORE à Noël<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </div>
       <style>
         .hero-datelieu{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0 26px}
@@ -315,7 +325,7 @@
         .hero-dl-sub-strong{color:var(--sun);font-size:1.06rem;line-height:1.2;font-weight:800;font-family:'Telegraf',sans-serif}
         .hero-dl-sub-strong--sm{font-size:.88rem}
         @media(max-width:640px){.hero-datelieu{flex-direction:column}.hero-dl-item{padding:11px 16px}}
-        .hero-urgency{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:11px 22px;border-radius:100px;background:var(--ink);color:var(--sun);font-family:'Telegraf',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:.01em;box-shadow:0 10px 26px rgba(11,24,50,.35);animation:heroUrgencyPulse 2.6s ease-in-out infinite}
+        .hero-urgency{text-decoration:none;display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:11px 22px;border-radius:100px;background:var(--ink);color:var(--sun);font-family:'Telegraf',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:.01em;box-shadow:0 10px 26px rgba(11,24,50,.35);animation:heroUrgencyPulse 2.6s ease-in-out infinite}
         @keyframes heroUrgencyPulse{0%,100%{box-shadow:0 10px 26px rgba(11,24,50,.35),0 0 0 0 rgba(218,239,82,.4)}50%{box-shadow:0 10px 26px rgba(11,24,50,.35),0 0 0 9px rgba(218,239,82,0)}}
         @media(prefers-reduced-motion:reduce){.hero-urgency{animation:none}}
         @media(min-width:900px){.hero-urgency{margin-top:24px}}
@@ -829,46 +839,137 @@
   <button type="button" class="ticket-drawer-close" id="ticketDrawerClose" aria-label="Fermer la billetterie">✕</button>
   <div class="ticket-drawer-inner">
     <div class="weez-widget-block" id="billetterie-widget">
-      <div class="waitlist-panel">
-        <span class="waitlist-kicker">SOLD OUT</span>
-        <h3 class="waitlist-title">Préventes complètes</h3>
-        <div class="waitlist-date">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
-          <span class="wd-label">Billetterie grand public</span>
-          <strong class="wd-value">Samedi 5 décembre à 10h</strong>
+      <div class="weez-skeleton" id="weez-skeleton" aria-hidden="true">
+        <div class="weez-progress">
+          <p class="weez-progress-label">Chargement des billets…</p>
+          <div class="weez-progress-track"><div class="weez-progress-fill" id="weez-progress-fill"></div></div>
         </div>
-        <div class="waitlist-countdown" id="waitlistCountdown" aria-live="off">
-          <div class="wc-unit"><span class="wc-num" id="wcDays">00</span><span class="wc-label">jours</span></div>
-          <div class="wc-unit"><span class="wc-num" id="wcHours">00</span><span class="wc-label">heures</span></div>
-          <div class="wc-unit"><span class="wc-num" id="wcMin">00</span><span class="wc-label">min</span></div>
-          <div class="wc-unit"><span class="wc-num" id="wcSec">00</span><span class="wc-label">sec</span></div>
-        </div>
-        <p class="waitlist-desc">Inscris-toi pour être prévenu·e avant tout le monde.</p>
-        <form id="waitlistForm" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="3ce2493f-5419-4d1e-9674-55885199d394">
-          <input type="hidden" name="subject" value="🎟️ FLORE Billetterie · Liste d'attente ouverture 5 décembre">
-          <input type="hidden" name="from_name" value="Liste d'attente FLORE">
-          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-          <input type="email" name="email" placeholder="ton@email.com" required aria-label="Adresse email">
-          <button type="submit">Me prévenir le 5 décembre
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </button>
-        </form>
-        <p class="waitlist-legal" style="font-size:.74rem;line-height:1.5;opacity:.75;margin:10px 0 0;text-align:center">Ton e-mail sert uniquement à te prévenir de l'ouverture de la billetterie et des annonces FLORE. Désinscription à tout moment.<button type="button" class="lgl-link" data-legal="confidentialite" style="display:inline;min-height:0;padding:0 0 0 4px;text-decoration:underline;color:inherit;font:inherit">Confidentialité</button></p>
-        <div id="waitlistSuccess" class="waitlist-success" hidden><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Inscrit·e ! Rendez-vous le 5 décembre à 10h.</div>
+        <div class="weez-skeleton-bar" style="width:45%"></div>
+        <div class="weez-skeleton-card"></div>
+        <div class="weez-skeleton-card"></div>
+        <div class="weez-skeleton-bar" style="width:30%"></div>
       </div>
+      <a title="Logiciel billetterie en ligne"
+         href="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0032FA"
+         class="weezevent-widget-integration"
+         data-src="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0032FA"
+         data-id="2235763"
+         data-resize="1"
+         data-width_auto="1"
+         data-noscroll="0"
+         data-use-container="yes"
+         data-type="neo"
+         target="_blank">Billetterie Weezevent</a>
+    </div>
+    <div class="drawer-extras">
+      <a class="drawer-noel" href="/noel/carte-noel-flore.pdf" download="Carte-cadeau-FLORE-Noel.pdf">
+        <span><strong>Un cadeau pour Noël ?</strong>La carte à glisser sous le sapin avec le billet</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      </a>
+      <a class="drawer-schar" href="/partenaires/schar/">
+        <span>Avec le soutien de</span>
+        <img src="https://enjoylife.b-cdn.net/Flore/schar-logo-off-flore-festival.png" alt="Schär" width="1000" height="1000" loading="lazy">
+      </a>
     </div>
   </div>
 </div>
+<style>
+  #ticketDrawer .ticket-drawer-inner{flex-direction:column;justify-content:center;align-items:stretch}
+  /* Tiroirs fermés : pas d'ombre (elle débordait en bande grise sur le bord droit de l'écran) */
+  .ticket-drawer{box-shadow:none}
+  .weez-progress{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+  .weez-progress-label{margin:0;font-family:'Telegraf',sans-serif;font-weight:800;font-size:.95rem;color:var(--ink)}
+  .weez-progress-track{height:8px;border-radius:100px;background:#eef2f6;overflow:hidden}
+  .weez-progress-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--sky),var(--sky-deep));transform:scaleX(0);transform-origin:left center;transition:transform .25s linear}
+  @media(prefers-reduced-motion:reduce){.weez-progress-fill{transition:none}}
+  .ticket-drawer.open{box-shadow:-28px 0 70px rgba(11,24,50,.32)}
+  .drawer-extras{display:flex;flex-direction:column;gap:18px;margin-top:22px}
+  .drawer-noel{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--sky-pale);border-radius:18px;padding:16px 20px;color:var(--ink);text-decoration:none;transition:background .2s var(--ease)}
+  .drawer-noel:hover{background:var(--sky-soft)}
+  .drawer-noel span{font-size:.92rem;line-height:1.4;color:var(--ink-soft)}
+  .drawer-noel strong{display:block;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1rem;color:var(--ink)}
+  .drawer-noel svg{width:22px;height:22px;flex-shrink:0;color:var(--sky-deep)}
+  .drawer-schar{display:flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;color:rgba(255,255,255,.88);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .drawer-schar img{width:78px;height:auto;display:block}
+</style>
 <script>
   (function(){
     var drawer = document.getElementById('ticketDrawer');
     var backdrop = document.getElementById('ticketDrawerBackdrop');
     var closeBtn = document.getElementById('ticketDrawerClose');
+    // Le widget Weezevent embarque ses propres traceurs (Google Analytics, pixel Meta) :
+    // il ne se charge qu'à l'ouverture du tiroir, ou juste avant quand on approche
+    // d'un bouton Billetterie, jamais au chargement de la page (même principe que HelloAsso).
+    var weezLoaded = false;
+    var skeleton = document.getElementById('weez-skeleton');
+    // Barre de progression : l'avancement réel d'un cadre Weezevent n'est pas mesurable depuis le site.
+    // Elle avance vers 90 % au rythme d'un chargement normal, puis passe à 100 % quand les billets sont prêts.
+    var fill = document.getElementById('weez-progress-fill');
+    var progres = 0, rafProgres = null, debutProgres = 0;
+    function poserProgres(v){
+      progres = Math.max(progres, v);
+      if (fill) fill.style.transform = 'scaleX(' + (progres / 100) + ')';
+    }
+    function animerProgres(){
+      var t = (performance.now() - debutProgres) / 1000;
+      poserProgres(90 * (1 - Math.exp(-t / 1.5)));
+      rafProgres = requestAnimationFrame(animerProgres);
+    }
+    function hideSkeleton(){
+      if (!skeleton) return;
+      var sk = skeleton; skeleton = null;
+      if (rafProgres) cancelAnimationFrame(rafProgres);
+      poserProgres(100);
+      setTimeout(function(){
+        sk.classList.add('is-hidden');
+        setTimeout(function(){ sk.remove(); }, 300);
+      }, 300);
+    }
+    // "WEEZ_GAT_QUESTION" arrive quelques dizaines de ms avant l'affichage réel des billets
+    // (le message "resize" correspond à leur propre écran de chargement : ne pas s'y fier).
+    window.addEventListener('message', function(e){
+      if (typeof e.origin !== 'string' || e.origin.indexOf('weezevent.com') === -1) return;
+      if (e.data && e.data.message === 'WEEZ_GAT_QUESTION') hideSkeleton();
+    });
+    function loadWeez(){
+      if (weezLoaded) return;
+      weezLoaded = true;
+      debutProgres = performance.now();
+      rafProgres = requestAnimationFrame(animerProgres);
+      var sc = document.createElement('script');
+      sc.src = 'https://widget.weezevent.com/weez.js';
+      sc.async = true;
+      document.body.appendChild(sc);
+      setTimeout(hideSkeleton, 10000);
+    }
+    ['pointerover', 'touchstart', 'focusin'].forEach(function(ev){
+      document.addEventListener(ev, function(e){
+        if (e.target.closest && e.target.closest('[data-open-drawer]')) loadWeez();
+      }, { passive: true });
+    });
+    // Visiteur qui a accepté les cookies (mesure d'audience + publicité, cf. legal.js) : le widget
+    // se prépare en arrière-plan dès la fin du chargement de la page, pour s'afficher instantanément
+    // au clic. Sans ce consentement, il ne se charge qu'à l'approche d'un bouton ou à l'ouverture.
+    function consentementOK(){
+      try {
+        var c = JSON.parse(localStorage.getItem('flore_cookie_consent_v3') || 'null');
+        return !!(c && c.analytics && c.marketing && c.ts && Date.now() - c.ts < 1000 * 60 * 60 * 24 * 182);
+      } catch (err) { return false; }
+    }
+    function prechargerSiConsentement(){ if (consentementOK()) loadWeez(); }
+    if (document.readyState === 'complete') setTimeout(prechargerSiConsentement, 600);
+    else window.addEventListener('load', function(){ setTimeout(prechargerSiConsentement, 600); });
+    // Au moment même où le visiteur accepte sur le bandeau cookies
+    document.addEventListener('click', function(e){
+      if (e.target.closest && e.target.closest('.ck-ok, #ck-save-btn')) setTimeout(prechargerSiConsentement, 150);
+    });
     function openDrawer(){
+      loadWeez();
       drawer.classList.add('open');
       backdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
+      if (window.weez && typeof window.weez.resize === 'function') window.weez.resize();
+      window.dispatchEvent(new Event('resize'));
     }
     function closeDrawer(){
       drawer.classList.remove('open');
@@ -1044,7 +1145,7 @@
         <div class="fg-items">
         <details class="faq-item">
         <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Comment réserver mon billet ?</summary>
-        <div class="faq-a">Les préventes sont complètes. La billetterie grand public ouvre le samedi 5 décembre à 10h : inscris-toi à la liste d'attente via le bouton « Réserver ma place » pour être prévenu·e en priorité.</div>
+        <div class="faq-a">Via le bouton « Réserver ma place », sur notre billetterie officielle Weezevent. Les préventes sont épuisées et la billetterie grand public est ouverte : Pass Journée (11h-22h), Pass Soirée (18h-22h), tarifs Groupe et Enfant, et c'est gratuit pour les moins de 6 ans.</div>
       </details>
       <details class="faq-item">
         <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Quels sont les tarifs pour les enfants ?</summary>
@@ -1213,66 +1314,6 @@
         errEl.className = 'signup-error';
         errEl.textContent = "Désolée, l'envoi a échoué. Réessaye dans un instant ou écris à contact@flore-festival.fr.";
         signupForm.insertAdjacentElement('afterend', errEl);
-        btn.disabled = false;
-        btn.textContent = original;
-      }
-    });
-  }
-
-  // Compte à rebours jusqu'à l'ouverture de la billetterie grand public
-  (function(){
-    var target = new Date('2026-12-05T10:00:00+01:00').getTime();
-    var daysEl = document.getElementById('wcDays');
-    var hoursEl = document.getElementById('wcHours');
-    var minEl = document.getElementById('wcMin');
-    var secEl = document.getElementById('wcSec');
-    if (!daysEl) return;
-    var pad = function(n){ return String(Math.max(n, 0)).padStart(2, '0'); };
-    function tick(){
-      var diff = target - Date.now();
-      if (diff <= 0) {
-        daysEl.textContent = hoursEl.textContent = minEl.textContent = secEl.textContent = '00';
-        clearInterval(timer);
-        return;
-      }
-      var s = Math.floor(diff / 1000);
-      daysEl.textContent = pad(Math.floor(s / 86400));
-      hoursEl.textContent = pad(Math.floor((s % 86400) / 3600));
-      minEl.textContent = pad(Math.floor((s % 3600) / 60));
-      secEl.textContent = pad(s % 60);
-    }
-    tick();
-    var timer = setInterval(tick, 1000);
-  })();
-
-  // Liste d'attente billetterie (préventes complètes) via Web3Forms
-  const waitlistForm = document.getElementById('waitlistForm');
-  const waitlistSuccess = document.getElementById('waitlistSuccess');
-  if (waitlistForm) {
-    waitlistForm.addEventListener('submit', async e => {
-      e.preventDefault();
-      const btn = waitlistForm.querySelector('button[type="submit"]');
-      const original = btn.textContent;
-      btn.disabled = true;
-      btn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span> Envoi…';
-      const oldErr = waitlistForm.parentElement.querySelector('.signup-error');
-      if (oldErr) oldErr.remove();
-      try {
-        const data = new FormData(waitlistForm);
-        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
-        const json = await res.json();
-        if (json.success) {
-          waitlistForm.hidden = true;
-          waitlistSuccess.hidden = false;
-          if (window.floreBurst) { const r = waitlistSuccess.getBoundingClientRect(); window.floreBurst(r.left + r.width / 2, r.top + r.height / 2, 16); }
-        } else {
-          throw new Error(json.message || 'Erreur');
-        }
-      } catch (err) {
-        const errEl = document.createElement('p');
-        errEl.className = 'signup-error';
-        errEl.textContent = "Désolée, l'envoi a échoué. Réessaye dans un instant ou écris à contact@flore-festival.fr.";
-        waitlistForm.insertAdjacentElement('afterend', errEl);
         btn.disabled = false;
         btn.textContent = original;
       }
