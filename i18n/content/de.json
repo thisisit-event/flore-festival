@@ -95,7 +95,7 @@
     "items": [
       {
         "q": "Was genau ist das FLORE Festival?",
-        "a": "FLORE ist ein eintägiges Musik- und Food-Festival, komplett glutenfrei und laktosefrei: Konzerte, ein Food Court, ein Shop und Wohlfühlbereiche, alles an einem Ort, jeder Essensstand wird vor der Öffnung kontrolliert."
+        "a": "FLORE ist das erste glutenfreie und laktosefreie Musik- und Food-Festival: ein Tag mit Konzerten, einem Food Court, einem Shop und Wohlfühlbereichen, alles an einem Ort, jeder Essensstand wird vor der Öffnung kontrolliert."
       },
       {
         "q": "Ist das Festival nur für Allergiker oder Zöliakiebetroffene?",
@@ -107,7 +107,7 @@
       },
       {
         "q": "Sind Tickets schon erhältlich?",
-        "a": "Der Vorverkauf ist ausverkauft. Der allgemeine Verkauf startet am Samstag, 5. Dezember, um 10 Uhr (Pariser Zeit), mit Tagesticket und Abendticket (18 bis 22 Uhr). Trag dich über den Button Ticket sichern in die Warteliste ein, um als Erstes Bescheid zu bekommen."
+        "a": "Ja. Der Vorverkauf ist ausverkauft, der allgemeine Verkauf ist jetzt geöffnet: Tagesticket (11 bis 22 Uhr), Abendticket (18 bis 22 Uhr), Gruppen- und Kindertickets, und freier Eintritt für Kinder unter 6 Jahren. Einfach über den Button Ticket sichern."
       },
       {
         "q": "Ist Essen und Trinken im Ticket enthalten?",
@@ -156,7 +156,9 @@
     "wl_submit": "Am 5. Dezember benachrichtigen",
     "wl_legal": "Deine E-Mail-Adresse dient nur dazu, dich über den Start des Ticketverkaufs und Neuigkeiten von FLORE zu informieren. Abmeldung jederzeit möglich.",
     "wl_success": "Du stehst auf der Liste! Bis zum 5. Dezember um 10 Uhr.",
-    "wl_error": "Leider ist das Senden fehlgeschlagen. Bitte versuch es gleich noch einmal oder schreib an contact@flore-festival.fr."
+    "wl_error": "Leider ist das Senden fehlgeschlagen. Bitte versuch es gleich noch einmal oder schreib an contact@flore-festival.fr.",
+    "support": "Mit Unterstützung von",
+    "loading": "Tickets werden geladen…"
   },
   "pro": {
     "title": "Ein Unternehmen außerhalb Frankreichs?",

@@ -95,7 +95,7 @@
     "items": [
       {
         "q": "What exactly is FLORE Festival?",
-        "a": "FLORE is a one-day music and food festival, entirely gluten-free and lactose-free: concerts, a food court, a shop and wellbeing spaces, all on one site, with every food stall checked before opening."
+        "a": "FLORE is the first gluten-free and lactose-free music and food festival: one day of concerts, a food court, a shop and wellbeing spaces, all on one site, with every food stall checked before opening."
       },
       {
         "q": "Is it only for people with allergies or intolerances?",
@@ -107,7 +107,7 @@
       },
       {
         "q": "Are tickets on sale yet?",
-        "a": "Presales are sold out. General sale opens on Saturday 5 December at 10am (Paris time), with a Day Pass and an Evening Pass (6pm to 10pm). Join the waiting list using the Get my ticket button to be notified first."
+        "a": "Yes. Presales are sold out and general sale is now open: Day Pass (11am to 10pm), Evening Pass (6pm to 10pm), group and kids tickets, and free entry for under-6s. Just use the Get my ticket button."
       },
       {
         "q": "Does the ticket include food and drinks?",
@@ -156,7 +156,9 @@
     "wl_submit": "Notify me on 5 December",
     "wl_legal": "Your email is only used to tell you when ticketing opens and to share FLORE news. Unsubscribe at any time.",
     "wl_success": "You're on the list! See you on 5 December at 10am.",
-    "wl_error": "Sorry, something went wrong. Please try again in a moment or email contact@flore-festival.fr."
+    "wl_error": "Sorry, something went wrong. Please try again in a moment or email contact@flore-festival.fr.",
+    "support": "With the support of",
+    "loading": "Loading tickets…"
   },
   "pro": {
     "title": "A business outside France?",

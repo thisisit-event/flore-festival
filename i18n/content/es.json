@@ -95,7 +95,7 @@
     "items": [
       {
         "q": "¿Qué es exactamente el FLORE Festival?",
-        "a": "FLORE es un festival de música y gastronomía de un día, completamente sin gluten y sin lactosa: conciertos, una zona gastronómica, una tienda y espacios de bienestar, todo en un mismo recinto, con cada puesto de comida controlado antes de abrir."
+        "a": "FLORE es el primer festival de música y gastronomía sin gluten y sin lactosa: un día de conciertos, una zona gastronómica, una tienda y espacios de bienestar, todo en un mismo recinto, con cada puesto de comida controlado antes de abrir."
       },
       {
         "q": "¿Es un festival solo para intolerantes o celíacos?",
@@ -107,7 +107,7 @@
       },
       {
         "q": "¿Ya se venden las entradas?",
-        "a": "La preventa está agotada. La venta general abre el sábado 5 de diciembre a las 10:00 (hora de París), con un Pase Día y un Pase Noche (18h a 22h). Apúntate a la lista de espera con el botón Consigue tu entrada para enterarte el primero."
+        "a": "Sí. La preventa está agotada y la venta general ya está abierta: Pase Día (11h a 22h), Pase Noche (18h a 22h), entradas de grupo e infantiles, y entrada gratuita para menores de 6 años. Solo tienes que usar el botón Consigue tu entrada."
       },
       {
         "q": "¿La entrada incluye comida y bebida?",
@@ -156,7 +156,9 @@
     "wl_submit": "Avisarme el 5 de diciembre",
     "wl_legal": "Tu email solo sirve para avisarte de la apertura de la taquilla y de las novedades de FLORE. Puedes darte de baja en cualquier momento.",
     "wl_success": "¡Estás en la lista! Nos vemos el 5 de diciembre a las 10:00.",
-    "wl_error": "Lo sentimos, el envío ha fallado. Inténtalo de nuevo en un momento o escribe a contact@flore-festival.fr."
+    "wl_error": "Lo sentimos, el envío ha fallado. Inténtalo de nuevo en un momento o escribe a contact@flore-festival.fr.",
+    "support": "Con el apoyo de",
+    "loading": "Cargando entradas…"
   },
   "pro": {
     "title": "¿Una empresa fuera de Francia?",
