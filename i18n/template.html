@@ -622,19 +622,24 @@
     .la-info{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:flex;flex-direction:column;gap:4px}
     .la-name{font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.5rem;line-height:1.1;color:#fff}
     .la-genre{font-size:.8rem;font-weight:600;color:var(--sun)}
-    .la-card.is-une{box-shadow:0 0 0 3px var(--sun),var(--shadow)}
+    .la-card.is-une{width:300px;box-shadow:0 0 0 3px var(--sun),var(--shadow)}
+    .la-break{flex-basis:100%;height:0}
     .la-badge{position:absolute;top:14px;left:14px;z-index:2;font-family:'Telegraf',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);background:var(--sun);padding:6px 12px;border-radius:100px;box-shadow:0 4px 14px rgba(11,24,50,.25)}
-    @media(max-width:640px){.la-card{width:min(260px,80vw)}}
+    @media(max-width:640px){.la-card,.la-card.is-une{width:min(260px,80vw)}.la-break{display:none}}
   </style>
   <script>
     (function(){
       var box = document.getElementById('lineupArtists');
       if (!box || !window.fetch) return;
       fetch('/assets/data/artistes.json').then(function(r){ return r.json(); }).then(function(list){
+        var prevUne = false;
         (list || []).forEach(function(a){
           var card = document.createElement('a');
           var une = a.a_la_une && a.a_la_une[(document.documentElement.lang || 'fr').slice(0,2)];
           card.className = 'la-card' + (une ? ' is-une' : '');
+          // Les artistes mis en avant forment la première ligne, les autres passent dessous
+          if (prevUne && !une) { var br = document.createElement('div'); br.className = 'la-break'; box.appendChild(br); }
+          prevUne = !!une;
           card.href = '/artistes/' + a.slug + '/';
           var img = document.createElement('img');
           img.src = a.photo_url; img.alt = a.nom; img.loading = 'lazy';
