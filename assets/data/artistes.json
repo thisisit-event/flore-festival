@@ -1,5 +1,34 @@
 [
   {
+    "slug": "kristina-moe-hals",
+    "nom": "Kristina Moe Hals",
+    "photo_url": "https://enjoylife.b-cdn.net/Flore/Images%20/Artistes/KRISTINA-MOE-HALS-FLORE-FESTIVAL.jpg",
+    "heure": "Horaire à venir",
+    "scene": "La Scène Schär",
+    "a_la_une": { "fr": "Première date en France", "en": "First show in France", "it": "Prima data in Francia", "de": "Erstes Konzert in Frankreich", "es": "Primera fecha en Francia" },
+    "genres": [
+      "Pop",
+      "Pop nordique"
+    ],
+    "spotify_url": "https://open.spotify.com/artist/3NXTbjiBgCAFlZgl4ISwFj",
+    "spotify_titre": "",
+    "website_url": "https://kristinamoe.com",
+    "instagram_url": "https://www.instagram.com/kristinaamoehals/",
+    "tiktok_url": "https://www.tiktok.com/@kristinaamoe",
+    "youtube_url": "https://www.youtube.com/watch?v=OHD0swef490",
+    "videos_extra": [
+      { "label": "Love In The Dark (Adele) · Blind auditions", "url": "https://youtu.be/EJ2MqeUv7NI?si=tmO0RSfS6_4YyaC0" },
+      { "label": "i love you (Billie Eilish) · Battles", "url": "https://youtu.be/Hij1lIAmqnc?si=KZ7ostZb4FtduDFd" }
+    ],
+    "bio": [
+      "Kristina Moe Hals est une autrice-compositrice-interprète de 21 ans originaire de Trondheim, en Norvège. Elle compose une pop brute et mélancolique qui oscille entre le calme nordique et la chaleur de la soul. Ses chansons s'articulent autour de sa voix dynamique, capable de passer d'une fragilité intime à une puissance envoûtante, ainsi que sur une capacité rare à faire ressentir chaque émotion.",
+      "Elle s'est fait connaître du grand public en 2024 grâce à sa participation à The Voice sur la chaîne TV 2 (The Voice, Norges beste stemme), où elle a atteint l'épreuve des Knockouts à seulement 19 ans. Ses interprétations chargées d'émotion sont devenues virales à plusieurs reprises sur les réseaux sociaux, dépassant largement les frontières de la Norvège et accumulant des millions de vues. Depuis, ses prestations tout comme ses propres compositions continuent de séduire de nouveaux auditeurs en ligne, réunissant un public fidèle à travers le monde.",
+      "Dans la foulée de l'émission, elle commence à publier sa propre musique : un premier single, « Learning as I Go », sort en novembre 2024, suivi d'un EP du même nom début 2025. Elle enchaîne ensuite avec les singles « Stay », « Grow Up » et « Sirens » en 2025, puis « Solid Gold » en mai 2026, chacun explorant la vulnérabilité, la maturité et la sincérité émotionnelle.",
+      "Forte de millions d'écoutes en streaming et d'un public international grandissant, Kristina fera ses débuts sur la scène française au FLORE Festival en avril 2027, lors d'un concert solo intimiste mettant à l'honneur sa voix et ses histoires."
+    ],
+    "coup_de_coeur": "On suit Kristina depuis deux ans et on rêvait de la faire venir en France : on est fous de joie de l'accueillir à FLORE pour ses tout premiers pas sur une scène française."
+  },
+  {
     "slug": "rayann",
     "nom": "RAYANN",
     "photo_url": "https://enjoylife.b-cdn.net/Flore/Images%20/Artistes/RAYANN-FLORE-FESTIVAL.jpg",
@@ -70,33 +99,5 @@
       "Sur la scène de FLORE, Lily présentera ses propres chansons, dont plusieurs morceaux encore inédits, ainsi que des reprises de titres que vous connaissez tous. Au programme : de quoi chanter, danser et peut-être même verser une petite larme !"
     ],
     "coup_de_coeur": "Une pop pétillante et un brin sensible, à son image : Lily arrive avec ses premières chansons et une vraie envie de partage. On a hâte de voir ses inédits fleurir sur la scène de FLORE."
-  },
-  {
-    "slug": "kristina-moe-hals",
-    "nom": "Kristina Moe Hals",
-    "photo_url": "https://enjoylife.b-cdn.net/Flore/Images%20/Artistes/KRISTINA-MOE-HALS-FLORE-FESTIVAL.jpg",
-    "heure": "Horaire à venir",
-    "scene": "La Scène Schär",
-    "genres": [
-      "Pop",
-      "Pop nordique"
-    ],
-    "spotify_url": "https://open.spotify.com/artist/3NXTbjiBgCAFlZgl4ISwFj",
-    "spotify_titre": "",
-    "website_url": "https://kristinamoe.com",
-    "instagram_url": "https://www.instagram.com/kristinaamoehals/",
-    "tiktok_url": "https://www.tiktok.com/@kristinaamoe",
-    "youtube_url": "https://www.youtube.com/watch?v=OHD0swef490",
-    "videos_extra": [
-      { "label": "Love In The Dark (Adele) · Blind auditions", "url": "https://youtu.be/EJ2MqeUv7NI?si=tmO0RSfS6_4YyaC0" },
-      { "label": "i love you (Billie Eilish) · Battles", "url": "https://youtu.be/Hij1lIAmqnc?si=KZ7ostZb4FtduDFd" }
-    ],
-    "bio": [
-      "Kristina Moe Hals est une autrice-compositrice-interprète de 21 ans originaire de Trondheim, en Norvège. Elle compose une pop brute et mélancolique qui oscille entre le calme nordique et la chaleur de la soul. Ses chansons s'articulent autour de sa voix dynamique, capable de passer d'une fragilité intime à une puissance envoûtante, ainsi que sur une capacité rare à faire ressentir chaque émotion.",
-      "Elle s'est fait connaître du grand public en 2024 grâce à sa participation à The Voice sur la chaîne TV 2 (The Voice, Norges beste stemme), où elle a atteint l'épreuve des Knockouts à seulement 19 ans. Ses interprétations chargées d'émotion sont devenues virales à plusieurs reprises sur les réseaux sociaux, dépassant largement les frontières de la Norvège et accumulant des millions de vues. Depuis, ses prestations tout comme ses propres compositions continuent de séduire de nouveaux auditeurs en ligne, réunissant un public fidèle à travers le monde.",
-      "Dans la foulée de l'émission, elle commence à publier sa propre musique : un premier single, « Learning as I Go », sort en novembre 2024, suivi d'un EP du même nom début 2025. Elle enchaîne ensuite avec les singles « Stay », « Grow Up » et « Sirens » en 2025, puis « Solid Gold » en mai 2026, chacun explorant la vulnérabilité, la maturité et la sincérité émotionnelle.",
-      "Forte de millions d'écoutes en streaming et d'un public international grandissant, Kristina fera ses débuts sur la scène française au FLORE Festival en avril 2027, lors d'un concert solo intimiste mettant à l'honneur sa voix et ses histoires."
-    ],
-    "coup_de_coeur": "On suit Kristina depuis deux ans et on rêvait de la faire venir en France : on est fous de joie de l'accueillir à FLORE pour ses tout premiers pas sur une scène française."
   }
 ]
