@@ -754,6 +754,8 @@
     .la-info{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:flex;flex-direction:column;gap:4px}
     .la-name{font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.5rem;line-height:1.1;color:#fff}
     .la-genre{font-size:.8rem;font-weight:600;color:var(--sun)}
+    .la-card.is-une{box-shadow:0 0 0 3px var(--sun),var(--shadow)}
+    .la-badge{position:absolute;top:14px;left:14px;z-index:2;font-family:'Telegraf',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);background:var(--sun);padding:6px 12px;border-radius:100px;box-shadow:0 4px 14px rgba(11,24,50,.25)}
     @media(max-width:640px){.la-card{width:min(260px,80vw)}}
   </style>
   <script>
@@ -763,7 +765,8 @@
       fetch('/assets/data/artistes.json').then(function(r){ return r.json(); }).then(function(list){
         (list || []).forEach(function(a){
           var card = document.createElement('a');
-          card.className = 'la-card';
+          var une = a.a_la_une && a.a_la_une['fr'];
+          card.className = 'la-card' + (une ? ' is-une' : '');
           card.href = '/artistes/' + a.slug + '/';
           var img = document.createElement('img');
           img.src = a.photo_url; img.alt = a.nom; img.loading = 'lazy';
@@ -772,6 +775,7 @@
           var genre = document.createElement('span'); genre.className = 'la-genre'; genre.textContent = (a.genres || []).join(' · ');
           info.appendChild(name); info.appendChild(genre);
           card.appendChild(img); card.appendChild(info);
+          if (une) { var badge = document.createElement('span'); badge.className = 'la-badge'; badge.textContent = une; card.appendChild(badge); }
           box.appendChild(card);
         });
       }).catch(function(){});

@@ -72,6 +72,8 @@
   .pc-titre{font-family:'Telegraf',system-ui,sans-serif;font-weight:800;font-size:1.1rem;line-height:1.15;text-wrap:balance}
   .prog-card-photo{position:relative;aspect-ratio:1/1;background:var(--sky-pale);overflow:hidden}
   .prog-card-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+  .prog-card.is-une{box-shadow:0 0 0 3px var(--sun),var(--shadow)}
+  .pc-une{position:absolute;left:10px;bottom:10px;font-family:'Telegraf',system-ui,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);background:var(--sun);padding:5px 10px;border-radius:100px;box-shadow:0 4px 14px rgba(11,24,50,.25)}
   .prog-card-photo .ph-emoji{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.4rem;opacity:.55}
   .prog-card-body{padding:10px 16px 16px}
   .pc-tags{display:flex;flex-wrap:wrap;gap:5px}
@@ -216,7 +218,7 @@
     var t = TYPES[type];
     return raw.map(function(a){
       if(type === 'artiste'){
-        return { type:type, slug:a.slug, titre:a.nom, heure:a.heure, zone:null, sous:a.scene, tags:a.genres||[], href:t.base+a.slug+'/', photo:a.photo_url||null };
+        return { type:type, slug:a.slug, titre:a.nom, heure:a.heure, zone:null, sous:a.scene, tags:a.genres||[], href:t.base+a.slug+'/', photo:a.photo_url||null, une:(a.a_la_une && a.a_la_une.fr) || '' };
       }
       if(type === 'causerie'){
         var noms = (a.intervenants||[]).map(function(i){ return i.nom; }).join(', ');
@@ -237,7 +239,8 @@
     var active = isFav(item.type, item.slug);
     var tagsHtml = (item.tags||[]).slice(0,3).map(function(g){ return '<span class="item-tag">'+g+'</span>'; }).join('');
     var card = document.createElement('div');
-    card.className = 'prog-card';
+    card.className = 'prog-card' + (item.une ? ' is-une' : '');
+    var uneHtml = item.une ? '<span class="pc-une">' + item.une + '</span>' : '';
     var timeLabel = item.heure ? (item.heure + (item.sous ? ' · ' + item.sous : '')) : (item.zone || item.sous || '');
     var photoHtml = item.photo
       ? '<img src="'+item.photo+'" alt="" loading="lazy">'
@@ -248,7 +251,7 @@
           '<div class="pc-time">'+timeLabel+'</div>' +
           '<div class="pc-titre">'+item.titre+'</div>' +
         '</div>' +
-        '<div class="prog-card-photo">' + photoHtml + '</div>' +
+        '<div class="prog-card-photo">' + photoHtml + uneHtml + '</div>' +
         (tagsHtml ? '<div class="prog-card-body"><div class="pc-tags">'+tagsHtml+'</div></div>' : '') +
       '</a>' +
       '<button class="item-fav'+(active?' is-active':'')+'" aria-label="Ajouter à mon programme" data-type="'+item.type+'" data-slug="'+item.slug+'">' +
