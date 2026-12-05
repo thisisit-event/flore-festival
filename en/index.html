@@ -174,8 +174,8 @@
       <a href="/en/" class="logo" aria-label="FLORE Festival, home"><img class="logo-img logo-light" src="/assets/logo-flore-white.png" alt="FLORE"><img class="logo-img logo-dark" src="/assets/logo-flore-black.png" alt="" aria-hidden="true"></a>
       <div class="nav-links">
         <a href="#festival">The festival</a>
-        <a href="#espaces">The spaces</a>
         <a href="#lineup">Line-up</a>
+        <a href="#espaces">The spaces</a>
         <a href="#visit">Plan your visit</a>
         <a href="#faq">FAQ</a>
         <div class="nav-item"><button class="nav-trigger" aria-expanded="false"><img class="lang-flag" src="https://enjoylife.b-cdn.net/Flore/picto-flore-angleterre.png" alt="" loading="lazy"> EN <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -196,8 +196,8 @@
 <div class="mobile-menu" id="mobileMenu">
   <span class="m-label">Festival</span>
   <a class="m-sub" href="#festival">The festival</a>
-  <a class="m-sub" href="#espaces">The spaces</a>
   <a class="m-sub" href="#lineup">Line-up</a>
+  <a class="m-sub" href="#espaces">The spaces</a>
   <a class="m-sub" href="#visit">Plan your visit</a>
   <a class="m-sub" href="#faq">FAQ</a>
   <button type="button" class="btn btn-sun" data-open-drawer>Tickets</button>
@@ -508,6 +508,63 @@
   </div>
 </section>
 
+<!-- ===================== LINE-UP ===================== -->
+<section class="sec" id="lineup">
+  <div class="wrap">
+    <div class="sec-head center" data-aos="fade-up">
+      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Line-up</span>
+      <h2>The line-up <span class="hl">is being revealed</span></h2>
+      <p>Artists are announced over the coming weeks, first on Instagram.</p>
+    </div>
+    <div class="lineup-artists" id="lineupArtists"></div>
+    <div style="text-align:center;margin-top:30px">
+      <a href="/programme/" class="btn btn-sun">See the full programme →</a>
+    </div>
+  </div>
+  <style>
+    .lineup-artists{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+    .lineup-artists:empty{display:none}
+    .la-card{position:relative;display:block;width:250px;aspect-ratio:3/4;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow);text-decoration:none}
+    .la-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+    .la-card:hover img{transform:scale(1.05)}
+    .la-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,24,50,.85),rgba(11,24,50,0) 55%)}
+    .la-info{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:flex;flex-direction:column;gap:4px}
+    .la-name{font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.5rem;line-height:1.1;color:#fff}
+    .la-genre{font-size:.8rem;font-weight:600;color:var(--sun)}
+    .la-card.is-une{width:300px;box-shadow:0 0 0 3px var(--sun),var(--shadow)}
+    .la-break{flex-basis:100%;height:0}
+    .la-badge{position:absolute;top:14px;left:14px;z-index:2;font-family:'Telegraf',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);background:var(--sun);padding:6px 12px;border-radius:100px;box-shadow:0 4px 14px rgba(11,24,50,.25)}
+    @media(max-width:640px){.la-card,.la-card.is-une{width:min(260px,80vw)}.la-break{display:none}}
+  </style>
+  <script>
+    (function(){
+      var box = document.getElementById('lineupArtists');
+      if (!box || !window.fetch) return;
+      fetch('/assets/data/artistes.json').then(function(r){ return r.json(); }).then(function(list){
+        var prevUne = false;
+        (list || []).forEach(function(a){
+          var card = document.createElement('a');
+          var une = a.a_la_une && a.a_la_une[(document.documentElement.lang || 'fr').slice(0,2)];
+          card.className = 'la-card' + (une ? ' is-une' : '');
+          // Les artistes mis en avant forment la première ligne, les autres passent dessous
+          if (prevUne && !une) { var br = document.createElement('div'); br.className = 'la-break'; box.appendChild(br); }
+          prevUne = !!une;
+          card.href = '/artistes/' + a.slug + '/';
+          var img = document.createElement('img');
+          img.src = a.photo_url; img.alt = a.nom; img.loading = 'lazy';
+          var info = document.createElement('span'); info.className = 'la-info';
+          var name = document.createElement('span'); name.className = 'la-name'; name.textContent = a.nom;
+          var genre = document.createElement('span'); genre.className = 'la-genre'; genre.textContent = (a.genres || []).join(' · ');
+          info.appendChild(name); info.appendChild(genre);
+          card.appendChild(img); card.appendChild(info);
+          if (une) { var badge = document.createElement('span'); badge.className = 'la-badge'; badge.textContent = une; card.appendChild(badge); }
+          box.appendChild(card);
+        });
+      }).catch(function(){});
+    })();
+  </script>
+</section>
+
 <!-- ===================== ESPACES ===================== -->
 <section class="sec" id="espaces">
   <div class="wrap">
@@ -671,63 +728,6 @@
     </div>
     <p class="story-hint"><span>←</span> Swipe to live the day <span>→</span></p>
   </div>
-</section>
-
-<!-- ===================== LINE-UP ===================== -->
-<section class="sec" id="lineup">
-  <div class="wrap">
-    <div class="sec-head center" data-aos="fade-up">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Line-up</span>
-      <h2>The line-up <span class="hl">is being revealed</span></h2>
-      <p>Artists are announced over the coming weeks, first on Instagram.</p>
-    </div>
-    <div class="lineup-artists" id="lineupArtists"></div>
-    <div style="text-align:center;margin-top:30px">
-      <a href="/programme/" class="btn btn-sun">See the full programme →</a>
-    </div>
-  </div>
-  <style>
-    .lineup-artists{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-    .lineup-artists:empty{display:none}
-    .la-card{position:relative;display:block;width:250px;aspect-ratio:3/4;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow);text-decoration:none}
-    .la-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
-    .la-card:hover img{transform:scale(1.05)}
-    .la-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,24,50,.85),rgba(11,24,50,0) 55%)}
-    .la-info{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:flex;flex-direction:column;gap:4px}
-    .la-name{font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.5rem;line-height:1.1;color:#fff}
-    .la-genre{font-size:.8rem;font-weight:600;color:var(--sun)}
-    .la-card.is-une{width:300px;box-shadow:0 0 0 3px var(--sun),var(--shadow)}
-    .la-break{flex-basis:100%;height:0}
-    .la-badge{position:absolute;top:14px;left:14px;z-index:2;font-family:'Telegraf',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);background:var(--sun);padding:6px 12px;border-radius:100px;box-shadow:0 4px 14px rgba(11,24,50,.25)}
-    @media(max-width:640px){.la-card,.la-card.is-une{width:min(260px,80vw)}.la-break{display:none}}
-  </style>
-  <script>
-    (function(){
-      var box = document.getElementById('lineupArtists');
-      if (!box || !window.fetch) return;
-      fetch('/assets/data/artistes.json').then(function(r){ return r.json(); }).then(function(list){
-        var prevUne = false;
-        (list || []).forEach(function(a){
-          var card = document.createElement('a');
-          var une = a.a_la_une && a.a_la_une[(document.documentElement.lang || 'fr').slice(0,2)];
-          card.className = 'la-card' + (une ? ' is-une' : '');
-          // Les artistes mis en avant forment la première ligne, les autres passent dessous
-          if (prevUne && !une) { var br = document.createElement('div'); br.className = 'la-break'; box.appendChild(br); }
-          prevUne = !!une;
-          card.href = '/artistes/' + a.slug + '/';
-          var img = document.createElement('img');
-          img.src = a.photo_url; img.alt = a.nom; img.loading = 'lazy';
-          var info = document.createElement('span'); info.className = 'la-info';
-          var name = document.createElement('span'); name.className = 'la-name'; name.textContent = a.nom;
-          var genre = document.createElement('span'); genre.className = 'la-genre'; genre.textContent = (a.genres || []).join(' · ');
-          info.appendChild(name); info.appendChild(genre);
-          card.appendChild(img); card.appendChild(info);
-          if (une) { var badge = document.createElement('span'); badge.className = 'la-badge'; badge.textContent = une; card.appendChild(badge); }
-          box.appendChild(card);
-        });
-      }).catch(function(){});
-    })();
-  </script>
 </section>
 
 <!-- ===================== PUBLIC ===================== -->
@@ -1012,8 +1012,8 @@
         <h4>The festival</h4>
         <ul>
           <li><a href="#festival">The concept</a></li>
-          <li><a href="#espaces">The spaces</a></li>
           <li><a href="#lineup">Line-up</a></li>
+          <li><a href="#espaces">The spaces</a></li>
           <li><a href="/partenaires/">Our partners</a></li>
         </ul>
       </nav>
