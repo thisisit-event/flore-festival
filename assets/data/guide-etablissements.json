@@ -13,12 +13,12 @@
     "site": "https://flore-festival.fr/",
     "boutique_flore": false,
     "images": {
-      "principale": "https://enjoylife.b-cdn.net/Flore/picto-floor-scene.png",
+      "principale": "https://enjoylife.b-cdn.net/Flore/web/picto-scene-flore-festival.webp",
       "secondaires": [
-        "https://enjoylife.b-cdn.net/Flore/picto-flore-jardin.png",
-        "https://enjoylife.b-cdn.net/Flore/picto-flore-boutiqueflore.png",
+        "https://enjoylife.b-cdn.net/Flore/web/picto-jardin-flore-festival.webp",
+        "https://enjoylife.b-cdn.net/Flore/web/picto-boutique-flore-festival.webp",
         "https://flore-festival.fr/assets/florette.png",
-        "https://enjoylife.b-cdn.net/Flore/picto-flore-logo.png"
+        "https://enjoylife.b-cdn.net/Flore/web/picto-logo-flore-festival.webp"
       ]
     }
   },

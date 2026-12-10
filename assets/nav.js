@@ -22,8 +22,8 @@ if (location.hash) {
   var h = function (id) { return onHome ? '#' + id : '/#' + id; };
   var caret = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
   var cur = function (href) { return p === href ? ' aria-current="page"' : ''; };
-  var flag = function (country) { return '<img class="lang-flag" src="https://enjoylife.b-cdn.net/Flore/picto-flore-' + country + '.png" alt="" loading="lazy">'; };
-  var proIco = function (name) { return '<img class="dropdown-ico" src="https://enjoylife.b-cdn.net/Flore/' + name + '" alt="" loading="lazy">'; };
+  var flag = function (country) { return '<img class="lang-flag" src="https://enjoylife.b-cdn.net/Flore/web/drapeau-' + country + '-flore-festival.webp" alt="" loading="lazy">'; };
+  var proIco = function (name) { return '<img class="dropdown-ico" src="https://enjoylife.b-cdn.net/Flore/web/' + name.replace(/^picto-flore-/, 'picto-').replace(/\.png$/, '-flore-festival.webp') + '" alt="" loading="lazy">'; };
 
   function item(href, ico, title, desc) {
     var icoHtml = ico.indexOf('http') === 0
@@ -49,7 +49,7 @@ if (location.hash) {
   // Picto billet flottant à côté du burger, mobile uniquement (voir .nav-ticket-mobile) :
   // accès à la billetterie visible en permanence, même tout en haut de page,
   // sans avoir à ouvrir le menu. Même logique home/autre page que billetBtn.
-  var ticketIco = '<img src="https://enjoylife.b-cdn.net/Flore/picto-flore-ticket.png" alt="" aria-hidden="true">';
+  var ticketIco = '<img src="https://enjoylife.b-cdn.net/Flore/web/picto-ticket-flore-festival.webp" alt="" aria-hidden="true">';
   var billetIconBtn = onHome
     ? '<button type="button" class="nav-ticket-mobile" data-open-drawer aria-label="Billetterie">' + ticketIco + '</button>'
     : '<a href="' + h('billetterie') + '" class="nav-ticket-mobile" aria-label="Billetterie">' + ticketIco + '</a>';
@@ -163,21 +163,21 @@ if (location.hash) {
       '<div class="nav-links">' +
         '<div class="nav-item"><a class="nav-trigger" href="' + h('festival') + '">Le festival ' + caret + '</a>' +
           '<div class="dropdown mega">' +
-            item(h('festival'), 'https://enjoylife.b-cdn.net/Flore/picto-flore-concept.png', 'Le concept', 'La promesse, en deux mots') +
-            item(h('espaces'), 'https://enjoylife.b-cdn.net/Flore/picto-flore-espaces.png', 'Les espaces', 'Les 6 univers du festival') +
-            item(h('public'), 'https://enjoylife.b-cdn.net/Flore/picto-flore-public.png', 'Pour qui ?', 'Une fête pour tout le monde') +
-            item('/a-propos/', 'https://enjoylife.b-cdn.net/Flore/picto-flore-equipe.png', 'Qui sommes-nous ?', 'L\'histoire &amp; l\'équipe') +
-            item('/sans-gluten-sans-lactose/', 'https://enjoylife.b-cdn.net/Flore/picto-flore-gluten.png', 'Sans gluten &amp; lactose', 'Notre engagement santé') +
-            item('/partenaires/', 'https://enjoylife.b-cdn.net/Flore/picto-flore-engages.png', 'Nos partenaires', 'Ils rendent FLORE possible') +
+            item(h('festival'), 'https://enjoylife.b-cdn.net/Flore/web/picto-concept-flore-festival.webp', 'Le concept', 'La promesse, en deux mots') +
+            item(h('espaces'), 'https://enjoylife.b-cdn.net/Flore/web/picto-espaces-flore-festival.webp', 'Les espaces', 'Les 6 univers du festival') +
+            item(h('public'), 'https://enjoylife.b-cdn.net/Flore/web/picto-public-flore-festival.webp', 'Pour qui ?', 'Une fête pour tout le monde') +
+            item('/a-propos/', 'https://enjoylife.b-cdn.net/Flore/web/picto-equipe-flore-festival.webp', 'Qui sommes-nous ?', 'L\'histoire &amp; l\'équipe') +
+            item('/sans-gluten-sans-lactose/', 'https://enjoylife.b-cdn.net/Flore/web/picto-gluten-flore-festival.webp', 'Sans gluten &amp; lactose', 'Notre engagement santé') +
+            item('/partenaires/', 'https://enjoylife.b-cdn.net/Flore/web/picto-engages-flore-festival.webp', 'Nos partenaires', 'Ils rendent FLORE possible') +
           '</div></div>' +
         '<div class="nav-item"><a class="nav-trigger" href="/infos-pratiques/">Préparer sa venue ' + caret + '</a>' +
           '<div class="dropdown mega">' +
-            item('/infos-pratiques/#acces', 'https://enjoylife.b-cdn.net/Flore/picto-flore-voiture.png', 'Accès &amp; transport', 'Voiture, train, avion, bus') +
-            item('/infos-pratiques/#loger', 'https://enjoylife.b-cdn.net/Flore/picto-flore-loger.png', 'Se loger', 'Hôtels, gîtes, le week-end') +
-            item('/infos-pratiques/#sur-place', 'https://enjoylife.b-cdn.net/Flore/picto-flore-surplace.png', 'Sur place', 'Horaires, restauration, services') +
-            item('/infos-pratiques/#accessibilite', 'https://enjoylife.b-cdn.net/Flore/picto-flore-accessibilite.png', 'Accessibilité', 'PMR &amp; le Cocon') +
-            item('/infos-pratiques/#securite', 'https://enjoylife.b-cdn.net/Flore/picto-flore-medical.png', 'Sécurité &amp; prévention', 'Dispositif &amp; écoute') +
-            item('/sejour/', 'https://enjoylife.b-cdn.net/Flore/picto-flore-weekend.png', 'Le week-end', 'Prolonger la fête dans l\'Ain') +
+            item('/infos-pratiques/#acces', 'https://enjoylife.b-cdn.net/Flore/web/picto-voiture-flore-festival.webp', 'Accès &amp; transport', 'Voiture, train, avion, bus') +
+            item('/infos-pratiques/#loger', 'https://enjoylife.b-cdn.net/Flore/web/picto-loger-flore-festival.webp', 'Se loger', 'Hôtels, gîtes, le week-end') +
+            item('/infos-pratiques/#sur-place', 'https://enjoylife.b-cdn.net/Flore/web/picto-sur-place-flore-festival.webp', 'Sur place', 'Horaires, restauration, services') +
+            item('/infos-pratiques/#accessibilite', 'https://enjoylife.b-cdn.net/Flore/web/picto-accessibilite-flore-festival.webp', 'Accessibilité', 'PMR &amp; le Cocon') +
+            item('/infos-pratiques/#securite', 'https://enjoylife.b-cdn.net/Flore/web/picto-medical-flore-festival.webp', 'Sécurité &amp; prévention', 'Dispositif &amp; écoute') +
+            item('/sejour/', 'https://enjoylife.b-cdn.net/Flore/web/picto-weekend-flore-festival.webp', 'Le week-end', 'Prolonger la fête dans l\'Ain') +
           '</div></div>' +
         '<a href="' + h('faq') + '">FAQ</a>' +
         '<div class="nav-item"><button class="nav-trigger" aria-expanded="false">' + flag('france') + ' FR ' + caret + '</button>' +

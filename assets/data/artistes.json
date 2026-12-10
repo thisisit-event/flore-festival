@@ -29,7 +29,7 @@
   {
     "slug": "kristina-moe-hals",
     "nom": "Kristina Moe Hals",
-    "photo_url": "https://enjoylife.b-cdn.net/Flore/Images%20/Artistes/KRISTINA-MOE-HALS-FLORE-FESTIVAL.jpg",
+    "photo_url": "https://enjoylife.b-cdn.net/Flore/web/kristina-moe-hals-flore-festival.webp",
     "heure": "Horaire à venir",
     "scene": "La Scène Schär",
     "a_la_une": { "fr": "Première date en France", "en": "First show in France", "it": "Prima data in Francia", "de": "Erstes Konzert in Frankreich", "es": "Primera fecha en Francia" },
@@ -58,7 +58,7 @@
   {
     "slug": "rayann",
     "nom": "RAYANN",
-    "photo_url": "https://enjoylife.b-cdn.net/Flore/Images%20/Artistes/RAYANN-FLORE-FESTIVAL.jpg",
+    "photo_url": "https://enjoylife.b-cdn.net/Flore/web/rayann-flore-festival.webp",
     "heure": "Horaire à venir",
     "scene": "La Scène Schär",
     "genres": [
@@ -84,7 +84,7 @@
   {
     "slug": "margo",
     "nom": "MARGO",
-    "photo_url": "https://enjoylife.b-cdn.net/Flore/Images%20/Artistes/MARGO-FLORE-FESTIVAL.jpg",
+    "photo_url": "https://enjoylife.b-cdn.net/Flore/web/margo-flore-festival.webp",
     "heure": "Horaire à venir",
     "scene": "La Scène Schär",
     "genres": [

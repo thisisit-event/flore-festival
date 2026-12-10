@@ -197,7 +197,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 
 /* ===== Hero ===== */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:150px 0 100px;background:radial-gradient(120% 80% at 88% -6%,rgba(255,219,130,.5),rgba(255,219,130,0) 55%),radial-gradient(90% 55% at 50% 112%,rgba(255,255,255,.14),transparent 60%),linear-gradient(168deg,#56A2D2 0%,#3F93C4 46%,#29688F 100%);border-radius:0 0 var(--r-xl) var(--r-xl);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;z-index:0;background:url('https://enjoylife.b-cdn.net/Flore/background-flore-festival.jpg') center/cover;mix-blend-mode:soft-light;opacity:.55;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;background:url('https://enjoylife.b-cdn.net/Flore/web/fond-ciel-flore-festival.webp') center/cover;mix-blend-mode:soft-light;opacity:.55;pointer-events:none}
 .hero .sun{position:absolute;top:-86px;right:-66px;width:320px;height:320px;z-index:1}
 .hero .sun .rays{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,224,138,.6) 0deg 5deg,transparent 5deg 30deg);-webkit-mask:radial-gradient(circle,transparent 44%,#000 46%,#000 60%,transparent 63%);mask:radial-gradient(circle,transparent 44%,#000 46%,#000 60%,transparent 63%);animation:spin 64s linear infinite}
 .hero .sun .core{position:absolute;inset:64px;border-radius:50%;background:radial-gradient(circle,#F8FC83 0%,var(--sun) 52%,rgba(218,239,82,.36) 74%,transparent 82%)}
@@ -396,7 +396,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .lieu-grid p{color:rgba(255,255,255,.94);font-size:1.08rem;margin-bottom:15px}
 .lieu-grid p strong{color:var(--sun);font-weight:700}
 .note-soft{font-size:.88rem;color:rgba(255,255,255,.78);font-style:italic;margin-top:12px}
-.place-card{background:linear-gradient(180deg,rgba(21,57,91,.15) 0%,rgba(11,24,50,.88) 70%),url('https://enjoylife.b-cdn.net/Flore/Images%20/ainterexpo%20ekinox%20-%20bourg-en-bresse%20-%20flore%20festival.jpg') center 58%/cover;border-radius:var(--r-lg);padding:46px;color:var(--white);box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.place-card{background:linear-gradient(180deg,rgba(21,57,91,.15) 0%,rgba(11,24,50,.88) 70%),url('https://enjoylife.b-cdn.net/Flore/web/ainterexpo-ekinox-bourg-en-bresse-flore-festival.webp') center 58%/cover;border-radius:var(--r-lg);padding:46px;color:var(--white);box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
 @media(min-width:901px){.place-card{background-position:center 22%}}
 .place-card .pc-cloud{position:absolute;color:rgba(255,255,255,.16);width:170px;top:22px;right:-34px}
 .place-card .pin{width:68px;height:68px;display:grid;place-items:center;margin-bottom:20px;position:relative}

@@ -63,7 +63,7 @@ def esc(s):
 
 
 def flag_img(country):
-    return f'<img class="lang-flag" src="https://enjoylife.b-cdn.net/Flore/picto-flore-{country}.png" alt="" loading="lazy">'
+    return f'<img class="lang-flag" src="https://enjoylife.b-cdn.net/Flore/web/drapeau-{country}-flore-festival.webp" alt="" loading="lazy">'
 
 
 def build_lang_dropdown_html(current_code):
