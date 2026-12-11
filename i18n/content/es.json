@@ -212,7 +212,8 @@
       "lead": "Patrocinador fundador",
       "sponsor": "Patrocinador",
       "official": "Socio oficial",
-      "media": "Socio de medios"
+      "media": "Socio de medios",
+      "talks": "Socio Causeries"
     },
     "values": {
       "kicker": "Nuestra revolución inclusiva",
@@ -279,7 +280,8 @@
             "Profesionales de la salud y expertos invitados",
             "Un formato íntimo y amable",
             "Entrada libre, hasta completar aforo"
-          ]
+          ],
+          "partner": "En colaboración con Gutsense"
         },
         {
           "kicker": "La pausa tranquila",

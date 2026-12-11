@@ -212,7 +212,8 @@
       "lead": "Sponsor fondatore",
       "sponsor": "Sponsor",
       "official": "Partner ufficiale",
-      "media": "Partner media"
+      "media": "Partner media",
+      "talks": "Partner Causeries"
     },
     "values": {
       "kicker": "La nostra rivoluzione inclusiva",
@@ -279,7 +280,8 @@
             "Professionisti della salute ed esperti ospiti",
             "Un formato intimo e accogliente",
             "Ingresso libero, fino a esaurimento posti"
-          ]
+          ],
+          "partner": "In collaborazione con Gutsense"
         },
         {
           "kicker": "La pausa conviviale",

@@ -212,7 +212,8 @@
       "lead": "Gründungssponsor",
       "sponsor": "Sponsor",
       "official": "Offizieller Partner",
-      "media": "Medienpartner"
+      "media": "Medienpartner",
+      "talks": "Partner Causeries"
     },
     "values": {
       "kicker": "Unsere inklusive Revolution",
@@ -279,7 +280,8 @@
             "Gesundheitsfachleute & eingeladene Fachleute",
             "Ein persönliches, wohlwollendes Format",
             "Freier Eintritt, solange Plätze frei sind"
-          ]
+          ],
+          "partner": "In Partnerschaft mit Gutsense"
         },
         {
           "kicker": "Die gemütliche Pause",
