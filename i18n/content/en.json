@@ -212,7 +212,8 @@
       "lead": "Founding sponsor",
       "sponsor": "Sponsor",
       "official": "Official partner",
-      "media": "Media partner"
+      "media": "Media partner",
+      "talks": "Talks partner"
     },
     "values": {
       "kicker": "Our inclusive revolution",
@@ -279,7 +280,8 @@
             "Guest health professionals & experts",
             "An intimate and caring format",
             "Free entry, subject to available seats"
-          ]
+          ],
+          "partner": "In partnership with Gutsense"
         },
         {
           "kicker": "The friendly break",
