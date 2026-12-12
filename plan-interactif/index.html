@@ -4,12 +4,13 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plan interactif · Hall A · FLORE</title>
-<meta name="robots" content="noindex, nofollow">
+<title>Plan du festival · FLORE Festival</title>
+<meta name="robots" content="noindex, nofollow"><!-- Plan provisoire : indexé à la publication définitive, la veille du festival -->
+<meta name="description" content="Le plan de FLORE Festival à Ainterexpo, Bourg-en-Bresse : Jardin des Saveurs, Boutique, Scène, Causeries, bars et services.">
 <link rel="canonical" href="https://flore-festival.fr/plan-interactif/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FLORE Festival">
-<meta property="og:title" content="Plan interactif · Hall A · FLORE">
+<meta property="og:title" content="Plan du festival · FLORE Festival">
 <meta property="og:image" content="https://enjoylife.b-cdn.net/Flore/mail-flore-festival.png">
 <meta property="og:image:width" content="920">
 <meta property="og:image:height" content="474">
@@ -21,44 +22,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/flore.css?v=20261117c">
-<style>
-  /* Page interne, pas encore reliée au site public (pas de lien nav, noindex).
-     Prête à être branchée au moment du reveal du lieu. */
-  .plan-sheet{padding-top:150px;padding-bottom:90px}
-  .plan-head{margin-bottom:26px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
-  .plan-head h1{color:var(--white);font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 8px}
-  .plan-head p{color:rgba(255,255,255,.85);max-width:640px}
-  .plan-switch{display:flex;gap:8px}
-  .plan-switch a{padding:9px 18px;border-radius:100px;font-weight:700;font-size:.85rem;text-decoration:none;background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
-  .plan-switch a.on{background:var(--sun);color:var(--ink);border-color:var(--sun)}
-
-  .plan-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
-  @media(max-width:900px){.plan-layout{grid-template-columns:1fr}}
-
-  .plan-canvas{background:#fff;border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow)}
-  .plan-canvas svg{width:100%;height:auto;display:block}
-
-  .plan-zone{cursor:pointer;stroke:#fff;stroke-width:2;transition:opacity .15s,filter .15s}
-  .plan-zone:hover{opacity:.85;filter:brightness(1.06)}
-  .plan-zone.active{stroke:var(--ink);stroke-width:4}
-  .plan-label{font-family:'Telegraf',sans-serif;font-weight:700;fill:#fff;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
-  .plan-num{font-family:'Telegraf',sans-serif;font-weight:800;fill:#15395B;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
-  .plan-stand{fill:#DAEF52}
-
-  .plan-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
-  .plan-legend span{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;color:var(--ink-soft);font-weight:600}
-  .plan-legend i{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
-
-  .plan-panel{background:#fff;border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow);position:sticky;top:130px;min-height:280px}
-  .plan-panel h3{font-size:1.2rem;color:var(--ink);margin:0 0 6px}
-  .plan-panel .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;padding:4px 12px;border-radius:100px;margin-bottom:12px}
-  .plan-panel dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:.92rem;margin-top:14px}
-  .plan-panel dt{color:var(--ink-soft);font-weight:600}
-  .plan-panel dd{color:var(--ink);font-weight:700;text-align:right}
-  .plan-panel .empty{color:var(--ink-soft);text-align:center;padding:60px 10px}
-  .plan-panel .empty .ic{font-size:2.4rem;display:block;margin-bottom:10px}
-  .plan-panel .cta{display:block;text-align:center;margin-top:18px;padding:13px;border-radius:100px;background:var(--sun);color:var(--ink);font-weight:700;font-size:.9rem;text-decoration:none}
-</style>
 </head>
 <body>
 
@@ -87,181 +50,212 @@
 <script src="/assets/gate.js?v=3"></script>
 <script src="/assets/nav.js?v=20261210"></script>
 
-<div class="plan-sheet">
+<style>
+  /* Plan du festival : généré depuis le plan du QG (scripts/plan/publier_plan.py → assets/data/plan.json) */
+  .pl{padding:128px 0 110px}
+  .pl .wrap{max-width:1180px}
+  .pl-tete{color:#fff;margin-bottom:18px}
+  .pl-tete h1{color:#fff;font-size:clamp(1.9rem,5vw,2.8rem);margin:0 0 8px}
+  .pl-tete p{color:rgba(255,255,255,.88);max-width:680px;margin:0}
+  .pl-note{display:inline-block;margin-top:12px;font-size:.84rem;font-weight:700;color:var(--navy);background:var(--sun);padding:6px 12px;border-radius:100px}
+  .pl-grille{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+  @media(max-width:900px){.pl-grille{grid-template-columns:1fr}}
+  .pl-carte{background:#fff;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+  .pl-outils{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .pl-outils .esp{flex:1}
+  .pl-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 1.1rem 'Telegraf',sans-serif;cursor:pointer}
+  .pl-titre-outil{font-weight:800;color:var(--ink);font-size:.92rem}
+  .pl-vue{overflow:auto;-webkit-overflow-scrolling:touch;background:#F3F8FC;max-height:72vh}
+  .pl-vue svg{display:block;width:100%;height:auto;transition:width .2s}
+  .pl-legende{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+  .pl-leg{display:inline-flex;align-items:center;gap:7px;font:700 .8rem 'Telegraf',sans-serif;color:var(--ink);background:#F3F8FC;border:1.5px solid transparent;border-radius:100px;padding:5px 11px 5px 6px;cursor:pointer}
+  .pl-leg i{width:14px;height:14px;border-radius:4px;flex:none}
+  .pl-leg img{width:20px;height:20px}
+  .pl-leg[aria-pressed="true"]{border-color:var(--navy)}
+
+  /* Éléments du plan */
+  .z{cursor:pointer;stroke:#fff;stroke-width:.25;transition:opacity .15s}
+  .z:hover{opacity:.85}
+  .z.on{stroke:var(--navy);stroke-width:.6}
+  .pl-vue.filtre .z:not(.vu){opacity:.18}
+  .st{cursor:pointer;stroke:#fff;stroke-width:.18}
+  .st.on{stroke:var(--navy);stroke-width:.6}
+  .st.cible{animation:pulse 1.2s ease-in-out infinite;stroke:#E5484D;stroke-width:.7}
+  @keyframes pulse{50%{opacity:.45}}
+  .lab{font-family:'Telegraf',sans-serif;font-weight:800;pointer-events:none;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke-linejoin:round}
+  .num{font-family:'Telegraf',sans-serif;font-weight:800;pointer-events:none;text-anchor:middle;dominant-baseline:middle;fill:#15395B;font-size:.9px;display:none}
+  .zoome .num{display:block}
+
+  .pl-panneau{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:22px;position:sticky;top:110px}
+  @media(max-width:900px){.pl-panneau{position:fixed;left:10px;right:10px;bottom:10px;top:auto;z-index:160;border-radius:20px;padding:18px;max-height:45vh;overflow:auto;transform:translateY(130%);transition:transform .25s}
+    .pl-panneau.ouvert{transform:none}}
+  .pl-panneau .vide{color:var(--ink-soft);font-weight:600}
+  .pl-panneau .k{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:6px}
+  .pl-panneau .k img{width:22px;height:22px}
+  .pl-panneau h2{font-size:1.3rem;color:var(--ink);margin:0 0 6px}
+  .pl-panneau p{color:var(--ink-soft);margin:0 0 10px;font-size:.95rem;line-height:1.55}
+  .pl-panneau a.go{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:100px;background:var(--navy);color:#fff;font-weight:800;margin-top:6px}
+  body.pl-ouvert .mobile-cta-float{display:none!important}
+  .pl-fermer{float:right;width:34px;height:34px;border-radius:50%;border:0;background:#F3F8FC;color:var(--ink);font-size:1.2rem;cursor:pointer;display:none}
+  @media(max-width:900px){.pl-fermer{display:block}}
+</style>
+
+<main class="pl">
   <div class="wrap">
-    <div class="plan-head">
-      <div>
-        <h1>Plan interactif · Hall A</h1>
-        <p>Clique une zone ou un stand pour voir le détail. Schéma indicatif (proportions approximatives, pas à l'échelle au centimètre près).</p>
-      </div>
-      <div class="plan-switch">
-        <a href="/plan-interactif/" class="on">Hall A</a>
-        <a href="/plan-interactif/hall-b.html">Hall B</a>
-      </div>
+    <div class="pl-tete">
+      <h1>Plan du festival</h1>
+      <p>Samedi 17 avril 2027, Ainterexpo, Bourg-en-Bresse. Touchez une zone ou un stand pour savoir ce qu'on y trouve.</p>
+      <span class="pl-note" id="pl-maj">Plan provisoire. La version finale, avec chaque exposant, arrive la veille du festival.</span>
     </div>
-
-    <div class="plan-layout">
-      <div class="plan-canvas">
-        <svg id="hallA" viewBox="0 0 620 480" xmlns="http://www.w3.org/2000/svg">
-          <!-- Gradins (hors-cadre du PDF reçu, position provisoire à gauche, même hauteur que les stands) -->
-          <rect class="plan-zone" data-id="gradins" x="0" y="32" width="135" height="412" fill="#4DA9DF"/>
-          <text class="plan-label" x="67" y="230" font-size="15">🪑 Gradins</text>
-          <text class="plan-label" x="67" y="252" font-size="11" opacity=".85">700 places</text>
-
-          <!-- Rangée du haut : stands -->
-          <g id="stands-top"></g>
-
-          <!-- Régie (séparée, orientée en hauteur) -->
-          <rect class="plan-zone" data-id="regie" x="140" y="196" width="30" height="60" fill="#15395B"/>
-          <text class="plan-label" x="155" y="226" font-size="9" transform="rotate(-90 155 226)">Régie</text>
-
-          <!-- Scène -->
-          <rect class="plan-zone" data-id="scene" x="291" y="161" width="160" height="160" fill="#2E7FB8"/>
-          <rect x="321" y="191" width="100" height="100" fill="#1c649a" pointer-events="none"/>
-          <text class="plan-label" x="371" y="233" font-size="16">🎤 Scène</text>
-          <text class="plan-label" x="371" y="254" font-size="10" opacity=".85">centrale</text>
-
-          <!-- Espace assis (entre scène et bar) -->
-          <rect class="plan-zone" data-id="assis" x="456" y="116" width="67" height="250" fill="#4DA9DF"/>
-          <text class="plan-label" x="489" y="241" font-size="12" transform="rotate(-90 489 241)">🪑 Espace assis</text>
-
-          <!-- Bar (en haut à droite) -->
-          <rect class="plan-zone" data-id="bar" x="559" y="99" width="30" height="120" fill="#F4EE34"/>
-          <image href="https://enjoylife.b-cdn.net/Flore/web/picto-bar-flore-festival.webp" x="610" y="151" width="16" height="16" transform="rotate(-90 574 159)"/><text class="plan-label" x="574" y="159" font-size="10" fill="#15395B" transform="rotate(-90 574 159)">Bar</text>
-
-          <!-- Colonne de droite (sous le bar) : stands -->
-          <g id="stands-right"></g>
-
-          <!-- Rangée du bas : stands -->
-          <g id="stands-bottom"></g>
-        </svg>
-
-        <div class="plan-legend">
-          <span><i style="background:#4DA9DF"></i>Gradins / espace assis</span>
-          <span><i style="background:#2E7FB8"></i>Scène / régie</span>
-          <span><i style="background:#92A824"></i>Jardin des Saveurs (foodcourt)</span>
-          <span><i style="background:#F4EE34"></i>Bar</span>
-        </div>
+    <div class="pl-grille">
+      <div class="pl-carte">
+        <div class="pl-outils"><span class="pl-titre-outil">Hall A, Hall B et Causeries</span><span class="esp"></span>
+          <button class="pl-btn" type="button" data-zoom="-1" aria-label="Dézoomer">−</button>
+          <button class="pl-btn" type="button" data-zoom="1" aria-label="Zoomer">+</button></div>
+        <div class="pl-vue" id="pl-vue"><svg id="pl-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan du festival"></svg></div>
+        <div class="pl-legende" id="pl-legende"></div>
       </div>
-
-      <aside class="plan-panel" id="planPanel">
-        <div class="empty">
-          <span class="ic">🗺️</span>
-          Clique une zone du plan pour voir son détail ici.
-        </div>
+      <aside class="pl-panneau" id="pl-panneau" aria-live="polite">
+        <button class="pl-fermer" type="button" aria-label="Fermer">×</button>
+        <div id="pl-info"><p class="vide">Touchez une zone ou un stand du plan.</p></div>
       </aside>
     </div>
   </div>
-</div>
+</main>
+
+<script>
+(function(){
+  var B = 'https://enjoylife.b-cdn.net/Flore/web/picto-';
+  // Code couleur officiel des plans (jour / soleil / nuit), toujours associé à un picto
+  var T = {
+    jardin:    { nom:'Jardin des Saveurs', c:'#92A824', t:'#fff', p:'jardin', desc:'Le food court : des artisans cuisinent sur place, à manger aux tables ou en se baladant.' },
+    boutique:  { nom:'Boutique', c:'#DAEF52', t:'#15395B', p:'boutique', desc:'Les produits à emporter : épicerie, douceurs, idées cadeaux.' },
+    bar:       { nom:'Bars', c:'#F4EE34', t:'#15395B', p:'bar', desc:'Boissons fraîches et chaudes, tenues par FLORE.' },
+    scene:     { nom:'La Scène', c:'#2E7FB8', t:'#fff', p:'scene' },
+    gradins:   { nom:'Gradins', c:'#4DA9DF', t:'#fff', p:'scene' },
+    repas:     { nom:'Espace repas', c:'#4DA9DF', t:'#fff', p:'jardin' },
+    causeries: { nom:'Les Causeries', c:'#5C4E92', t:'#fff', p:'causeries' },
+    bienetre:  { nom:'Espace bien-être', c:'#F2A7BB', t:'#15395B', p:'cocon' },
+    enfants:   { nom:'Espace enfants', c:'#FF8B5E', t:'#fff', p:'famille' },
+    partenaire:{ nom:'Partenaires', c:'#27336A', t:'#fff', p:'engages' },
+    flore:     { nom:'Stand FLORE', c:'#0B1832', t:'#fff', p:'logo' },
+    entree:    { nom:'Entrée 2', c:'#DAEF52', t:'#15395B', p:'ticket' },
+    sortie:    { nom:'Sortie', c:'#C9D6E8', t:'#15395B', p:'ticket' },
+    accueil:   { nom:'Accueil et infos', c:'#FFFFFF', t:'#15395B', p:'bienveillance' },
+    vestiaire: { nom:'Vestiaire', c:'#FFFFFF', t:'#15395B', p:'equipe' },
+    secours:   { nom:'Poste de secours', c:'#E5484D', t:'#fff', p:'medical' }
+  };
+  var LEG = ['jardin','boutique','scene','causeries','bar','bienetre','enfants','partenaire','secours'];
+  var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('pl-svg'), vue = document.getElementById('pl-vue');
+  var panneau = document.getElementById('pl-panneau'), info = document.getElementById('pl-info');
+  function el(n, a, p){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function typeStand(s){ return s.type === 'exposant' ? (s.hall === 'A' ? 'jardin' : 'boutique') : s.type; }
+  var actif = null;
+  function montrer(cle, titre, desc, lien, node){
+    if (actif) actif.classList.remove('on'); actif = node || null; if (actif) actif.classList.add('on');
+    var t = T[cle] || {};
+    info.innerHTML = '<span class="k"><img src="' + B + (t.p || 'lieu') + '-flore-festival.webp" alt="">' + esc(t.nom || '') + '</span>' +
+      '<h2>' + esc(titre) + '</h2>' + (desc ? '<p>' + esc(desc) + '</p>' : '') +
+      (lien ? '<a class="go" href="' + esc(lien.href) + '">' + esc(lien.txt) + '</a>' : '');
+    panneau.classList.add('ouvert'); document.body.classList.add('pl-ouvert');
+  }
+  panneau.querySelector('.pl-fermer').addEventListener('click', function(){ panneau.classList.remove('ouvert'); document.body.classList.remove('pl-ouvert'); if (actif) actif.classList.remove('on'); actif = null; });
+
+  Promise.all([
+    fetch('/assets/data/plan.json?v=' + Date.now()).then(function(r){ return r.json(); }),
+    fetch('/assets/data/exposants.json?v=' + Date.now()).then(function(r){ return r.json(); }).catch(function(){ return []; })
+  ]).then(function(res){
+    var P = res[0], EXP = res[1], b = P.bornes;
+    svg.setAttribute('viewBox', b.join(' '));
+    // Halls : le sol
+    P.halls.forEach(function(h){
+      el('rect', { x:h.r[0], y:h.r[1], width:h.r[2], height:h.r[3], fill:'#FFFFFF', stroke:'#15395B', 'stroke-width':.35, rx:.4 }, svg);
+      el('text', { x:h.r[0] + .2, y:h.r[1] - 1.1, class:'lab', 'font-size':1.9, fill:'#15395B', style:'text-anchor:start;opacity:.6' }, svg).textContent = h.nom;
+    });
+    // Circulation entre les halls (zone d'entrée), sans interaction
+    (P.circulation || []).forEach(function(r){ el('rect', { x:r[0], y:r[1], width:r[2], height:r[3], fill:'#E7F4FB', rx:.4 }, svg); });
+    // Zones
+    P.zones.forEach(function(z){
+      var t = T[z.type] || { c:'#C9D6E8', t:'#15395B' }, n, cx, cy, w;
+      if (z.r) { n = el('rect', { x:z.r[0], y:z.r[1], width:z.r[2], height:z.r[3], rx:.5 }, svg); cx = z.r[0] + z.r[2] / 2; cy = z.r[1] + z.r[3] / 2; w = z.r[2]; }
+      else {
+        n = el('polygon', { points: z.pts.map(function(p){ return p.join(','); }).join(' ') }, svg);
+        var xs = z.pts.map(function(p){ return p[0]; }), ys = z.pts.map(function(p){ return p[1]; });
+        cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2; cy = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2; w = Math.max.apply(null, xs) - Math.min.apply(null, xs);
+      }
+      n.setAttribute('class', 'z'); n.setAttribute('fill', t.c); n.dataset.t = z.type;
+      if (t.c === '#FFFFFF') { n.setAttribute('stroke', '#15395B'); n.setAttribute('stroke-dasharray', '.6 .4'); }
+      n.addEventListener('click', function(){ montrer(z.type, z.nom, z.desc, z.type === 'causeries' ? { href:'/programme/?vue=causeries', txt:'Voir les Causeries' } : z.type === 'scene' ? { href:'/programme/?vue=concerts', txt:'Voir les concerts' } : null, n); });
+      var fs = Math.max(1.1, Math.min(2, w / (z.nom.length * .62)));
+      el('text', { x:cx, y:cy, class:'lab', 'font-size':fs, fill:t.t, stroke:t.c, 'stroke-width':fs * .12 }, svg).textContent = z.nom;
+    });
+    // Stands
+    var parSlug = {};
+    P.stands.forEach(function(s){
+      var k = typeStand(s), t = T[k] || T.jardin;
+      var r = el('rect', { x:s.r[0] + .08, y:s.r[1] + .08, width:s.r[2] - .16, height:s.r[3] - .16, rx:.25, fill:t.c, class:'st z' }, svg);
+      r.dataset.t = k;
+      if (s.type === 'exposant') el('text', { x:s.r[0] + s.r[2] / 2, y:s.r[1] + s.r[3] / 2, class:'num' }, svg).textContent = s.num.replace(/^[AB]-/, '');
+      if (s.nom && s.r[2] * s.r[3] >= 15) el('text', { x:s.r[0] + s.r[2] / 2, y:s.r[1] + s.r[3] / 2, class:'lab', 'font-size':1.1, fill:t.t, transform:s.r[3] > s.r[2] ? 'rotate(-90 ' + (s.r[0] + s.r[2] / 2) + ' ' + (s.r[1] + s.r[3] / 2) + ')' : '' }, svg).textContent = s.nom;
+      if (s.exposant) parSlug[s.exposant.slug] = r;
+      r.addEventListener('click', function(){
+        if (s.exposant) montrer(k, s.exposant.nom, 'Stand ' + s.num + ', ' + T[k].nom + '.', { href:'/nos-exposants/' + s.exposant.slug + '/', txt:'Voir sa fiche' }, r);
+        else if (s.type === 'exposant') montrer(k, T[k].nom + ' · stand ' + s.num, T[k].desc + ' Les exposants sont placés sur le plan la veille du festival.', { href:'/programme/?vue=exposants', txt:'Voir les exposants' }, r);
+        else montrer(k, s.nom || T[k].nom, k === 'bar' ? T.bar.desc : null, null, r);
+      });
+    });
+    // Légende = filtres
+    var leg = document.getElementById('pl-legende');
+    LEG.forEach(function(k){
+      if (!svg.querySelector('[data-t="' + k + '"]')) return;
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pl-leg'; bt.setAttribute('aria-pressed', 'false');
+      bt.innerHTML = '<img src="' + B + T[k].p + '-flore-festival.webp" alt=""><i style="background:' + T[k].c + '"></i>' + esc(T[k].nom);
+      bt.addEventListener('click', function(){
+        var on = bt.getAttribute('aria-pressed') !== 'true';
+        leg.querySelectorAll('.pl-leg').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+        svg.querySelectorAll('.vu').forEach(function(x){ x.classList.remove('vu'); });
+        vue.classList.toggle('filtre', on);
+        if (on) { bt.setAttribute('aria-pressed', 'true'); svg.querySelectorAll('[data-t="' + k + '"]').forEach(function(x){ x.classList.add('vu'); }); }
+      });
+      leg.appendChild(bt);
+    });
+    // Zoom
+    var niv = [100, 180, 280], iz = 0;
+    // Zoom en gardant le même point au centre (ou un point du plan donné, en mètres)
+    function zoomer(n, px, py){
+      var fx = px != null ? (px - b[0]) / b[2] : (vue.scrollLeft + vue.clientWidth / 2) / vue.scrollWidth;
+      var fy = py != null ? (py - b[1]) / b[3] : (vue.scrollTop + vue.clientHeight / 2) / vue.scrollHeight;
+      iz = Math.max(0, Math.min(niv.length - 1, n));
+      svg.style.transition = 'none'; svg.style.width = niv[iz] + '%'; vue.classList.toggle('zoome', iz > 0);
+      vue.scrollLeft = fx * vue.scrollWidth - vue.clientWidth / 2; vue.scrollTop = fy * vue.scrollHeight - vue.clientHeight / 2;
+    }
+    document.querySelectorAll('[data-zoom]').forEach(function(bt){ bt.addEventListener('click', function(){ zoomer(iz + (+bt.dataset.zoom)); }); });
+    // Lien depuis une fiche exposant : /plan-interactif/?exposant=…
+    var q = new URLSearchParams(location.search).get('exposant');
+    if (q) {
+      if (innerWidth < 900) setTimeout(function(){ window.scrollTo({ top: vue.getBoundingClientRect().top + scrollY - 76, behavior: 'instant' }); }, 50);
+      var cible = parSlug[q];
+      if (cible) { cible.classList.add('cible'); cible.dispatchEvent(new Event('click')); var bb = cible.getBBox(); zoomer(2, bb.x + bb.width / 2, bb.y + bb.height / 2); }
+      else {
+        var ex = EXP.find(function(x){ return x.slug === q; });
+        var k = ex && ex.espace === 'boutique' ? 'boutique' : 'jardin';
+        vue.classList.add('filtre'); svg.querySelectorAll('[data-t="' + k + '"]').forEach(function(x){ x.classList.add('vu'); });
+        var hall = P.halls.find(function(h){ return h.id === (k === 'jardin' ? 'A' : 'B'); }); if (hall && innerWidth < 900) zoomer(1, hall.r[0] + hall.r[2] / 2, hall.r[1] + hall.r[3] / 2);
+        var bt = Array.prototype.find.call(document.querySelectorAll('.pl-leg'), function(x){ return x.textContent.trim() === T[k].nom; }); if (bt) bt.setAttribute('aria-pressed', 'true');
+        montrer(k, ex ? ex.nom : T[k].nom, ex ? ('Vous le trouverez au ' + T[k].nom + (k === 'jardin' ? ', dans le Hall A' : ', dans le Hall B') + '. Son stand exact est placé sur le plan la veille du festival.') : T[k].desc, ex ? { href:'/nos-exposants/' + ex.slug + '/', txt:'Retour à sa fiche' } : null);
+      }
+    }
+  }).catch(function(e){ info.innerHTML = '<p class="vide">Le plan n\'a pas pu se charger.</p>'; console.warn(e); });
+
+  var navEl = document.getElementById('nav');
+  var onScroll = function(){ navEl && navEl.classList.toggle('scrolled', window.scrollY > 30); };
+  onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
+})();
+</script>
 
 <div id="site-footer"></div>
 <script src="/assets/footer.js?v=20261119"></script>
-
-<script>
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 30);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive:true });
-
-  /* ---- Données des zones ---- */
-  const ZONES = {
-    gradins: {
-      title:'Gradins', tag:'Espace public', color:'#4DA9DF',
-      desc:'700 places assises face à la scène centrale, vue dégagée sur tout le concert.',
-      fields:{ 'Capacité':'700 places', 'Type':'Assis, gradins Ainterexpo' }
-    },
-    scene: {
-      title:'La Scène', tag:'Scène', color:'#2E7FB8',
-      desc:'Scène centrale, plateau surélevé, entourée par le Jardin des Saveurs sur 3 côtés et les gradins sur le 4ème.',
-      fields:{ 'Plateau':'10m × 10m (100m²)', 'Zone complète':'16m × 16m (256m²)', 'Format':'8 concerts de 45min' }
-    },
-    regie: {
-      title:'Régie', tag:'Scène', color:'#15395B',
-      desc:'Régie son/lumière, accolée à la scène.',
-      fields:{ 'Taille':'6m × 3m (18m²)' }
-    },
-    bar: {
-      title:'Bar', tag:'Bar', color:'#F4EE34',
-      desc:'Point de bar principal du Hall A, exploité en propre par l\'association.',
-      fields:{ 'Taille':'3m × 12m (36m²)' }
-    },
-    assis: {
-      title:'Espace assis', tag:'Espace public', color:'#4DA9DF',
-      desc:'16 tables de 6 places pour manger et discuter, en plus des gradins. 7 tables sont réservées aux partenaires Officiel/Majeur, 9 en accès public libre.',
-      fields:{ 'Tables':'16 (6 places chacune)', 'Places':'96', 'Public':'9 tables', 'Sponsors':'7 tables' }
-    }
-  };
-
-  function standInfo(n){
-    return {
-      title:'Stand Jardin des Saveurs #'+n, tag:'Foodcourt', color:'#92A824',
-      desc:'Emplacement food, structure truss aluminium, clé en main. Format mini-dégustation obligatoire (4-6€), sans commission.',
-      fields:{ 'Taille':'3m × 3m (9m²)', 'Élec':'10kW inclus', 'Tarif':'299€ TTC', 'Candidatures':'à partir du 1er septembre' }
-    };
-  }
-
-  /* ---- Génération des 13 stands (positions reprises du plan réel reçu) ---- */
-  const svgNS='http://www.w3.org/2000/svg';
-  function mkStand(n,x,y,w,h){
-    const g=document.createElementNS(svgNS,'g');
-    const r=document.createElementNS(svgNS,'rect');
-    r.setAttribute('class','plan-zone plan-stand');
-    r.setAttribute('data-id','stand-'+n);
-    r.setAttribute('x',x); r.setAttribute('y',y);
-    r.setAttribute('width',w); r.setAttribute('height',h);
-    r.setAttribute('fill','#92A824');
-    const t=document.createElementNS(svgNS,'text');
-    t.setAttribute('class','plan-num');
-    t.setAttribute('x',x+w/2); t.setAttribute('y',y+h/2);
-    t.setAttribute('font-size','13');
-    t.setAttribute('fill','#fff');
-    t.textContent=n;
-    g.appendChild(r); g.appendChild(t);
-    g.addEventListener('click',()=>selectZone('stand-'+n, standInfo(n)));
-    return g;
-  }
-
-  const standsTop=document.getElementById('stands-top');
-  const standsRight=document.getElementById('stands-right');
-  const standsBottom=document.getElementById('stands-bottom');
-
-  // rangée du haut : 6 stands
-  let sN=1;
-  [220,288,356,424,492,560].forEach(function(cx){ standsTop.appendChild(mkStand(sN, cx-16, 32, 32, 32)); sN++; });
-  // colonne de droite (sous le bar) : 3 stands (positions y reprises du plan réel)
-  [284,348,412].forEach(function(cy){ standsRight.appendChild(mkStand(sN, 559, cy-16, 30, 32)); sN++; });
-  // rangée du bas : 4 stands
-  [200,287,373,460].forEach(function(cx){ standsBottom.appendChild(mkStand(sN, cx-16, 412, 32, 32)); sN++; });
-
-  /* ---- Interaction : clic zone -> panneau ---- */
-  const panel=document.getElementById('planPanel');
-  let activeEl=null;
-
-  function selectZone(id, data){
-    document.querySelectorAll('.plan-zone').forEach(function(z){z.classList.remove('active');});
-    var el=document.querySelector('[data-id="'+id+'"]');
-    if(el) el.classList.add('active');
-
-    var rowsHtml='';
-    Object.keys(data.fields).forEach(function(k){
-      rowsHtml+='<dt>'+k+'</dt><dd>'+data.fields[k]+'</dd>';
-    });
-
-    panel.innerHTML =
-      '<span class="tag" style="background:'+data.color+'">'+data.tag+'</span>'+
-      '<h3>'+data.title+'</h3>'+
-      '<p style="color:var(--ink-soft);font-size:.92rem;line-height:1.6">'+data.desc+'</p>'+
-      '<dl>'+rowsHtml+'</dl>'+
-      (data.title.indexOf('Stand')===0
-        ? '<a href="/guide/inscription/" class="cta">Candidater pour ce stand →</a>'
-        : '');
-  }
-
-  document.querySelectorAll('.plan-zone[data-id]').forEach(function(z){
-    var id=z.getAttribute('data-id');
-    if(ZONES[id]) z.addEventListener('click', function(){selectZone(id, ZONES[id]);});
-  });
-</script>
 <script src="/assets/transitions.js" defer></script>
 <script src="/legal.js?v=20261117b" defer></script>
 </body>
