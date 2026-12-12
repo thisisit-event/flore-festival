@@ -51,73 +51,140 @@
 <script src="/assets/nav.js?v=20261210"></script>
 
 <style>
-  /* Plan du festival : généré depuis le plan du QG (scripts/plan/publier_plan.py → assets/data/plan.json) */
-  .pl{padding:128px 0 110px}
-  .pl .wrap{max-width:1180px}
-  .pl-tete{color:#fff;margin-bottom:18px}
-  .pl-tete h1{color:#fff;font-size:clamp(1.9rem,5vw,2.8rem);margin:0 0 8px}
-  .pl-tete p{color:rgba(255,255,255,.88);max-width:680px;margin:0}
-  .pl-note{display:inline-block;margin-top:12px;font-size:.84rem;font-weight:700;color:var(--navy);background:var(--sun);padding:6px 12px;border-radius:100px}
-  .pl-grille{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
-  @media(max-width:900px){.pl-grille{grid-template-columns:1fr}}
-  .pl-carte{background:#fff;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
-  .pl-outils{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
-  .pl-outils .esp{flex:1}
-  .pl-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 1.1rem 'Telegraf',sans-serif;cursor:pointer}
-  .pl-titre-outil{font-weight:800;color:var(--ink);font-size:.92rem}
-  .pl-vue{overflow:auto;-webkit-overflow-scrolling:touch;background:#F3F8FC;max-height:72vh}
-  .pl-vue svg{display:block;width:100%;height:auto;transition:width .2s}
-  .pl-legende{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
-  .pl-leg{display:inline-flex;align-items:center;gap:7px;font:700 .8rem 'Telegraf',sans-serif;color:var(--ink);background:#F3F8FC;border:1.5px solid transparent;border-radius:100px;padding:5px 11px 5px 6px;cursor:pointer}
-  .pl-leg i{width:14px;height:14px;border-radius:4px;flex:none}
-  .pl-leg img{width:20px;height:20px}
-  .pl-leg[aria-pressed="true"]{border-color:var(--navy)}
+  /* Plan du festival : généré depuis le plan du QG (scripts/plan/publier_plan.py → assets/data/plan.json).
+     Inspiré des cartes des grands festivals food (Taste of London) : carte illustrée, pictos, catégories, liste. */
+  .mobile-cta-float{display:none!important}
+  .pl{padding:112px 0 90px}
+  .pl .wrap{max-width:1280px}
+  .pl-tete{color:#fff;margin:0 0 16px}
+  .pl-tete h1{color:#fff;font-size:clamp(1.9rem,5vw,2.9rem);margin:0 0 6px;line-height:1.05}
+  .pl-tete p{color:rgba(255,255,255,.92);margin:0;font-size:1rem}
+  .pl-prov{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:.8rem;font-weight:700;color:#fff;background:rgba(11,24,50,.22);padding:6px 12px 6px 8px;border-radius:100px}
+  .pl-prov b{background:var(--sun);color:var(--navy);border-radius:100px;padding:2px 8px;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
 
-  /* Éléments du plan */
-  .z{cursor:pointer;stroke:#fff;stroke-width:.25;transition:opacity .15s}
-  .z:hover{opacity:.85}
-  .z.on{stroke:var(--navy);stroke-width:.6}
-  .pl-vue.filtre .z:not(.vu){opacity:.18}
-  .st{cursor:pointer;stroke:#fff;stroke-width:.18}
-  .st.on{stroke:var(--navy);stroke-width:.6}
-  .st.cible{animation:pulse 1.2s ease-in-out infinite;stroke:#E5484D;stroke-width:.7}
-  @keyframes pulse{50%{opacity:.45}}
-  .lab{font-family:'Telegraf',sans-serif;font-weight:800;pointer-events:none;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke-linejoin:round}
-  .num{font-family:'Telegraf',sans-serif;font-weight:800;pointer-events:none;text-anchor:middle;dominant-baseline:middle;fill:#15395B;font-size:.9px;display:none}
-  .zoome .num{display:block}
+  .pl-filtres{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px;margin:0 -2px}
+  .pl-filtres::-webkit-scrollbar{display:none}
+  .pl-chip{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 7px;border-radius:100px;border:0;background:rgba(255,255,255,.94);color:var(--navy);font:800 .88rem 'Telegraf',sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(11,24,50,.12)}
+  .pl-chip img{width:28px;height:28px}
+  .pl-chip.tout{padding:0 16px}
+  .pl-chip[aria-pressed="true"]{background:var(--navy);color:#fff}
 
-  .pl-panneau{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:22px;position:sticky;top:110px}
-  @media(max-width:900px){.pl-panneau{position:fixed;left:10px;right:10px;bottom:10px;top:auto;z-index:160;border-radius:20px;padding:18px;max-height:45vh;overflow:auto;transform:translateY(130%);transition:transform .25s}
-    .pl-panneau.ouvert{transform:none}}
-  .pl-panneau .vide{color:var(--ink-soft);font-weight:600}
-  .pl-panneau .k{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:6px}
-  .pl-panneau .k img{width:22px;height:22px}
-  .pl-panneau h2{font-size:1.3rem;color:var(--ink);margin:0 0 6px}
-  .pl-panneau p{color:var(--ink-soft);margin:0 0 10px;font-size:.95rem;line-height:1.55}
-  .pl-panneau a.go{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:100px;background:var(--navy);color:#fff;font-weight:800;margin-top:6px}
-  body.pl-ouvert .mobile-cta-float{display:none!important}
-  .pl-fermer{float:right;width:34px;height:34px;border-radius:50%;border:0;background:#F3F8FC;color:var(--ink);font-size:1.2rem;cursor:pointer;display:none}
-  @media(max-width:900px){.pl-fermer{display:block}}
+  .pl-corps{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}
+  @media(max-width:960px){.pl-corps{grid-template-columns:1fr}}
+
+  .pl-carte{position:relative;height:calc(100vh - 230px);min-height:560px;max-height:900px;border-radius:26px;overflow:hidden;background:#D9EEFA;box-shadow:0 18px 44px rgba(11,24,50,.22);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+  .pl-carte.libre{touch-action:pan-y}
+  .pl-carte.drag{cursor:grabbing}
+  @media(max-width:960px){.pl-carte{height:auto;aspect-ratio:1/1.1;max-height:74vh;min-height:0;border-radius:22px;margin:0 -8px}}
+  .pl-carte svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .pl-cadre{position:relative}
+  .pl-ctrl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:3}
+  @media(max-width:960px){.pl-outils{display:flex;align-items:center;gap:8px;margin-top:10px}.pl-outils .pl-aide{position:static;flex:1;background:none;box-shadow:none;color:#fff;padding:0;font-size:.82rem}.pl-outils .pl-aide.parti{opacity:1}.pl-ctrl{position:static;flex-direction:row}.pl-ctrl button{width:44px;height:44px}}
+  .pl-ctrl button{width:42px;height:42px;border-radius:14px;border:0;background:#fff;color:var(--navy);font:800 1.3rem/1 'Telegraf',sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(11,24,50,.18);display:grid;place-items:center}
+  .pl-ctrl button svg{position:static;width:20px;height:20px}
+  .pl-aide{position:absolute;left:12px;top:12px;z-index:3;background:rgba(255,255,255,.94);color:var(--navy);font:700 .78rem 'Telegraf',sans-serif;padding:7px 11px;border-radius:100px;box-shadow:0 4px 12px rgba(11,24,50,.12);pointer-events:none;transition:opacity .4s}
+  .pl-aide.parti{opacity:0}
+
+  /* Dessin */
+  .z,.st{transition:opacity .2s}
+  .pl-svg.filtre .z:not(.vu),.pl-svg.filtre .st:not(.vu){opacity:.22}
+  .z.on,.st.on{stroke:var(--navy);stroke-width:.55}
+  .st{cursor:pointer}
+  .z[data-id]{cursor:pointer}
+  .num,.nom-st{font-family:'Telegraf',sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none;opacity:0;transition:opacity .2s}
+  .num{font-size:1.05px;fill:#20330A}
+  .nom-st{font-size:1.05px;fill:#fff}
+  .pl-svg.z3 .num,.pl-svg.z2 .nom-st{opacity:1}
+  .cible{animation:cible 1.1s ease-in-out infinite}
+  @keyframes cible{50%{opacity:.35}}
+
+  .pin{cursor:pointer}
+  .pin .pi{transition:transform .18s;filter:drop-shadow(0 2px 3px rgba(11,24,50,.28))}
+  .pin:hover .pi{transform:scale(1.08)}
+  .pin.on .pi{transform:scale(1.18)}
+  .pin.on .rond{stroke:var(--navy);stroke-width:4}
+  .pin .lab{font:800 12.5px 'Telegraf',sans-serif;fill:var(--navy);dominant-baseline:central}
+  .pin .bulle{fill:#fff}
+  .pin.petit .et,.pin.service .et{opacity:0;transition:opacity .2s}
+  .pl-svg.z2 .pin.petit .et,.pl-svg.z3 .pin.service .et,.pin.on .et{opacity:1}
+  .pl-svg.f-pratique .pin.service .et{opacity:1}
+  .pin.sans-et .et{opacity:0!important}
+  .pin.on.sans-et .et{opacity:1!important}
+  .pin.service{opacity:0;pointer-events:none;transition:opacity .2s}
+  .pl-svg.z2 .pin.service,.pin.service.on,.pl-svg.f-pratique .pin.service{opacity:1;pointer-events:auto}
+  .pl-svg.filtre .pin:not(.vu):not(.hall){opacity:0;pointer-events:none}
+  .pin.hall{pointer-events:none}
+  .pin.hall .lab{font-size:11px;letter-spacing:.12em;fill:#fff}
+  .pin.hall .bulle{fill:var(--navy)}
+  .pin.marque .pi{filter:drop-shadow(0 3px 4px rgba(11,24,50,.35))}
+
+  /* Carte d'un lieu, posée sur le plan */
+  .pl-fiche{position:fixed;left:10px;right:10px;bottom:10px;z-index:200;background:#fff;border-radius:22px;box-shadow:0 14px 40px rgba(11,24,50,.28);padding:16px 16px 16px;max-height:48vh;overflow:auto;transform:translateY(calc(100% + 30px));transition:transform .28s cubic-bezier(.2,.8,.2,1);cursor:auto;touch-action:pan-y}
+  .pl-fiche.ouverte{transform:none}
+  @media(min-width:961px){.pl-fiche{position:absolute;z-index:4;right:auto;width:380px;left:14px;bottom:14px;max-height:62%}}
+  .pl-fiche .tt{display:flex;gap:12px;align-items:center;padding-right:38px}
+  .pl-fiche .tt img{width:52px;height:52px;flex:none}
+  .pl-fiche .tt .ic{width:52px;height:52px;flex:none;border-radius:16px;background:var(--sky-pale);display:grid;place-items:center;color:var(--navy)}
+  .pl-fiche .k{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--sky-deep)}
+  .pl-fiche h2{font-size:1.22rem;line-height:1.15;color:var(--navy);margin:2px 0 0}
+  .pl-fiche p{color:var(--ink-soft);font-size:.93rem;line-height:1.5;margin:10px 0 0}
+  .pl-fiche .ou{display:inline-flex;margin-top:10px;font-size:.78rem;font-weight:800;color:var(--navy);background:var(--sky-pale);border-radius:100px;padding:4px 10px}
+  .pl-fiche .liste-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .pl-fiche .liste-ex a{font-size:.82rem;font-weight:700;color:var(--navy);border:1.5px solid var(--line);border-radius:100px;padding:5px 11px}
+  .pl-fiche .go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:100px;background:var(--navy);color:#fff;font-weight:800;margin-top:12px}
+  .pl-fiche .x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:var(--sky-pale);color:var(--navy);font-size:1.25rem;line-height:1;cursor:pointer}
+
+  /* Liste : ce que vous trouverez */
+  .pl-liste{background:#fff;border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+  @media(min-width:961px){.pl-liste{height:calc(100vh - 230px);min-height:560px;max-height:900px;overflow:auto}}
+  .pl-liste h2{font-size:1.1rem;color:var(--navy);margin:0;padding:18px 18px 6px}
+  .pl-gr{border-top:1px solid var(--line)}
+  .pl-gr:first-of-type{border-top:0}
+  .pl-gr>summary{display:flex;align-items:center;gap:10px;padding:12px 18px;cursor:pointer;list-style:none;font-weight:800;color:var(--navy)}
+  .pl-gr>summary::-webkit-details-marker{display:none}
+  .pl-gr>summary img{width:34px;height:34px}
+  .pl-gr>summary .n{margin-left:auto;font-size:.78rem;color:var(--ink-soft);font-weight:700}
+  .pl-gr>summary::after{content:'';width:9px;height:9px;border-right:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);transform:rotate(45deg);margin:0 4px 4px 6px;transition:transform .2s}
+  .pl-gr[open]>summary::after{transform:rotate(225deg);margin-bottom:-2px}
+  .pl-it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:10px 18px 10px 26px;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .pl-it:hover{background:#F6FAFD}
+  .pl-it .pt{width:12px;height:12px;border-radius:4px;flex:none}
+  .pl-it b{display:block;font-size:.95rem;color:var(--navy)}
+  .pl-it small{display:block;font-size:.8rem;color:var(--ink-soft);line-height:1.35;margin-top:1px}
+  .pl-it .fl{margin-left:auto;flex:none;color:var(--sky-deep);font-weight:800;font-size:.78rem}
+  .pl-it.ex{padding-left:50px}
+  .pl-it.ex b{font-size:.9rem}
+  .pl-gr .pad{height:6px}
+  .pl-liste .pied{padding:14px 18px 18px;font-size:.8rem;color:var(--ink-soft);border-top:1px solid var(--line)}
 </style>
 
 <main class="pl">
   <div class="wrap">
     <div class="pl-tete">
       <h1>Plan du festival</h1>
-      <p>Samedi 17 avril 2027, Ainterexpo, Bourg-en-Bresse. Touchez une zone ou un stand pour savoir ce qu'on y trouve.</p>
-      <span class="pl-note" id="pl-maj">Plan provisoire. La version finale, avec chaque exposant, arrive la veille du festival.</span>
+      <p>Ainterexpo, Bourg-en-Bresse · samedi 17 avril 2027</p>
+      <span class="pl-prov"><b>Provisoire</b>Version finale la veille du festival</span>
     </div>
-    <div class="pl-grille">
-      <div class="pl-carte">
-        <div class="pl-outils"><span class="pl-titre-outil">Hall A, Hall B et Causeries</span><span class="esp"></span>
-          <button class="pl-btn" type="button" data-zoom="-1" aria-label="Dézoomer">−</button>
-          <button class="pl-btn" type="button" data-zoom="1" aria-label="Zoomer">+</button></div>
-        <div class="pl-vue" id="pl-vue"><svg id="pl-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan du festival"></svg></div>
-        <div class="pl-legende" id="pl-legende"></div>
+    <div class="pl-filtres" id="pl-filtres" role="toolbar" aria-label="Afficher sur le plan"></div>
+    <div class="pl-corps">
+      <div class="pl-cadre">
+      <div class="pl-carte libre" id="pl-carte">
+        <svg id="pl-svg" class="pl-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan du festival"></svg>
+        <div class="pl-fiche" id="pl-fiche" aria-live="polite"><button class="x" type="button" aria-label="Fermer">×</button><div id="pl-fiche-c"></div></div>
       </div>
-      <aside class="pl-panneau" id="pl-panneau" aria-live="polite">
-        <button class="pl-fermer" type="button" aria-label="Fermer">×</button>
-        <div id="pl-info"><p class="vide">Touchez une zone ou un stand du plan.</p></div>
+      <div class="pl-outils">
+        <span class="pl-aide" id="pl-aide">Touchez un picto · pincez pour zoomer</span>
+        <div class="pl-ctrl">
+          <button type="button" data-z="1" aria-label="Zoomer">+</button>
+          <button type="button" data-z="-1" aria-label="Dézoomer">−</button>
+          <button type="button" data-z="0" aria-label="Voir tout le plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+      </div>
+      <aside class="pl-liste" id="pl-liste" aria-label="Ce que vous trouverez au festival">
+        <h2>Ce que vous trouverez</h2>
+        <div id="pl-groupes"></div>
+        <p class="pied">Accès en fauteuil roulant partout, de plain-pied. Une question sur place : l'Accueil, juste après l'entrée.</p>
       </aside>
     </div>
   </div>
@@ -125,134 +192,380 @@
 
 <script>
 (function(){
-  var B = 'https://enjoylife.b-cdn.net/Flore/web/picto-';
-  // Code couleur officiel des plans (jour / soleil / nuit), toujours associé à un picto
-  var T = {
-    jardin:    { nom:'Jardin des Saveurs', c:'#92A824', t:'#fff', p:'jardin', desc:'Le food court : des artisans cuisinent sur place, à manger aux tables ou en se baladant.' },
-    boutique:  { nom:'Boutique', c:'#DAEF52', t:'#15395B', p:'boutique', desc:'Les produits à emporter : épicerie, douceurs, idées cadeaux.' },
-    bar:       { nom:'Bars', c:'#F4EE34', t:'#15395B', p:'bar', desc:'Boissons fraîches et chaudes, tenues par FLORE.' },
-    scene:     { nom:'La Scène', c:'#2E7FB8', t:'#fff', p:'scene' },
-    gradins:   { nom:'Gradins', c:'#4DA9DF', t:'#fff', p:'scene' },
-    repas:     { nom:'Espace repas', c:'#4DA9DF', t:'#fff', p:'jardin' },
-    causeries: { nom:'Les Causeries', c:'#5C4E92', t:'#fff', p:'causeries' },
-    bienetre:  { nom:'Espace bien-être', c:'#F2A7BB', t:'#15395B', p:'cocon' },
-    enfants:   { nom:'Espace enfants', c:'#FF8B5E', t:'#fff', p:'famille' },
-    partenaire:{ nom:'Partenaires', c:'#27336A', t:'#fff', p:'engages' },
-    flore:     { nom:'Stand FLORE', c:'#0B1832', t:'#fff', p:'logo' },
-    entree:    { nom:'Entrée 2', c:'#DAEF52', t:'#15395B', p:'ticket' },
-    sortie:    { nom:'Sortie', c:'#C9D6E8', t:'#15395B', p:'ticket' },
-    accueil:   { nom:'Accueil et infos', c:'#FFFFFF', t:'#15395B', p:'bienveillance' },
-    vestiaire: { nom:'Vestiaire', c:'#FFFFFF', t:'#15395B', p:'equipe' },
-    secours:   { nom:'Poste de secours', c:'#E5484D', t:'#fff', p:'medical' }
-  };
-  var LEG = ['jardin','boutique','scene','causeries','bar','bienetre','enfants','partenaire','secours'];
-  var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('pl-svg'), vue = document.getElementById('pl-vue');
-  var panneau = document.getElementById('pl-panneau'), info = document.getElementById('pl-info');
+  var B = 'https://enjoylife.b-cdn.net/Flore/web/picto-', NS = 'http://www.w3.org/2000/svg';
+  function pic(n){ return B + n + '-flore-festival.webp'; }
   function el(n, a, p){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function typeStand(s){ return s.type === 'exposant' ? (s.hall === 'A' ? 'jardin' : 'boutique') : s.type; }
-  var actif = null;
-  function montrer(cle, titre, desc, lien, node){
-    if (actif) actif.classList.remove('on'); actif = node || null; if (actif) actif.classList.add('on');
-    var t = T[cle] || {};
-    info.innerHTML = '<span class="k"><img src="' + B + (t.p || 'lieu') + '-flore-festival.webp" alt="">' + esc(t.nom || '') + '</span>' +
-      '<h2>' + esc(titre) + '</h2>' + (desc ? '<p>' + esc(desc) + '</p>' : '') +
-      (lien ? '<a class="go" href="' + esc(lien.href) + '">' + esc(lien.txt) + '</a>' : '');
-    panneau.classList.add('ouvert'); document.body.classList.add('pl-ouvert');
+
+  // Code couleur officiel des plans (jour / soleil / nuit), toujours avec un picto
+  var GROUPES = [
+    { id:'manger', nom:'Manger et boire', court:'Manger', p:'jardin' },
+    { id:'boutique', nom:'La Boutique', court:'Boutique', p:'boutique' },
+    { id:'scene', nom:'Concerts et Causeries', court:'Concerts', p:'scene' },
+    { id:'detente', nom:'Se détendre', court:'Détente', p:'cocon' },
+    { id:'partenaires', nom:'Partenaires', court:'Partenaires', p:'engages' },
+    { id:'pratique', nom:'Pratique', court:'Pratique', p:'lieu' }
+  ];
+  var ICONES = {
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    cintre:'<path d="M12 7.5a2 2 0 1 1 2-2c0 1-2 1.4-2 3v1"/><path d="M12 9.5 3.5 16a1 1 0 0 0 .6 1.8h15.8a1 1 0 0 0 .6-1.8z"/>',
+    sortie:'<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>'
+  };
+  var T = {
+    jardin:    { g:'manger', nom:'Jardin des Saveurs', c:'#92A824', p:'jardin', pin:'grand', k:'Manger', desc:'Le food court du festival : des artisans cuisinent sur place, tout est sans gluten et sans lactose. On mange aux tables ou en se baladant.' },
+    bar:       { g:'manger', nom:'Bar', c:'#F4EE34', p:'bar', pin:'petit', k:'Boire', desc:'Boissons fraîches et chaudes, tenues par l\'équipe FLORE, sans gluten et sans lactose.' },
+    boutique:  { g:'boutique', nom:'La Boutique', c:'#DAEF52', p:'boutique', pin:'grand', k:'À emporter', desc:'Les produits à rapporter chez soi : épicerie, douceurs, idées cadeaux. Chaque produit est sans gluten ou sans lactose.' },
+    scene:     { g:'scene', nom:'La Scène', c:'#2E7FB8', p:'scene', pin:'grand', k:'Concerts', desc:'Les concerts de la journée, de 11h à 22h.', lien:{ href:'/programme/?vue=concerts', txt:'Voir les concerts' } },
+    gradins:   { g:'scene', nom:'Gradins', c:'#4DA9DF', p:'salon', pin:'petit', k:'Concerts', desc:'Des places assises pour profiter des concerts.' },
+    causeries: { g:'scene', nom:'Les Causeries', c:'#5C4E92', p:'causeries', pin:'grand', k:'Rencontres', desc:'L\'auditorium : rencontres et échanges avec des médecins, des chefs et des passionnés, bien assis.', lien:{ href:'/programme/?vue=causeries', txt:'Voir les Causeries' } },
+    bienetre:  { g:'detente', nom:'Bien-être', c:'#F2A7BB', p:'cocon', pin:'grand', k:'Se détendre', desc:'Un coin calme pour souffler, prendre soin de soi et rencontrer des professionnels.' },
+    enfants:   { g:'detente', nom:'Enfants', c:'#FF8B5E', p:'famille', pin:'grand', k:'En famille', desc:'Ateliers et jeux pour les plus jeunes.' },
+    partenaire:{ g:'partenaires', nom:'Partenaire', c:'#27336A', p:'engages', pin:'grand', k:'Partenaire' },
+    flore:     { g:'partenaires', nom:'Stand FLORE', c:'#0B1832', p:'logo', pin:'petit', k:'FLORE', desc:'Le stand officiel du festival.' },
+    entree:    { g:'pratique', nom:'Entrée 2', c:'#DAEF52', p:'ticket', pin:'grand', k:'Pratique', desc:'L\'entrée du festival, entre le Hall A et le Hall B : contrôle des billets et bracelets.' },
+    accueil:   { g:'pratique', nom:'Accueil et infos', c:'#FFFFFF', i:'info', pin:'service', k:'Pratique', desc:'Questions, objets trouvés, infos allergènes : l\'équipe FLORE vous répond.' },
+    vestiaire: { g:'pratique', nom:'Vestiaire', c:'#FFFFFF', i:'cintre', pin:'service', k:'Pratique', desc:'Des casiers pour déposer manteaux et sacs.' },
+    sortie:    { g:'pratique', nom:'Sortie', c:'#C9D6E8', i:'sortie', pin:'service', k:'Pratique', desc:'Sortie du public.' },
+    secours:   { g:'pratique', nom:'Poste de secours', c:'#E5484D', p:'medical', pin:'petit', k:'Pratique', desc:'Des secouristes présents toute la journée.' }
+  };
+
+  var carte = document.getElementById('pl-carte'), svg = document.getElementById('pl-svg');
+  var fiche = document.getElementById('pl-fiche'), ficheC = document.getElementById('pl-fiche-c');
+  var aide = document.getElementById('pl-aide');
+  var gSol, gZones, gStands, gPins, ITEMS = [], parId = {}, parSlug = {}, P, EXP = [];
+  var V = { cx:0, cy:0, z:1 }, FIT = 1, ZMAX = 60, selection = null, filtre = null;
+
+  // ---------- Vue : centre (mètres) + zoom (pixels par mètre) ----------
+  function taille(){ return { w: carte.clientWidth, h: carte.clientHeight }; }
+  function borner(){
+    var b = P.bornes, t = taille(), mx = t.w / 2 / V.z * .5, my = t.h / 2 / V.z * .5;
+    var x0 = b[0], x1 = b[0] + b[2], y0 = b[1], y1 = b[1] + b[3];
+    V.cx = (x1 - x0 < 2 * mx) ? (x0 + x1) / 2 : Math.max(x0 + mx, Math.min(x1 - mx, V.cx));
+    V.cy = (y1 - y0 < 2 * my) ? (y0 + y1) / 2 : Math.max(y0 + my, Math.min(y1 - my, V.cy));
   }
-  panneau.querySelector('.pl-fermer').addEventListener('click', function(){ panneau.classList.remove('ouvert'); document.body.classList.remove('pl-ouvert'); if (actif) actif.classList.remove('on'); actif = null; });
+  function appliquer(){
+    var t = taille(); V.z = Math.max(FIT * .9, Math.min(ZMAX, V.z)); borner();
+    svg.setAttribute('viewBox', [V.cx - t.w / 2 / V.z, V.cy - t.h / 2 / V.z, t.w / V.z, t.h / V.z].join(' '));
+    var f = t.w < 600 ? .74 : 1, s = f / V.z, r = V.z / FIT;
+    ITEMS.concat(HALLS).forEach(function(it){ if (it.g_) it.g_.setAttribute('transform', 'translate(' + it.x + ' ' + it.y + ') scale(' + s + ')'); });
+    if (marque) marque.setAttribute('transform', 'translate(' + marque.x + ' ' + marque.y + ') scale(' + s + ')');
+    svg.classList.toggle('z2', r >= 1.8); svg.classList.toggle('z3', r >= 2.8);
+    carte.classList.toggle('libre', r < 1.15);
+    clearTimeout(tEt); tEt = setTimeout(etiquettes, 70);
+  }
+  // Étiquettes : on masque celles qui se chevauchent, par ordre d'importance
+  var tEt = null, PRIO = ['entree','scene','jardin','boutique','causeries','bienetre','enfants'];
+  function rang(it){ var i = PRIO.indexOf(it.id); if (it === selection) return -1; if (i >= 0) return i; return it.pin === 'grand' ? 10 : it.pin === 'petit' ? 20 : 30; }
+  function etiquettes(){
+    var r = V.z / FIT, pris = [];
+    function libre(b){ return !pris.some(function(a){ return b.left < a.right + 3 && b.right > a.left - 3 && b.top < a.bottom + 2 && b.bottom > a.top - 2; }); }
+    var vis = ITEMS.filter(function(it){ if (!it.g_) return false; if (filtre && it.t.g !== filtre) return false; return it.pin !== 'service' || r >= 1.8 || filtre === 'pratique' || it === selection; });
+    vis.forEach(function(it){ pris.push(it.g_.querySelector('.rond').getBoundingClientRect()); });
+    HALLS.forEach(function(h){ pris.push(h.g_.getBoundingClientRect()); });
+    vis.sort(function(a, b){ return rang(a) - rang(b); }).forEach(function(it){
+      var montre = it.pin === 'grand' || it === selection || (it.pin === 'petit' && r >= 1.8) || (it.pin === 'service' && (r >= 2.8 || filtre === 'pratique'));
+      if (!montre) return; it.g_.classList.remove('sans-et');
+      var b = it.g_.querySelector('.bulle').getBoundingClientRect();
+      if (it === selection || libre(b)) pris.push(b); else it.g_.classList.add('sans-et');
+    });
+  }
+  var anim = null;
+  function voler(cx, cy, z, ms){
+    cancelAnimationFrame(anim);
+    var a = { cx:V.cx, cy:V.cy, z:V.z }, t0 = performance.now(), d = ms == null ? 420 : ms;
+    (function pas(t){
+      var u = Math.min(1, (t - t0) / d), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      V.cx = a.cx + (cx - a.cx) * e; V.cy = a.cy + (cy - a.cy) * e; V.z = Math.exp(Math.log(a.z) + (Math.log(z) - Math.log(a.z)) * e);
+      appliquer(); if (u < 1) anim = requestAnimationFrame(pas);
+    })(t0);
+  }
+  function calculerFit(){ var t = taille(), b = P.bornes; FIT = Math.min(t.w / (b[2] + 4), t.h / (b[3] + 9)); ZMAX = FIT * 7; }
+  function toutVoir(ms){ voler(P.bornes[0] + P.bornes[2] / 2, P.bornes[1] + P.bornes[3] / 2 - 2.5, FIT, ms); }
+  function cadrer(bb, ms){
+    var t = taille(), ouv = 0;
+    var z = Math.min(ZMAX, Math.max(FIT, Math.min(t.w / (bb.w + 8), (t.h - ouv) / (bb.h + 8))));
+    voler(bb.x + bb.w / 2, bb.y + bb.h / 2 + ouv / 2 / z, z, ms);
+  }
+  function centrerSur(x, y, zMin){
+    var t = taille(), z = Math.max(V.z, FIT * (zMin || 2.4)), dx = t.w >= 961 && fiche.classList.contains('ouverte') ? 200 / z : 0;
+    voler(x - dx, y, z);
+  }
+
+  // ---------- Gestes : glisser, pincer, molette, double appui ----------
+  var pts = {}, geste = null, bouge = false;
+  carte.addEventListener('pointerdown', function(e){
+    if (e.target.closest('.pl-fiche,.pl-ctrl')) return;
+    pts[e.pointerId] = { x:e.clientX, y:e.clientY }; bouge = false; cancelAnimationFrame(anim);
+    var ids = Object.keys(pts);
+    if (ids.length === 1) geste = { type:'pan', x:e.clientX, y:e.clientY, cx:V.cx, cy:V.cy };
+    if (ids.length === 2) { var a = pts[ids[0]], b = pts[ids[1]]; geste = { type:'pinch', d:Math.hypot(a.x - b.x, a.y - b.y), z:V.z, mx:(a.x + b.x) / 2, my:(a.y + b.y) / 2, cx:V.cx, cy:V.cy }; }
+  });
+  carte.addEventListener('pointermove', function(e){
+    if (!pts[e.pointerId] || !geste) return;
+    pts[e.pointerId] = { x:e.clientX, y:e.clientY };
+    var ids = Object.keys(pts), r = carte.getBoundingClientRect();
+    if (geste.type === 'pan' && ids.length === 1) {
+      var dx = e.clientX - geste.x, dy = e.clientY - geste.y;
+      if (!bouge && Math.hypot(dx, dy) < 6) return;
+      if (!bouge) { bouge = true; carte.classList.add('drag'); try { carte.setPointerCapture(e.pointerId); } catch(_){} }
+      V.cx = geste.cx - dx / V.z; V.cy = geste.cy - dy / V.z; appliquer();
+    } else if (geste.type === 'pinch' && ids.length === 2) {
+      bouge = true; var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
+      var z = Math.max(FIT * .9, Math.min(ZMAX, geste.z * d / geste.d));
+      var wx = geste.cx + (geste.mx - r.left - r.width / 2) / geste.z, wy = geste.cy + (geste.my - r.top - r.height / 2) / geste.z;
+      var mx = (a.x + b.x) / 2 - r.left - r.width / 2, my = (a.y + b.y) / 2 - r.top - r.height / 2;
+      V.z = z; V.cx = wx - mx / z; V.cy = wy - my / z; appliquer();
+    }
+    masquerAide();
+  });
+  function fin(e){ delete pts[e.pointerId]; if (!Object.keys(pts).length) { geste = null; carte.classList.remove('drag'); } else geste = null; }
+  carte.addEventListener('pointerup', fin); carte.addEventListener('pointercancel', fin);
+  carte.addEventListener('click', function(e){ if (bouge) { e.stopPropagation(); e.preventDefault(); bouge = false; } }, true);
+  carte.addEventListener('wheel', function(e){
+    if (e.target.closest('.pl-fiche')) return;
+    e.preventDefault(); cancelAnimationFrame(anim);
+    var r = carte.getBoundingClientRect(), mx = e.clientX - r.left - r.width / 2, my = e.clientY - r.top - r.height / 2;
+    var wx = V.cx + mx / V.z, wy = V.cy + my / V.z, z = Math.max(FIT * .9, Math.min(ZMAX, V.z * Math.exp(-e.deltaY * .0022)));
+    V.z = z; V.cx = wx - mx / z; V.cy = wy - my / z; appliquer(); masquerAide();
+  }, { passive:false });
+  carte.addEventListener('dblclick', function(e){
+    if (e.target.closest('.pl-fiche,.pl-ctrl')) return;
+    var r = carte.getBoundingClientRect(); voler(V.cx + (e.clientX - r.left - r.width / 2) / V.z, V.cy + (e.clientY - r.top - r.height / 2) / V.z, V.z * 2);
+  });
+  document.querySelectorAll('[data-z]').forEach(function(b){ b.addEventListener('click', function(){
+    var n = +b.dataset.z; masquerAide(); if (!n) { toutVoir(); return; } voler(V.cx, V.cy, V.z * (n > 0 ? 1.8 : 1 / 1.8));
+  }); });
+  function masquerAide(){ aide.classList.add('parti'); }
+
+  // ---------- Pins (taille constante à l'écran) ----------
+  var HALLS = [], marque = null;
+  function fairePin(it){
+    var t = it.t, g = el('g', { class:'pin ' + it.pin, 'data-g':t.g || '' }, gPins), pi = el('g', { class:'pi' }, g);
+    var R = it.pin === 'grand' ? 22 : it.pin === 'petit' ? 15 : 13;
+    if (it.pin === 'service') {
+      el('circle', { r:R, fill:'#0B1832', class:'rond', stroke:'#fff', 'stroke-width':2.5 }, pi);
+      var ic = el('g', { transform:'translate(-9 -9) scale(.75)', fill:'none', stroke:'#fff', 'stroke-width':2.4, 'stroke-linecap':'round', 'stroke-linejoin':'round' }, pi); ic.innerHTML = ICONES[t.i];
+    } else {
+      el('circle', { r:R, fill:'#fff', class:'rond', stroke:t.c === '#FFFFFF' ? '#0B1832' : t.c, 'stroke-width':3 }, pi);
+      var im = R * 1.45; el('image', { href:pic(t.p), x:-im / 2, y:-im / 2, width:im, height:im }, pi);
+    }
+    var et = el('g', { class:'et' }, g), lab = el('text', { class:'lab' }, et); lab.textContent = it.nom;
+    var w = lab.getComputedTextLength ? lab.getComputedTextLength() : it.nom.length * 7, h = 22, px, py;
+    var pos = it.lab || 'bas';
+    if (pos === 'bas') { px = -w / 2; py = R + 4 + h / 2; }
+    else if (pos === 'haut') { px = -w / 2; py = -R - 4 - h / 2; }
+    else if (pos === 'gauche') { px = -R - 13 - w; py = 0; }
+    else { px = R + 13; py = 0; }
+    el('rect', { class:'bulle', x:px - 8, y:py - h / 2, width:w + 16, height:h, rx:11 }, et).parentNode.insertBefore(et.lastChild, lab);
+    lab.setAttribute('x', px); lab.setAttribute('y', py + .5);
+    g.addEventListener('click', function(e){ e.stopPropagation(); choisir(it.id); });
+    it.g_ = g; return g;
+  }
+  function pinHall(h){
+    var g = el('g', { class:'pin hall' }, gPins), lab = el('text', { class:'lab' }, g); lab.textContent = h.nom.toUpperCase();
+    var w = lab.getComputedTextLength(); el('rect', { class:'bulle', x:0, y:-28, width:w + 18, height:22, rx:11 }, g); g.appendChild(lab);
+    lab.setAttribute('x', 9); lab.setAttribute('y', -16.5);
+    var it = { x:h.r[0], y:h.r[1], g_:g }; HALLS.push(it);
+  }
+
+  // ---------- Fiche d'un lieu ----------
+  function ouvrirFiche(it){
+    var t = it.t, tete = t.p ? '<img src="' + pic(t.p) + '" alt="">' : '<span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + ICONES[t.i] + '</svg></span>';
+    var h = '<div class="tt">' + tete + '<div><span class="k">' + esc(it.k || t.k) + '</span><h2>' + esc(it.nom) + '</h2></div></div>';
+    if (it.ou) h += '<span class="ou">' + esc(it.ou) + '</span>';
+    if (it.desc || t.desc) h += '<p>' + esc(it.desc || t.desc) + '</p>';
+    if (it.exposants && it.exposants.length) h += '<div class="liste-ex">' + it.exposants.map(function(x){ return '<a href="/nos-exposants/' + esc(x.slug) + '/">' + esc(x.nom) + '</a>'; }).join('') + '</div>';
+    var lien = it.lien || t.lien; if (lien) h += '<a class="go" href="' + esc(lien.href) + '">' + esc(lien.txt) + ' <span aria-hidden="true">→</span></a>';
+    ficheC.innerHTML = h; fiche.classList.add('ouverte');
+  }
+  function fermerFiche(){ fiche.classList.remove('ouverte'); deselect(); if (marque) { marque.remove(); marque = null; } }
+  fiche.querySelector('.x').addEventListener('click', fermerFiche);
+  function deselect(){ if (!selection) return; (selection.nodes || []).forEach(function(n){ n.classList.remove('on'); }); if (selection.g_) selection.g_.classList.remove('on'); selection = null; }
+  function choisir(id, sansVol){
+    var it = parId[id]; if (!it) return; masquerAide();
+    deselect(); selection = it;
+    (it.nodes || []).forEach(function(n){ n.classList.add('on'); });
+    if (it.g_) { it.g_.classList.add('on'); gPins.appendChild(it.g_); }
+    if (marque) { marque.remove(); marque = null; }
+    if (it.stand) poserMarque(it);
+    ouvrirFiche(it);
+    if (!sansVol) requestAnimationFrame(function(){ centrerSur(it.x, it.y, it.pin === 'grand' ? 1.6 : 2.6); });
+  }
+  function poserMarque(it){
+    var g = el('g', { class:'pin marque' }, gPins), pi = el('g', { class:'pi' }, g);
+    el('image', { href:pic('lieu'), x:-20, y:-46, width:40, height:40 }, pi);
+    marque = g; g.x = it.x; g.y = it.y; appliquer();
+  }
+
+  // ---------- Filtres ----------
+  function filtrer(gid, cadrerVue){
+    filtre = gid || null;
+    svg.classList.toggle('filtre', !!filtre); GROUPES.forEach(function(G){ svg.classList.toggle('f-' + G.id, filtre === G.id); });
+    svg.querySelectorAll('.vu').forEach(function(n){ n.classList.remove('vu'); });
+    document.querySelectorAll('.pl-chip').forEach(function(c){ c.setAttribute('aria-pressed', String((c.dataset.g || null) === filtre)); });
+    if (!filtre) { if (cadrerVue) toutVoir(); return; }
+    svg.querySelectorAll('[data-g="' + filtre + '"]').forEach(function(n){ n.classList.add('vu'); });
+    if (cadrerVue) {
+      var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      ITEMS.forEach(function(it){ if (it.t.g !== filtre) return; (it.nodes || []).forEach(function(n){ var b = n.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }); });
+      if (x1 > x0) cadrer({ x:x0, y:y0, w:x1 - x0, h:y1 - y0 });
+    }
+    var det = document.querySelector('.pl-gr[data-g="' + filtre + '"]'); if (det) det.open = true;
+  }
+
+  // ---------- Construction ----------
+  function centre(z){
+    if (z.r) return { x:z.r[0] + z.r[2] / 2, y:z.r[1] + z.r[3] / 2 };
+    var xs = z.pts.map(function(p){ return p[0]; }), ys = z.pts.map(function(p){ return p[1]; });
+    return { x:(Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, y:(Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2 };
+  }
+  function forme(z, attrs, parent){
+    var n = z.r ? el('rect', { x:z.r[0], y:z.r[1], width:z.r[2], height:z.r[3], rx:.8 }, parent) : el('polygon', { points:z.pts.map(function(p){ return p.join(','); }).join(' ') }, parent);
+    for (var k in attrs) n.setAttribute(k, attrs[k]); return n;
+  }
+  function motifs(){
+    var d = el('defs', {}, svg);
+    var a = el('pattern', { id:'m-sol', width:3, height:3, patternUnits:'userSpaceOnUse' }, d); el('circle', { cx:1.5, cy:1.5, r:.18, fill:'#B9DDF2' }, a);
+    var b = el('pattern', { id:'m-tables', width:3.2, height:2.6, patternUnits:'userSpaceOnUse' }, d); el('rect', { width:3.2, height:2.6, fill:'#E3EDBF' }, b); el('rect', { x:.5, y:.6, width:2.2, height:1.1, rx:.3, fill:'#fff', stroke:'#B5C77A', 'stroke-width':.12 }, b);
+    var c = el('pattern', { id:'m-gradins', width:1.2, height:1.2, patternUnits:'userSpaceOnUse' }, d); el('rect', { width:1.2, height:1.2, fill:'#4DA9DF' }, c); el('rect', { y:.8, width:1.2, height:.4, fill:'#3B97CF' }, c);
+    var e = el('pattern', { id:'m-sieges', width:1.1, height:1.1, patternUnits:'userSpaceOnUse' }, d); el('rect', { width:1.1, height:1.1, fill:'#5C4E92' }, e); el('rect', { x:.2, y:.25, width:.7, height:.55, rx:.15, fill:'#6E60A6' }, e);
+    var f = el('marker', { id:'m-fleche', viewBox:'0 0 10 10', refX:5, refY:5, markerWidth:3.2, markerHeight:3.2, orient:'auto' }, d); el('path', { d:'M0 0L10 5L0 10z', fill:'#0B1832' }, f);
+  }
+
+  function construire(){
+    svg.innerHTML = ''; motifs();
+    var b = P.bornes;
+    el('rect', { x:b[0] - 60, y:b[1] - 60, width:b[2] + 120, height:b[3] + 120, fill:'url(#m-sol)' }, svg);
+    gSol = el('g', {}, svg); gZones = el('g', {}, svg); gStands = el('g', {}, svg); gPins = el('g', {}, svg);
+    // Sol : les halls, façon maquette (ombre décalée + contour)
+    P.halls.forEach(function(h){
+      el('rect', { x:h.r[0] + .9, y:h.r[1] + 1.1, width:h.r[2], height:h.r[3], rx:1.6, fill:'#0B1832', opacity:.14 }, gSol);
+      el('rect', { x:h.r[0], y:h.r[1], width:h.r[2], height:h.r[3], rx:1.6, fill:'#FFFDF6', stroke:'#0B1832', 'stroke-width':.4 }, gSol);
+    });
+    (P.circulation || []).forEach(function(r){ el('rect', { x:r[0], y:r[1], width:r[2], height:r[3], fill:'#FFFDF6', stroke:'#0B1832', 'stroke-width':.25, 'stroke-dasharray':'.8 .6', rx:.8 }, gSol); });
+    // Zones
+    var zEntree = null;
+    P.zones.forEach(function(z){
+      var t = T[z.type === 'repas' ? 'jardin' : z.type]; if (!t) return;
+      var fill = z.type === 'repas' ? 'url(#m-tables)' : z.type === 'gradins' ? 'url(#m-gradins)' : z.type === 'causeries' ? 'url(#m-sieges)' : t.c;
+      var n = forme(z, { class:'z', fill:fill, 'data-g':t.g, 'data-id':z.id === 'repas' ? 'jardin' : z.id }, gZones);
+      if (t.c === '#FFFFFF') { n.setAttribute('stroke', '#0B1832'); n.setAttribute('stroke-width', '.18'); n.setAttribute('stroke-dasharray', '.5 .35'); n.setAttribute('fill', '#EAF5FC'); }
+      if (z.type === 'partenaire') { n.setAttribute('stroke', '#fff'); n.setAttribute('stroke-width', '.35'); }
+      var c = centre(z), id = z.type === 'repas' ? 'jardin' : z.id;
+      var it = parId[id] || { id:id, t:t, pin:t.pin, nom:z.type === 'repas' ? t.nom : (z.type === 'bienetre' || z.type === 'enfants' ? 'Espace ' + t.nom.toLowerCase() : z.nom), x:c.x, y:c.y, nodes:[], desc:z.type === 'partenaire' ? 'L\'espace de ' + z.nom.replace(/^Espace /, '') + ', partenaire de FLORE.' : null };
+      if (z.type === 'bienetre' || z.type === 'enfants') it.etiquette = t.nom;
+      it.nodes.push(n); if (!parId[id]) { parId[id] = it; ITEMS.push(it); }
+      n.addEventListener('click', function(){ choisir(id); });
+      if (z.type === 'entree') zEntree = c;
+    });
+    // Flèche d'arrivée du public vers l'Entrée 2
+    if (zEntree) el('path', { d:'M' + zEntree.x + ' ' + (zEntree.y - 11) + 'V' + (zEntree.y - 3.4), stroke:'#0B1832', 'stroke-width':.55, fill:'none', 'stroke-linecap':'round', 'marker-end':'url(#m-fleche)' }, gSol);
+    // Stands
+    var bars = 0, parEspace = { jardin:[], boutique:[] };
+    P.stands.forEach(function(s){
+      var cle = s.type === 'exposant' ? (s.hall === 'A' ? 'jardin' : 'boutique') : s.type, t = T[cle] || T.jardin;
+      var n = el('rect', { x:s.r[0] + .1, y:s.r[1] + .1, width:s.r[2] - .2, height:s.r[3] - .2, rx:.35, fill:t.c, stroke:s.type === 'exposant' ? (cle === 'jardin' ? '#6F8319' : '#AFC12A') : '#fff', 'stroke-width':.14, class:'st', 'data-g':t.g }, gStands);
+      var cx = s.r[0] + s.r[2] / 2, cy = s.r[1] + s.r[3] / 2, vert = s.r[3] > s.r[2] * 1.4;
+      if (s.type === 'exposant') {
+        el('text', { x:cx, y:cy, class:'num' }, gStands).textContent = s.num.replace(/^[AB]-E?/, '');
+        var id = 'stand-' + s.num, ex = s.exposant;
+        var it = { id:id, t:t, stand:true, nom:ex ? ex.nom : t.nom + ' · emplacement ' + s.num.replace(/^[AB]-/, ''), x:cx, y:cy, nodes:[n], k:t.nom,
+          ou:'Stand ' + s.num + ' · ' + (s.hall === 'A' ? 'Hall A' : 'Hall B'),
+          desc:ex ? null : 'Un emplacement d\'exposant. Les noms arrivent avec le plan final, la veille du festival.',
+          lien:ex ? { href:'/nos-exposants/' + ex.slug + '/', txt:'Voir sa carte et ses produits' } : null };
+        parId[id] = it; ITEMS.push(it); parEspace[cle].push(n);
+        if (ex) parSlug[ex.slug] = it;
+        n.addEventListener('click', function(){ choisir(id); });
+      } else if (s.type === 'bar') {
+        bars++; var idb = 'bar-' + s.hall;
+        var itb = { id:idb, t:t, pin:'petit', nom:'Bar du Hall ' + s.hall, x:cx, y:cy, nodes:[n] };
+        parId[idb] = itb; ITEMS.push(itb); n.addEventListener('click', function(){ choisir(idb); });
+      } else if (s.type === 'partenaire') {
+        if (s.nom && s.nom !== 'Partenaire') el('text', { x:cx, y:cy, class:'nom-st', transform:vert ? 'rotate(-90 ' + cx + ' ' + cy + ')' : '' }, gStands).textContent = s.nom;
+        var idp = 'part-' + s.num, nomP = s.nom && s.nom !== 'Partenaire' ? s.nom : 'Stand partenaire';
+        var itp = { id:idp, t:T.partenaire, nom:nomP, x:cx, y:cy, nodes:[n], ou:'Hall B', desc:s.nom && s.nom !== 'Partenaire' ? 'Le stand de ' + s.nom + ', partenaire de FLORE.' : 'Un partenaire de FLORE, annoncé prochainement.' };
+        parId[idp] = itp; ITEMS.push(itp); n.addEventListener('click', function(){ choisir(idp); });
+      }
+    });
+    // Jardin des Saveurs et Boutique : les stands comptent dans la zone
+    if (parId.jardin) parId.jardin.nodes = parId.jardin.nodes.concat(parEspace.jardin);
+    var hb = P.halls.find(function(h){ return h.id === 'B'; });
+    if (parEspace.boutique.length && hb) {
+      var itB = { id:'boutique', t:T.boutique, pin:'grand', nom:T.boutique.nom, x:hb.r[0] + hb.r[2] * .78, y:hb.r[1] + hb.r[3] * .33, nodes:parEspace.boutique, ou:'Hall B · le long des murs' };
+      parId.boutique = itB; ITEMS.push(itB);
+    }
+    if (parId.jardin) parId.jardin.ou = 'Hall A · stands le long des murs, tables au centre';
+    if (parId.entree) parId.entree.lab = 'gauche';
+    EXP.forEach(function(x){ var it = parId[x.espace === 'boutique' ? 'boutique' : 'jardin']; if (it) (it.exposants = it.exposants || []).push(x); });
+    // Pins
+    P.halls.forEach(pinHall);
+    ITEMS.forEach(function(it){ if (it.pin) { var vrai = it.nom; if (it.etiquette) it.nom = it.etiquette; fairePin(it); it.nom = vrai; } });
+  }
+
+  function allerCarte(){ if (innerWidth < 961) window.scrollTo({ top:carte.getBoundingClientRect().top + scrollY - 84, behavior:'smooth' }); }
+  // ---------- Liste et filtres ----------
+  function construireListe(){
+    var zone = document.getElementById('pl-groupes'), barre = document.getElementById('pl-filtres');
+    var tout = document.createElement('button'); tout.type = 'button'; tout.className = 'pl-chip tout'; tout.textContent = 'Tout'; tout.setAttribute('aria-pressed', 'true');
+    tout.addEventListener('click', function(){ fermerFiche(); filtrer(null, true); }); barre.appendChild(tout);
+    GROUPES.forEach(function(G, i){
+      var its = ITEMS.filter(function(it){ return it.t.g === G.id && !it.stand; });
+      if (!its.length) return;
+      var c = document.createElement('button'); c.type = 'button'; c.className = 'pl-chip'; c.dataset.g = G.id; c.setAttribute('aria-pressed', 'false');
+      c.innerHTML = '<img src="' + pic(G.p) + '" alt="">' + esc(G.court);
+      c.addEventListener('click', function(){ fermerFiche(); filtrer(filtre === G.id ? null : G.id, true); }); barre.appendChild(c);
+      var d = document.createElement('details'); d.className = 'pl-gr'; d.dataset.g = G.id; if (i < 2 || innerWidth > 960) d.open = true;
+      d.innerHTML = '<summary><img src="' + pic(G.p) + '" alt="">' + esc(G.nom) + '<span class="n">' + its.length + '</span></summary>';
+      its.forEach(function(it){
+        var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pl-it' + (it.stand ? ' ex' : '');
+        bt.innerHTML = '<span class="pt" style="background:' + (it.t.c === '#FFFFFF' ? '#EAF5FC;border:1.5px dashed #0B1832' : it.t.c) + '"></span><span><b>' + esc(it.nom) + '</b>' + (it.ou || it.desc || it.t.desc ? '<small>' + esc(it.ou || it.desc || it.t.desc).slice(0, 90) + '</small>' : '') + '</span><span class="fl">Voir</span>';
+        bt.addEventListener('click', function(){ if (filtre && filtre !== G.id) filtrer(null); choisir(it.id); allerCarte(); });
+        d.appendChild(bt);
+        if (it.exposants) it.exposants.forEach(function(x){
+          var placé = parSlug[x.slug], a = document.createElement(placé ? 'button' : 'a'); a.className = 'pl-it ex';
+          if (placé) { a.type = 'button'; a.addEventListener('click', function(){ choisir(placé.id); allerCarte(); }); } else a.href = '/nos-exposants/' + x.slug + '/';
+          a.innerHTML = '<span class="pt" style="background:' + it.t.c + ';opacity:.5"></span><span><b>' + esc(x.nom) + '</b><small>' + esc(x.ville || '') + '</small></span><span class="fl">' + (placé ? 'Voir' : 'Sa carte') + '</span>';
+          d.appendChild(a);
+        });
+      });
+      d.appendChild(Object.assign(document.createElement('div'), { className:'pad' }));
+      zone.appendChild(d);
+    });
+  }
 
   Promise.all([
     fetch('/assets/data/plan.json?v=' + Date.now()).then(function(r){ return r.json(); }),
-    fetch('/assets/data/exposants.json?v=' + Date.now()).then(function(r){ return r.json(); }).catch(function(){ return []; })
+    fetch('/assets/data/exposants.json?v=' + Date.now()).then(function(r){ return r.json(); }).catch(function(){ return []; }),
+    document.fonts ? document.fonts.ready : null
   ]).then(function(res){
-    var P = res[0], EXP = res[1], b = P.bornes;
-    svg.setAttribute('viewBox', b.join(' '));
-    // Halls : le sol
-    P.halls.forEach(function(h){
-      el('rect', { x:h.r[0], y:h.r[1], width:h.r[2], height:h.r[3], fill:'#FFFFFF', stroke:'#15395B', 'stroke-width':.35, rx:.4 }, svg);
-      el('text', { x:h.r[0] + .2, y:h.r[1] - 1.1, class:'lab', 'font-size':1.9, fill:'#15395B', style:'text-anchor:start;opacity:.6' }, svg).textContent = h.nom;
-    });
-    // Circulation entre les halls (zone d'entrée), sans interaction
-    (P.circulation || []).forEach(function(r){ el('rect', { x:r[0], y:r[1], width:r[2], height:r[3], fill:'#E7F4FB', rx:.4 }, svg); });
-    // Zones
-    P.zones.forEach(function(z){
-      var t = T[z.type] || { c:'#C9D6E8', t:'#15395B' }, n, cx, cy, w;
-      if (z.r) { n = el('rect', { x:z.r[0], y:z.r[1], width:z.r[2], height:z.r[3], rx:.5 }, svg); cx = z.r[0] + z.r[2] / 2; cy = z.r[1] + z.r[3] / 2; w = z.r[2]; }
-      else {
-        n = el('polygon', { points: z.pts.map(function(p){ return p.join(','); }).join(' ') }, svg);
-        var xs = z.pts.map(function(p){ return p[0]; }), ys = z.pts.map(function(p){ return p[1]; });
-        cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2; cy = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2; w = Math.max.apply(null, xs) - Math.min.apply(null, xs);
-      }
-      n.setAttribute('class', 'z'); n.setAttribute('fill', t.c); n.dataset.t = z.type;
-      if (t.c === '#FFFFFF') { n.setAttribute('stroke', '#15395B'); n.setAttribute('stroke-dasharray', '.6 .4'); }
-      n.addEventListener('click', function(){ montrer(z.type, z.nom, z.desc, z.type === 'causeries' ? { href:'/programme/?vue=causeries', txt:'Voir les Causeries' } : z.type === 'scene' ? { href:'/programme/?vue=concerts', txt:'Voir les concerts' } : null, n); });
-      var fs = Math.max(1.1, Math.min(2, w / (z.nom.length * .62)));
-      el('text', { x:cx, y:cy, class:'lab', 'font-size':fs, fill:t.t, stroke:t.c, 'stroke-width':fs * .12 }, svg).textContent = z.nom;
-    });
-    // Stands
-    var parSlug = {};
-    P.stands.forEach(function(s){
-      var k = typeStand(s), t = T[k] || T.jardin;
-      var r = el('rect', { x:s.r[0] + .08, y:s.r[1] + .08, width:s.r[2] - .16, height:s.r[3] - .16, rx:.25, fill:t.c, class:'st z' }, svg);
-      r.dataset.t = k;
-      if (s.type === 'exposant') el('text', { x:s.r[0] + s.r[2] / 2, y:s.r[1] + s.r[3] / 2, class:'num' }, svg).textContent = s.num.replace(/^[AB]-/, '');
-      if (s.nom && s.r[2] * s.r[3] >= 15) el('text', { x:s.r[0] + s.r[2] / 2, y:s.r[1] + s.r[3] / 2, class:'lab', 'font-size':1.1, fill:t.t, transform:s.r[3] > s.r[2] ? 'rotate(-90 ' + (s.r[0] + s.r[2] / 2) + ' ' + (s.r[1] + s.r[3] / 2) + ')' : '' }, svg).textContent = s.nom;
-      if (s.exposant) parSlug[s.exposant.slug] = r;
-      r.addEventListener('click', function(){
-        if (s.exposant) montrer(k, s.exposant.nom, 'Stand ' + s.num + ', ' + T[k].nom + '.', { href:'/nos-exposants/' + s.exposant.slug + '/', txt:'Voir sa fiche' }, r);
-        else if (s.type === 'exposant') montrer(k, T[k].nom + ' · stand ' + s.num, T[k].desc + ' Les exposants sont placés sur le plan la veille du festival.', { href:'/programme/?vue=exposants', txt:'Voir les exposants' }, r);
-        else montrer(k, s.nom || T[k].nom, k === 'bar' ? T.bar.desc : null, null, r);
-      });
-    });
-    // Légende = filtres
-    var leg = document.getElementById('pl-legende');
-    LEG.forEach(function(k){
-      if (!svg.querySelector('[data-t="' + k + '"]')) return;
-      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pl-leg'; bt.setAttribute('aria-pressed', 'false');
-      bt.innerHTML = '<img src="' + B + T[k].p + '-flore-festival.webp" alt=""><i style="background:' + T[k].c + '"></i>' + esc(T[k].nom);
-      bt.addEventListener('click', function(){
-        var on = bt.getAttribute('aria-pressed') !== 'true';
-        leg.querySelectorAll('.pl-leg').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
-        svg.querySelectorAll('.vu').forEach(function(x){ x.classList.remove('vu'); });
-        vue.classList.toggle('filtre', on);
-        if (on) { bt.setAttribute('aria-pressed', 'true'); svg.querySelectorAll('[data-t="' + k + '"]').forEach(function(x){ x.classList.add('vu'); }); }
-      });
-      leg.appendChild(bt);
-    });
-    // Zoom
-    var niv = [100, 180, 280], iz = 0;
-    // Zoom en gardant le même point au centre (ou un point du plan donné, en mètres)
-    function zoomer(n, px, py){
-      var fx = px != null ? (px - b[0]) / b[2] : (vue.scrollLeft + vue.clientWidth / 2) / vue.scrollWidth;
-      var fy = py != null ? (py - b[1]) / b[3] : (vue.scrollTop + vue.clientHeight / 2) / vue.scrollHeight;
-      iz = Math.max(0, Math.min(niv.length - 1, n));
-      svg.style.transition = 'none'; svg.style.width = niv[iz] + '%'; vue.classList.toggle('zoome', iz > 0);
-      vue.scrollLeft = fx * vue.scrollWidth - vue.clientWidth / 2; vue.scrollTop = fy * vue.scrollHeight - vue.clientHeight / 2;
-    }
-    document.querySelectorAll('[data-zoom]').forEach(function(bt){ bt.addEventListener('click', function(){ zoomer(iz + (+bt.dataset.zoom)); }); });
+    P = res[0]; EXP = (res[1] || []).filter(function(x){ return x && x.slug; });
+    construire(); construireListe(); calculerFit(); V.cx = P.bornes[0] + P.bornes[2] / 2; V.cy = P.bornes[1] + P.bornes[3] / 2 - 2.5; V.z = FIT; appliquer();
+    new ResizeObserver(function(){ var r = V.z / FIT; calculerFit(); V.z = FIT * r; appliquer(); }).observe(carte);
     // Lien depuis une fiche exposant : /plan-interactif/?exposant=…
     var q = new URLSearchParams(location.search).get('exposant');
     if (q) {
-      if (innerWidth < 900) setTimeout(function(){ window.scrollTo({ top: vue.getBoundingClientRect().top + scrollY - 76, behavior: 'instant' }); }, 50);
-      var cible = parSlug[q];
-      if (cible) { cible.classList.add('cible'); cible.dispatchEvent(new Event('click')); var bb = cible.getBBox(); zoomer(2, bb.x + bb.width / 2, bb.y + bb.height / 2); }
+      if (innerWidth < 961) window.scrollTo({ top:carte.getBoundingClientRect().top + scrollY - 84, behavior:'instant' });
+      var it = parSlug[q];
+      if (it) { choisir(it.id); it.nodes[0].classList.add('cible'); }
       else {
-        var ex = EXP.find(function(x){ return x.slug === q; });
-        var k = ex && ex.espace === 'boutique' ? 'boutique' : 'jardin';
-        vue.classList.add('filtre'); svg.querySelectorAll('[data-t="' + k + '"]').forEach(function(x){ x.classList.add('vu'); });
-        var hall = P.halls.find(function(h){ return h.id === (k === 'jardin' ? 'A' : 'B'); }); if (hall && innerWidth < 900) zoomer(1, hall.r[0] + hall.r[2] / 2, hall.r[1] + hall.r[3] / 2);
-        var bt = Array.prototype.find.call(document.querySelectorAll('.pl-leg'), function(x){ return x.textContent.trim() === T[k].nom; }); if (bt) bt.setAttribute('aria-pressed', 'true');
-        montrer(k, ex ? ex.nom : T[k].nom, ex ? ('Vous le trouverez au ' + T[k].nom + (k === 'jardin' ? ', dans le Hall A' : ', dans le Hall B') + '. Son stand exact est placé sur le plan la veille du festival.') : T[k].desc, ex ? { href:'/nos-exposants/' + ex.slug + '/', txt:'Retour à sa fiche' } : null);
+        var ex = EXP.find(function(x){ return x.slug === q; }), cle = ex && ex.espace === 'boutique' ? 'boutique' : 'jardin', base = parId[cle];
+        if (base) {
+          filtrer(T[cle].g); choisir(cle);
+          if (ex) { ficheC.querySelector('h2').textContent = ex.nom; ficheC.querySelector('.k').textContent = T[cle].nom;
+            var p = ficheC.querySelector('p'); if (p) p.textContent = 'Vous le trouverez ' + (cle === 'jardin' ? 'au Jardin des Saveurs, dans le Hall A' : 'à la Boutique, dans le Hall B') + '. Son stand exact est placé sur le plan la veille du festival.';
+            var le = ficheC.querySelector('.liste-ex'); if (le) le.remove();
+            var go = document.createElement('a'); go.className = 'go'; go.href = '/nos-exposants/' + ex.slug + '/'; go.innerHTML = 'Retour à sa carte <span aria-hidden="true">→</span>'; ficheC.appendChild(go); }
+        }
       }
     }
-  }).catch(function(e){ info.innerHTML = '<p class="vide">Le plan n\'a pas pu se charger.</p>'; console.warn(e); });
+  }).catch(function(e){ ficheC.innerHTML = '<p>Le plan n\'a pas pu se charger.</p>'; fiche.classList.add('ouverte'); console.warn(e); });
 
   var navEl = document.getElementById('nav');
   var onScroll = function(){ navEl && navEl.classList.toggle('scrolled', window.scrollY > 30); };
   onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
 })();
 </script>
+
 
 <div id="site-footer"></div>
 <script src="/assets/footer.js?v=20261119"></script>
