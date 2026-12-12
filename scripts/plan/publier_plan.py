@@ -10,7 +10,7 @@ Lit dans la base, avec la clé du Trousseau :
 Ne passe au public QUE ce qui est listé ici (liste blanche) : jamais les loges, le backstage, la technique,
 la sécurité interne, les partenaires non annoncés, ni les emplacements des phases pas encore ouvertes.
 
-Usage : python3 -I scripts/plan/publier_plan.py [--phases P1,P2]   (P1 par défaut)
+Usage : python3 -I scripts/plan/publier_plan.py [--phases P1,P2]   (toutes les phases par défaut)
 """
 import base64, gzip, json, os, re, subprocess, sys, unicodedata, urllib.request, datetime
 
@@ -32,6 +32,20 @@ ZONES = [
     ('SCHÄR', 'partenaire', 'Espace Schär', 'L\'espace de Schär, partenaire de FLORE.'),
     ('Boutique FLORE', 'flore', 'Stand FLORE', 'Le stand officiel du festival.'),
     ('POSTE DE SECOURS', 'secours', 'Poste de secours', 'Secouristes présents toute la journée.'),
+]
+# Bâtiment Ainterexpo entre les deux halls (relevé sur le fond de plan Ainterexpo, en mètres, repère du CAD) :
+# hall d'accueil (sas nord, accueil, vestiaire), passage FLORE vers les deux halls, et les deux blocs de toilettes publiques.
+BATIMENT = {
+    'sol': [[49.75, 26.7], [60.25, 26.7], [60.25, 45.3], [67.93, 45.3], [67.93, 53.4], [61.05, 53.4], [61.05, 57.9], [49.75, 57.9]],
+    'portes': [{'x': 49.75, 'y': 52.4, 'vers': 'A'}, {'x': 67.93, 'y': 49.3, 'vers': 'B'}],
+    'toilettes': [[49.95, 57.9, 8.4, 9.0], [61.25, 53.4, 6.5, 8.0]],
+}
+# Mobilier public dessiné sur le plan (libellé du CAD, début) → type de dessin. Jamais les loges (x < 50 et y < 48 : backstage du Hall A).
+MOBILIER = [
+    ('Table 180 × 80', 'table'), ('Table brasserie', 'brasserie'), ('Mange-debout', 'debout'), ('Bac à plante', 'plante'),
+    ('Plante haute', 'plante'), ('Comptoir INFO FESTIVAL', 'comptoir'), ('Banque de vente boutique', 'comptoir'),
+    ('Casiers électroniques', 'casiers'), ('Banc parents', 'banc'), ('Totem Schär', 'totem'), ('Machine à pince', 'jeu'),
+    ('Fauteuils fixes auditorium', 'sieges'),
 ]
 # Cadres de mise en page du CAD réutilisés comme zones publiques
 CADRES = [
@@ -62,7 +76,7 @@ def boite(objs):
     return [round(min(xs), 2), round(min(ys), 2), round(max(xs) - min(xs), 2), round(max(ys) - min(ys), 2)]
 
 def main():
-    phases = {'P1'}
+    phases = {'P1', 'P2', 'P3', 'P4', 'P5'}
     if '--phases' in sys.argv:
         phases = set(sys.argv[sys.argv.index('--phases') + 1].split(','))
     k = cle()
@@ -105,6 +119,9 @@ def main():
         if e['type'] == 'loge' or e.get('hors_plan') or e['num'] not in geo: continue
         if e['type'] == 'exposant' and e['hall'] == 'B' and e.get('phase') not in phases and e['exposant_id'] not in publics: continue
         s = {'num': e['num'], 'hall': e['hall'], 'type': e['type'], 'r': boite(geo[e['num']])}
+        face = next((o.get('face') for o in geo[e['num']] if o.get('face')), None)
+        if face: s['face'] = face
+        if e.get('phase'): s['phase'] = e['phase']
         if e['type'] == 'bar': s['nom'] = 'Bar'
         elif e['type'] in ('partenaire', 'activation'):
             if e['type'] == 'activation': continue          # déjà dessiné par sa zone (Espace Schär)
@@ -119,8 +136,21 @@ def main():
     tous = [h['r'] for h in halls] + [z['r'] for z in zones if 'r' in z]
     x0 = min(r[0] for r in tous) - 2; y0 = min(r[1] for r in tous) - 2
     x1 = max(r[0] + r[2] for r in tous) + 2; y1 = max(r[1] + r[3] for r in tous) + 2
+    mob = []
+    for o in objs:
+        if o['type'] != 'rect' or o['layer'] not in ('mobilier', 'salle'): continue
+        lab = o.get('label') or ''
+        t = next((t for d, t in MOBILIER if lab.startswith(d)), None)
+        if not t or (o['x'] < 50 and o['y'] < 48): continue
+        mob.append({'t': t, 'r': [round(o['x'], 2), round(o['y'], 2), round(o['w'], 2), round(o['h'], 2)], 'rot': o.get('rot') or 0})
+    br = [m for m in mob if m['t'] == 'brasserie']
+    for groupe in ([m for m in br if m['r'][0] < 90], [m for m in br if m['r'][0] >= 90]):
+        if groupe:
+            b = boite([{'x': m['r'][0], 'y': m['r'][1], 'w': m['r'][2], 'h': m['r'][3]} for m in groupe])
+            zones.append({'id': 'guinguette' + str(len([z for z in zones if z['type'] == 'guinguette']) + 1), 'type': 'guinguette', 'nom': 'Guinguette',
+                          'desc': 'Tables et bancs pour manger ou boire un verre, à côté du bar.', 'r': [b[0] - .4, b[1] - .4, b[2] + .8, b[3] + .8]})
     plan = {'maj': datetime.date.today().isoformat(), 'phases': sorted(phases), 'bornes': [round(x0, 1), round(y0, 1), round(x1 - x0, 1), round(y1 - y0, 1)],
-            'halls': halls, 'circulation': circulation, 'zones': zones, 'stands': stands}
+            'halls': halls, 'circulation': circulation, 'batiment': BATIMENT, 'zones': zones, 'stands': stands, 'mobilier': mob}
     json.dump(plan, open(SORTIE, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     n = {}
     for s in stands: n[s['type']] = n.get(s['type'], 0) + 1
