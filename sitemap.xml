@@ -48,125 +48,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://flore-festival.fr/guide/</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/flore-festival/</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/flore-festival/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/la-graine-gourmande/</loc>
-    <lastmod>2026-07-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/la-graine-gourmande/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/holala-horchata/</loc>
-    <lastmod>2026-07-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/holala-horchata/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/la-goose/</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/la-goose/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/sourire-en-sucre/</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/sourire-en-sucre/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/glut/</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/glut/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/chocandiz/</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/chocandiz/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/koklico-mimoza-coffee/</loc>
-    <lastmod>2026-07-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/koklico-mimoza-coffee/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/la-sansglutenerie/</loc>
-    <lastmod>2026-07-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/la-sansglutenerie/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/ame-a-table/</loc>
-    <lastmod>2026-07-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/ame-a-table/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/nanas-taco-truck/</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/nanas-taco-truck/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/eden-libre-de-gluten/</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/eden-libre-de-gluten/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/althea-patisserie/</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/althea-patisserie/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/amone-toulouse/</loc>
-    <lastmod>2026-07-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/amone-toulouse/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/caesarine/</loc>
-    <lastmod>2026-07-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/caesarine/"/>
-  </url>
-  <url>
-    <loc>https://flore-festival.fr/guide/nocofi/</loc>
-    <lastmod>2026-07-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/nocofi/"/>
-  </url>
-  <url>
     <loc>https://flore-festival.fr/sans-gluten-sans-lactose/</loc>
     <lastmod>2026-06-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -283,14 +164,9 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/club-influence/"/>
   </url>
   <url>
-    <loc>https://flore-festival.fr/guide/inscription/</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/guide/inscription/"/>
-  </url>
-  <url>
     <loc>https://flore-festival.fr/noel/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
+  <!-- GUIDE:debut -->
+  <!-- GUIDE:fin -->
 </urlset>
