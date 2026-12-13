@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devenir bénévole · FLORE Festival 2027</title>
+<meta name="description" content="Rejoignez l'équipe bénévole de FLORE, le premier festival sans gluten et sans lactose : vendredi 16 et samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse. Inscription en ligne en trois minutes.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2D5479">
+<link rel="canonical" href="https://flore-festival.fr/benevoles/">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="FLORE Festival">
+<meta property="og:url" content="https://flore-festival.fr/benevoles/">
+<meta property="og:title" content="Devenir bénévole · FLORE Festival 2027">
+<meta property="og:description" content="Faites FLORE avec nous : rejoignez l'équipe bénévole les 16 et 17 avril 2027 à Bourg-en-Bresse.">
+<meta property="og:image" content="https://enjoylife.b-cdn.net/Enjoylife%20Partenaire/img/asso.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Devenir bénévole · FLORE Festival 2027">
+<meta name="twitter:image" content="https://enjoylife.b-cdn.net/Enjoylife%20Partenaire/img/asso.jpg">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="/assets/flore.css?v=20261213a">
+<style>
+  /* ===== Hero ===== */
+  .bv-hero-inner{max-width:780px;position:relative;z-index:2}
+  .page-hero h1{font-size:clamp(2.4rem,5.6vw,4rem);color:#fff;margin:16px 0 18px;line-height:1.03;text-wrap:balance}
+  .page-hero h1 em{font-style:normal;color:var(--sun)}
+  .page-hero p{font-size:1.1rem;line-height:1.55;color:rgba(255,255,255,.94);max-width:36em;margin:0}
+  .bv-dates{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px;padding:0;list-style:none}
+  .bv-dates li{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;border-radius:100px;padding:8px 15px;font-weight:700;font-size:.88rem;backdrop-filter:blur(4px)}
+  .bv-dates li b{color:var(--sun);font-weight:800}
+  .bv-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .bv-cta .btn{margin:0}
+
+  .sec-head h2{text-wrap:balance}
+
+  /* ===== Titres de section dans les cartes blanches ===== */
+  .bv-card-head{text-align:center;max-width:620px;margin:0 auto 30px}
+  .bv-card-head .kicker,.bv-card-head .kicker svg.daisy{color:var(--sky-deep)}
+  .bv-card-head h2{font-size:clamp(1.9rem,3.8vw,2.6rem);line-height:1.1;color:var(--ink);margin:12px 0 10px;text-wrap:balance}
+  .bv-card-head p{margin:0;font-size:1rem;line-height:1.6;color:var(--ink-soft)}
+
+  /* ===== Ce que FLORE vous offre ===== */
+  .bv-offre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1040px;margin:0 auto}
+  .bv-offre-it{background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:28px 26px 28px}
+  .bv-ic{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;background:var(--sun)}
+  .bv-ic svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .bv-offre-it h3{font-size:1.2rem;line-height:1.25;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+  .bv-offre-it p{margin:0;font-size:.96rem;line-height:1.6;color:var(--ink-soft)}
+
+  /* ===== Missions ===== */
+  .bv-missions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1100px;margin:0 auto}
+  @media(max-width:1180px){.bv-missions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .bv-mission{background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:24px 24px 26px;display:flex;flex-direction:column;gap:8px}
+  .bv-jours{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+  .bv-jour{display:inline-block;border-radius:100px;padding:4px 11px;font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:var(--sky-pale);color:var(--sky-deep)}
+  .bv-jour.is-ven{background:var(--sun-pale,#f3f9cf);color:var(--ink)}
+  .bv-mission h3{font-size:1.15rem;line-height:1.25;color:var(--ink);margin:0}
+  .bv-mission p{margin:0;font-size:.95rem;line-height:1.55;color:var(--ink-soft)}
+  .bv-mission.is-libre{background:transparent;box-shadow:none;border:2px dashed rgba(255,255,255,.55);justify-content:center}
+  .bv-mission.is-libre h3,.bv-mission.is-libre p{color:#fff}
+  .bv-note{max-width:1100px;margin:20px auto 0;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);border-radius:var(--r-md);padding:18px 22px;color:#fff}
+  .bv-note svg{flex:0 0 auto;width:24px;height:24px;fill:none;stroke:var(--sun);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .bv-note p{margin:0;font-size:.98rem;line-height:1.5}
+
+  /* ===== Déroulé ===== */
+  .bv-etapes-box{max-width:1040px;margin:0 auto;background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow);padding:44px 40px}
+  .bv-etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;list-style:none;margin:0;padding:0;counter-reset:etape}
+  .bv-etapes li{counter-increment:etape;position:relative}
+  .bv-etapes li::before{content:counter(etape);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--sun);font-weight:800;font-size:1.05rem;margin-bottom:14px;font-variant-numeric:tabular-nums}
+  .bv-etapes h3{font-size:1.08rem;line-height:1.25;color:var(--ink);margin:0 0 6px}
+  .bv-etapes p{margin:0;font-size:.94rem;line-height:1.55;color:var(--ink-soft)}
+
+  /* ===== Formulaire ===== */
+  .bv-form-box{max-width:760px;margin:0 auto;background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow);padding:46px 44px 40px}
+  .f-row{display:grid;gap:16px;margin-bottom:18px}
+  .f-row.two{grid-template-columns:1fr 1fr}
+  .f-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .f-field>label,.f-field>.f-label{font-size:.78rem;font-weight:700;color:var(--ink);letter-spacing:.04em;text-transform:uppercase}
+  .f-field .hint{font-size:.8rem;color:var(--ink-soft);font-weight:500;text-transform:none;letter-spacing:0}
+  .f-field input[type=text],.f-field input[type=email],.f-field input[type=tel],.f-field textarea{border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit;font-size:.96rem;color:var(--ink);background:#fafcfe;transition:border-color .18s;width:100%;max-width:100%}
+  .f-field input:focus-visible,.f-field textarea:focus-visible{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(74,144,200,.18)}
+  .f-field textarea{min-height:110px;resize:vertical}
+  .f-field.is-err input,.f-field.is-err textarea{border-color:#E5484D}
+  .f-field.is-err .chip-grid{outline:2px solid #E5484D;outline-offset:6px;border-radius:12px}
+  .f-required{color:#E5484D;margin-left:2px}
+  .chip-grid{display:flex;flex-wrap:wrap;gap:9px;margin:4px 0 2px}
+  .chip{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:.9rem;font-weight:600;color:var(--ink-soft);background:#f0f7fc;border:1.5px solid var(--line);border-radius:100px;padding:9px 15px;transition:background .18s,border-color .18s,color .18s;user-select:none}
+  .chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .chip:has(input:checked){background:var(--sun);border-color:var(--sun-deep);color:var(--ink)}
+  .chip:has(input:checked)::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+  .chip:has(input:focus-visible){outline:2px solid var(--sky-deep);outline-offset:2px}
+  .check-row{display:flex;align-items:flex-start;gap:12px;background:#f0f7fc;border:1.5px solid var(--line);border-radius:14px;padding:15px 18px;cursor:pointer;margin-top:10px}
+  .check-row input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;margin-top:1px;accent-color:var(--sky-deep);cursor:pointer}
+  .check-row span{font-size:.92rem;color:var(--ink);line-height:1.5}
+  .check-row.is-err{border-color:#E5484D}
+  .check-row .lgl-link{display:inline;min-height:0;padding:0;text-decoration:underline;color:inherit;font:inherit;background:none;border:0;cursor:pointer}
+  .btn-submit-form{display:block;background:var(--ink);color:#fff;border:none;font:inherit;font-weight:800;font-size:1rem;padding:16px 30px;border-radius:100px;cursor:pointer;transition:background .2s;width:100%;margin-top:22px}
+  .btn-submit-form:hover{background:var(--navy)}
+  .btn-submit-form:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+  .btn-submit-form:disabled{opacity:.6;cursor:default}
+  .form-msg{display:none;border-radius:12px;padding:14px 18px;margin-top:14px;font-size:.93rem;font-weight:600;line-height:1.5}
+  .form-msg.err{background:#fbeaea;color:#b4232a;display:block}
+  .form-alt{color:var(--ink-soft);font-size:.86rem;text-align:center;margin:14px 0 0}
+  .form-alt a{color:var(--sky-deep);font-weight:700}
+  .bv-merci{display:none;text-align:center;padding:10px 0 4px}
+  .bv-merci.is-on{display:block}
+  .bv-merci .bv-ic{margin:0 auto 18px;width:64px;height:64px}
+  .bv-merci .bv-ic svg{width:30px;height:30px}
+  .bv-merci h3{font-size:clamp(1.6rem,3.2vw,2.1rem);line-height:1.15;color:var(--ink);margin:0 0 10px}
+  .bv-merci p{max-width:32em;margin:0 auto;font-size:1.02rem;line-height:1.6;color:var(--ink-soft)}
+  .bv-merci .btn{margin-top:24px}
+
+  /* ===== Questions ===== */
+  .bv-faq{max-width:760px;margin:0 auto;background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow);padding:40px 40px 30px}
+  .bv-faq details{border-top:1.5px solid var(--line)}
+  .bv-faq details:first-of-type{border-top:0}
+  .bv-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:800;font-size:1.04rem;color:var(--ink)}
+  .bv-faq summary::-webkit-details-marker{display:none}
+  .bv-faq summary::after{content:"+";flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sky-pale);color:var(--sky-deep);font-size:1.2rem;font-weight:700;transition:transform .2s}
+  .bv-faq details[open] summary::after{content:"−"}
+  .bv-faq summary:focus-visible{outline:2px solid var(--sky-deep);outline-offset:4px;border-radius:6px}
+  .bv-faq details p{margin:0 0 18px;font-size:.98rem;line-height:1.6;color:var(--ink-soft);max-width:60ch}
+  .bv-faq details p a{color:var(--sky-deep);font-weight:700}
+
+  @media(max-width:960px){
+    .bv-offre,.bv-missions{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bv-etapes{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
+  }
+  @media(max-width:640px){
+    .bv-offre,.bv-missions,.bv-etapes,.f-row.two{grid-template-columns:minmax(0,1fr)}
+    .bv-offre-it,.bv-mission{padding:22px 20px 24px}
+    .bv-etapes-box{padding:32px 22px}
+    .bv-form-box{padding:34px 20px 30px}
+    .bv-faq{padding:28px 20px 16px}
+    .bv-note{padding:16px 18px}
+    .bv-dates{gap:7px}
+    .bv-dates li{font-size:.8rem;padding:7px 12px;gap:6px}
+  }
+</style>
+</head>
+<body>
+
+<div class="sky-bg"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="clouds" aria-hidden="true">
+  <svg aria-hidden="true" class="cloud cA"><use href="#cloud"/></svg>
+  <svg aria-hidden="true" class="cloud cB"><use href="#cloud"/></svg>
+  <svg aria-hidden="true" class="cloud cC"><use href="#cloud"/></svg>
+  <svg aria-hidden="true" class="cloud cD"><use href="#cloud"/></svg>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cloud" viewBox="0 0 230 110">
+      <g fill="currentColor">
+        <circle cx="62" cy="66" r="40"/><circle cx="108" cy="50" r="50"/>
+        <circle cx="158" cy="62" r="42"/><circle cx="196" cy="74" r="30"/>
+        <circle cx="32" cy="78" r="28"/><rect x="30" y="64" width="170" height="40" rx="20"/>
+      </g>
+    </symbol>
+    <symbol id="daisy" viewBox="0 0 100 100">
+      <g transform="translate(50 50)" fill="currentColor">
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(315)"/>
+      </g>
+      <circle cx="50" cy="50" r="13.5" fill="#DAEF52"/>
+    </symbol>  </defs>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<div id="site-nav"></div>
+<script src="/assets/gate.js?v=3"></script>
+<script src="/assets/nav.js?v=20261215c"></script>
+
+<!-- ===================== HERO ===================== -->
+<header class="page-hero" style="--hero-img:url('https://enjoylife.b-cdn.net/Enjoylife%20Partenaire/img/asso.jpg');--hero-pos:38%;padding-bottom:72px">
+  <div class="wrap">
+    <div class="bv-hero-inner" data-aos="fade-up">
+      <span class="kicker on-dark"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Devenir bénévole</span>
+      <h1>Faites FLORE <em>avec nous</em></h1>
+      <p>La première édition se prépare, et elle aura besoin de vous. Rejoignez l'équipe bénévole, le temps d'une installation ou d'une journée de festival.</p>
+      <ul class="bv-dates" aria-label="En bref">
+        <li><b>Ven. 16 avril</b> installation</li>
+        <li><b>Sam. 17 avril</b> festival</li>
+        <li>Ainterexpo, Bourg-en-Bresse</li>
+        <li>Dès 18 ans</li>
+      </ul>
+      <div class="bv-cta">
+        <a href="#inscription" class="btn btn-sun">Je deviens bénévole</a>
+        <a href="#missions" class="btn btn-ghost-w">Découvrir les missions</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== CE QUE FLORE VOUS OFFRE ===================== -->
+<section class="sec" id="offre" style="padding-top:72px">
+  <div class="wrap">
+    <div class="sec-head center" data-aos="fade-up">
+      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Pourquoi nous rejoindre</span>
+      <h2>Ce que FLORE vous <span class="hl">offre</span></h2>
+      <p>Vous donnez un peu de votre temps. En retour, on prend soin de vous.</p>
+    </div>
+
+    <div class="bv-offre">
+      <div class="bv-offre-it" data-aos="fade-up">
+        <div class="bv-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></div>
+        <h3>Le festival, une fois votre mission terminée</h3>
+        <p>Votre créneau fini, profitez des concerts, du Jardin des Saveurs et des Causeries.</p>
+      </div>
+      <div class="bv-offre-it" data-aos="fade-up" data-aos-delay="60">
+        <div class="bv-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10"/><path d="M17 21V3c-2.2 1.2-3.5 3.6-3.5 6.5V13H17"/></svg></div>
+        <h3>Repas et boissons offerts</h3>
+        <p>Pendant votre mission, on s'occupe de vous nourrir et de vous désaltérer.</p>
+      </div>
+      <div class="bv-offre-it" data-aos="fade-up" data-aos-delay="120">
+        <div class="bv-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a4.5 4.5 0 0 1 5 4.3"/></svg></div>
+        <h3>Une équipe et un référent</h3>
+        <p>Un brief avant le festival et un chef d'équipe sur place : vous savez toujours à qui vous adresser.</p>
+      </div>
+      <div class="bv-offre-it" data-aos="fade-up">
+        <div class="bv-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg></div>
+        <h3>Les coulisses d'une première</h3>
+        <p>Voir naître un festival de l'intérieur, et en faire partie dès sa toute première édition.</p>
+      </div>
+      <div class="bv-offre-it" data-aos="fade-up" data-aos-delay="60">
+        <div class="bv-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg></div>
+        <h3>Une attestation de bénévolat</h3>
+        <p>Utile pour un CV ou une candidature : on vous la remet sur simple demande.</p>
+      </div>
+      <div class="bv-offre-it" data-aos="fade-up" data-aos-delay="120">
+        <div class="bv-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.5 15 2 2 3.5-3.5"/></svg></div>
+        <h3>Les premiers prévenus</h3>
+        <p>Pour la prochaine édition, les bénévoles de 2027 seront les premiers sollicités.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MISSIONS ===================== -->
+<section class="sec" id="missions" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head center" data-aos="fade-up">
+      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Les missions</span>
+      <h2>Trouvez <span class="hl">votre place</span></h2>
+      <p>Dites-nous ce qui vous tente : on compose les équipes en tenant compte de vos envies et de vos disponibilités.</p>
+    </div>
+
+    <div class="bv-missions">
+      <article class="bv-mission" data-aos="fade-up">
+        <div class="bv-jours"><span class="bv-jour is-ven">Vendredi</span></div>
+        <h3>Installation et décoration</h3>
+        <p>Monter le village, poser la signalétique et habiller les halls aux couleurs de FLORE.</p>
+      </article>
+      <article class="bv-mission" data-aos="fade-up" data-aos-delay="60">
+        <div class="bv-jours"><span class="bv-jour">Samedi</span></div>
+        <h3>Accueil et billetterie</h3>
+        <p>Accueillir les festivaliers, scanner les billets, remettre les bracelets et souhaiter la bienvenue.</p>
+      </article>
+      <article class="bv-mission" data-aos="fade-up" data-aos-delay="120">
+        <div class="bv-jours"><span class="bv-jour">Samedi</span></div>
+        <h3>Information et orientation</h3>
+        <p>Répondre aux questions, orienter vers les espaces et aider chacun à profiter de sa journée.</p>
+      </article>
+      <article class="bv-mission" data-aos="fade-up">
+        <div class="bv-jours"><span class="bv-jour">Samedi</span></div>
+        <h3>Bars</h3>
+        <p>Servir les festivaliers au bar, en équipe et dans la bonne humeur.</p>
+      </article>
+      <article class="bv-mission" data-aos="fade-up" data-aos-delay="60">
+        <div class="bv-jours"><span class="bv-jour">Samedi</span></div>
+        <h3>Coulisses et artistes</h3>
+        <p>Accueillir les artistes et les intervenants des Causeries, et les accompagner jusqu'aux loges et à l'auditorium.</p>
+      </article>
+      <article class="bv-mission" data-aos="fade-up" data-aos-delay="120">
+        <div class="bv-jours"><span class="bv-jour is-ven">Vendredi</span><span class="bv-jour">Samedi</span></div>
+        <h3>Logistique et réassort</h3>
+        <p>Réceptionner les livraisons, réapprovisionner les bars et les espaces, porter, ranger, dépanner.</p>
+      </article>
+      <article class="bv-mission" data-aos="fade-up">
+        <div class="bv-jours"><span class="bv-jour">Samedi</span></div>
+        <h3>Tri et propreté</h3>
+        <p>Aider au tri des déchets et garder les espaces agréables, du premier au dernier festivalier.</p>
+      </article>
+      <article class="bv-mission is-libre" data-aos="fade-up" data-aos-delay="60">
+        <h3>Pas de préférence ?</h3>
+        <p>Dites-le simplement : on vous place là où l'équipe a le plus besoin de renfort.</p>
+      </article>
+    </div>
+
+    <div class="bv-note" data-aos="fade-up">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      <p>Aucune expérience demandée : chaque mission commence par un brief, et un référent reste joignable toute la journée.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DÉROULÉ ===================== -->
+<section class="sec" id="deroule" style="padding-top:40px">
+  <div class="wrap">
+    <div class="bv-etapes-box" data-aos="fade-up">
+      <div class="bv-card-head">
+        <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Comment ça se passe</span>
+        <h2>De l'inscription au jour J</h2>
+      </div>
+      <ol class="bv-etapes">
+        <li>
+          <h3>Vous candidatez</h3>
+          <p>Trois minutes de formulaire : vos disponibilités et les missions qui vous tentent.</p>
+        </li>
+        <li>
+          <h3>On compose les équipes</h3>
+          <p>Quelques semaines avant le festival, nous revenons vers vous par e-mail pour vous proposer une mission et un créneau.</p>
+        </li>
+        <li>
+          <h3>Le brief</h3>
+          <p>Avant le jour J, on vous présente votre mission, votre référent et les lieux.</p>
+        </li>
+        <li>
+          <h3>C'est parti</h3>
+          <p>Vous retrouvez votre équipe à l'espace bénévoles, et la fête commence.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INSCRIPTION ===================== -->
+<section class="sec" id="inscription" style="padding-top:40px">
+  <div class="wrap">
+    <div class="bv-form-box" data-aos="fade-up">
+      <div class="bv-card-head" id="bv-form-head">
+        <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Inscription</span>
+        <h2>Je deviens bénévole</h2>
+        <p>Trois minutes suffisent. Les champs marqués d'un astérisque sont obligatoires.</p>
+      </div>
+
+      <form id="bv-form" novalidate>
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="f-row two">
+          <div class="f-field"><label for="in-prenom">Prénom <span class="f-required">*</span></label><input type="text" id="in-prenom" autocomplete="given-name" required></div>
+          <div class="f-field"><label for="in-nom">Nom <span class="f-required">*</span></label><input type="text" id="in-nom" autocomplete="family-name" required></div>
+        </div>
+        <div class="f-row two">
+          <div class="f-field"><label for="in-email">E-mail <span class="f-required">*</span></label><input type="email" id="in-email" autocomplete="email" required></div>
+          <div class="f-field"><label for="in-tel">Téléphone <span class="f-required">*</span></label><input type="tel" id="in-tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <div class="f-row">
+          <div class="f-field"><label for="in-ville">Ville <span class="hint">(facultatif)</span></label><input type="text" id="in-ville" autocomplete="address-level2" placeholder="Où habitez-vous ?"></div>
+        </div>
+
+        <div class="f-row">
+          <div class="f-field" id="f-dispo" role="group" aria-labelledby="lbl-dispo">
+            <span class="f-label" id="lbl-dispo">Vos disponibilités <span class="f-required">*</span> <span class="hint">plusieurs choix possibles</span></span>
+            <div class="chip-grid">
+              <label class="chip"><input type="checkbox" name="dispo" value="ven_installation"><span>Vendredi 16 · installation</span></label>
+              <label class="chip"><input type="checkbox" name="dispo" value="sam_matin"><span>Samedi 17 · matin</span></label>
+              <label class="chip"><input type="checkbox" name="dispo" value="sam_apres_midi"><span>Samedi 17 · après-midi</span></label>
+              <label class="chip"><input type="checkbox" name="dispo" value="sam_soir"><span>Samedi 17 · soirée et fermeture</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="f-row">
+          <div class="f-field" role="group" aria-labelledby="lbl-missions">
+            <span class="f-label" id="lbl-missions">Les missions qui vous tentent <span class="hint">plusieurs choix possibles</span></span>
+            <div class="chip-grid">
+              <label class="chip"><input type="checkbox" name="mission" value="installation"><span>Installation et décoration</span></label>
+              <label class="chip"><input type="checkbox" name="mission" value="accueil"><span>Accueil et billetterie</span></label>
+              <label class="chip"><input type="checkbox" name="mission" value="information"><span>Information et orientation</span></label>
+              <label class="chip"><input type="checkbox" name="mission" value="bars"><span>Bars</span></label>
+              <label class="chip"><input type="checkbox" name="mission" value="coulisses"><span>Coulisses et artistes</span></label>
+              <label class="chip"><input type="checkbox" name="mission" value="logistique"><span>Logistique et réassort</span></label>
+              <label class="chip"><input type="checkbox" name="mission" value="proprete"><span>Tri et propreté</span></label>
+              <label class="chip"><input type="checkbox" name="mission" value="indifferent"><span>Pas de préférence</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="f-row">
+          <div class="f-field" role="group" aria-labelledby="lbl-exp">
+            <span class="f-label" id="lbl-exp">Déjà bénévole sur un événement ?</span>
+            <div class="chip-grid">
+              <label class="chip"><input type="radio" name="experience" value="oui"><span>Oui</span></label>
+              <label class="chip"><input type="radio" name="experience" value="non"><span>Non, ce sera ma première fois</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="f-row">
+          <div class="f-field"><label for="in-mot">Un mot sur vous <span class="hint">(facultatif)</span></label><textarea id="in-mot" placeholder="Vos envies, vos talents (langues, secourisme, bricolage...), si vous venez avec un proche..."></textarea></div>
+        </div>
+
+        <label class="check-row" id="row-age">
+          <input type="checkbox" id="in-age">
+          <span>J'aurai 18 ans ou plus le 16 avril 2027. <span class="f-required">*</span></span>
+        </label>
+        <label class="check-row" id="row-rgpd">
+          <input type="checkbox" id="in-rgpd">
+          <span>J'accepte que MG Entertainment / FLORE Festival utilise ces informations pour organiser le bénévolat du festival (<button type="button" class="lgl-link" data-legal="confidentialite">politique de confidentialité</button>). <span class="f-required">*</span></span>
+        </label>
+
+        <button type="submit" class="btn-submit-form" id="bv-submit">Envoyer ma candidature</button>
+        <div class="form-msg" id="bv-msg" role="alert"></div>
+        <p class="form-alt">Une question avant de vous lancer ? Écrivez-nous à <a href="mailto:contact@flore-festival.fr">contact@flore-festival.fr</a>.</p>
+      </form>
+
+      <div class="bv-merci" id="bv-merci" tabindex="-1">
+        <div class="bv-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h3 id="bv-merci-titre">Merci !</h3>
+        <p>Votre candidature est bien arrivée. Quelques semaines avant le festival, nous revenons vers vous par e-mail pour vous proposer une mission et un créneau.</p>
+        <a href="https://www.instagram.com/flore.festival" target="_blank" rel="noopener" class="btn btn-sun">Suivre FLORE sur Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUESTIONS ===================== -->
+<section class="sec" id="questions" style="padding-top:40px">
+  <div class="wrap">
+    <div class="bv-faq" data-aos="fade-up">
+      <div class="bv-card-head">
+        <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Vos questions</span>
+        <h2>Bon à savoir</h2>
+      </div>
+      <details>
+        <summary>Faut-il manger sans gluten ou sans lactose ?</summary>
+        <p>Pas du tout. FLORE est un festival pour tout le monde, et son équipe aussi.</p>
+      </details>
+      <details>
+        <summary>Faut-il de l'expérience ?</summary>
+        <p>Non. Chaque mission commence par un brief, et un référent reste joignable toute la journée.</p>
+      </details>
+      <details>
+        <summary>Combien de temps dure une mission ?</summary>
+        <p>Vous nous indiquez vos disponibilités, et on construit les créneaux à partir d'elles. Vous ne serez pas mobilisé toute la journée sans l'avoir choisi.</p>
+      </details>
+      <details>
+        <summary>Je viens avec un ami, c'est possible ?</summary>
+        <p>Oui : inscrivez-vous chacun de votre côté et précisez-le dans « Un mot sur vous ». On fait notre possible pour vous mettre dans la même équipe.</p>
+      </details>
+      <details>
+        <summary>Je n'habite pas la région, c'est possible ?</summary>
+        <p>Bien sûr. Le transport et l'hébergement restent à votre charge : notre page <a href="/infos-pratiques/#loger">Se loger</a> peut vous aider à trouver où dormir.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<div id="site-footer"></div>
+<script src="/assets/footer.js?v=20261215b"></script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration:720, easing:'ease-out-cubic', once:true, offset:70, disable: function(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } });
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 30);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
+
+  (function(){
+    // Base FLORE : seule la clé publique (publishable) est dans la page ; la base décide de tout (interrupteur fermé par défaut)
+    var BASE = 'https://pgynroiarvigymgteoch.supabase.co', CLE_BASE = 'sb_publishable_HxZijXufjlaCgU2rhNXedw_ECRLb2RI';
+    var form = document.getElementById('bv-form');
+    var msg = document.getElementById('bv-msg');
+    var btn = document.getElementById('bv-submit');
+    var val = function(id){ return document.getElementById(id).value.trim(); };
+    var coches = function(nom){ return Array.prototype.map.call(form.querySelectorAll('input[name="' + nom + '"]:checked'), function(i){ return i.value; }); };
+
+    // Retire l'erreur d'un champ dès qu'on le corrige
+    form.addEventListener('input', function(e){
+      var f = e.target.closest('.f-field, .check-row');
+      if (f) f.classList.remove('is-err');
+    });
+    form.addEventListener('change', function(e){
+      var f = e.target.closest('.f-field, .check-row');
+      if (f) f.classList.remove('is-err');
+    });
+
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      msg.className = 'form-msg'; msg.textContent = '';
+      form.querySelectorAll('.is-err').forEach(function(el){ el.classList.remove('is-err'); });
+
+      var manque = [];
+      function exiger(ok, el, libelle){ if (!ok){ el.classList.add('is-err'); manque.push({ el: el, libelle: libelle }); } }
+      exiger(val('in-prenom'), document.getElementById('in-prenom').closest('.f-field'), 'votre prénom');
+      exiger(val('in-nom'), document.getElementById('in-nom').closest('.f-field'), 'votre nom');
+      exiger(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('in-email')), document.getElementById('in-email').closest('.f-field'), 'un e-mail valide');
+      exiger(val('in-tel').replace(/\D/g, '').length >= 9, document.getElementById('in-tel').closest('.f-field'), 'un numéro de téléphone');
+      exiger(coches('dispo').length > 0, document.getElementById('f-dispo'), 'au moins une disponibilité');
+      exiger(document.getElementById('in-age').checked, document.getElementById('row-age'), 'la confirmation de votre âge');
+      exiger(document.getElementById('in-rgpd').checked, document.getElementById('row-rgpd'), 'votre accord pour l\'utilisation de vos informations');
+
+      if (manque.length){
+        msg.className = 'form-msg err';
+        msg.textContent = 'Il manque ' + manque.map(function(m){ return m.libelle; }).join(', ') + '.';
+        var premier = manque[0].el.querySelector('input, textarea');
+        manque[0].el.scrollIntoView({ behavior:'smooth', block:'center' });
+        if (premier) setTimeout(function(){ premier.focus({ preventScroll:true }); }, 350);
+        return;
+      }
+
+      // Candidature enregistrée dans la base FLORE (fonction benevole_candidater) : elle arrive dans l'onglet Bénévoles du
+      // Dashboard. Fermées, la base refuse (code 42501) et la page répond « Les candidatures ouvriront bientôt ». Aucun e-mail.
+      var prenom = val('in-prenom'), nom = val('in-nom');
+      var exp = coches('experience')[0];
+      var corps = { p_prenom: prenom, p_nom: nom, p_email: val('in-email'), p_telephone: val('in-tel'), p_creneaux: coches('dispo'),
+        p_majeur: true, p_consentement: true, p_missions: coches('mission'), p_experience: exp === 'oui' ? true : exp === 'non' ? false : null,
+        p_ville: val('in-ville') || null, p_message: val('in-mot') || null, p_piege: form.querySelector('[name=botcheck]').checked ? 'on' : null };
+
+      btn.disabled = true;
+      btn.textContent = 'Envoi en cours...';
+      try {
+        var res = await fetch(BASE + '/rest/v1/rpc/benevole_candidater', { method: 'POST', headers: { apikey: CLE_BASE, 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
+        if (!res.ok) {
+          var j = {}; try { j = await res.json(); } catch (e) { /* rien */ }
+          var e2 = new Error(j.message || 'raison inconnue'); e2.code = j.code || String(res.status); throw e2;
+        }
+        form.style.display = 'none';
+        document.getElementById('bv-form-head').style.display = 'none';
+        document.getElementById('bv-merci-titre').textContent = 'Merci, ' + prenom + ' !';
+        var merci = document.getElementById('bv-merci');
+        merci.classList.add('is-on');
+        merci.scrollIntoView({ behavior:'smooth', block:'center' });
+        merci.focus({ preventScroll:true });
+      } catch(err) {
+        msg.className = 'form-msg err';
+        msg.textContent = err.code === '42501' || /ouvriront/.test(err.message || '') ? 'Les candidatures ouvriront bientôt. Revenez nous voir très vite !'
+          : /[<>]|invalide|caract/i.test(err.message || '') ? err.message : 'L\'envoi n\'a pas abouti. Réessayez dans un instant, ou écrivez-nous à contact@flore-festival.fr.';
+        btn.disabled = false;
+        btn.textContent = 'Envoyer ma candidature';
+      }
+    });
+  })();
+</script>
+<script src="/assets/transitions.js" defer></script>
+<script src="/legal.js?v=20261215a" defer></script>
+</body>
+</html>
