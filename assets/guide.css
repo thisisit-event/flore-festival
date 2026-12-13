@@ -1,0 +1,111 @@
+/* Le Guide FLORE (13/12/2026) : pages générées par scripts/guide/publier_guide.py. Indépendant du festival :
+   sa propre barre, son propre pied de page ; mêmes couleurs et même typo que FLORE. */
+body.gd { background: #F4F8FB; color: var(--ink); font-family: 'Telegraf', system-ui, sans-serif; }
+.gd a { color: inherit; }
+.gd-visuel-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Barre */
+.gd-barre { position: sticky; top: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(16px, 4vw, 40px); background: var(--ink); color: #fff; }
+.gd-marque { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.gd-marque img { height: 30px; width: auto; }
+.gd-marque span { font-weight: 800; font-size: 1.05rem; color: var(--sun); letter-spacing: .01em; }
+.gd-nav { display: flex; align-items: center; gap: clamp(10px, 2.4vw, 26px); font-size: .92rem; }
+.gd-nav a { text-decoration: none; color: rgba(255,255,255,.88); }
+.gd-nav a:hover { color: var(--sun); }
+.gd-nav-fest { padding: 7px 14px; border-radius: 100px; border: 1px solid rgba(255,255,255,.3); }
+
+/* En-tête */
+.gd-tete { background: linear-gradient(180deg, var(--ink) 0%, #1E4C77 100%); color: #fff; padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 40px) clamp(30px, 5vw, 48px); }
+.gd-tete-in { max-width: 1180px; margin: 0 auto; }
+.gd-sur { margin: 0 0 10px; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--sun); }
+.gd-sur a { color: var(--sun); text-decoration: none; }
+.gd-tete h1 { margin: 0; font-size: clamp(1.9rem, 4.4vw, 3.1rem); line-height: 1.05; font-weight: 800; color: #fff; max-width: 18em; }
+.gd-hl { color: var(--sun); }
+.gd-intro { margin: 14px 0 0; font-size: clamp(1rem, 1.6vw, 1.12rem); color: rgba(255,255,255,.86); max-width: 40em; }
+.gd-cherche { margin-top: 22px; display: flex; gap: 10px; max-width: 720px; }
+.gd-cherche input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 15px 20px; border-radius: 100px; border: 0; background: #fff; color: var(--ink); box-shadow: 0 10px 26px rgba(0,0,0,.18); }
+.gd-cherche input:focus { outline: 3px solid var(--sun); }
+.gd-autour { flex: none; font: inherit; font-weight: 800; padding: 0 20px; border-radius: 100px; border: 0; background: var(--sun); color: var(--ink); cursor: pointer; }
+
+/* Filtres */
+.gd-filtres { position: sticky; top: 56px; z-index: 900; display: flex; gap: 8px; align-items: center; overflow-x: auto; padding: 12px clamp(16px, 4vw, 40px); background: #fff; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.gd-filtres::-webkit-scrollbar { display: none; }
+.gd-f, .gd-t { flex: none; font: inherit; font-size: .9rem; font-weight: 700; padding: 9px 15px; border-radius: 100px; border: 1.5px solid #D5E2EC; background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.gd-f.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.gd-t[aria-pressed="true"] { background: var(--sun); border-color: var(--sun); }
+.gd-sep { flex: none; width: 1px; height: 24px; background: #D5E2EC; margin: 0 4px; }
+
+/* Liste + carte */
+.gd-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); max-width: 1440px; margin: 0 auto; }
+.gd-liste-z { padding: 18px clamp(16px, 3vw, 32px) 40px; }
+.gd-compte { margin: 0 0 12px; font-size: .9rem; font-weight: 700; color: var(--ink-soft); }
+.gd-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.gd-c[hidden] { display: none; }
+.gd-c a { display: flex; gap: 16px; align-items: flex-start; padding: 16px; border-radius: 18px; background: #fff; text-decoration: none; box-shadow: 0 4px 16px rgba(21,57,91,.07); border: 2px solid transparent; transition: border-color .15s, transform .15s; }
+.gd-c a:hover, .gd-c.actif a { border-color: var(--sun); transform: translateY(-1px); }
+.gd-c-logo { flex: none; width: 72px; height: 72px; border-radius: 16px; overflow: hidden; background: var(--sky-pale); display: grid; place-items: center; }
+.gd-c-logo img { width: 100%; height: 100%; object-fit: cover; }
+.gd-c-logo b { font-size: 1.8rem; font-weight: 800; color: var(--ink); }
+.gd-c-t { min-width: 0; display: grid; gap: 4px; }
+.gd-c-type { font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--sky-deep); }
+.gd-c strong { font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
+.gd-c-act { font-size: .9rem; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gd-c-b { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.gd-b { font-size: .74rem; font-weight: 800; padding: 4px 9px; border-radius: 100px; }
+.gd-b-tout { background: var(--ink); color: #fff; }
+.gd-b-opt { background: var(--sky-pale); color: var(--ink); }
+.gd-b-v { background: #E3F2D6; color: #2F6B2A; }
+.gd-aucun { padding: 24px; border-radius: 18px; background: #fff; text-align: center; color: var(--ink-soft); }
+.gd-carte-z { position: relative; }
+.gd-carte { position: sticky; top: 118px; height: calc(100vh - 118px); min-height: 420px; background: #DCEBF4; }
+.gd-bascule { display: none; }
+
+/* Repères de la carte : le logo de chaque adresse */
+.gd-pin { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fff; background: var(--ink) center/cover no-repeat; box-shadow: 0 4px 14px rgba(21,57,91,.4); display: grid; place-items: center; color: #fff; font: 800 18px/1 'Telegraf', sans-serif; transition: transform .15s; }
+.gd-pin.actif { transform: scale(1.18); border-color: var(--sun); }
+.gd-pop { font-family: 'Telegraf', sans-serif; min-width: 200px; }
+.gd-pop b { display: block; font-size: 1rem; color: var(--ink); }
+.gd-pop span { display: block; font-size: .82rem; color: var(--ink-soft); margin: 2px 0 8px; }
+.gd-pop a { font-weight: 800; color: var(--sky-deep); text-decoration: none; }
+.leaflet-popup-content-wrapper { border-radius: 16px; }
+
+/* Villes */
+.gd-villes { max-width: 1180px; margin: 0 auto; padding: 40px clamp(16px, 4vw, 40px) 10px; }
+.gd-villes h2 { margin: 0 0 14px; font-size: 1.5rem; font-weight: 800; }
+.gd-villes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.gd-villes a { display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: 100px; background: #fff; text-decoration: none; font-weight: 700; box-shadow: 0 3px 10px rgba(21,57,91,.06); }
+.gd-villes a span { font-size: .78rem; background: var(--sky-pale); border-radius: 100px; padding: 2px 8px; }
+.gd-villes a[aria-current] { background: var(--ink); color: #fff; }
+
+/* Vide */
+.gd-vide { max-width: 760px; margin: 0 auto; padding: 56px clamp(16px, 4vw, 40px); text-align: center; }
+.gd-vide h2 { margin: 0 0 10px; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; }
+.gd-vide p { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.55; }
+.gd-vide-act { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
+
+/* Boutons, pied */
+.gd-btn { display: inline-flex; align-items: center; padding: 13px 22px; border-radius: 100px; background: var(--sun); color: var(--ink) !important; font-weight: 800; text-decoration: none; }
+.gd-lien { font-weight: 700; color: var(--sky-deep) !important; }
+.gd-pied { margin-top: 50px; background: var(--ink); color: rgba(255,255,255,.86); padding: 40px clamp(16px, 4vw, 40px) 26px; }
+.gd-pied-in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.gd-pied b { color: #fff; font-size: 1.02rem; }
+.gd-pied p { font-size: .9rem; line-height: 1.5; margin: 6px 0 12px; }
+.gd-pied .gd-prudence { max-width: 1180px; margin: 22px auto 0; font-size: .82rem; line-height: 1.5; color: rgba(255,255,255,.7); }
+.gd-pied .gd-lien { color: var(--sun) !important; }
+.gd-pied .gd-mentions { max-width: 1180px; margin: 26px auto 0; font-size: .8rem; color: rgba(255,255,255,.55); }
+.gd-mentions a, .gd-mentions .lgl-link { color: rgba(255,255,255,.7); font-size: inherit; }
+
+@media (max-width: 900px) {
+  .gd-nav a:not(.gd-nav-fest) { display: none; }
+  .gd-split { display: block; }
+  .gd-carte-z { display: none; }
+  .gd.voir-carte .gd-carte-z { display: block; position: fixed; left: 0; right: 0; bottom: 0; top: var(--gd-haut, 122px); z-index: 800; }
+  .gd.voir-carte .gd-tete, .gd.voir-carte .gd-villes, .gd.voir-carte .gd-pied { display: none; }
+  .gd.voir-carte .gd-carte { position: absolute; inset: 0; height: auto; top: 0; }
+  .gd.voir-carte .gd-liste-z { display: none; }
+  .gd-bascule { display: inline-flex; position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1001; font: inherit; font-weight: 800; padding: 14px 24px; border-radius: 100px; border: 0; background: var(--ink); color: #fff; box-shadow: 0 10px 26px rgba(0,0,0,.3); cursor: pointer; }
+  .gd-pied-in { grid-template-columns: 1fr; }
+  .gd-cherche { flex-direction: column; }
+  .gd-autour { padding: 13px 20px; }
+}
+.gd-carte .leaflet-tile-pane { filter: saturate(.55) brightness(1.04) contrast(.95); }
