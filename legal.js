@@ -269,11 +269,14 @@
   var GA_ID = 'G-PGW3GQF49M';
   var META_PIXEL_ID = '1061377453086854';
   var lastFocus = null;
+  /* Copie locale du site (tests, vérifications) : ni Google Analytics ni Pixel Meta,
+     pour ne pas fausser les statistiques et l'apprentissage des publicités. */
+  var LOCAL = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
 
   /* Charge Google Analytics uniquement après un consentement explicite,
      jamais au chargement de la page tant que l'utilisateur n'a pas cliqué "Accepter". */
   function loadGA() {
-    if (window.__floreGaLoaded) return;
+    if (LOCAL || window.__floreGaLoaded) return;
     window.__floreGaLoaded = true;
     var s = document.createElement('script');
     s.async = true;
@@ -288,7 +291,7 @@
   /* Charge le Pixel Meta (Facebook/Instagram) uniquement après consentement,
      même logique que loadGA(). Sert à mesurer les campagnes publicitaires Meta. */
   function loadMetaPixel() {
-    if (window.__floreMetaLoaded) return;
+    if (LOCAL || window.__floreMetaLoaded) return;
     window.__floreMetaLoaded = true;
     !function (f, b, e, v, n, t, s) {
       if (f.fbq) return;
