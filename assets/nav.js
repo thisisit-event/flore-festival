@@ -191,7 +191,6 @@ if (location.hash) {
           '<div class="dropdown dd-right">' +
             '<a href="/partenaires/#devenir-partenaire">' + proIco('picto-flore-engages.png') + 'Devenir partenaire</a>' +
             '<a href="/exposants/">' + proIco('picto-flore-jardin.png') + 'Réserver un stand</a>' +
-            '<a href="/artistes/">' + proIco('picto-flore-musique.png') + 'Candidature artiste</a>' +
             '<a href="/club-flore/">' + proIco('picto-flore-bienveillance.png') + 'Rejoindre le club flore</a>' +
           '</div></div>' +
         '<a href="/programme/" class="nav-highlight"' + cur('/programme/') + '>Programme</a>' +
@@ -226,7 +225,6 @@ if (location.hash) {
       '<span class="m-label">Espace Pro</span>' +
       '<a class="m-sub" href="/partenaires/#devenir-partenaire">' + proIco('picto-flore-engages.png') + 'Devenir partenaire</a>' +
       '<a class="m-sub" href="/exposants/">' + proIco('picto-flore-jardin.png') + 'Réserver un stand</a>' +
-      '<a class="m-sub" href="/artistes/">' + proIco('picto-flore-musique.png') + 'Candidature artiste</a>' +
       '<a class="m-sub" href="/club-flore/">' + proIco('picto-flore-bienveillance.png') + 'Rejoindre le club flore</a>' +
     '</div>';
 
