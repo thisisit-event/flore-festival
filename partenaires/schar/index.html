@@ -3,6 +3,9 @@
 <head>
 
 <meta charset="UTF-8">
+<!-- Suivi des erreurs (Sentry, UE) : réglages puis Loader Script, en premier -->
+<script src="/assets/sentry-init.js?v=20261215a"></script>
+<script src="https://js-de.sentry-cdn.com/0b144e0ba9fae2bce688acb0d4967d56.min.js" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Schär, parrain fondateur · FLORE Festival 2027</title>
 <meta name="description" content="Schär soutient FLORE, le premier festival sans gluten et sans lactose en France : la Scène Schär, la Schär Festival Expérience et une équipe à rencontrer le 17 avril 2027 à Ainterexpo, Bourg-en-Bresse.">
@@ -242,6 +245,6 @@
   AOS.init({ duration:720, easing:'ease-out-cubic', once:true, offset:70, disable: function(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } });
 </script>
 <script src="/assets/transitions.js" defer></script>
-<script src="/legal.js?v=20261215a" defer></script>
+<script src="/legal.js?v=20261215b" defer></script>
 </body>
 </html>
