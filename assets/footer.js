@@ -85,7 +85,6 @@
             '<ul>' +
               '<li><a href="' + h('billetterie') + '">Billetterie</a></li>' +
               '<li><a href="/exposants/">Exposants</a></li>' +
-              '<li><a href="/artistes/">Artistes</a></li>' +
               '<li><a href="/partenaires/#devenir-partenaire">Devenir partenaire</a></li>' +
               '<li><a href="/club-flore/">Club FLORE</a></li>' +
             '</ul>' +
