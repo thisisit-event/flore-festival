@@ -968,7 +968,8 @@
         return !!(c && c.analytics && c.marketing && c.ts && Date.now() - c.ts < 1000 * 60 * 60 * 24 * 182);
       } catch (err) { return false; }
     }
-    function prechargerSiConsentement(){ if (consentementOK()) loadWeez(); }
+    // Pas de préchargement sur une copie locale : le widget enverrait des événements au Pixel.
+    function prechargerSiConsentement(){ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return; if (consentementOK()) loadWeez(); }
     if (document.readyState === 'complete') setTimeout(prechargerSiConsentement, 600);
     else window.addEventListener('load', function(){ setTimeout(prechargerSiConsentement, 600); });
     // Au moment même où le visiteur accepte sur le bandeau cookies
@@ -1381,6 +1382,6 @@
   });
 </script>
 <script src="/assets/transitions.js" defer></script>
-<script src="legal.js?v=20261215c" defer></script>
+<script src="legal.js?v=20261216a" defer></script>
 </body>
 </html>
