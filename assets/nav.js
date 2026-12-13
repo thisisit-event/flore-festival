@@ -192,6 +192,7 @@ if (location.hash) {
             '<a href="/devenir-partenaire/">' + proIco('picto-flore-engages.png') + 'Devenir partenaire</a>' +
             '<a href="/exposants/">' + proIco('picto-flore-jardin.png') + 'Réserver un stand</a>' +
             '<a href="/club-influence/">' + proIco('picto-flore-bienveillance.png') + 'Club Influence</a>' +
+            '<a href="/presse/">' + proIco('picto-flore-causeries.png') + 'Espace presse</a>' +
           '</div></div>' +
         '<a href="/programme/" class="nav-highlight"' + cur('/programme/') + '>Programme</a>' +
         billetBtn +
@@ -216,7 +217,6 @@ if (location.hash) {
       '<a class="m-sub" href="/sejour/">Le week-end</a>' +
       '<span class="m-label">Et aussi</span>' +
       '<a class="m-sub" href="/sans-gluten-sans-lactose/">Sans gluten &amp; lactose</a>' +
-      '<a class="m-sub" href="/presse/">Espace presse</a>' +
       '<span class="m-label">Autres langues</span>' +
       '<a class="m-sub" href="/en/">' + flag('angleterre') + ' English</a>' +
       '<a class="m-sub" href="/italia/">' + flag('italia') + ' Italiano</a>' +
@@ -226,6 +226,7 @@ if (location.hash) {
       '<a class="m-sub" href="/devenir-partenaire/">' + proIco('picto-flore-engages.png') + 'Devenir partenaire</a>' +
       '<a class="m-sub" href="/exposants/">' + proIco('picto-flore-jardin.png') + 'Réserver un stand</a>' +
       '<a class="m-sub" href="/club-influence/">' + proIco('picto-flore-bienveillance.png') + 'Club Influence</a>' +
+      '<a class="m-sub" href="/presse/">' + proIco('picto-flore-causeries.png') + 'Espace presse</a>' +
     '</div>';
 
   var mount = document.getElementById('site-nav');
