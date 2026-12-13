@@ -402,6 +402,12 @@
       return;
     }
 
+    /* Page affichée dans un cadre (le dossier de présentation dans l'espace exposant) :
+       pas de bandeau, et rien n'est chargé tant qu'aucun choix n'a été fait. */
+    var dansUnCadre = false;
+    try { dansUnCadre = window.self !== window.top; } catch (err) { dansUnCadre = true; }
+    if (dansUnCadre) return;
+
     var banner = document.createElement('aside');
     banner.className = 'lgl-cookie';
     banner.setAttribute('aria-label', ct.aria);
