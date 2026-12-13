@@ -189,7 +189,7 @@ if (location.hash) {
           '</div></div>' +
         '<div class="nav-item"><button class="nav-trigger nav-espace-pro" aria-expanded="false">Espace Pro ' + caret + '</button>' +
           '<div class="dropdown dd-right">' +
-            '<a href="/partenaires/#devenir-partenaire">' + proIco('picto-flore-engages.png') + 'Devenir partenaire</a>' +
+            '<a href="/devenir-partenaire/">' + proIco('picto-flore-engages.png') + 'Devenir partenaire</a>' +
             '<a href="/exposants/">' + proIco('picto-flore-jardin.png') + 'Réserver un stand</a>' +
             '<a href="/club-influence/">' + proIco('picto-flore-bienveillance.png') + 'Club Influence</a>' +
           '</div></div>' +
@@ -223,7 +223,7 @@ if (location.hash) {
       '<a class="m-sub" href="/deutschland/">' + flag('allemagne') + ' Deutsch</a>' +
       '<a class="m-sub" href="/espana/">' + flag('espagne') + ' Español</a>' +
       '<span class="m-label">Espace Pro</span>' +
-      '<a class="m-sub" href="/partenaires/#devenir-partenaire">' + proIco('picto-flore-engages.png') + 'Devenir partenaire</a>' +
+      '<a class="m-sub" href="/devenir-partenaire/">' + proIco('picto-flore-engages.png') + 'Devenir partenaire</a>' +
       '<a class="m-sub" href="/exposants/">' + proIco('picto-flore-jardin.png') + 'Réserver un stand</a>' +
       '<a class="m-sub" href="/club-influence/">' + proIco('picto-flore-bienveillance.png') + 'Club Influence</a>' +
     '</div>';
