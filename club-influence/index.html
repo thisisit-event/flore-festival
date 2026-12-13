@@ -71,6 +71,27 @@
   .f-field input:focus,.f-field textarea:focus{outline:none;border-color:var(--sky)}
   .f-field textarea{min-height:100px;resize:vertical}
   .f-required{color:#E5484D;margin-left:2px}
+  .club-mur{background:linear-gradient(180deg,#f0f7fc,#fff)}
+  .club-mur h2{color:var(--ink)}
+  .club-mur h2 .hl{color:var(--sky-deep)}
+  .club-mur .sec-head .club-mur-sous{color:var(--ink-soft)}
+  .club-mur .kicker{color:var(--sky-deep)}
+  .club-mur-sous{color:var(--ink-soft);margin-top:6px}
+  .club-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,260px));justify-content:center;gap:18px;max-width:1120px;margin:0 auto}
+  .club-carte{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgba(15,40,70,.06)}
+  .club-av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.5rem;color:var(--ink);background:var(--sun)}
+  .club-carte b{font-size:1.05rem;color:var(--ink)}
+  .club-carte .club-ps{color:var(--sky-deep);font-weight:700;font-size:.92rem}
+  .club-carte p{margin:0;color:var(--ink-soft);font-size:.9rem;line-height:1.5}
+  .club-res{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+  .club-res a{font-size:.8rem;font-weight:700;color:var(--ink);background:#f0f7fc;border:1.5px solid var(--line);border-radius:100px;padding:5px 12px;text-decoration:none}
+  .club-res a:hover{border-color:var(--sky-deep)}
+  .club-plus{margin:4px 0 18px;border:1.5px dashed var(--line);border-radius:14px;padding:0 16px}
+  .club-plus summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--ink)}
+  .club-plus summary span{font-weight:500;color:var(--ink-soft)}
+  .club-plus[open]{padding-bottom:4px}
+  .club-recoit{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:14px 0 12px;padding:0}
+  .club-recoit li{background:var(--sun);color:var(--ink);font-weight:700;font-size:.88rem;border-radius:100px;padding:7px 14px}
   .chip-grid{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
   .chip{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:.9rem;font-weight:600;color:var(--ink-soft);background:#f0f7fc;border:1.5px solid var(--line);border-radius:100px;padding:9px 16px;transition:all .18s}
   .chip input{display:none}
@@ -147,12 +168,114 @@
       <h1>Rejoins le <em>Club Influence</em></h1>
       <p>Tu crées du contenu sur le sans gluten ou le sans lactose ? FLORE est une association : on ne paie pas d'influence, on t'invite au festival et on te met en lien avec les marques qui y exposent. La candidature est gratuite et chaque profil est étudié par l'équipe FLORE.</p>
       <div class="btn-row">
-        <a href="#inclus" class="btn btn-sun">Ce que le club t'apporte</a>
-        <a href="#candidature" class="btn btn-ghost-w">Demander à rejoindre le club</a>
+        <a href="#candidature" class="btn btn-sun">Rejoindre le club</a>
+        <a href="#inclus" class="btn btn-ghost-w">Ce que le club t'apporte</a>
       </div>
     </div>
   </div>
 </header>
+
+<!-- ===================== CANDIDATURE ===================== -->
+<section class="sec wiz-sheet" id="candidature">
+  <div class="wrap">
+    <div class="wiz-head" data-aos="fade-up" style="max-width:640px;margin:0 auto 30px;text-align:center">
+      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Candidater</span>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.5rem);color:var(--ink);margin:8px 0 8px">Rejoins le Club Influence</h2>
+      <ul class="club-recoit"><li>2 invitations</li><li>Ton code promo</li><li>Un jeu concours</li><li>Des collabs avec les marques</li></ul>
+      <p style="color:var(--ink-soft);font-size:1rem">Une minute suffit : qui tu es, ton réseau principal et ton contenu en une phrase. L'équipe FLORE étudie chaque profil et revient vers toi.</p>
+    </div>
+
+    <form id="club-form" novalidate style="max-width:680px;margin:0 auto" data-aos="fade-up">
+      <div class="piege" aria-hidden="true"><label>Ne pas remplir<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="f-row two">
+        <div class="f-field"><label for="in-prenom">Prénom <span class="f-required">*</span></label><input type="text" id="in-prenom" name="prenom" autocomplete="given-name" maxlength="80" required></div>
+        <div class="f-field"><label for="in-nom">Nom <span class="f-required">*</span></label><input type="text" id="in-nom" name="nom" autocomplete="family-name" maxlength="80" required></div>
+      </div>
+      <div class="f-row two">
+        <div class="f-field"><label for="in-pseudo">Pseudo <span class="f-required">*</span></label><input type="text" id="in-pseudo" name="pseudo" maxlength="80" placeholder="@toncompte" required></div>
+        <div class="f-field"><label for="in-email">E-mail <span class="f-required">*</span></label><input type="email" id="in-email" name="email" autocomplete="email" maxlength="300" required></div>
+      </div>
+      
+
+      <div class="f-row">
+        <div class="f-field">
+          <label>Tes réseaux <span class="f-required">*</span> <span class="hint">tous ceux où tu publies, avec ton nombre d'abonnés</span></label>
+          <div id="reseaux"></div>
+          <div><button type="button" class="res-ajout" id="res-ajout">+ Ajouter un réseau</button></div>
+        </div>
+      </div>
+      
+      
+      
+      
+      
+
+      <div class="f-row">
+        <div class="f-field"><label for="in-contenu">Ton contenu en une phrase <span class="f-required">*</span></label><textarea rows="2" id="in-contenu" name="contenu" maxlength="2000" placeholder="Ex. Recettes sans gluten du quotidien pour toute la famille" required></textarea></div>
+      </div>
+<details class="club-plus"><summary>Ajouter des détails <span>(facultatif)</span></summary>
+<div class="f-row two">
+        <div class="f-field"><label for="in-tel">Téléphone <span class="hint">(facultatif)</span></label><input type="tel" id="in-tel" name="telephone" autocomplete="tel" maxlength="30"></div>
+        <div class="f-field"><label for="in-ville">Ville</label><input type="text" id="in-ville" name="ville" autocomplete="address-level2" maxlength="80"></div>
+      </div>
+<div class="f-row">
+        <div class="f-field"><label for="in-fr">Part de ton audience en France <span class="hint">(en %, visible dans tes statistiques, facultatif)</span></label><input type="number" id="in-fr" name="audience_france" min="0" max="100" step="1" placeholder="Ex. 85" style="max-width:180px"></div>
+      </div>
+<div class="f-row">
+        <div class="f-field">
+          <label>Ton lien au sans gluten ou au sans lactose</label>
+          <div class="chip-grid" data-groupe="liens">
+            <label class="chip"><input type="checkbox" value="coeliaque"><span>Cœliaque</span></label>
+            <label class="chip"><input type="checkbox" value="sii"><span>SII</span></label>
+            <label class="chip"><input type="checkbox" value="intolerance_gluten"><span>Intolérance au gluten</span></label>
+            <label class="chip"><input type="checkbox" value="intolerance_lactose"><span>Intolérance au lactose</span></label>
+            <label class="chip"><input type="checkbox" value="allergie"><span>Allergie</span></label>
+            <label class="chip"><input type="checkbox" value="proche"><span>Un proche concerné</span></label>
+            <label class="chip"><input type="checkbox" value="choix"><span>Choix de vie</span></label>
+          </div>
+        </div>
+      </div>
+<div class="f-row">
+        <div class="f-field">
+          <label>Ce que tu aimerais faire avec FLORE</label>
+          <div class="chip-grid" data-groupe="envies">
+            <label class="chip"><input type="checkbox" value="jeu_concours"><span>Un jeu concours</span></label>
+            <label class="chip"><input type="checkbox" value="contenu"><span>Un contenu en collab</span></label>
+            <label class="chip"><input type="checkbox" value="marques"><span>Rencontrer des marques</span></label>
+            <label class="chip"><input type="checkbox" value="code_promo"><span>Un code promo</span></label>
+          </div>
+        </div>
+      </div>
+<div class="f-row">
+        <div class="f-field"><label for="in-message">Un message à ajouter ?</label><textarea id="in-message" name="message" maxlength="1000" placeholder="Facultatif"></textarea></div>
+      </div>
+</details>
+
+      <label class="consent-row">
+        <input type="checkbox" id="in-rgpd">
+        <span>J'accepte que mes informations soient utilisées pour le traitement de ma candidature par MG Entertainment / FLORE Festival (<button type="button" class="lgl-link" data-legal="confidentialite" style="display:inline;min-height:0;padding:0;text-decoration:underline;color:inherit;font:inherit">politique de confidentialité</button>).</span>
+      </label>
+
+      <button type="submit" class="btn-submit-form" id="btn-submit">Demander à rejoindre le club →</button>
+      <p style="color:var(--ink-soft);font-size:.84rem;text-align:center;margin-top:12px">Tu peux aussi écrire directement à <a href="mailto:contact@flore-festival.fr" style="color:var(--sky-deep);font-weight:700">contact@flore-festival.fr</a>.</p>
+      <div class="form-msg" id="form-msg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+
+<!-- ===================== LE CLUB (membres validés, double accord) ===================== -->
+<section class="sec club-mur" id="le-club" hidden>
+  <div class="wrap">
+    <div class="sec-head center" data-aos="fade-up">
+      <span class="kicker center">Ils et elles en font partie</span>
+      <h2>Le <span class="hl">Club Influence</span></h2>
+      <p class="club-mur-sous">À croiser au festival le samedi 17 avril 2027, et à suivre dès maintenant.</p>
+    </div>
+    <div class="club-grille" id="club-grille"></div>
+  </div>
+</section>
 
 <!-- ===================== POURQUOI REJOINDRE ===================== -->
 <section class="sec" id="pourquoi">
@@ -219,84 +342,7 @@
   </div>
 </section>
 
-<!-- ===================== CANDIDATURE ===================== -->
-<section class="sec wiz-sheet" id="candidature">
-  <div class="wrap">
-    <div class="wiz-head" data-aos="fade-up" style="max-width:640px;margin:0 auto 30px;text-align:center">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Candidater</span>
-      <h2 style="font-size:clamp(1.9rem,4vw,2.5rem);color:var(--ink);margin:8px 0 8px">Rejoins le Club Influence</h2>
-      <p style="color:var(--ink-soft);font-size:1rem">Tes réseaux et quelques mots sur ton contenu suffisent pour qu'on découvre qui tu es. On revient vers toi directement.</p>
-    </div>
 
-    <form id="club-form" novalidate style="max-width:680px;margin:0 auto" data-aos="fade-up">
-      <div class="piege" aria-hidden="true"><label>Ne pas remplir<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
-
-      <div class="f-row two">
-        <div class="f-field"><label for="in-prenom">Prénom <span class="f-required">*</span></label><input type="text" id="in-prenom" name="prenom" autocomplete="given-name" maxlength="80" required></div>
-        <div class="f-field"><label for="in-nom">Nom <span class="f-required">*</span></label><input type="text" id="in-nom" name="nom" autocomplete="family-name" maxlength="80" required></div>
-      </div>
-      <div class="f-row two">
-        <div class="f-field"><label for="in-pseudo">Pseudo <span class="f-required">*</span></label><input type="text" id="in-pseudo" name="pseudo" maxlength="80" placeholder="@toncompte" required></div>
-        <div class="f-field"><label for="in-email">E-mail <span class="f-required">*</span></label><input type="email" id="in-email" name="email" autocomplete="email" maxlength="300" required></div>
-      </div>
-      <div class="f-row two">
-        <div class="f-field"><label for="in-tel">Téléphone <span class="hint">(facultatif)</span></label><input type="tel" id="in-tel" name="telephone" autocomplete="tel" maxlength="30"></div>
-        <div class="f-field"><label for="in-ville">Ville</label><input type="text" id="in-ville" name="ville" autocomplete="address-level2" maxlength="80"></div>
-      </div>
-
-      <div class="f-row">
-        <div class="f-field">
-          <label>Tes réseaux <span class="f-required">*</span> <span class="hint">tous ceux où tu publies, avec ton nombre d'abonnés</span></label>
-          <div id="reseaux"></div>
-          <div><button type="button" class="res-ajout" id="res-ajout">+ Ajouter un réseau</button></div>
-        </div>
-      </div>
-      <div class="f-row">
-        <div class="f-field"><label for="in-fr">Part de ton audience en France <span class="hint">(en %, visible dans tes statistiques, facultatif)</span></label><input type="number" id="in-fr" name="audience_france" min="0" max="100" step="1" placeholder="Ex. 85" style="max-width:180px"></div>
-      </div>
-      <div class="f-row">
-        <div class="f-field">
-          <label>Ton lien au sans gluten ou au sans lactose</label>
-          <div class="chip-grid" data-groupe="liens">
-            <label class="chip"><input type="checkbox" value="coeliaque"><span>Cœliaque</span></label>
-            <label class="chip"><input type="checkbox" value="sii"><span>SII</span></label>
-            <label class="chip"><input type="checkbox" value="intolerance_gluten"><span>Intolérance au gluten</span></label>
-            <label class="chip"><input type="checkbox" value="intolerance_lactose"><span>Intolérance au lactose</span></label>
-            <label class="chip"><input type="checkbox" value="allergie"><span>Allergie</span></label>
-            <label class="chip"><input type="checkbox" value="proche"><span>Un proche concerné</span></label>
-            <label class="chip"><input type="checkbox" value="choix"><span>Choix de vie</span></label>
-          </div>
-        </div>
-      </div>
-      <div class="f-row">
-        <div class="f-field"><label for="in-contenu">Parle-nous de ton contenu <span class="f-required">*</span></label><textarea id="in-contenu" name="contenu" maxlength="2000" placeholder="Ton univers, ta communauté, ce qui te tient à cœur" required></textarea></div>
-      </div>
-      <div class="f-row">
-        <div class="f-field">
-          <label>Ce que tu aimerais faire avec FLORE</label>
-          <div class="chip-grid" data-groupe="envies">
-            <label class="chip"><input type="checkbox" value="jeu_concours"><span>Un jeu concours</span></label>
-            <label class="chip"><input type="checkbox" value="contenu"><span>Un contenu en collab</span></label>
-            <label class="chip"><input type="checkbox" value="marques"><span>Rencontrer des marques</span></label>
-            <label class="chip"><input type="checkbox" value="code_promo"><span>Un code promo</span></label>
-          </div>
-        </div>
-      </div>
-      <div class="f-row">
-        <div class="f-field"><label for="in-message">Un message à ajouter ?</label><textarea id="in-message" name="message" maxlength="1000" placeholder="Facultatif"></textarea></div>
-      </div>
-
-      <label class="consent-row">
-        <input type="checkbox" id="in-rgpd">
-        <span>J'accepte que mes informations soient utilisées pour le traitement de ma candidature par MG Entertainment / FLORE Festival (<button type="button" class="lgl-link" data-legal="confidentialite" style="display:inline;min-height:0;padding:0;text-decoration:underline;color:inherit;font:inherit">politique de confidentialité</button>).</span>
-      </label>
-
-      <button type="submit" class="btn-submit-form" id="btn-submit">Demander à rejoindre le club →</button>
-      <p style="color:var(--ink-soft);font-size:.84rem;text-align:center;margin-top:12px">Tu peux aussi écrire directement à <a href="mailto:contact@flore-festival.fr" style="color:var(--sky-deep);font-weight:700">contact@flore-festival.fr</a>.</p>
-      <div class="form-msg" id="form-msg" role="status"></div>
-    </form>
-  </div>
-</section>
 
 <!-- ===================== FOOTER ===================== -->
 <div id="site-footer"></div>
@@ -394,8 +440,22 @@
       msg.scrollIntoView({ behavior:'smooth', block:'center' });
     });
   })();
+  // Vitrine des membres validés (assets/data/club.json, généré par scripts/club/publier.py) : section masquée tant qu'elle est vide
+  (function(){
+    const NOMS = { instagram:'Instagram', tiktok:'TikTok', youtube:'YouTube', facebook:'Facebook', pinterest:'Pinterest', blog:'Blog', linkedin:'LinkedIn', twitch:'Twitch', autre:'Site' };
+    const COUL = ['#FFD84D','#BFE3F7','#F9C9D6','#CDEBBE','#FFE0B8'];
+    const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    fetch('/assets/data/club.json?v=' + Math.floor(Date.now() / 36e5)).then(r => r.ok ? r.json() : null).then(d => {
+      const L = (d && d.membres) || []; if (!L.length) return;
+      document.getElementById('club-grille').innerHTML = L.map((m, i) => '<article class="club-carte"><span class="club-av" style="background:' + COUL[i % COUL.length] + '" aria-hidden="true">' + esc(m.prenom.charAt(0)) + '</span>' +
+        '<b>' + esc(m.prenom) + (m.ville ? ' · ' + esc(m.ville) : '') + '</b><span class="club-ps">@' + esc(m.pseudo) + '</span>' + (m.bio ? '<p>' + esc(m.bio) + '</p>' : '') +
+        '<span class="club-res">' + m.reseaux.filter(x => /^https:\/\//.test(x.lien)).map(x => '<a href="' + esc(x.lien) + '" target="_blank" rel="noopener nofollow">' + (NOMS[x.reseau] || 'Lien') + '</a>').join('') + '</span></article>').join('');
+      document.getElementById('le-club').hidden = false;
+    }).catch(() => {});
+  })();
 </script>
 <script src="/assets/transitions.js" defer></script>
-<script src="/legal.js?v=20261213d" defer></script>
+<script src="/legal.js?v=20261213d" defer>
+</script>
 </body>
 </html>
