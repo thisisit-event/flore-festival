@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Espace presse &amp; média · Kit presse FLORE Festival 2027</title>
-<meta name="description" content="Espace presse de FLORE Festival, le 1er festival sans gluten et sans lactose. Dossier de presse, visuels et contact presse dédié.">
+<meta name="description" content="Espace presse de FLORE Festival, le premier festival sans gluten et sans lactose : demande d'accréditation, d'interview ou de visuels, dossier de présentation et logo.">
 <meta name="keywords" content="FLORE festival presse, dossier de presse festival, kit média festival, contact presse FLORE, festival sans gluten communiqué">
 <meta name="author" content="MG Entertainment">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -44,6 +44,35 @@
   .page-hero h1 .hl{font-style:normal;color:var(--sun)}
   .page-hero p{font-size:1.08rem;color:rgba(255,255,255,.94);max-width:42em;margin-bottom:16px}
   .page-hero .btn-row{display:flex;gap:13px;flex-wrap:wrap;margin-top:22px}
+  .wiz-sheet{background:#fff}
+  .f-row{display:grid;gap:16px;margin-bottom:16px}
+  .f-row.two{grid-template-columns:1fr 1fr}
+  @media(max-width:640px){.f-row.two{grid-template-columns:1fr}}
+  .f-field{display:flex;flex-direction:column;gap:5px}
+  .f-field label,.f-field .f-lab{font-size:.78rem;font-weight:700;color:var(--ink);letter-spacing:.04em;text-transform:uppercase}
+  .f-field .hint{font-size:.78rem;color:var(--ink-soft);font-weight:500;text-transform:none}
+  .f-field input,.f-field textarea,.f-field select{border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit;font-size:.95rem;color:var(--ink);background:#fafcfe;width:100%;max-width:100%}
+  .f-field input:focus,.f-field textarea:focus,.f-field select:focus{outline:none;border-color:var(--sky)}
+  .f-field textarea{min-height:110px;resize:vertical}
+  .f-required{color:#E5484D;margin-left:2px}
+  .chip-grid{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+  .chip{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:.9rem;font-weight:600;color:var(--ink-soft);background:#f0f7fc;border:1.5px solid var(--line);border-radius:100px;padding:9px 16px;transition:all .18s}
+  .chip input{display:none}
+  .chip:has(input:checked){background:var(--sun);border-color:var(--sun-deep);color:var(--ink)}
+  .si-accr,.si-itw{display:none}
+  form.accr .si-accr,form.itw .si-itw{display:grid}
+  .consent-row{display:flex;align-items:flex-start;gap:12px;background:#f0f7fc;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;margin-top:6px}
+  .consent-row input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;margin-top:2px;accent-color:var(--sky-deep);cursor:pointer}
+  .consent-row span{font-size:.9rem;color:var(--ink);line-height:1.5}
+  .btn-submit-form{background:var(--ink);color:#fff;border:none;font:inherit;font-weight:800;padding:14px 30px;border-radius:100px;cursor:pointer;width:100%;margin-top:20px}
+  .btn-submit-form:hover{background:var(--navy)}
+  .btn-submit-form:disabled{opacity:.6;cursor:default}
+  .form-msg{display:none;border-radius:12px;padding:14px 18px;margin-top:14px;font-size:.92rem;font-weight:600}
+  .form-msg.ok{background:#e6f6ec;color:#1e7a43;display:block}
+  .form-msg.err{background:#fbeaea;color:#c0392b;display:block}
+  .btn-spinner{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:btnspin .7s linear infinite;vertical-align:-2px;margin-right:2px}
+  @keyframes btnspin{to{transform:rotate(360deg)}}
+  .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 
 <script type="application/ld+json">
@@ -103,10 +132,10 @@
     <div class="art-hero-inner">
       <span class="kicker on-dark"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Espace presse &amp; média</span>
       <h1>Le kit presse de <span class="hl">FLORE</span></h1>
-      <p>Journalistes, médias, partenaires : tout pour parler de FLORE, le premier festival sans gluten et sans lactose. Dossier de presse, visuels et contact dédié, sur simple demande.</p>
+      <p>Journalistes, rédactions, photographes : demandez votre accréditation, une interview ou des visuels en une minute, et découvrez le dossier de présentation du premier festival sans gluten et sans lactose.</p>
       <div class="btn-row">
-        <a href="mailto:contact@flore-festival.fr?subject=Demande%20de%20dossier%20de%20presse%20FLORE" class="btn btn-sun">Recevoir le dossier de presse</a>
-        <a href="#contact" class="btn btn-ghost-w">Contact presse</a>
+        <a href="#demande" class="btn btn-sun">Demander une accréditation</a>
+        <a href="/dossier/" class="btn btn-ghost-w">Le dossier de présentation</a>
       </div>
     </div>
   </div>
@@ -137,8 +166,8 @@
       </div>
       <div class="info-card" data-aos="fade-up" data-aos-delay="180">
         <h4>La promesse</h4>
-        <div class="big">100 % sans gluten &amp; lactose</div>
-        <p>Le food court et le bar, sans gluten et sans lactose, contrôlés stand par stand.</p>
+        <div class="big">Sans gluten et sans lactose</div>
+        <p>Le Jardin des Saveurs et les bars entièrement sans gluten et sans lactose, contrôlés stand par stand.</p>
       </div>
     </div>
   </div>
@@ -154,15 +183,15 @@
     <div class="public-grid">
       <div class="value-card" data-aos="fade-up">
         <div class="v-ic" style="background:#E7F4FB">📄</div>
-        <h3>Dossier de presse</h3>
-        <p>Le concept, la vision, le programme et les visuels, réunis dans un document complet.</p>
-        <a href="mailto:contact@flore-festival.fr?subject=Demande%20de%20dossier%20de%20presse%20FLORE" class="btn btn-sun" style="margin-top:18px">Le demander</a>
+        <h3>Dossier de présentation</h3>
+        <p>Le concept, la vision, les espaces et les chiffres clés, à lire en ligne ou en PDF.</p>
+        <a href="/dossier/" class="btn btn-sun" style="margin-top:18px">Le découvrir</a>
       </div>
       <div class="value-card" data-aos="fade-up" data-aos-delay="60">
         <div class="v-ic" style="background:#E4F2DA">🎨</div>
         <h3>Logos &amp; visuels</h3>
-        <p>Logos, mascotte Florette et visuels HD pour vos publications, sur simple demande.</p>
-        <a href="mailto:contact@flore-festival.fr?subject=Demande%20de%20visuels%20FLORE" class="btn btn-ghost" style="margin-top:18px">Demander les visuels</a>
+        <p>Le logo officiel en téléchargement direct. Photos et visuels HD sur demande, avec le formulaire ci-dessous.</p>
+        <a href="https://enjoylife.b-cdn.net/Flore/FLORE-FESTIVAL-LOGO.svg" download class="btn btn-ghost" style="margin-top:18px">Télécharger le logo</a>
       </div>
       <div class="value-card" data-aos="fade-up" data-aos-delay="120">
         <div class="v-ic" style="background:#FFF1CC">🗞️</div>
@@ -174,19 +203,69 @@
   </div>
 </section>
 
-<!-- ===================== CONTACT PRESSE ===================== -->
-<section class="sec" id="contact" style="padding-top:0">
+<!-- ===================== DEMANDE PRESSE ===================== -->
+<section class="sec wiz-sheet" id="demande">
   <div class="wrap">
-    <div class="part-cta" data-aos="fade-up" style="max-width:900px;margin:0 auto">
-      <svg aria-hidden="true" class="daisy pc-cloud"><use href="#cloud"/></svg>
-      <div class="inner2">
-        <h3>Contact presse</h3>
-        <p>Une interview, une demande de visuels, une accréditation ? On répond vite et avec plaisir.</p>
-        <div class="btn-row">
-          <a href="mailto:contact@flore-festival.fr?subject=Presse%20FLORE" class="btn btn-sun">contact@flore-festival.fr</a>
+    <div data-aos="fade-up" style="max-width:660px;margin:0 auto 30px;text-align:center">
+      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Votre demande</span>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.5rem);color:var(--ink);margin:8px 0 8px">Accréditation, interview, question</h2>
+      <p style="color:var(--ink-soft);font-size:1rem">Une seule demande pour tout. Notre équipe presse vous répond personnellement.</p>
+    </div>
+
+    <form id="presse-form" novalidate style="max-width:700px;margin:0 auto" data-aos="fade-up">
+      <div class="piege" aria-hidden="true"><label>Ne pas remplir<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="f-row">
+        <div class="f-field">
+          <span class="f-lab">Votre demande <span class="f-required">*</span> <span class="hint">plusieurs choix possibles</span></span>
+          <div class="chip-grid" data-groupe="objets">
+            <label class="chip"><input type="checkbox" value="accreditation"><span>Accréditation pour le 17 avril</span></label>
+            <label class="chip"><input type="checkbox" value="interview"><span>Interview</span></label>
+            <label class="chip"><input type="checkbox" value="question"><span>Une question</span></label>
+            <label class="chip"><input type="checkbox" value="visuels"><span>Photos et visuels HD</span></label>
+          </div>
         </div>
       </div>
-    </div>
+
+      <div class="f-row two">
+        <div class="f-field"><label for="p-prenom">Prénom <span class="f-required">*</span></label><input type="text" id="p-prenom" autocomplete="given-name" maxlength="80" required></div>
+        <div class="f-field"><label for="p-nom">Nom <span class="f-required">*</span></label><input type="text" id="p-nom" autocomplete="family-name" maxlength="80" required></div>
+      </div>
+      <div class="f-row two">
+        <div class="f-field"><label for="p-media">Média <span class="f-required">*</span></label><input type="text" id="p-media" autocomplete="organization" maxlength="120" placeholder="Rédaction, émission, chaîne" required></div>
+        <div class="f-field"><label for="p-fonction">Fonction</label>
+          <select id="p-fonction"><option value="">Choisir</option><option value="journaliste">Journaliste</option><option value="redaction_chef">Rédaction en chef</option><option value="pigiste">Pigiste</option><option value="photographe">Photographe</option><option value="cadreur">Cadreur, vidéaste</option><option value="animateur">Animateur, animatrice</option><option value="createur">Créateur de contenu</option><option value="autre">Autre</option></select></div>
+      </div>
+      <div class="f-row two">
+        <div class="f-field"><label for="p-type">Type de média</label>
+          <select id="p-type"><option value="">Choisir</option><option value="presse_ecrite">Presse écrite</option><option value="magazine">Magazine</option><option value="tele">Télévision</option><option value="radio">Radio</option><option value="web">Web</option><option value="agence">Agence</option><option value="createur">Réseaux sociaux</option></select></div>
+        <div class="f-field"><label for="p-echeance">Date de bouclage <span class="hint">(facultatif)</span></label><input type="date" id="p-echeance" min="2026-12-13" max="2027-12-31"></div>
+      </div>
+      <div class="f-row two">
+        <div class="f-field"><label for="p-email">E-mail <span class="f-required">*</span></label><input type="email" id="p-email" autocomplete="email" maxlength="300" required></div>
+        <div class="f-field"><label for="p-tel">Téléphone <span class="hint">(facultatif)</span></label><input type="tel" id="p-tel" autocomplete="tel" maxlength="30"></div>
+      </div>
+
+      <div class="f-row si-accr">
+        <div class="f-field"><label for="p-acc">Accompagnants <span class="hint">photographe, cadreur, preneur de son</span></label>
+          <select id="p-acc" style="max-width:220px"><option value="0">Aucun</option><option value="1">1 accompagnant</option><option value="2">2 accompagnants</option><option value="3">3 accompagnants</option></select></div>
+      </div>
+      <div class="f-row si-itw">
+        <div class="f-field"><label for="p-avec">Interview avec qui ? <span class="hint">l'organisateur, un artiste, un exposant, l'AFDIAG…</span></label><input type="text" id="p-avec" maxlength="300"></div>
+      </div>
+      <div class="f-row">
+        <div class="f-field"><label for="p-sujet">Votre sujet ou votre question <span class="f-required">*</span></label><textarea id="p-sujet" maxlength="2000" placeholder="L'angle de votre sujet, ce dont vous avez besoin" required></textarea></div>
+      </div>
+
+      <label class="consent-row">
+        <input type="checkbox" id="p-rgpd">
+        <span>J'accepte que mes informations soient utilisées pour traiter ma demande par MG Entertainment / FLORE Festival (<button type="button" class="lgl-link" data-legal="confidentialite" style="display:inline;min-height:0;padding:0;text-decoration:underline;color:inherit;font:inherit">politique de confidentialité</button>).</span>
+      </label>
+
+      <button type="submit" class="btn-submit-form" id="p-envoyer">Envoyer ma demande →</button>
+      <p style="color:var(--ink-soft);font-size:.84rem;text-align:center;margin-top:12px">Contact presse direct : <a href="mailto:contact@flore-festival.fr?subject=Presse%20FLORE" style="color:var(--sky-deep);font-weight:700">contact@flore-festival.fr</a></p>
+      <div class="form-msg" id="p-msg" role="status"></div>
+    </form>
   </div>
 </section>
 
@@ -202,7 +281,61 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive:true });
 </script>
+<script>
+  // Demande presse : enregistrée dans la base FLORE (fonction presse_demander, clé publique) quand le portail est ouvert ;
+  // fermé, la demande part par e-mail à contact@ (Web3Forms, clé du site), comme avant.
+  (function(){
+    const SUPA = 'https://pgynroiarvigymgteoch.supabase.co', CLE = 'sb_publishable_HxZijXufjlaCgU2rhNXedw_ECRLb2RI';
+    const W3F = '0a67bd04-221b-4244-b5cb-796ec8dca7a9';
+    const LIB = { accreditation:'Accréditation', interview:'Interview', question:'Question', visuels:'Visuels HD' };
+    const f = document.getElementById('presse-form'), msg = document.getElementById('p-msg'), btn = document.getElementById('p-envoyer');
+    const objets = () => Array.from(f.querySelectorAll('[data-groupe="objets"] input:checked')).map(i => i.value);
+    const v = id => document.getElementById(id).value.trim();
+    function maj(){ const o = objets(); f.classList.toggle('accr', o.includes('accreditation')); f.classList.toggle('itw', o.includes('interview')); }
+    f.querySelectorAll('[data-groupe="objets"] input').forEach(i => i.addEventListener('change', maj));
+    // Un lien « #demande?accreditation » ou « #demande-interview » coche la bonne case
+    const h = location.hash; if (/interview/.test(h)) f.querySelector('input[value=interview]').checked = true; else if (/demande/.test(h)) f.querySelector('input[value=accreditation]').checked = true; maj();
+    function erreur(t){ msg.className = 'form-msg err'; msg.textContent = t; msg.scrollIntoView({ behavior:'smooth', block:'center' }); }
+    function fini(t){ msg.className = 'form-msg ok'; msg.textContent = t; btn.textContent = 'Demande envoyée ✓'; msg.scrollIntoView({ behavior:'smooth', block:'center' }); }
+    f.addEventListener('submit', async function(e){
+      e.preventDefault(); msg.className = 'form-msg';
+      const o = objets();
+      if (!o.length) return erreur('Choisissez votre demande : accréditation, interview, question ou visuels.');
+      if (!v('p-prenom') || !v('p-nom') || !v('p-media') || !v('p-email')) return erreur('Indiquez votre prénom, votre nom, votre média et votre e-mail.');
+      if (!v('p-sujet')) return erreur('Précisez votre sujet ou votre question.');
+      if (!document.getElementById('p-rgpd').checked) return erreur('Merci d\'accepter le traitement de vos informations avant l\'envoi.');
+      const c = { p_prenom:v('p-prenom'), p_nom:v('p-nom'), p_email:v('p-email'), p_telephone:v('p-tel') || null, p_media:v('p-media'),
+        p_type_media:v('p-type') || null, p_fonction:v('p-fonction') || null, p_objets:o, p_sujet:v('p-sujet'),
+        p_interview_avec: o.includes('interview') ? (v('p-avec') || null) : null, p_echeance:v('p-echeance') || null,
+        p_accompagnants: o.includes('accreditation') ? +document.getElementById('p-acc').value : 0, p_consentement:true,
+        p_piege: f.querySelector('[name=site_web]').value || null };
+      btn.disabled = true; btn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span> Envoi en cours…';
+      try {
+        const r = await fetch(SUPA + '/rest/v1/rpc/presse_demander', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:CLE, Authorization:'Bearer ' + CLE }, body:JSON.stringify(c) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j && j.ok) return fini('Merci, votre demande est bien enregistrée. Notre équipe presse vous répond rapidement.');
+        if (j && j.code === '22023') { btn.disabled = false; btn.textContent = 'Envoyer ma demande →'; return erreur(j.message); }
+        // Portail fermé (ou base injoignable) : envoi par e-mail, comme avant
+        const fd = new FormData();
+        fd.append('access_key', W3F); fd.append('subject', 'Presse : ' + o.map(x => LIB[x]).join(', ') + ' · ' + c.p_media); fd.append('from_name', 'Portail presse FLORE');
+        fd.append('Demande', o.map(x => LIB[x]).join(', ')); fd.append('Nom', c.p_prenom + ' ' + c.p_nom); fd.append('Média', c.p_media);
+        if (c.p_fonction) fd.append('Fonction', document.getElementById('p-fonction').selectedOptions[0].text);
+        if (c.p_type_media) fd.append('Type de média', document.getElementById('p-type').selectedOptions[0].text);
+        fd.append('email', c.p_email); if (c.p_telephone) fd.append('Téléphone', c.p_telephone);
+        if (c.p_echeance) fd.append('Bouclage', c.p_echeance); if (c.p_accompagnants) fd.append('Accompagnants', String(c.p_accompagnants));
+        if (c.p_interview_avec) fd.append('Interview avec', c.p_interview_avec); fd.append('Sujet', c.p_sujet);
+        const w = await fetch('https://api.web3forms.com/submit', { method:'POST', body:fd }); const wj = await w.json();
+        if (!wj.success) throw new Error(wj.message || 'envoi refusé');
+        fini('Demande reçue ! Notre équipe presse vous répond rapidement.');
+      } catch(err) {
+        btn.disabled = false; btn.textContent = 'Envoyer ma demande →';
+        erreur('Envoi impossible pour le moment. Écrivez-nous à contact@flore-festival.fr.');
+      }
+    });
+  })();
+</script>
+
 <script src="/assets/transitions.js" defer></script>
-<script src="/legal.js?v=20261213b" defer></script>
+<script src="/legal.js?v=20261213c" defer></script>
 </body>
 </html>
