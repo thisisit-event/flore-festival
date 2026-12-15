@@ -36,18 +36,9 @@
 <link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/flore.css?v=20261215cx">
-<style>
-  .expo-seul{min-height:calc(100svh - 40px);display:flex;align-items:center;padding:150px 0 110px;position:relative;z-index:2}
-  .expo-seul .wrap{text-align:center}
-  .expo-seul h1{max-width:15em;margin:0 auto;font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.06;color:#fff;text-wrap:balance}
-  .expo-seul h1 em{font-style:normal;color:var(--sun)}
-  .expo-seul .btn-sun{margin-top:38px;font-size:1.12rem;padding:18px 40px}
-  .expo-seul-mail{margin:22px 0 0;font-size:1rem;color:rgba(255,255,255,.9)}
-  .expo-seul-mail a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
-  .expo-seul-mail a:hover{text-decoration-color:var(--sun)}
-  @media(max-width:640px){.expo-seul{padding:128px 0 84px}.expo-seul .btn-sun{margin-top:30px;padding:17px 30px;font-size:1.05rem}}
-</style>
+<link rel="stylesheet" href="/assets/pro.css?v=20261215c">
 </head>
+
 <body>
 
 <div class="sky-bg"></div>
@@ -89,12 +80,59 @@
 <script src="/assets/gate.js?v=3"></script>
 <script src="/assets/nav.js?v=20261215an"></script>
 
-<!-- ===================== EXPOSANTS : UNE PHRASE, UN BOUTON ===================== -->
-<main class="expo-seul" id="intro">
+<!-- ===================== ESPACE PRO · modèle commun (/assets/pro.css) ===================== -->
+<header class="pro-hero" id="intro">
+  <div class="wrap pro-hero-in">
+    <div>
+      <p class="pro-sur">Exposants</p>
+      <h1>Vos produits sans gluten, <em>au cœur du festival</em></h1>
+      <p class="pro-lead">Producteurs, artisans, restaurateurs, marques&nbsp;: présentez ce que vous faites au public du premier festival sans gluten et sans lactose.</p>
+      <div class="pro-actions">
+        <a href="https://espace.flore-festival.fr/demande/exposant" class="pro-btn pro-btn-action">Demander mon stand</a>
+        <a href="https://espace.flore-festival.fr/" class="pro-btn pro-btn-second">Se connecter</a>
+      </div>
+      <ul class="pro-facts"><li>Samedi 17 avril 2027</li><li>11h-22h</li><li>Ainterexpo, Bourg-en-Bresse</li></ul>
+    </div>
+  </div>
+</header>
+
+<main class="pro-sheet">
   <div class="wrap">
-    <h1>Vous proposez des produits sans gluten et souhaitez <em>exposer à FLORE</em>&nbsp;?</h1>
-    <a href="https://espace.flore-festival.fr/demande/exposant" class="btn btn-sun">Demander votre stand</a>
-    <p class="expo-seul-mail">Déjà un accès ? <a href="https://espace.flore-festival.fr/">Se connecter</a></p>
+    <section class="pro-sec" id="gains">
+      <div class="pro-head">
+        <p class="pro-sur">Ce que vous y gagnez</p>
+        <h2>Un stand pensé <em>pour vos produits</em></h2>
+      </div>
+      <div class="pro-gains">
+        <article class="pro-gain"><span class="pro-num">01</span><h3>Un public qui vous cherche</h3><p>Ici, <b>tout est sans gluten</b>&nbsp;: vos produits sont exactement ce que les visiteurs viennent trouver.</p></article>
+        <article class="pro-gain"><span class="pro-num">02</span><h3>Le bon espace pour vous</h3><p>La <b>Boutique</b> pour les produits emballés, le <b>Jardin des Saveurs</b> pour la restauration.</p></article>
+        <article class="pro-gain"><span class="pro-num">03</span><h3>Un emplacement clair</h3><p><b>3 m × 2 m</b>, et votre place confirmée dès le paiement.</p></article>
+        <article class="pro-gain"><span class="pro-num">04</span><h3>Un suivi simple</h3><p>Votre dossier et chaque étape, réunis dans votre espace exposant jusqu'au festival.</p></article>
+      </div>
+    </section>
+
+    <section class="pro-sec" id="etapes">
+      <div class="pro-head">
+        <p class="pro-sur">Comment ça se passe</p>
+        <h2>Trois étapes, <em>pas une de plus</em></h2>
+      </div>
+      <ol class="pro-steps">
+        <li class="pro-step"><small>La demande</small><h3>Vous demandez votre stand</h3><p>Quelques mots sur vous et vos produits.</p></li>
+        <li class="pro-step"><small>La validation</small><h3>FLORE étudie votre demande</h3><p>Puis ouvre votre espace exposant.</p></li>
+        <li class="pro-step"><small>L'espace</small><h3>Vous complétez votre dossier</h3><p>Votre place est confirmée au paiement, tout le suivi se fait dans votre espace.</p></li>
+      </ol>
+    </section>
+
+    <section class="pro-final">
+      <div>
+        <h2>Votre stand <em>vous attend</em></h2>
+        <p>Samedi 17 avril 2027, à Ainterexpo, Bourg-en-Bresse.</p>
+      </div>
+      <div class="pro-actions">
+        <a href="https://espace.flore-festival.fr/demande/exposant" class="pro-btn pro-btn-action">Demander mon stand</a>
+        <a href="https://espace.flore-festival.fr/" class="pro-btn pro-btn-second">Se connecter</a>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -108,6 +146,7 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive:true });
 </script>
+<script src="/assets/transitions.js" defer></script>
 <script src="/legal.js?v=20261216a" defer></script>
 </body>
 </html>

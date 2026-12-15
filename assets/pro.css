@@ -1,0 +1,116 @@
+/* FLORE Festival · modèle commun des pages « Espace Pro » (15/12/2026, v2 « régie »)
+   Devenir partenaire, Demander un stand, Bénévoles, Club Influence, Presse.
+   Même langage que l'espace pro (espace.flore-festival.fr) : fond crème, marine pour la structure,
+   lime réservé aux boutons d'action, coins 4-6 px, filets 1 px, Inter pour le texte, Telegraf pour les grands titres.
+   Structure : hero (porte bleue) → Ce que vous y gagnez → (partenaires : les 2 offres)
+   → Comment ça se passe → rappel final (mêmes boutons). */
+
+@font-face{font-family:'Inter';src:url('/assets/fonts/InterVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+
+.pro-hero,.pro-sheet{
+  --p-fond:#F5F1E8;--p-blanc:#fff;--p-encre:#12263D;--p-douce:#4E5F72;--p-marine:#15395B;--p-nuit:#0E1E3D;
+  --p-ligne:#E3DDD0;--p-ligne-forte:#C9C1B1;--p-ciel:#2E7FB8;--p-soleil:#DAEF52;--p-soleil-fonce:#B9CE33;
+  --p-rayon:6px;--p-rayon-petit:4px;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;letter-spacing:-.006em;-webkit-font-smoothing:antialiased
+}
+
+/* ---------- Boutons (mêmes que l'espace pro) ---------- */
+.pro-actions{display:flex;flex-wrap:wrap;gap:12px}
+.pro-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:var(--p-rayon-petit);border:1px solid transparent;font:600 16px/1.2 'Inter',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.pro-btn-action{background:var(--p-soleil);border-color:var(--p-soleil-fonce);color:var(--p-encre)}
+.pro-btn-action:hover{background:var(--p-soleil-fonce)}
+.pro-btn-second{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.pro-btn-second:hover{background:#fff;color:var(--p-encre);border-color:#fff}
+.pro-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* ---------- Hero : la porte bleue de l'espace ---------- */
+.pro-hero{position:relative;z-index:2;color:#fff;padding:168px 0 64px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(14,30,61,.05) 30%,rgba(14,30,61,.5) 100%),url('/assets/pro/fond-flore.jpg') center/cover no-repeat,#2E7FB8}
+.pro-sur{margin:0 0 18px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:.92}
+.pro-hero h1{font:800 clamp(52px,7.4vw,104px)/.9 'Telegraf',sans-serif;letter-spacing:-.025em;color:#fff;margin:0 0 22px;max-width:11em;text-wrap:balance}
+.pro-hero h1 em{font-style:normal}
+.pro-lead{font-size:clamp(17px,1.5vw,19px);line-height:1.5;color:rgba(255,255,255,.92);max-width:36em;margin:0 0 30px}
+.pro-facts{display:flex;flex-wrap:wrap;gap:4px 0;list-style:none;margin:56px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.3);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.pro-facts li + li::before{content:"·";margin:0 10px}
+
+/* ---------- Contenu : fond crème ---------- */
+.pro-sheet{position:relative;z-index:2;background:var(--p-fond);color:var(--p-encre);padding:80px 0 96px;font-size:16px;line-height:1.5}
+.pro-sec + .pro-sec{margin-top:80px}
+.pro-head{max-width:680px;margin:0 0 28px}
+.pro-head .pro-sur{color:var(--p-douce);opacity:1;margin-bottom:10px}
+.pro-head h2{font:800 clamp(32px,4.4vw,48px)/1 'Telegraf',sans-serif;letter-spacing:-.02em;color:var(--p-marine);margin:0}
+.pro-head h2 em{font-style:normal;color:var(--p-ciel)}
+.pro-head p{color:var(--p-douce);margin:12px 0 0}
+
+/* Ce que vous y gagnez : cartes blanches, filet 1 px, numéro */
+.pro-gains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pro-gain{background:var(--p-blanc);border:1px solid var(--p-ligne);border-top:3px solid var(--p-marine);border-radius:var(--p-rayon);padding:20px 20px 22px}
+.pro-num{display:block;font:800 15px/1 'Telegraf',sans-serif;color:var(--p-ciel);letter-spacing:.02em;margin-bottom:14px}
+.pro-gain h3{font:700 18px/1.25 'Inter',system-ui,sans-serif;letter-spacing:-.01em;color:var(--p-encre);margin:0 0 6px}
+.pro-gain p{font-size:15px;color:var(--p-douce);line-height:1.5;margin:0}
+.pro-gain p b{color:var(--p-encre);font-weight:600}
+
+/* Comment ça se passe : frise numérotée */
+.pro-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:pro;position:relative}
+.pro-step{counter-increment:pro;position:relative;padding-top:58px}
+.pro-step::before{content:counter(pro);position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--p-marine);color:#fff;font:800 17px/1 'Telegraf',sans-serif}
+.pro-step::after{content:"";position:absolute;left:40px;right:-24px;top:19px;height:2px;background:var(--p-ligne-forte)}
+.pro-step:last-child::after{display:none}
+.pro-step small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--p-douce);margin-bottom:6px}
+.pro-step h3{font:700 18px/1.25 'Inter',system-ui,sans-serif;letter-spacing:-.01em;color:var(--p-encre);margin:0 0 6px}
+.pro-step p{font-size:15px;color:var(--p-douce);margin:0}
+
+/* Offres (Devenir partenaire) */
+.pro-offres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pro-offre{display:flex;flex-direction:column;border:1px solid var(--p-ligne);border-radius:var(--p-rayon);background:var(--p-blanc);overflow:hidden}
+.pro-offre-haut{padding:24px 26px;background:var(--p-marine);color:#fff}
+.pro-offre-haut h3{font:700 20px/1.2 'Inter',system-ui,sans-serif;color:#fff;margin:0 0 4px}
+.pro-offre-haut p{margin:0;color:rgba(255,255,255,.86);font-size:15px}
+.pro-prix{font:800 clamp(36px,4vw,46px)/1 'Telegraf',sans-serif;color:#fff;margin:18px 0 0}
+.pro-prix small{font:600 15px 'Inter',system-ui,sans-serif;margin-left:6px;color:rgba(255,255,255,.86)}
+.pro-offre-corps{flex:1;display:flex;flex-direction:column;padding:22px 26px 26px}
+.pro-liste{list-style:none;margin:0;padding:0;display:grid}
+.pro-liste li{position:relative;padding:9px 0 9px 26px;font-size:15px;color:var(--p-encre);line-height:1.45;border-bottom:1px solid var(--p-ligne)}
+.pro-liste li:last-child{border-bottom:0}
+.pro-liste li::before{content:"";position:absolute;left:2px;top:15px;width:11px;height:6px;border-left:2px solid var(--p-marine);border-bottom:2px solid var(--p-marine);transform:rotate(-45deg)}
+.pro-note{margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--p-marine);background:var(--p-fond);border-radius:var(--p-rayon-petit);font-size:14px;color:var(--p-douce);line-height:1.45}
+.pro-offre-corps .pro-btn{margin-top:22px;align-self:flex-start}
+.pro-lien{margin:18px 0 0;font-size:15px}
+.pro-lien a{color:var(--p-marine);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* Rappel final */
+.pro-final{margin-top:80px;border-radius:var(--p-rayon);padding:40px 40px;background:var(--p-nuit);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px 40px}
+.pro-final h2{font:800 clamp(30px,3.8vw,44px)/1 'Telegraf',sans-serif;letter-spacing:-.02em;color:#fff;margin:0}
+.pro-final h2 em{font-style:normal}
+.pro-final p{margin:10px 0 0;color:rgba(255,255,255,.82);font-size:15px}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1024px){
+  .pro-gains{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pro-final{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .pro-offres{grid-template-columns:1fr}
+  .pro-steps{grid-template-columns:1fr;gap:0}
+  .pro-step{padding:0 0 24px 58px;min-height:40px}
+  .pro-step::after{left:19px;right:auto;top:40px;bottom:0;width:2px;height:auto}
+  .pro-step:last-child{padding-bottom:0}
+}
+@media(max-width:640px){
+  .pro-hero{padding:124px 0 40px}
+  .pro-hero h1{font-size:clamp(44px,13vw,56px)}
+  .pro-lead{font-size:16px;margin-bottom:24px}
+  .pro-facts{margin-top:36px}
+  .pro-actions{flex-direction:column;align-items:stretch}
+  .pro-btn{width:100%;text-align:center}
+  .pro-sheet{padding:52px 0 64px}
+  .pro-sec + .pro-sec{margin-top:56px}
+  .pro-gains{grid-template-columns:1fr}
+  .pro-offre-haut,.pro-offre-corps{padding-left:18px;padding-right:18px}
+  .pro-offre-corps .pro-btn{align-self:stretch}
+  .pro-final{margin-top:56px;padding:28px 20px}
+}
+@media(max-width:640px){
+  .pro-facts{flex-direction:column;gap:6px}
+  .pro-facts li + li::before{content:none}
+}
