@@ -114,3 +114,21 @@
   .pro-facts{flex-direction:column;gap:6px}
   .pro-facts li + li::before{content:none}
 }
+
+/* ---------- Onglets Espace Pro : on sait où on est, on passe d'une page à l'autre ---------- */
+.pro-onglets{position:absolute;top:92px;left:0;right:0;z-index:3}
+.pro-onglets .wrap{display:flex;align-items:center;gap:16px}
+.pro-onglets-titre{flex:none;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.pro-onglets-liste{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pro-onglets-liste::-webkit-scrollbar{display:none}
+.pro-onglets-liste a{flex:none;padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:var(--p-rayon-petit);font:600 14px/1.2 'Inter',system-ui,sans-serif;color:#fff;text-decoration:none;background:rgba(14,30,61,.18);transition:background .15s,color .15s}
+.pro-onglets-liste a:hover{background:rgba(255,255,255,.16)}
+.pro-onglets-liste a[aria-current="page"]{background:#fff;color:var(--p-encre);border-color:#fff}
+.pro-onglets-liste a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:760px){
+  .pro-onglets{top:80px}
+  .pro-hero{padding-top:148px}
+  .pro-onglets-titre{display:none}
+  .pro-onglets .wrap{padding-right:0}
+  .pro-onglets-liste a{padding:7px 12px;font-size:13px}
+}
