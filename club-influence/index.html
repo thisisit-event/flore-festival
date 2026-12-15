@@ -33,8 +33,8 @@
 <meta name="twitter:image" content="https://enjoylife.b-cdn.net/Flore/mail-flore-festival.png">
 
 <link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <link rel="stylesheet" href="/assets/flore.css?v=20261215cx">
+<link rel="stylesheet" href="/assets/pro.css?v=20261215c">
 
 <script type="application/ld+json">
 {
@@ -48,81 +48,19 @@
 </script>
 
 <style>
-  .art-hero-inner{max-width:740px;position:relative;z-index:2}
-  .page-hero h1{font-size:clamp(2.2rem,5.2vw,3.6rem);color:#fff;margin:16px 0 18px;line-height:1.05}
-  .page-hero h1 em{font-style:normal;color:var(--sun)}
-  .page-hero p{font-size:1.08rem;color:rgba(255,255,255,.94);max-width:42em;margin-bottom:16px}
-  .page-hero .btn-row{display:flex;gap:13px;flex-wrap:wrap;margin-top:22px}
-
-  .sec-sub{text-align:center;font-family:'Telegraf',sans-serif;font-weight:700;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 26px}
-
-  @media(min-width:1025px){#pourquoi .public-grid>*,#inclus .public-grid>*{flex-basis:calc(25% - 15px)}}
-
-  .manifesto-box{background:var(--navy,#0B1832);color:#fff;border-radius:var(--r-lg);padding:34px 38px;margin-top:36px;text-align:center}
-  .manifesto-box h3{font-size:1.4rem;color:#fff;margin-bottom:10px}
-  .manifesto-box p{color:rgba(255,255,255,.88);max-width:56em;margin:0 auto;font-size:1rem;line-height:1.6}
-
-  .wiz-sheet{background:#fff}
-
-  .f-row{display:grid;gap:16px;margin-bottom:16px}
-  .f-row.two{grid-template-columns:1fr 1fr}
-  @media(max-width:640px){.f-row.two{grid-template-columns:1fr}}
-  .f-field{display:flex;flex-direction:column;gap:5px}
-  .f-field label{font-size:.78rem;font-weight:700;color:var(--ink);letter-spacing:.04em;text-transform:uppercase}
-  .f-field .hint{font-size:.78rem;color:var(--ink-soft);font-weight:500;text-transform:none}
-  .f-field input,.f-field textarea{border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit;font-size:.95rem;color:var(--ink);background:#fafcfe;transition:border-color .18s;width:100%;max-width:100%}
-  .f-field input:focus,.f-field textarea:focus{outline:none;border-color:var(--sky)}
-  .f-field textarea{min-height:100px;resize:vertical}
-  .f-required{color:#E5484D;margin-left:2px}
-  .club-mur{background:linear-gradient(180deg,#f0f7fc,#fff)}
-  .club-mur h2{color:var(--ink)}
-  .club-mur h2 .hl{color:var(--sky-deep)}
-  .club-mur .sec-head .club-mur-sous{color:var(--ink-soft)}
-  .club-mur .kicker{color:var(--sky-deep)}
-  .club-mur-sous{color:var(--ink-soft);margin-top:6px}
-  .club-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,260px));justify-content:center;gap:18px;max-width:1120px;margin:0 auto}
-  .club-carte{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgba(15,40,70,.06)}
-  .club-av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.5rem;color:var(--ink);background:var(--sun)}
+  /* Vitrine des membres validés (assets/data/club.json), masquée tant qu'elle est vide */
+  .club-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .club-carte{background:#fff;border:1px solid #E3DDD0;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .club-av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.5rem;color:var(--ink);background:#E3F1FA}
   .club-carte b{font-size:1.05rem;color:var(--ink)}
   .club-carte .club-ps{color:var(--sky-deep);font-weight:700;font-size:.92rem}
   .club-carte p{margin:0;color:var(--ink-soft);font-size:.9rem;line-height:1.5}
   .club-res{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-  .club-res a{font-size:.8rem;font-weight:700;color:var(--ink);background:#f0f7fc;border:1.5px solid var(--line);border-radius:100px;padding:5px 12px;text-decoration:none}
+  .club-res a{font-size:.8rem;font-weight:700;color:var(--ink);background:#f0f7fc;border:1px solid #C9C1B1;border-radius:4px;padding:5px 10px;text-decoration:none}
   .club-res a:hover{border-color:var(--sky-deep)}
-  .club-plus{margin:4px 0 18px;border:1.5px dashed var(--line);border-radius:14px;padding:0 16px}
-  .club-plus summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--ink)}
-  .club-plus summary span{font-weight:500;color:var(--ink-soft)}
-  .club-plus[open]{padding-bottom:4px}
-  .club-recoit{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:14px 0 12px;padding:0}
-  .club-recoit li{background:var(--sun);color:var(--ink);font-weight:700;font-size:.88rem;border-radius:100px;padding:7px 14px}
-  .chip-grid{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
-  .chip{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:.9rem;font-weight:600;color:var(--ink-soft);background:#f0f7fc;border:1.5px solid var(--line);border-radius:100px;padding:9px 16px;transition:all .18s}
-  .chip input{display:none}
-  .chip:has(input:checked){background:var(--sun);border-color:var(--sun-deep);color:var(--ink)}
-  .consent-row{display:flex;align-items:flex-start;gap:12px;background:#f0f7fc;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;margin-top:6px}
-  .consent-row input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;margin-top:2px;accent-color:var(--sky-deep);cursor:pointer}
-  .consent-row span{font-size:.9rem;color:var(--ink);line-height:1.5}
-  .btn-submit-form{background:var(--ink);color:#fff;border:none;font:inherit;font-weight:800;padding:14px 30px;border-radius:100px;cursor:pointer;transition:background .2s;width:100%;margin-top:20px}
-  .btn-submit-form:hover{background:var(--navy)}
-  .btn-submit-form:disabled{opacity:.6;cursor:default}
-  .form-msg{display:none;border-radius:12px;padding:14px 18px;margin-top:14px;font-size:.92rem;font-weight:600}
-  .form-msg.ok{background:#e6f6ec;color:#1e7a43;display:block}
-  .form-msg.err{background:#fbeaea;color:#c0392b;display:block}
-  .btn-spinner{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;opacity:.85;border-radius:50%;animation:btnspin .7s linear infinite;vertical-align:-2px;margin-right:2px}
-  @keyframes btnspin{to{transform:rotate(360deg)}}
-
-  .res-ligne{display:grid;grid-template-columns:150px 1fr 130px 40px;gap:8px;margin-bottom:8px;align-items:center}
-  .res-ligne select,.res-ligne input{border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;font-size:.95rem;color:var(--ink);background:#fafcfe;width:100%;min-width:0}
-  .res-ligne select:focus,.res-ligne input:focus{outline:none;border-color:var(--sky)}
-  .res-suppr{width:40px;height:44px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink-soft);font-size:1.2rem;cursor:pointer}
-  .res-ajout{border:1.5px dashed var(--sky);background:#f0f7fc;color:var(--sky-deep);font:inherit;font-weight:700;font-size:.9rem;border-radius:100px;padding:9px 18px;cursor:pointer}
-  .res-ajout[hidden]{display:none}
-  @media(max-width:640px){.res-ligne{grid-template-columns:1fr 1fr 40px;padding-bottom:10px;border-bottom:1px solid var(--line)}.res-ligne select{grid-column:1/3;grid-row:1}.res-ligne .res-suppr{grid-column:3;grid-row:1}.res-ligne .res-lien{grid-column:1/-1;grid-row:2}.res-ligne input[type=number]{grid-column:1/-1;grid-row:3}}
-  .inclus-plus{text-align:center;margin:28px auto 0;max-width:40em;padding:14px 22px;border-radius:100px;background:var(--navy,#0B1832);font-size:1.02rem;font-weight:600;color:#fff}
-  .inclus-plus b{color:var(--sun)}
-  .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
+
 <body>
 
 <div class="sky-bg"></div>
@@ -163,129 +101,82 @@
 <script src="/assets/gate.js?v=3"></script>
 <script src="/assets/nav.js?v=20261215an"></script>
 
-<!-- ===================== HERO ===================== -->
-<header class="page-hero" style="--hero-img:url('https://images.unsplash.com/photo-1555939594-58d7cb561404?w=1600&q=80');--hero-pos:50%">
-  <div class="wrap">
-    <div class="art-hero-inner">
-      <span class="kicker on-dark">club influence</span>
+<!-- ===================== ESPACE PRO · modèle commun (/assets/pro.css) ===================== -->
+<header class="pro-hero" id="intro">
+  <div class="wrap pro-hero-in">
+    <div>
+      <p class="pro-sur">Club Influence</p>
       <h1>Rejoins le <em>Club Influence</em></h1>
-      <p>Tu crées du contenu sur le sans gluten ou le sans lactose ? FLORE est une association : on ne paie pas d'influence, on t'invite au festival et on te met en lien avec les marques qui y exposent. La demande est gratuite et chaque profil est étudié par l'équipe FLORE.</p>
-      <div class="btn-row">
-        <a href="https://espace.flore-festival.fr/club/demande" class="btn btn-sun">Rejoindre le club</a>
-        <a href="#inclus" class="btn btn-ghost-w">Ce que le club t'apporte</a>
+      <p class="pro-lead">Tu crées du contenu sur le sans gluten ou le sans lactose&nbsp;? On t'invite au festival et on crée avec toi. C'est gratuit, sans obligation de publication.</p>
+      <div class="pro-actions">
+        <a href="https://espace.flore-festival.fr/club/demande" class="pro-btn pro-btn-action">Rejoindre le club</a>
+        <a href="https://espace.flore-festival.fr/" class="pro-btn pro-btn-second">Se connecter</a>
       </div>
+      <ul class="pro-facts"><li>Samedi 17 avril 2027</li><li>11h-22h</li><li>Ainterexpo, Bourg-en-Bresse</li></ul>
     </div>
   </div>
 </header>
 
-<!-- ===================== DEMANDE (espace.flore-festival.fr) ===================== -->
-<section class="sec wiz-sheet" id="rejoindre">
+<main class="pro-sheet">
   <div class="wrap">
-    <div class="wiz-head" data-aos="fade-up" style="max-width:640px;margin:0 auto;text-align:center">
-      <span class="kicker center">Rejoindre</span>
-      <h2 style="font-size:clamp(1.9rem,4vw,2.5rem);color:var(--ink);margin:8px 0 8px">Rejoins le Club Influence</h2>
-      <ul class="club-recoit"><li>2 invitations</li><li>Ton code promo</li><li>Un jeu concours</li><li>Des collabs avec les marques</li></ul>
-      <p style="color:var(--ink-soft);font-size:1rem;margin-bottom:22px">Trente secondes : ton e-mail, ton compte Instagram et ton contenu en une phrase. L'équipe FLORE étudie chaque profil et t'envoie ton code pour entrer dans ton espace.</p>
-      <div class="btn-row" style="justify-content:center">
-        <a href="https://espace.flore-festival.fr/club/demande" class="btn btn-sun">Demander à rejoindre le club →</a>
+    <section class="pro-sec" id="gains">
+      <div class="pro-head">
+        <p class="pro-sur">Ce que tu y gagnes</p>
+        <h2>Une vitrine engagée, <em>pas un deal commercial</em></h2>
       </div>
-      <p style="margin-top:14px;font-size:.92rem"><a href="https://espace.flore-festival.fr/club/" style="color:var(--ink);text-decoration:underline">Déjà membre ? Se connecter</a></p>
-    </div>
+      <div class="pro-gains">
+        <article class="pro-gain"><span class="pro-num">01</span><h3>Toi + 1</h3><p><b>Deux invitations</b>, pour toi et la personne de ton choix, toute la journée du festival, de 11h à 22h.</p></article>
+        <article class="pro-gain"><span class="pro-num">02</span><h3>Ton code promo</h3><p>À partager avec ta communauté sur la billetterie.</p></article>
+        <article class="pro-gain"><span class="pro-num">03</span><h3>Jeux concours et collabs</h3><p>Tu proposes l'idée, FLORE la valide avec toi.</p></article>
+        <article class="pro-gain"><span class="pro-num">04</span><h3>Ta fiche vitrine</h3><p>Ton profil présenté sur cette page, à suivre avant le festival.</p></article>
+      </div>
+    </section>
+
+    <section class="pro-sec" id="etapes">
+      <div class="pro-head">
+        <p class="pro-sur">Comment ça se passe</p>
+        <h2>Trois étapes, <em>pas une de plus</em></h2>
+      </div>
+      <ol class="pro-steps">
+        <li class="pro-step"><small>La demande</small><h3>Tu fais ta demande</h3><p>Ton e-mail, ton compte Instagram et ton contenu en une phrase.</p></li>
+        <li class="pro-step"><small>La validation</small><h3>FLORE étudie ton profil</h3><p>Chaque profil est regardé par l'équipe.</p></li>
+        <li class="pro-step"><small>L'espace</small><h3>Tu entres dans ton espace</h3><p>Invitations, code promo, jeux concours et collabs.</p></li>
+      </ol>
+    </section>
+
+    <section class="pro-sec" id="le-club" hidden>
+      <div class="pro-head">
+        <p class="pro-sur">Ils et elles en font partie</p>
+        <h2>Le <em>Club Influence</em></h2>
+        <p>À croiser au festival le samedi 17 avril 2027, et à suivre dès maintenant.</p>
+      </div>
+      <div class="club-grille" id="club-grille"></div>
+    </section>
+
+    <section class="pro-final">
+      <div>
+        <h2>On t'attend <em>au club</em></h2>
+        <p>Samedi 17 avril 2027, à Ainterexpo, Bourg-en-Bresse.</p>
+      </div>
+      <div class="pro-actions">
+        <a href="https://espace.flore-festival.fr/club/demande" class="pro-btn pro-btn-action">Rejoindre le club</a>
+        <a href="https://espace.flore-festival.fr/" class="pro-btn pro-btn-second">Se connecter</a>
+      </div>
+    </section>
   </div>
-</section>
+</main>
 
-
-<!-- ===================== LE CLUB (membres validés, double accord) ===================== -->
-<section class="sec club-mur" id="le-club" hidden>
-  <div class="wrap">
-    <div class="sec-head center" data-aos="fade-up">
-      <span class="kicker center">Ils et elles en font partie</span>
-      <h2>Le <span class="hl">Club Influence</span></h2>
-      <p class="club-mur-sous">À croiser au festival le samedi 17 avril 2027, et à suivre dès maintenant.</p>
-    </div>
-    <div class="club-grille" id="club-grille"></div>
-  </div>
-</section>
-
-<!-- ===================== POURQUOI REJOINDRE ===================== -->
-<section class="sec" id="pourquoi">
-  <div class="wrap">
-    <div class="sec-head center" data-aos="fade-up">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Pourquoi rejoindre</span>
-      <h2>Une vitrine engagée, <span class="hl">pas un deal commercial</span></h2>
-    </div>
-    <div class="public-grid">
-      <div class="value-card" data-aos="fade-up">
-        <div class="v-ic" style="background:#E4F2DA">🌱</div>
-        <h3>Une communauté qui te ressemble</h3>
-        <p>Le club réunit celles et ceux qui parlent vraiment de sans gluten et de sans lactose au quotidien, pas juste de food en général.</p>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="60">
-        <div class="v-ic" style="background:#FFF1CC">🎟️</div>
-        <h3>Un programme gratuit</h3>
-        <p>Aucun frais, aucune contrepartie commerciale attendue. Chaque demande est étudiée par l'équipe FLORE.</p>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="120">
-        <div class="v-ic" style="background:#E7F4FB">🤝</div>
-        <h3>Une vraie relation</h3>
-        <p>Pas de contrat figé ni d'obligation de publication : on construit ensemble, selon qui tu es et ce que tu fais.</p>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="180">
-        <div class="v-ic" style="background:#FCE2E9">🌸</div>
-        <h3>Dès l'édition 1</h3>
-        <p>Le club se construit maintenant, avec ses tout premiers membres, pour le samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== CE QUI EST INCLUS ===================== -->
-<section class="sec" id="inclus" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head center" data-aos="fade-up">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Ce qui est inclus</span>
-      <h2>Concrètement, <span class="hl">ça donne quoi</span></h2>
-    </div>
-    <div class="public-grid">
-      <div class="value-card" data-aos="fade-up">
-        <div class="v-ic" style="background:#FFF1CC">🎟️</div>
-        <h3>Deux invitations</h3>
-        <p>Pour toi et la personne de ton choix, toute la journée du festival, de 11h à 22h.</p>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="60">
-        <div class="v-ic" style="background:#E4F2DA">🎁</div>
-        <h3>Un jeu concours</h3>
-        <p>Propose-nous un jeu concours pour faire gagner 2 places à ta communauté. On le valide avec toi, et c'est FLORE qui envoie les places au gagnant.</p>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="120">
-        <div class="v-ic" style="background:#E7F4FB">📸</div>
-        <h3>Des contenus en collab</h3>
-        <p>Un post, un reel, une vidéo en collaboration avec FLORE : tu nous proposes l'idée et la date, on te répond selon le contexte, et c'est oui la plupart du temps.</p>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="180">
-        <div class="v-ic" style="background:#FCE2E9">🤍</div>
-        <h3>Les marques du festival</h3>
-        <p>On te présente les exposants et partenaires de FLORE avec qui tu as envie de créer, sur place ou avant le festival.</p>
-      </div>
-    </div>
-    <p class="inclus-plus" data-aos="fade-up">Et <b>ton propre code promo</b> sur la billetterie, pour faire profiter ton audience d'une réduction.</p>
-  </div>
-</section>
-
-
-
-<!-- ===================== FOOTER ===================== -->
+<!-- ===================== FOOTER (partagé) ===================== -->
 <div id="site-footer"></div>
 <script src="/assets/footer.js?v=20261215c"></script>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-  AOS.init({ duration:720, easing:'ease-out-cubic', once:true, offset:70, disable: function(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } });
   const nav = document.getElementById('nav');
   const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 30);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive:true });
-
+</script>
+<script>
   // Vitrine des membres validés (assets/data/club.json, généré par scripts/club/publier.py) : section masquée tant qu'elle est vide
   (function(){
     const NOMS = { instagram:'Instagram', tiktok:'TikTok', youtube:'YouTube', facebook:'Facebook', pinterest:'Pinterest', blog:'Blog', linkedin:'LinkedIn', twitch:'Twitch', autre:'Site' };
@@ -301,7 +192,6 @@
   })();
 </script>
 <script src="/assets/transitions.js" defer></script>
-<script src="/legal.js?v=20261216a" defer>
-</script>
+<script src="/legal.js?v=20261216a" defer></script>
 </body>
 </html>
