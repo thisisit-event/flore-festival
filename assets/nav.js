@@ -33,7 +33,7 @@ if (location.hash) {
       '<span class="dd-tt"><b>' + title + '</b><em>' + desc + '</em></span></a>';
   }
 
-  var logo = '<a href="/" class="logo" aria-label="FLORE Festival, accueil"><img class="logo-img logo-light" src="/assets/logo-flore-white.png" alt="FLORE"><img class="logo-img logo-dark" src="/assets/logo-flore-black.png" alt="" aria-hidden="true"></a>';
+  var logo = '<a href="/" class="logo" aria-label="FLORE Festival, accueil"><img class="logo-img logo-light" src="/assets/logo-flore-white.png" alt="FLORE" width="1800" height="780"><img class="logo-img logo-dark" src="/assets/logo-flore-black.png" alt="" aria-hidden="true" width="1800" height="780"></a>';
   // Flèche épurée plutôt qu'un picto bitmap (trop flou à cette petite taille) :
   // même flèche SVG que le bouton "Réserver ma place" du hero, pour rester cohérent.
   var arrowIco = '<svg class="btn-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>';

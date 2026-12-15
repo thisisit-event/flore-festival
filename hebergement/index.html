@@ -4,7 +4,7 @@
 
 <meta charset="UTF-8">
 <!-- Suivi des erreurs (Sentry, UE) : réglages puis Loader Script, en premier -->
-<script src="/assets/sentry-init.js?v=20261215a"></script>
+<script src="/assets/sentry-init.js?v=20261215b"></script>
 <script src="https://js-de.sentry-cdn.com/0b144e0ba9fae2bce688acb0d4967d56.min.js" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Devenez établissement partenaire · Kit hébergement FLORE Festival</title>
@@ -23,11 +23,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/flore.css?v=20261215cx">
+<link rel="stylesheet" href="/assets/flore.css?v=20261215f1">
 <style>
   /* ===== Hero ===== */
   .h-hero{padding:170px 0 0;background:linear-gradient(180deg,#56A2D2,var(--sky) 50%,var(--sky-deep));overflow:hidden;color:#fff;border-radius:0 0 var(--r-xl) var(--r-xl);position:relative}
@@ -73,7 +70,7 @@
 
   .stat-row{display:flex;gap:18px;flex-wrap:wrap;margin:26px 0 10px}
   .stat-item{flex:1 1 240px;background:var(--sun-pale);border:1.5px solid var(--sun);border-radius:18px;padding:20px 24px;display:flex;flex-direction:column;gap:4px}
-  .stat-item strong{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2.3rem;color:var(--sky-deep);line-height:1}
+  .stat-item strong{font-family:'Telegraf',sans-serif;font-weight:800;font-size:2.3rem;color:var(--sky-deep);line-height:1}
   .stat-item strong span{font-size:1.15rem;font-weight:700;color:var(--ink-soft)}
   .stat-item .stat-label{font-size:.86rem;color:var(--ink-soft);font-weight:600;line-height:1.4}
   .stat-caption{font-size:.85rem;color:var(--ink-soft);font-style:italic;margin:0 0 24px}
@@ -255,7 +252,7 @@
 <!-- ===================== NAV ===================== -->
 <div id="site-nav"></div>
 <script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261215an"></script>
+<script src="/assets/nav.js?v=20261215f1"></script>
 
 <!-- HERO -->
 <header class="h-hero">
@@ -550,23 +547,23 @@
 
           <h3>Votre établissement</h3>
           <div class="f-row">
-            <div class="f-field"><label>Nom <span class="f-required">*</span></label><input type="text" name="nom_etablissement" id="hb-nom" autocomplete="organization" required></div>
+            <div class="f-field"><label for="hb-nom">Nom <span class="f-required">*</span></label><input type="text" name="nom_etablissement" id="hb-nom" autocomplete="organization" required></div>
           </div>
           <div class="f-row">
             <div class="f-field" style="position:relative">
-              <label>Adresse <span class="f-required">*</span></label>
+              <label for="hb-adresse">Adresse <span class="f-required">*</span></label>
               <input type="text" id="hb-adresse" name="adresse" placeholder="Commencez à taper, choisissez dans la liste..." autocomplete="off" required>
               <div class="addr-suggest" id="hb-addr-suggest" hidden></div>
             </div>
           </div>
           <div class="f-row three">
-            <div class="f-field"><label>Ville</label><input type="text" id="hb-ville" name="ville" autocomplete="address-level2"></div>
-            <div class="f-field"><label>Code postal</label><input type="text" id="hb-cp" name="code_postal" autocomplete="postal-code"></div>
-            <div class="f-field"><label>Téléphone <span class="f-required">*</span></label><input type="tel" name="telephone" autocomplete="tel" required></div>
+            <div class="f-field"><label for="hb-ville">Ville</label><input type="text" id="hb-ville" name="ville" autocomplete="address-level2"></div>
+            <div class="f-field"><label for="hb-cp">Code postal</label><input type="text" id="hb-cp" name="code_postal" autocomplete="postal-code"></div>
+            <div class="f-field"><label for="hb-telephone">Téléphone <span class="f-required">*</span></label><input type="tel" id="hb-telephone" name="telephone" autocomplete="tel" required></div>
           </div>
           <div class="f-row two">
-            <div class="f-field"><label>E-mail <span class="f-required">*</span></label><input type="email" id="hb-email" name="email" autocomplete="email" required></div>
-            <div class="f-field"><label>Site internet</label><input type="url" name="site" autocomplete="url" placeholder="https://"></div>
+            <div class="f-field"><label for="hb-email">E-mail <span class="f-required">*</span></label><input type="email" id="hb-email" name="email" autocomplete="email" required></div>
+            <div class="f-field"><label for="hb-site">Site internet</label><input type="url" id="hb-site" name="site" autocomplete="url" placeholder="https://"></div>
           </div>
 
           <h3>Petit-déjeuner</h3>
@@ -578,7 +575,7 @@
             <label class="ck-item"><input type="checkbox" name="petit_dej" value="Offre adaptable sur demande"><span>Nous pouvons adapter notre offre sur demande</span></label>
           </div>
           <div class="f-row" style="margin-top:16px">
-            <div class="f-field"><label>Précisez les produits proposés</label><textarea name="petit_dej_detail" placeholder="Optionnel"></textarea></div>
+            <div class="f-field"><label for="hb-petit-dej-detail">Précisez les produits proposés</label><textarea id="hb-petit-dej-detail" name="petit_dej_detail" placeholder="Optionnel"></textarea></div>
           </div>
 
           <h3>Offre pour les festivaliers</h3>
@@ -598,16 +595,16 @@
               <label class="ck-item"><input type="checkbox" name="type_offre" value="Surclassement"><span>Un surclassement (chambre supérieure) selon disponibilité</span></label>
             </div>
             <div class="f-row two" style="margin-top:14px">
-              <div class="f-field"><label>Autre</label><input type="text" name="type_offre_autre" placeholder="Précisez si besoin"></div>
+              <div class="f-field"><label for="hb-type-offre-autre">Autre</label><input type="text" id="hb-type-offre-autre" name="type_offre_autre" placeholder="Précisez si besoin"></div>
             </div>
             <div class="f-row">
-              <div class="f-field"><label>Conditions</label><textarea name="offre_conditions" placeholder="Dates, code d'accès, quota de chambres..."></textarea></div>
+              <div class="f-field"><label for="hb-offre-conditions">Conditions</label><textarea id="hb-offre-conditions" name="offre_conditions" placeholder="Dates, code d'accès, quota de chambres..."></textarea></div>
             </div>
           </div>
 
           <h3>Votre présentation</h3>
           <div class="f-row">
-            <div class="f-field"><label>Quelques lignes présentant votre établissement <span class="f-required">*</span></label><textarea name="presentation" id="hb-presentation" placeholder="Elles pourront être publiées sur notre site." required></textarea></div>
+            <div class="f-field"><label for="hb-presentation">Quelques lignes présentant votre établissement <span class="f-required">*</span></label><textarea name="presentation" id="hb-presentation" placeholder="Elles pourront être publiées sur notre site." required></textarea></div>
           </div>
 
           <h3>Vos visuels</h3>
@@ -632,7 +629,7 @@
 </div>
 
 <div id="site-footer"></div>
-<script src="/assets/footer.js?v=20261215c"></script>
+<script src="/assets/footer.js?v=20261215f1"></script>
 
 <script>
 (function(){
@@ -748,7 +745,7 @@
   });
 })();
 </script>
-<script src="/assets/transitions.js" defer></script>
-<script src="/legal.js?v=20261216a" defer></script>
+<script src="/assets/transitions.js?v=20261215f1" defer></script>
+<script src="/legal.js?v=20261215f1" defer></script>
 </body>
 </html>

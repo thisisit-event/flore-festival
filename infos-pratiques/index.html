@@ -4,7 +4,7 @@
 
 <meta charset="UTF-8">
 <!-- Suivi des erreurs (Sentry, UE) : réglages puis Loader Script, en premier -->
-<script src="/assets/sentry-init.js?v=20261215a"></script>
+<script src="/assets/sentry-init.js?v=20261215b"></script>
 <script src="https://js-de.sentry-cdn.com/0b144e0ba9fae2bce688acb0d4967d56.min.js" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Préparer sa venue · Accès &amp; hébergement · FLORE Festival 2027</title>
@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://api.weezevent.com">
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/flore.css?v=20261215cx">
+<link rel="stylesheet" href="/assets/flore.css?v=20261215f1">
 
 <script type="application/ld+json">
 {
@@ -95,7 +95,7 @@
 <!-- ===================== NAV ===================== -->
 <div id="site-nav"></div>
 <script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261215an"></script>
+<script src="/assets/nav.js?v=20261215f1"></script>
 
 <!-- ===================== INTRO ===================== -->
 <header class="page-hero" id="top" style="--hero-img:url('https://enjoylife.b-cdn.net/Flore/web/bourg-en-bresse-avenue-alsace-lorraine-flore-festival.webp');--hero-pos:62%">
@@ -155,7 +155,7 @@
   .dog-badge{position:absolute;left:20px;bottom:-22px;width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:var(--shadow-sm);background:#0B1832;z-index:2}
   .dog-badge img{position:absolute;left:-230%;top:-33.33%;width:350.33%;max-width:none}
   .dog-price{position:absolute;top:14px;right:14px;background:var(--sun);color:var(--navy);font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.05rem;line-height:1;border-radius:100px;padding:10px 16px;box-shadow:var(--shadow-sm);z-index:2;text-align:center}
-  .dog-price span{display:block;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--sun-deep);margin-top:3px}
+  .dog-price span{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--navy);opacity:.72;margin-top:3px}
   .dog-content{padding:34px 26px 32px}
   .dog-card h3{margin-top:6px}
 
@@ -580,7 +580,7 @@
 </script>
 
 <div id="site-footer"></div>
-<script src="/assets/footer.js?v=20261215c"></script>
+<script src="/assets/footer.js?v=20261215f1"></script>
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -606,14 +606,14 @@
       html: '<span style="display:block;width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px rgba(21,57,91,.35);background:#DAEF52"></span>',
       iconSize: [22,22], iconAnchor: [11,11], popupAnchor: [0,-11]
     });
-    L.marker([46.1883, 5.2465], { icon: acIcon }).addTo(acMap)
+    L.marker([46.1883, 5.2465], { icon: acIcon, title: 'Ainterexpo, Bourg-en-Bresse' }).addTo(acMap)
       .bindPopup('<strong>Ainterexpo</strong><br>25 avenue du Maréchal Juin<br>01000 Bourg-en-Bresse')
       .openPopup();
   } catch(err) {
     if (window.console) console.warn('Carte accès indisponible.', err);
   }
 </script>
-<script src="/assets/transitions.js" defer></script>
-<script src="/legal.js?v=20261216a" defer></script>
+<script src="/assets/transitions.js?v=20261215f1" defer></script>
+<script src="/legal.js?v=20261215f1" defer></script>
 </body>
 </html>

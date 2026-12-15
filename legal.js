@@ -48,6 +48,7 @@
     '.lgl-cookie .ck-decline{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:700;font-size:.9rem;background:none;color:var(--ink-soft,#5C7993);border:1px solid rgba(21,57,91,.18);cursor:pointer;padding:10px 18px;border-radius:100px;transition:background .2s}',
     '.lgl-cookie .ck-decline:hover{background:rgba(21,57,91,.06)}',
     '.lgl-cookie .ck-more{font-family:\'Telegraf\',system-ui,sans-serif;font-size:.84rem;font-weight:600;color:var(--ink-soft,#5C7993);background:none;border:none;cursor:pointer;text-decoration:underline;width:100%;text-align:center;margin-top:2px}',
+    '@media (pointer:coarse){.lgl-cookie .ck-more{position:relative}.lgl-cookie .ck-more::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}}',
     '.lgl-cookie .ck-custom{margin-top:14px;padding-top:14px;border-top:1px solid rgba(21,57,91,.1);display:flex;flex-direction:column;gap:14px}',
     '.lgl-cookie .ck-custom[hidden]{display:none}',
     '.lgl-cookie .ck-toggle{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}',
