@@ -109,7 +109,7 @@ def entete(titre, description, canonique, indexer, jsonld, prefixe=''):
 
 PIED = '''<footer class="gd-pied">
   <div class="gd-pied-in">
-    <div><b>Le Guide FLORE</b><p>Les adresses et les marques sans gluten et sans lactose, avec leurs produits, leurs compositions et leurs allergènes. Un projet de FLORE Festival.</p></div>
+    <div><b>Le Guide FLORE</b><p>Tout est sans gluten. Au Jardin des Saveurs et aux bars, tout est aussi sans lactose. En Boutique, chaque produit indique s'il contient du lactose. Un projet de FLORE Festival.</p></div>
     <div><b>Vous êtes une marque ou un artisan ?</b><p>Les adresses du Guide sont celles des exposants de FLORE Festival.</p><a class="gd-btn" href="/exposants/">Exposer à FLORE</a></div>
     <div><b>Le festival</b><p>Samedi 17 avril 2027, Ainterexpo, Bourg-en-Bresse.</p><a class="gd-lien" href="/">flore-festival.fr</a></div>
   </div>
@@ -224,11 +224,11 @@ def main():
     villes = sorted([(s, v, c) for s, (v, c) in comptes.items()], key=lambda t: (-t[2], t[1]))
 
     titre = 'Sans gluten et sans lactose : restaurants, artisans et marques | Le Guide FLORE'
-    desc = ('La carte des adresses et des marques sans gluten et sans lactose : restaurants, boulangeries, épiceries, artisans. '
-            'Chaque fiche détaille les produits, leurs compositions et leurs allergènes.')
+    desc = ('La carte des adresses et des marques sans gluten : restaurants, boulangeries, épiceries, artisans. '
+            'Chaque fiche détaille les produits, leurs compositions et leurs allergènes, dont le lactose.')
     intro = 'Restaurants, artisans, épiceries et marques, avec le détail de chaque produit et de ses allergènes.'
     page = entete(titre, desc, SITE + '/guide/', indexer, jsonld_liste(reel if not test else L, 'Le Guide FLORE', SITE + '/guide/', desc)) + \
-        corps_liste(L, 'Les bonnes adresses <span class="gd-hl">sans gluten et sans lactose</span>', intro, villes) + PIED
+        corps_liste(L, 'Les bonnes adresses <span class="gd-hl">sans gluten</span>', intro, villes) + PIED
     ecrire(os.path.join(GUIDE, 'index.html'), page)
 
     # Pages par ville (les anciennes pages de ville générées qui n'ont plus d'adresse sont retirées)

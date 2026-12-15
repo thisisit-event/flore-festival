@@ -27,7 +27,7 @@
     "tag": "Il primo festival senza glutine e senza lattosio di Francia",
     "sr_title": "FLORE Festival, il primo festival senza glutine e senza lattosio",
     "tagline": "Balla senza glutine, gusta senza lattosio.",
-    "lede": "Un festival dove tutti finalmente mangiano allo stesso tavolo. Concerti, food court e benessere, tutto rigorosamente senza glutine e senza lattosio, senza compromessi.",
+    "lede": "Un festival dove tutti finalmente mangiano allo stesso tavolo. Concerti, food court e benessere, food court e bar interamente senza glutine e senza lattosio, senza compromessi.",
     "countdown_intro": "Sabato 17 aprile 2027 · Ainterexpo, Bourg-en-Bresse",
     "cta_primary": "Prendi il biglietto",
     "cta_secondary": "Scopri il festival",
@@ -42,20 +42,20 @@
       {
         "icon": "🌾",
         "bg": "#FFF1CC",
-        "title": "100% senza glutine",
-        "text": "Il food court Jardin des Saveurs e i nostri bar sono senza glutine (sotto i 20 ppm, lo standard più rigoroso) e controllati stand per stand, pensando anche ai celiaci."
+        "title": "Senza glutine",
+        "text": "Il Jardin des Saveurs e i bar, senza glutine e verificati da FLORE prima del festival."
       },
       {
         "icon": "🥛",
         "bg": "#E7F4FB",
-        "title": "100% senza lattosio",
+        "title": "Senza lattosio",
         "text": "Il food court Jardin des Saveurs e i nostri bar sono interamente senza lattosio, per gustare senza pensieri."
       },
       {
         "icon": "🎶",
         "bg": "#FCE2E9",
         "title": "Musica & food court",
-        "text": "Concerti dal vivo, stand gastronomici e bar. La vera atmosfera da festival, senza compromessi."
+        "text": "Concerti dal vivo, food court e bar. La vera atmosfera da festival, senza compromessi."
       }
     ]
   },
@@ -95,7 +95,7 @@
     "items": [
       {
         "q": "Cos'è esattamente il FLORE Festival?",
-        "a": "FLORE è il primo festival di musica e gastronomia senza glutine e senza lattosio: una giornata di concerti, food court, boutique e spazi benessere, tutto sullo stesso sito, con ogni stand alimentare controllato prima dell'apertura."
+        "a": "FLORE è il primo festival di musica e gastronomia senza glutine e senza lattosio: una giornata di concerti, food court, boutique e spazi benessere, tutto sullo stesso sito, con ogni prodotto verificato da FLORE prima del festival."
       },
       {
         "q": "È un festival solo per intolleranti o celiaci?",
@@ -111,11 +111,11 @@
       },
       {
         "q": "Il biglietto include cibo e bevande?",
-        "a": "No: come in qualsiasi festival, concerto o parco divertimenti, il biglietto dà accesso al sito (palco, boutique, conferenze), ma il food court Jardin des Saveurs e i bar si pagano a parte, sul posto. È proprio questo che ci permette di mantenere un prezzo del biglietto così accessibile: lavoriamo con ogni espositore per garantire prezzi ragionevoli, così puoi provare più stand senza spendere una fortuna."
+        "a": "No: come in qualsiasi festival, concerto o parco divertimenti, il biglietto dà accesso al sito (palco, boutique, conferenze), ma il food court Jardin des Saveurs e i bar si pagano a parte, sul posto. È proprio questo che ci permette di mantenere un prezzo del biglietto così accessibile: incoraggiamo formati accessibili, così puoi provare più stand senza spendere una fortuna."
       },
       {
         "q": "Il cibo è davvero sicuro per i celiaci?",
-        "a": "È proprio questa l'idea. Il nostro food court (Jardin des Saveurs) e i bar rispettano uno standard rigoroso sotto i 20 ppm di glutine, la soglia riconosciuta per la celiachia, con una preparazione dedicata e ogni stand controllato prima dell'apertura per evitare la contaminazione crociata."
+        "a": "È proprio questa l'idea. Ogni prodotto è dichiarato e documentato dall'espositore (dicitura senza glutine, meno di 20 mg/kg, la soglia riconosciuta per la celiachia) e verificato da FLORE prima del festival. Gli allergeni sono esposti su ogni stand."
       },
       {
         "q": "Devo venire da lontano per partecipare?",
@@ -219,11 +219,11 @@
       "kicker": "La nostra rivoluzione inclusiva",
       "title_pre": "Un festival dove tutti possono finalmente ",
       "title_hl": "sbocciare",
-      "intro_html": "FLORE è <strong>il primo festival senza glutine e senza lattosio</strong>: concerti e il Jardin des Saveurs, un food court e un bar dove puoi ordinare tutto a occhi chiusi. Una vera giornata di festa, per chi non ha mai avuto scelta e per tutti gli altri.",
+      "intro_html": "FLORE è <strong>il primo festival senza glutine e senza lattosio</strong>: concerti e il Jardin des Saveurs, un food court e un bar interamente senza glutine e senza lattosio. Una vera giornata di festa, per chi non ha mai avuto scelta e per tutti gli altri.",
       "cards": [
         {
           "t": "Senza glutine",
-          "d": "Il Jardin des Saveurs e i bar, senza glutine e controllati stand per stand."
+          "d": "Il Jardin des Saveurs e i bar, senza glutine e verificati da FLORE prima del festival."
         },
         {
           "t": "Senza lattosio",
@@ -231,7 +231,7 @@
         },
         {
           "t": "Musica e food court",
-          "d": "Concerti dal vivo, food truck e bar. La vera atmosfera da festival, senza compromessi."
+          "d": "Concerti dal vivo, food court e bar. La vera atmosfera da festival, senza compromessi."
         },
         {
           "t": "Salute e benessere",
@@ -255,20 +255,20 @@
         },
         {
           "kicker": "Il food court",
-          "p": "Il food court del festival, con il suo bar della birra. Tutto ciò che ami trovare a un festival, solo che qui <strong>puoi ordinare tutto a occhi chiusi</strong>.",
+          "p": "Il food court del festival, con il suo bar della birra. Tutto ciò che ami trovare a un festival, solo che qui <strong>tutto è senza glutine e senza lattosio</strong>.",
           "li": [
-            "Food truck e stand golosi",
+            "Stand golosi del Jardin des Saveurs",
             "Bar centrale: birre senza glutine",
             "Dolce, salato, goloso: l'atmosfera da food court, senza compromessi",
-            "Porzioni mini degustazione a ogni stand, per assaggiare tutto senza spendere troppo"
+            "Un formato mini da assaggiare a ogni stand del Jardin des Saveurs, per provare tutto senza spendere troppo"
           ]
         },
         {
           "kicker": "Lo spazio espositori",
-          "p": "Lo spazio dei marchi e dei professionisti del senza glutine e senza lattosio. Prodotti, app, laboratori di cucina, professionisti della salute... <strong>un intero ecosistema da scoprire e provare sul posto</strong>.",
+          "p": "Lo spazio dei marchi e dei professionisti del senza glutine e senza lattosio. Drogheria, dolci, marchi senza glutine; qualche stand non alimentare legato al senza glutine e senza lattosio, su candidatura. <strong>un intero ecosistema da scoprire e provare sul posto</strong>.",
           "li": [
-            "Prodotti, marchi e app senza glutine e senza lattosio",
-            "Laboratori di cucina e incontri con professionisti della salute",
+            "Tutto senza glutine, il lattosio solo in prodotti confezionati",
+            "Qualche stand non alimentare legato al senza glutine e senza lattosio, su candidatura",
             "Tutto ciò che aiuta ogni giorno con un'intolleranza o un disturbo intestinale"
           ]
         },

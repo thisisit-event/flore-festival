@@ -75,7 +75,7 @@
             '<h4>Infos pratiques</h4>' +
             '<ul>' +
               '<li><a href="/infos-pratiques/">Préparer sa venue</a></li>' +
-              '<li><a href="/sans-gluten-sans-lactose/">Sans gluten &amp; lactose</a></li>' +
+              '<li><a href="/sans-gluten-sans-lactose/">Sans gluten et sans lactose</a></li>' +
               '<li><a href="' + h('faq') + '">FAQ</a></li>' +
               '<li><a href="/guide/">Guide FLORE</a></li>' +
             '</ul>' +
