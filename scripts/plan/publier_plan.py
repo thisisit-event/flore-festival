@@ -26,12 +26,12 @@ ZONES = [
     ('ENTRÉE PUBLIC', 'entree', 'Entrée 2', "L'entrée du festival, entre le Hall A et le Hall B : contrôle des billets et bracelets."),
     ('SORTIE PUBLIC', 'sortie', 'Sortie', 'Sortie du public.'),
     ('Accueil FLORE', 'accueil', 'Accueil et infos', 'Questions, objets trouvés, infos allergènes : l\'équipe FLORE vous répond.'),
-    ('VESTIAIRE', 'vestiaire', 'Vestiaire', 'Casiers pour déposer manteaux et sacs.'),
+    ('VESTIAIRE', 'vestiaire', 'Vestiaire', 'Pour déposer manteaux et sacs.'),
     ('ESPACE ENFANTS', 'enfants', 'Espace enfants', 'Ateliers et jeux pour les plus jeunes.'),
     ('ESPACE BIEN-ÊTRE', 'bienetre', 'Espace bien-être', 'Un coin calme pour souffler, prendre soin de soi et rencontrer des professionnels.'),
     ('SCHÄR', 'partenaire', 'Espace Schär', 'L\'espace de Schär, partenaire de FLORE.'),
     ('Boutique FLORE', 'flore', 'Stand FLORE', 'Le stand officiel du festival.'),
-    ('POSTE DE SECOURS', 'secours', 'Poste de secours', 'Secouristes présents toute la journée.'),
+    ('POSTE DE SECOURS', 'secours', 'Poste de secours', "En cas de besoin, l'équipe FLORE vous oriente."),
 ]
 # Bâtiment Ainterexpo entre les deux halls (relevé sur le fond de plan Ainterexpo, en mètres, repère du CAD) :
 # hall d'accueil (sas nord, accueil, vestiaire), passage FLORE vers les deux halls, et les deux blocs de toilettes publiques.

@@ -27,7 +27,7 @@
     "tag": "El primer festival sin gluten y sin lactosa de Francia",
     "sr_title": "FLORE Festival, el primer festival sin gluten y sin lactosa",
     "tagline": "Baila sin gluten, disfruta sin lactosa.",
-    "lede": "Un festival donde por fin todos comen en la misma mesa. Conciertos, zona gastronómica y bienestar, zona gastronómica y bares 100% sin gluten y sin lactosa, sin concesiones.",
+    "lede": "Un festival donde por fin todos comen en la misma mesa. Conciertos, zona gastronómica y bienestar, zona gastronómica y bares totalmente sin gluten y sin lactosa, sin concesiones.",
     "countdown_intro": "Sábado 17 de abril de 2027 · Ainterexpo, Bourg-en-Bresse",
     "cta_primary": "Consigue tu entrada",
     "cta_secondary": "Descubre el festival",
@@ -42,20 +42,20 @@
       {
         "icon": "🌾",
         "bg": "#FFF1CC",
-        "title": "100% sin gluten",
-        "text": "La zona gastronómica Jardin des Saveurs y nuestros bares son sin gluten (por debajo de 20 ppm, el estándar más estricto) y controlados puesto por puesto, pensando también en los celíacos."
+        "title": "Sin gluten",
+        "text": "El Jardin des Saveurs y los bares, sin gluten y verificados por FLORE antes del festival."
       },
       {
         "icon": "🥛",
         "bg": "#E7F4FB",
-        "title": "100% sin lactosa",
+        "title": "Sin lactosa",
         "text": "La zona gastronómica Jardin des Saveurs y nuestros bares son totalmente sin lactosa, para disfrutar sin pensarlo dos veces."
       },
       {
         "icon": "🎶",
         "bg": "#FCE2E9",
         "title": "Música y zona gastronómica",
-        "text": "Conciertos en directo, food trucks y un bar. El verdadero ambiente de festival, sin concesiones."
+        "text": "Conciertos en directo, zona gastronómica y bar. El verdadero ambiente de festival, sin concesiones."
       }
     ]
   },
@@ -95,7 +95,7 @@
     "items": [
       {
         "q": "¿Qué es exactamente el FLORE Festival?",
-        "a": "FLORE es el primer festival de música y gastronomía sin gluten y sin lactosa: un día de conciertos, una zona gastronómica, una tienda y espacios de bienestar, todo en un mismo recinto, con cada puesto de comida controlado antes de abrir."
+        "a": "FLORE es el primer festival de música y gastronomía sin gluten y sin lactosa: un día de conciertos, una zona gastronómica, una tienda y espacios de bienestar, todo en un mismo recinto, con cada producto verificado por FLORE antes del festival."
       },
       {
         "q": "¿Es un festival solo para intolerantes o celíacos?",
@@ -111,11 +111,11 @@
       },
       {
         "q": "¿La entrada incluye comida y bebida?",
-        "a": "No: como en cualquier festival, concierto o parque de atracciones, la entrada da acceso al recinto (escenario, tienda, charlas), pero el Jardin des Saveurs y los bares se pagan aparte, en el lugar. Es justo lo que nos permite mantener un precio de entrada tan accesible: trabajamos con cada expositor para ofrecer precios razonables, para que puedas disfrutar de varios puestos sin arruinarte."
+        "a": "No: como en cualquier festival, concierto o parque de atracciones, la entrada da acceso al recinto (escenario, tienda, charlas), pero el Jardin des Saveurs y los bares se pagan aparte, en el lugar. Es justo lo que nos permite mantener un precio de entrada tan accesible: fomentamos formatos asequibles, para que puedas disfrutar de varios puestos sin arruinarte."
       },
       {
         "q": "¿La comida es realmente segura para celíacos?",
-        "a": "Esa es justamente la idea. Nuestra zona gastronómica (Jardin des Saveurs) y los bares siguen un estándar estricto por debajo de 20 ppm de gluten, el umbral reconocido para la celiaquía, con una preparación dedicada y cada puesto controlado antes de abrir para evitar la contaminación cruzada."
+        "a": "Esa es justamente la idea. Cada producto es declarado y documentado por el expositor (mención sin gluten, menos de 20 mg/kg, el umbral reconocido para la celiaquía) y verificado por FLORE antes del festival. Los alérgenos se muestran en cada puesto."
       },
       {
         "q": "¿Tengo que viajar desde muy lejos para asistir?",
@@ -219,11 +219,11 @@
       "kicker": "Nuestra revolución inclusiva",
       "title_pre": "Un festival donde todos por fin pueden ",
       "title_hl": "florecer",
-      "intro_html": "FLORE es <strong>el primer festival sin gluten y sin lactosa</strong>: conciertos y el Jardin des Saveurs, una zona gastronómica y un bar donde puedes pedirlo todo con los ojos cerrados. Un verdadero día de fiesta, para quienes nunca tuvieron elección y para todos los demás.",
+      "intro_html": "FLORE es <strong>el primer festival sin gluten y sin lactosa</strong>: conciertos y el Jardin des Saveurs, una zona gastronómica y un bar totalmente sin gluten y sin lactosa. Un verdadero día de fiesta, para quienes nunca tuvieron elección y para todos los demás.",
       "cards": [
         {
           "t": "Sin gluten",
-          "d": "El Jardin des Saveurs y los bares, sin gluten y controlados puesto por puesto."
+          "d": "El Jardin des Saveurs y los bares, sin gluten y verificados por FLORE antes del festival."
         },
         {
           "t": "Sin lactosa",
@@ -231,7 +231,7 @@
         },
         {
           "t": "Música y zona gastronómica",
-          "d": "Conciertos en directo, food trucks y bar. El verdadero ambiente de festival, sin concesiones."
+          "d": "Conciertos en directo, zona gastronómica y bar. El verdadero ambiente de festival, sin concesiones."
         },
         {
           "t": "Salud y bienestar",
@@ -255,20 +255,20 @@
         },
         {
           "kicker": "La zona gastronómica",
-          "p": "La zona gastronómica del festival, con su bar de cervezas. Todo lo que te gusta encontrar en un festival, solo que aquí <strong>puedes pedirlo todo con los ojos cerrados</strong>.",
+          "p": "La zona gastronómica del festival, con su bar de cervezas. Todo lo que te gusta encontrar en un festival, solo que aquí <strong>todo es sin gluten y sin lactosa</strong>.",
           "li": [
-            "Food trucks y puestos golosos",
+            "Puestos golosos del Jardin des Saveurs",
             "Bar central: cervezas sin gluten",
             "Dulce, salado, goloso: ambiente de food court sin concesiones",
-            "Raciones mini de degustación en cada puesto, para probarlo todo sin gastar demasiado"
+            "Un formato mini para probar en cada puesto del Jardin des Saveurs, para probarlo todo sin gastar demasiado"
           ]
         },
         {
           "kicker": "El espacio de expositores",
-          "p": "El espacio de las marcas y profesionales del sin gluten y sin lactosa. Productos, apps, talleres de cocina, profesionales de la salud... <strong>todo un ecosistema para descubrir y probar en el lugar</strong>.",
+          "p": "El espacio de las marcas y profesionales del sin gluten y sin lactosa. Ultramarinos, dulces, marcas sin gluten; algunos puestos no alimentarios ligados al sin gluten y sin lactosa, previa solicitud. <strong>todo un ecosistema para descubrir y probar en el lugar</strong>.",
           "li": [
-            "Productos, marcas y apps sin gluten y sin lactosa",
-            "Talleres de cocina y encuentros con profesionales de la salud",
+            "Todo sin gluten, la lactosa solo en productos envasados",
+            "Algunos puestos no alimentarios ligados al sin gluten y sin lactosa, previa solicitud",
             "Todo lo que ayuda en el día a día con una intolerancia o un trastorno intestinal"
           ]
         },

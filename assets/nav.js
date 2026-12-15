@@ -167,7 +167,7 @@ if (location.hash) {
             item(h('espaces'), 'https://enjoylife.b-cdn.net/Flore/web/picto-espaces-flore-festival.webp', 'Les espaces', 'Les 6 univers du festival') +
             item(h('public'), 'https://enjoylife.b-cdn.net/Flore/web/picto-public-flore-festival.webp', 'Pour qui ?', 'Une fête pour tout le monde') +
             item('/a-propos/', 'https://enjoylife.b-cdn.net/Flore/web/picto-equipe-flore-festival.webp', 'Qui sommes-nous ?', 'L\'histoire &amp; l\'équipe') +
-            item('/sans-gluten-sans-lactose/', 'https://enjoylife.b-cdn.net/Flore/web/picto-gluten-flore-festival.webp', 'Sans gluten &amp; lactose', 'Notre engagement santé') +
+            item('/sans-gluten-sans-lactose/', 'https://enjoylife.b-cdn.net/Flore/web/picto-gluten-flore-festival.webp', 'Sans gluten et sans lactose', 'Notre engagement santé') +
             item('/partenaires/', 'https://enjoylife.b-cdn.net/Flore/web/picto-engages-flore-festival.webp', 'Nos partenaires', 'Ils rendent FLORE possible') +
           '</div></div>' +
         '<div class="nav-item"><a class="nav-trigger" href="/infos-pratiques/">Préparer sa venue ' + caret + '</a>' +
@@ -190,7 +190,7 @@ if (location.hash) {
         '<div class="nav-item"><button class="nav-trigger nav-espace-pro" aria-expanded="false">Espace Pro ' + caret + '</button>' +
           '<div class="dropdown dd-right">' +
             '<a href="/devenir-partenaire/">' + proIco('picto-flore-engages.png') + 'Devenir partenaire</a>' +
-            '<a href="/exposants/">' + proIco('picto-flore-jardin.png') + 'Réserver un stand</a>' +
+            '<a href="/exposants/">' + proIco('picto-flore-jardin.png') + 'Demander un stand</a>' +
             '<a href="/benevoles/">' + proIco('picto-flore-equipe.png') + 'Devenir bénévole</a>' +
             '<a href="/club-influence/">' + proIco('picto-flore-bienveillance.png') + 'Club Influence</a>' +
             '<a href="/presse/">' + proIco('picto-flore-causeries.png') + 'Espace presse</a>' +
@@ -217,7 +217,7 @@ if (location.hash) {
       '<a class="m-sub" href="/infos-pratiques/#securite">Sécurité &amp; prévention</a>' +
       '<a class="m-sub" href="/sejour/">Le week-end</a>' +
       '<span class="m-label">Et aussi</span>' +
-      '<a class="m-sub" href="/sans-gluten-sans-lactose/">Sans gluten &amp; lactose</a>' +
+      '<a class="m-sub" href="/sans-gluten-sans-lactose/">Sans gluten et sans lactose</a>' +
       '<span class="m-label">Autres langues</span>' +
       '<a class="m-sub" href="/en/">' + flag('angleterre') + ' English</a>' +
       '<a class="m-sub" href="/italia/">' + flag('italia') + ' Italiano</a>' +
@@ -225,7 +225,7 @@ if (location.hash) {
       '<a class="m-sub" href="/espana/">' + flag('espagne') + ' Español</a>' +
       '<span class="m-label">Espace Pro</span>' +
       '<a class="m-sub" href="/devenir-partenaire/">' + proIco('picto-flore-engages.png') + 'Devenir partenaire</a>' +
-      '<a class="m-sub" href="/exposants/">' + proIco('picto-flore-jardin.png') + 'Réserver un stand</a>' +
+      '<a class="m-sub" href="/exposants/">' + proIco('picto-flore-jardin.png') + 'Demander un stand</a>' +
       '<a class="m-sub" href="/benevoles/">' + proIco('picto-flore-equipe.png') + 'Devenir bénévole</a>' +
       '<a class="m-sub" href="/club-influence/">' + proIco('picto-flore-bienveillance.png') + 'Club Influence</a>' +
       '<a class="m-sub" href="/presse/">' + proIco('picto-flore-causeries.png') + 'Espace presse</a>' +

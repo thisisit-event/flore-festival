@@ -27,7 +27,7 @@
     "tag": "Frankreichs erstes glutenfreies & laktosefreies Festival",
     "sr_title": "FLORE Festival, das erste glutenfreie und laktosefreie Festival",
     "tagline": "Tanzen ohne Gluten, genießen ohne Laktose.",
-    "lede": "Ein Festival, auf dem endlich alle am selben Tisch essen. Konzerte, Food Court und Wohlbefinden, Food Court und Bars 100% glutenfrei und laktosefrei, ohne Kompromisse.",
+    "lede": "Ein Festival, auf dem endlich alle am selben Tisch essen. Konzerte, Food Court und Wohlbefinden, Food Court und Bars komplett glutenfrei und laktosefrei, ohne Kompromisse.",
     "countdown_intro": "Samstag, 17. April 2027 · Ainterexpo, Bourg-en-Bresse",
     "cta_primary": "Ticket sichern",
     "cta_secondary": "Festival entdecken",
@@ -42,20 +42,20 @@
       {
         "icon": "🌾",
         "bg": "#FFF1CC",
-        "title": "100% glutenfrei",
-        "text": "Der Food Court Jardin des Saveurs und unsere Bars sind glutenfrei (unter 20 ppm, der strengste Standard) und werden Stand für Stand kontrolliert, auch mit Blick auf Menschen mit Zöliakie."
+        "title": "Glutenfrei",
+        "text": "Der Jardin des Saveurs und die Bars, glutenfrei und vor dem Festival von FLORE geprüft."
       },
       {
         "icon": "🥛",
         "bg": "#E7F4FB",
-        "title": "100% laktosefrei",
+        "title": "Laktosefrei",
         "text": "Der Food Court Jardin des Saveurs und unsere Bars sind vollständig laktosefrei, zum Genießen ganz ohne Nachdenken."
       },
       {
         "icon": "🎶",
         "bg": "#FCE2E9",
         "title": "Musik & Food Court",
-        "text": "Live-Konzerte, Food Trucks und eine Bar. Echtes Festivalfeeling, ohne Kompromisse."
+        "text": "Live-Konzerte, ein Food Court und eine Bar. Echtes Festivalfeeling, ohne Kompromisse."
       }
     ]
   },
@@ -95,7 +95,7 @@
     "items": [
       {
         "q": "Was genau ist das FLORE Festival?",
-        "a": "FLORE ist das erste glutenfreie und laktosefreie Musik- und Food-Festival: ein Tag mit Konzerten, einem Food Court, einem Shop und Wohlfühlbereichen, alles an einem Ort, jeder Essensstand wird vor der Öffnung kontrolliert."
+        "a": "FLORE ist das erste glutenfreie und laktosefreie Musik- und Food-Festival: ein Tag mit Konzerten, einem Food Court, einem Shop und Wohlfühlbereichen, alles an einem Ort, jedes Produkt wird vor dem Festival von FLORE geprüft."
       },
       {
         "q": "Ist das Festival nur für Allergiker oder Zöliakiebetroffene?",
@@ -111,11 +111,11 @@
       },
       {
         "q": "Ist Essen und Trinken im Ticket enthalten?",
-        "a": "Nein: wie bei jedem Festival, Konzert oder Freizeitpark gibt dein Ticket Zugang zum Gelände (Bühne, Shop, Talks), aber der Jardin des Saveurs und die Bars werden separat vor Ort bezahlt. Genau das erlaubt uns, den Ticketpreis so zugänglich zu halten: wir arbeiten mit jedem Aussteller an fairen Preisen, damit du mehrere Stände genießen kannst, ohne dein Budget zu sprengen."
+        "a": "Nein: wie bei jedem Festival, Konzert oder Freizeitpark gibt dein Ticket Zugang zum Gelände (Bühne, Shop, Talks), aber der Jardin des Saveurs und die Bars werden separat vor Ort bezahlt. Genau das erlaubt uns, den Ticketpreis so zugänglich zu halten: wir fördern günstige Formate, damit du mehrere Stände genießen kannst, ohne dein Budget zu sprengen."
       },
       {
         "q": "Ist das Essen wirklich sicher für Menschen mit Zöliakie?",
-        "a": "Genau darum geht es. Unser Food Court (Jardin des Saveurs) und die Bars halten einen strengen Standard unter 20 ppm Gluten ein, die anerkannte Schwelle für Zöliakie, mit dedizierter Zubereitung und Kontrolle jedes Stands vor der Öffnung, um Kreuzkontamination zu vermeiden."
+        "a": "Genau darum geht es. Jedes Produkt wird vom Aussteller angegeben und belegt (Kennzeichnung glutenfrei, unter 20 mg/kg, die anerkannte Schwelle für Zöliakie) und vor dem Festival von FLORE geprüft. Die Allergene werden an jedem Stand angezeigt."
       },
       {
         "q": "Muss ich von weit her anreisen?",
@@ -219,11 +219,11 @@
       "kicker": "Unsere inklusive Revolution",
       "title_pre": "Ein Festival, auf dem endlich alle ",
       "title_hl": "aufblühen",
-      "intro_html": "FLORE ist <strong>das erste glutenfreie und laktosefreie Festival</strong>: Konzerte und der Jardin des Saveurs, ein Food Court und eine Bar, an denen du alles mit geschlossenen Augen bestellen kannst. Ein echter Festtag, für alle, die nie die Wahl hatten, und für alle anderen.",
+      "intro_html": "FLORE ist <strong>das erste glutenfreie und laktosefreie Festival</strong>: Konzerte und der Jardin des Saveurs, ein Food Court und eine Bar, komplett glutenfrei und laktosefrei. Ein echter Festtag, für alle, die nie die Wahl hatten, und für alle anderen.",
       "cards": [
         {
           "t": "Glutenfrei",
-          "d": "Der Jardin des Saveurs und die Bars, glutenfrei und Stand für Stand kontrolliert."
+          "d": "Der Jardin des Saveurs und die Bars, glutenfrei und vor dem Festival von FLORE geprüft."
         },
         {
           "t": "Laktosefrei",
@@ -231,7 +231,7 @@
         },
         {
           "t": "Musik & Food Court",
-          "d": "Live-Konzerte, Food Trucks und eine Bar. Echtes Festivalfeeling, ohne Kompromisse."
+          "d": "Live-Konzerte, ein Food Court und eine Bar. Echtes Festivalfeeling, ohne Kompromisse."
         },
         {
           "t": "Gesundheit & Wohlbefinden",
@@ -255,20 +255,20 @@
         },
         {
           "kicker": "Der Food Court",
-          "p": "Der Food Court des Festivals, mit Bierbar. Alles, was man auf einem Festival gerne findet, nur dass du hier <strong>alles mit geschlossenen Augen bestellen kannst</strong>.",
+          "p": "Der Food Court des Festivals, mit Bierbar. Alles, was man auf einem Festival gerne findet, nur dass du hier <strong>alles glutenfrei und laktosefrei ist</strong>.",
           "li": [
-            "Food Trucks & leckere Stände",
+            "Leckere Stände im Jardin des Saveurs",
             "Zentrale Bar: glutenfreie Biere",
             "Süß, herzhaft, genussvoll: Food-Court-Feeling ohne Kompromisse",
-            "Mini-Probierportionen an jedem Stand, um alles zu kosten, ohne viel auszugeben"
+            "Eine Mini-Probierportion an jedem Stand im Jardin des Saveurs, um alles zu kosten, ohne viel auszugeben"
           ]
         },
         {
           "kicker": "Der Ausstellerbereich",
-          "p": "Der Bereich der Marken und Fachleute rund um glutenfrei und laktosefrei. Produkte, Apps, Kochworkshops, Gesundheitsfachleute... <strong>ein ganzes Ökosystem zum Entdecken und Ausprobieren vor Ort</strong>.",
+          "p": "Der Bereich der Marken und Fachleute rund um glutenfrei und laktosefrei. Feinkost, Süßes, glutenfreie Marken; einige Non-Food-Stände rund um glutenfrei und laktosefrei, auf Bewerbung. <strong>ein ganzes Ökosystem zum Entdecken und Ausprobieren vor Ort</strong>.",
           "li": [
-            "Glutenfreie und laktosefreie Produkte, Marken & Apps",
-            "Kochworkshops & Begegnungen mit Gesundheitsfachleuten",
+            "Alles glutenfrei, Laktose nur in verpackten Produkten",
+            "Einige Non-Food-Stände rund um glutenfrei und laktosefrei, auf Bewerbung",
             "Alles, was im Alltag mit einer Unverträglichkeit oder Darmbeschwerden hilft"
           ]
         },

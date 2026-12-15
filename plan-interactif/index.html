@@ -52,7 +52,7 @@
 
 <div id="site-nav"></div>
 <script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261215c"></script>
+<script src="/assets/nav.js?v=20261215d"></script>
 
 <style>
   /* Plan du festival : généré depuis le plan du QG (scripts/plan/publier_plan.py → assets/data/plan.json).
@@ -223,7 +223,7 @@
   var T = {
     jardin:    { g:'manger', nom:'Jardin des Saveurs', c:'#92A824', p:'jardin', pin:'grand', k:'Manger', desc:'Le food court du festival : des artisans cuisinent sur place, tout est sans gluten et sans lactose. On mange aux tables ou en se baladant.' },
     bar:       { g:'manger', nom:'Bar', c:'#F4EE34', p:'bar', pin:'petit', k:'Boire', desc:'Boissons fraîches et chaudes, tenues par l\'équipe FLORE, sans gluten et sans lactose.' },
-    boutique:  { g:'boutique', nom:'La Boutique', c:'#DAEF52', p:'boutique', pin:'grand', k:'À emporter', desc:'Les produits à rapporter chez soi : épicerie, douceurs, idées cadeaux. Chaque produit est sans gluten ou sans lactose.' },
+    boutique:  { g:'boutique', nom:'La Boutique', c:'#DAEF52', p:'boutique', pin:'grand', k:'À emporter', desc:'Les produits à rapporter chez soi : épicerie, douceurs, idées cadeaux. Tout est sans gluten ; un produit avec lactose n\'est vendu qu\'emballé.' },
     scene:     { g:'scene', nom:'La Scène Schär', nomComplet:'La Scène Schär', etiquette:'Scène Schär', c:'#2E7FB8', p:'scene', pin:'grand', k:'Concerts', desc:'Les concerts de la journée, de 11h à 22h, sur la scène Schär.', lien:{ href:'/programme/?vue=concerts', txt:'Voir les concerts' } },
     guinguette:{ g:'manger', nom:'Guinguette', c:'#F4EE34', p:'salon', pin:'petit', k:'Manger', desc:'Tables et bancs pour manger ou boire un verre, à côté du bar.' },
     toilettes: { g:'pratique', nom:'Toilettes', c:'#E2F0FA', i:'wc', pin:'service', k:'Pratique', desc:'Les toilettes publiques, dans le hall d\'accueil entre les deux halls.' },
@@ -235,9 +235,9 @@
     flore:     { g:'partenaires', nom:'Stand FLORE', c:'#0B1832', p:'logo', pin:'petit', k:'FLORE', desc:'Le stand officiel du festival.' },
     entree:    { g:'pratique', nom:'Entrée 2', c:'#DAEF52', p:'ticket', pin:'grand', k:'Pratique', desc:'L\'entrée du festival, entre le Hall A et le Hall B : contrôle des billets et bracelets.' },
     accueil:   { g:'pratique', nom:'Accueil et infos', c:'#FFFFFF', i:'info', pin:'service', k:'Pratique', desc:'Questions, objets trouvés, infos allergènes : l\'équipe FLORE vous répond.' },
-    vestiaire: { g:'pratique', nom:'Vestiaire', c:'#FFFFFF', i:'cintre', pin:'service', k:'Pratique', desc:'Des casiers pour déposer manteaux et sacs.' },
+    vestiaire: { g:'pratique', nom:'Vestiaire', c:'#FFFFFF', i:'cintre', pin:'service', k:'Pratique', desc:'Pour déposer manteaux et sacs.' },
     sortie:    { g:'pratique', nom:'Sortie', c:'#C9D6E8', i:'sortie', pin:'service', k:'Pratique', desc:'Sortie du public.' },
-    secours:   { g:'pratique', nom:'Poste de secours', c:'#E5484D', p:'medical', pin:'petit', k:'Pratique', desc:'Des secouristes présents toute la journée.' }
+    secours:   { g:'pratique', nom:'Poste de secours', c:'#E5484D', p:'medical', pin:'petit', k:'Pratique', desc:'En cas de besoin, l\'équipe FLORE vous oriente.' }
   };
 
   var carte = document.getElementById('pl-carte'), svg = document.getElementById('pl-svg');
@@ -667,7 +667,7 @@
 
 
 <div id="site-footer"></div>
-<script src="/assets/footer.js?v=20261215b"></script>
+<script src="/assets/footer.js?v=20261215c"></script>
 <script src="/assets/transitions.js" defer></script>
 <script src="/legal.js?v=20261216a" defer></script>
 </body>
