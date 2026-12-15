@@ -171,7 +171,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .nav-links .dropdown a:hover{background:var(--sky-pale);color:var(--sky-deep)!important}
 
 /* ===== Méga-menu (panneau développé avec emoji + description) ===== */
-.dropdown.mega{width:500px;min-width:0;left:0;transform:translateY(8px);display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:12px}
+.dropdown.mega{width:max-content;min-width:500px;max-width:calc(100vw - 32px);left:0;transform:translateY(8px);display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:12px}
 .nav-item:hover .dropdown.mega,.nav-item:focus-within .dropdown.mega{transform:translateY(0)}
 .dropdown.dd-right{left:auto;right:0;transform:translateY(8px)}
 .nav-item:hover .dropdown.dd-right,.nav-item:focus-within .dropdown.dd-right{transform:translateY(0)}
