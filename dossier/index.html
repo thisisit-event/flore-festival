@@ -164,20 +164,20 @@
         <strong>Dossier de présentation 2027</strong>
         <span>PDF · 7 Mo</span>
       </span>
-      <a class="dvh-dl" href="/dossier/FLORE_2027_Presentation.pdf?v=20261213b" download="FLORE_2027_Presentation.pdf">
+      <a class="dvh-dl" href="/dossier/FLORE_2027_Presentation.pdf?v=20261215p19" download="FLORE_2027_Presentation.pdf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
         <span>Télécharger</span>
       </a>
     </div>
     <div class="slide-stage" id="slideStage">
-      <img id="slideImg" src="/dossier/pages/page-01.jpg?v=20261213b" alt="Dossier de présentation FLORE Festival 2027, page 1 sur 21" width="1640" height="922">
+      <img id="slideImg" src="/dossier/pages/page-01.jpg?v=20261215p19" alt="Dossier de présentation FLORE Festival 2027, page 1 sur 19" width="1640" height="922">
       <button class="slide-arrow slide-prev" id="slidePrev" type="button" aria-label="Page précédente" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <button class="slide-arrow slide-next" id="slideNext" type="button" aria-label="Page suivante">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       </button>
-      <span class="slide-counter" id="slideCounter">1 / 21</span>
+      <span class="slide-counter" id="slideCounter">1 / 19</span>
       <div class="slide-progress-track"><div class="slide-progress" id="slideProgress"></div></div>
       <button class="slide-fs" id="slideFs" type="button" aria-label="Plein écran">
         <svg id="slideFsIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
@@ -188,7 +188,7 @@
 
 <script>
 (function(){
-  var TOTAL = 21;
+  var TOTAL = 19;
   var current = 1;
   var img = document.getElementById('slideImg');
   var counter = document.getElementById('slideCounter');
@@ -197,7 +197,7 @@
   var nextBtn = document.getElementById('slideNext');
   var stage = document.getElementById('slideStage');
 
-  function srcFor(n){ return '/dossier/pages/page-' + String(n).padStart(2,'0') + '.jpg?v=20261213b'; }
+  function srcFor(n){ return '/dossier/pages/page-' + String(n).padStart(2,'0') + '.jpg?v=20261215p19'; }
 
   function preload(n){
     if(n < 1 || n > TOTAL) return;
