@@ -1086,3 +1086,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 @media(max-width:680px){
   .values{grid-template-columns:1fr}
 }
+/* Espace Pro : accès direct à la connexion (15/12/2026) */
+.nav-links .dropdown a.dd-connexion{margin-top:6px;border-top:1px solid rgba(20,24,29,.1);border-radius:0 0 11px 11px;padding-top:13px;color:var(--navy,#1B2A4A)!important;font-weight:800}
+.mobile-menu a.m-sub.m-connexion{color:var(--sun,#DAEF52);font-weight:800;border-bottom:0;margin-top:6px}
