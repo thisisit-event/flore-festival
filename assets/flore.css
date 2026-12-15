@@ -1089,3 +1089,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 /* Espace Pro : accès direct à la connexion (15/12/2026) */
 .nav-links .dropdown a.dd-connexion{margin-top:6px;border-top:1px solid rgba(20,24,29,.1);border-radius:0 0 11px 11px;padding-top:13px;color:var(--navy,#1B2A4A)!important;font-weight:800}
 .mobile-menu a.m-sub.m-connexion{color:var(--sun,#DAEF52);font-weight:800;border-bottom:0;margin-top:6px}
+
+/* Au doigt : zones de toucher élargies sur les écrans tactiles, sans déplacer la mise en page */
+@media (pointer:coarse){
+  .sf-legal .lgl-link,.footer-legal-mini .lgl-link,.sf-lang a,.sponsors-more{position:relative}
+  .sf-legal .lgl-link::before,.footer-legal-mini .lgl-link::before,.sf-lang a::before,.sponsors-more::before{content:'';position:absolute;left:-7px;right:-7px;top:50%;height:44px;transform:translateY(-50%)}
+}

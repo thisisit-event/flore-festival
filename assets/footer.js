@@ -42,7 +42,7 @@
               '<input type="hidden" name="subject" value="🌼 FLORE Newsletter · Nouvelle inscription (footer)">' +
               '<input type="hidden" name="from_name" value="Footer FLORE">' +
               '<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">' +
-              '<input type="email" name="email" placeholder="ton@email.com" required aria-label="Adresse email">' +
+              '<input type="email" name="email" placeholder="ton@email.com" required autocomplete="email" aria-label="Adresse email">' +
               '<button type="submit">S\'inscrire</button>' +
             '</form>' +
             '<p class="sf-nl-legal">Désinscription à tout moment. <button type="button" class="lgl-link" data-legal="confidentialite">Confidentialité</button></p>' +
@@ -51,7 +51,7 @@
         '</div>' +
         '<div class="sf-main">' +
           '<div class="sf-brand">' +
-            '<a href="/" class="sf-logo" aria-label="FLORE Festival, accueil"><img src="/assets/logo-flore-white.png" alt="FLORE" loading="lazy"></a>' +
+            '<a href="/" class="sf-logo" aria-label="FLORE Festival, accueil"><img src="/assets/logo-flore-white.png" alt="FLORE" width="1800" height="780" loading="lazy"></a>' +
             '<p>Le premier festival sans gluten et sans lactose.</p>' +
             '<ul class="sf-event">' +
               '<li>' + ico.cal + 'Samedi 17 avril 2027, de 11h à 22h</li>' +

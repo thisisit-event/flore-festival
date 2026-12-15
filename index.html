@@ -4,7 +4,7 @@
 
 <meta charset="UTF-8">
 <!-- Suivi des erreurs (Sentry, UE) : réglages puis Loader Script, en premier -->
-<script src="/assets/sentry-init.js?v=20261215a"></script>
+<script src="/assets/sentry-init.js?v=20261215b"></script>
 <script src="https://js-de.sentry-cdn.com/0b144e0ba9fae2bce688acb0d4967d56.min.js" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FLORE Festival : le 1er festival sans gluten et sans lactose.</title>
@@ -232,7 +232,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="/assets/flore.css?v=20261215cx">
+<link rel="stylesheet" href="/assets/flore.css?v=20261215f1">
 </head>
 <body>
 
@@ -274,7 +274,7 @@
 <!-- ===================== NAV ===================== -->
 <div id="site-nav"></div>
 <script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261215an"></script>
+<script src="/assets/nav.js?v=20261215f1"></script>
 
 <!-- ===================== HERO ===================== -->
 <header class="hero" id="accueil">
@@ -282,7 +282,7 @@
     <div class="hero-grid">
       <div class="hero-text" data-aos="fade-up">
         <span class="hero-tag"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Premier festival sans gluten &amp; sans lactose</span>
-        <h1><img src="/assets/logo-flore-white.png" alt="FLORE Festival 2027"><span class="sr-only">FLORE Festival - le premier festival sans gluten et sans lactose</span></h1>
+        <h1><img src="/assets/logo-flore-white.png" alt="FLORE Festival 2027" width="1800" height="780"><span class="sr-only">FLORE Festival - le premier festival sans gluten et sans lactose</span></h1>
         <p class="hero-tagline">Dansez sans gluten, <br class="tg-break">savourez sans lactose.</p>
         <p class="lede">Concerts, food court et bien-être, le temps d'une journée. <br class="lede-break">Tout ce qu'on aime d'un festival, sans le moindre renoncement.</p>
 
@@ -1228,7 +1228,7 @@
 
 <!-- ===================== FOOTER ===================== -->
 <div id="site-footer"></div>
-<script src="/assets/footer.js?v=20261215c"></script>
+<script src="/assets/footer.js?v=20261215f1"></script>
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1247,7 +1247,7 @@
       html: '<span style="display:block;width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px rgba(21,57,91,.35);background:#DAEF52"></span>',
       iconSize: [22,22], iconAnchor: [11,11], popupAnchor: [0,-11]
     });
-    L.marker([46.1883, 5.2465], { icon: situeIcon }).addTo(situeMap)
+    L.marker([46.1883, 5.2465], { icon: situeIcon, title: 'Ainterexpo, Bourg-en-Bresse' }).addTo(situeMap)
       .bindPopup('<strong>FLORE Festival · Ainterexpo</strong><br>25 avenue du Maréchal Juin<br>01000 Bourg-en-Bresse').openPopup();
   } catch (errMap) {
     if (window.console) console.warn('Carte "situe-toi" indisponible.', errMap);
@@ -1381,7 +1381,7 @@
     });
   });
 </script>
-<script src="/assets/transitions.js" defer></script>
-<script src="legal.js?v=20261216a" defer></script>
+<script src="/assets/transitions.js?v=20261215f1" defer></script>
+<script src="legal.js?v=20261215f1" defer></script>
 </body>
 </html>
