@@ -169,101 +169,28 @@
     <div class="art-hero-inner">
       <span class="kicker on-dark">club influence</span>
       <h1>Rejoins le <em>Club Influence</em></h1>
-      <p>Tu crées du contenu sur le sans gluten ou le sans lactose ? FLORE est une association : on ne paie pas d'influence, on t'invite au festival et on te met en lien avec les marques qui y exposent. La candidature est gratuite et chaque profil est étudié par l'équipe FLORE.</p>
+      <p>Tu crées du contenu sur le sans gluten ou le sans lactose ? FLORE est une association : on ne paie pas d'influence, on t'invite au festival et on te met en lien avec les marques qui y exposent. La demande est gratuite et chaque profil est étudié par l'équipe FLORE.</p>
       <div class="btn-row">
-        <a href="#candidature" class="btn btn-sun">Rejoindre le club</a>
+        <a href="https://espace.flore-festival.fr/club/?demande" class="btn btn-sun">Rejoindre le club</a>
         <a href="#inclus" class="btn btn-ghost-w">Ce que le club t'apporte</a>
       </div>
     </div>
   </div>
 </header>
 
-<!-- ===================== CANDIDATURE ===================== -->
-<section class="sec wiz-sheet" id="candidature">
+<!-- ===================== DEMANDE (espace.flore-festival.fr) ===================== -->
+<section class="sec wiz-sheet" id="rejoindre">
   <div class="wrap">
-    <div class="wiz-head" data-aos="fade-up" style="max-width:640px;margin:0 auto 30px;text-align:center">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Candidater</span>
+    <div class="wiz-head" data-aos="fade-up" style="max-width:640px;margin:0 auto;text-align:center">
+      <span class="kicker center">Rejoindre</span>
       <h2 style="font-size:clamp(1.9rem,4vw,2.5rem);color:var(--ink);margin:8px 0 8px">Rejoins le Club Influence</h2>
       <ul class="club-recoit"><li>2 invitations</li><li>Ton code promo</li><li>Un jeu concours</li><li>Des collabs avec les marques</li></ul>
-      <p style="color:var(--ink-soft);font-size:1rem">Une minute suffit : qui tu es, ton réseau principal et ton contenu en une phrase. L'équipe FLORE étudie chaque profil et revient vers toi.</p>
+      <p style="color:var(--ink-soft);font-size:1rem;margin-bottom:22px">Trente secondes : ton e-mail, ton compte Instagram et ton contenu en une phrase. L'équipe FLORE étudie chaque profil et t'envoie ton code pour entrer dans ton espace.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a href="https://espace.flore-festival.fr/club/?demande" class="btn btn-sun">Demander à rejoindre le club →</a>
+      </div>
+      <p style="margin-top:14px;font-size:.92rem"><a href="https://espace.flore-festival.fr/club/" style="color:var(--ink);text-decoration:underline">Déjà membre : recevoir mon code</a></p>
     </div>
-
-    <form id="club-form" novalidate style="max-width:680px;margin:0 auto" data-aos="fade-up">
-      <div class="piege" aria-hidden="true"><label>Ne pas remplir<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
-
-      <div class="f-row two">
-        <div class="f-field"><label for="in-prenom">Prénom <span class="f-required">*</span></label><input type="text" id="in-prenom" name="prenom" autocomplete="given-name" maxlength="80" required></div>
-        <div class="f-field"><label for="in-nom">Nom <span class="f-required">*</span></label><input type="text" id="in-nom" name="nom" autocomplete="family-name" maxlength="80" required></div>
-      </div>
-      <div class="f-row two">
-        <div class="f-field"><label for="in-pseudo">Pseudo <span class="f-required">*</span></label><input type="text" id="in-pseudo" name="pseudo" maxlength="80" placeholder="@toncompte" required></div>
-        <div class="f-field"><label for="in-email">E-mail <span class="f-required">*</span></label><input type="email" id="in-email" name="email" autocomplete="email" maxlength="300" required></div>
-      </div>
-      
-
-      <div class="f-row">
-        <div class="f-field">
-          <label>Tes réseaux <span class="f-required">*</span> <span class="hint">tous ceux où tu publies, avec ton nombre d'abonnés</span></label>
-          <div id="reseaux"></div>
-          <div><button type="button" class="res-ajout" id="res-ajout">+ Ajouter un réseau</button></div>
-        </div>
-      </div>
-      
-      
-      
-      
-      
-
-      <div class="f-row">
-        <div class="f-field"><label for="in-contenu">Ton contenu en une phrase <span class="f-required">*</span></label><textarea rows="2" id="in-contenu" name="contenu" maxlength="2000" placeholder="Ex. Recettes sans gluten du quotidien pour toute la famille" required></textarea></div>
-      </div>
-<details class="club-plus"><summary>Ajouter des détails <span>(facultatif)</span></summary>
-<div class="f-row two">
-        <div class="f-field"><label for="in-tel">Téléphone <span class="hint">(facultatif)</span></label><input type="tel" id="in-tel" name="telephone" autocomplete="tel" maxlength="30"></div>
-        <div class="f-field"><label for="in-ville">Ville</label><input type="text" id="in-ville" name="ville" autocomplete="address-level2" maxlength="80"></div>
-      </div>
-<div class="f-row">
-        <div class="f-field"><label for="in-fr">Part de ton audience en France <span class="hint">(en %, visible dans tes statistiques, facultatif)</span></label><input type="number" id="in-fr" name="audience_france" min="0" max="100" step="1" placeholder="Ex. 85" style="max-width:180px"></div>
-      </div>
-<div class="f-row">
-        <div class="f-field">
-          <label>Ton lien au sans gluten ou au sans lactose</label>
-          <div class="chip-grid" data-groupe="liens">
-            <label class="chip"><input type="checkbox" value="coeliaque"><span>Cœliaque</span></label>
-            <label class="chip"><input type="checkbox" value="sii"><span>SII</span></label>
-            <label class="chip"><input type="checkbox" value="intolerance_gluten"><span>Intolérance au gluten</span></label>
-            <label class="chip"><input type="checkbox" value="intolerance_lactose"><span>Intolérance au lactose</span></label>
-            <label class="chip"><input type="checkbox" value="allergie"><span>Allergie</span></label>
-            <label class="chip"><input type="checkbox" value="proche"><span>Un proche concerné</span></label>
-            <label class="chip"><input type="checkbox" value="choix"><span>Choix de vie</span></label>
-          </div>
-        </div>
-      </div>
-<div class="f-row">
-        <div class="f-field">
-          <label>Ce que tu aimerais faire avec FLORE</label>
-          <div class="chip-grid" data-groupe="envies">
-            <label class="chip"><input type="checkbox" value="jeu_concours"><span>Un jeu concours</span></label>
-            <label class="chip"><input type="checkbox" value="contenu"><span>Un contenu en collab</span></label>
-            <label class="chip"><input type="checkbox" value="marques"><span>Rencontrer des marques</span></label>
-            <label class="chip"><input type="checkbox" value="code_promo"><span>Un code promo</span></label>
-          </div>
-        </div>
-      </div>
-<div class="f-row">
-        <div class="f-field"><label for="in-message">Un message à ajouter ?</label><textarea id="in-message" name="message" maxlength="1000" placeholder="Facultatif"></textarea></div>
-      </div>
-</details>
-
-      <label class="consent-row">
-        <input type="checkbox" id="in-rgpd">
-        <span>J'accepte que mes informations soient utilisées pour le traitement de ma candidature par MG Entertainment / FLORE Festival (<button type="button" class="lgl-link" data-legal="confidentialite" style="display:inline;min-height:0;padding:0;text-decoration:underline;color:inherit;font:inherit">politique de confidentialité</button>).</span>
-      </label>
-
-      <button type="submit" class="btn-submit-form" id="btn-submit">Demander à rejoindre le club →</button>
-      <p style="color:var(--ink-soft);font-size:.84rem;text-align:center;margin-top:12px">Tu peux aussi écrire directement à <a href="mailto:contact@flore-festival.fr" style="color:var(--sky-deep);font-weight:700">contact@flore-festival.fr</a>.</p>
-      <div class="form-msg" id="form-msg" role="status"></div>
-    </form>
   </div>
 </section>
 
@@ -296,7 +223,7 @@
       <div class="value-card" data-aos="fade-up" data-aos-delay="60">
         <div class="v-ic" style="background:#FFF1CC">🎟️</div>
         <h3>Un programme gratuit</h3>
-        <p>Aucun frais, aucune contrepartie commerciale attendue. Chaque candidature est étudiée par l'équipe FLORE.</p>
+        <p>Aucun frais, aucune contrepartie commerciale attendue. Chaque demande est étudiée par l'équipe FLORE.</p>
       </div>
       <div class="value-card" data-aos="fade-up" data-aos-delay="120">
         <div class="v-ic" style="background:#E7F4FB">🤝</div>
@@ -359,90 +286,6 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive:true });
 
-  // Candidature : enregistrée dans la base FLORE (fonction club_candidater, clé publique) quand les candidatures sont
-  // ouvertes ; fermées, la candidature part par e-mail à contact@ (Web3Forms), comme avant.
-  (function(){
-    const SUPA = 'https://pgynroiarvigymgteoch.supabase.co', CLE = 'sb_publishable_HxZijXufjlaCgU2rhNXedw_ECRLb2RI';
-    const W3F = '14559476-1ed3-4665-a2fc-3c6c5233ad1e';
-    const RESEAUX = [['instagram','Instagram'],['tiktok','TikTok'],['youtube','YouTube'],['facebook','Facebook'],['pinterest','Pinterest'],['blog','Blog'],['linkedin','LinkedIn'],['twitch','Twitch'],['autre','Autre']];
-    const BASE = { instagram:'https://www.instagram.com/', tiktok:'https://www.tiktok.com/@', youtube:'https://www.youtube.com/@', facebook:'https://www.facebook.com/', pinterest:'https://www.pinterest.fr/', twitch:'https://www.twitch.tv/', linkedin:'https://www.linkedin.com/in/' };
-    const form = document.getElementById('club-form'), msg = document.getElementById('form-msg'), btn = document.getElementById('btn-submit');
-    const zone = document.getElementById('reseaux'), ajout = document.getElementById('res-ajout');
-
-    function ligne(reseau){
-      const d = document.createElement('div'); d.className = 'res-ligne';
-      d.innerHTML = '<select aria-label="Réseau">' + RESEAUX.map(r => '<option value="' + r[0] + '"' + (r[0] === reseau ? ' selected' : '') + '>' + r[1] + '</option>').join('') + '</select>' +
-        '<input class="res-lien" type="text" maxlength="300" placeholder="@toncompte ou lien" aria-label="Ton compte ou le lien">' +
-        '<input type="number" min="0" step="1" placeholder="Abonnés" aria-label="Nombre d\'abonnés">' +
-        '<button type="button" class="res-suppr" aria-label="Retirer ce réseau">×</button>';
-      d.querySelector('.res-suppr').addEventListener('click', () => { if (zone.children.length > 1) d.remove(); else d.querySelectorAll('input').forEach(i => i.value = ''); ajout.hidden = false; });
-      zone.appendChild(d); ajout.hidden = zone.children.length >= 8;
-    }
-    ligne('instagram');
-    ajout.addEventListener('click', () => { ligne(zone.children.length === 1 ? 'tiktok' : 'youtube'); zone.lastChild.querySelector('.res-lien').focus(); });
-
-    // « @compte », « instagram.com/compte » ou un lien complet deviennent un lien https://
-    function lien(reseau, v){
-      v = v.trim(); if (!v) return '';
-      if (/^https:\/\//i.test(v)) return v;
-      if (/^http:\/\//i.test(v)) return 'https://' + v.slice(7);
-      if (/^[\w-]+(\.[\w-]+)+\//.test(v) || /^(www\.)?[\w-]+\.[a-z]{2,}$/i.test(v)) return 'https://' + v;
-      const h = v.replace(/^@+/, '').replace(/\s+/g, '');
-      return BASE[reseau] ? BASE[reseau] + h + (reseau === 'instagram' ? '/' : '') : 'https://' + h;
-    }
-    const coches = g => Array.from(form.querySelectorAll('[data-groupe="' + g + '"] input:checked')).map(i => i.value);
-    const val = id => document.getElementById(id).value.trim();
-    function erreur(t){ msg.className = 'form-msg err'; msg.textContent = t; msg.scrollIntoView({ behavior:'smooth', block:'center' }); }
-
-    async function parMail(c){
-      const libRes = Object.fromEntries(RESEAUX);
-      const fd = new FormData();
-      fd.append('access_key', W3F); fd.append('subject', 'Candidature Club Influence : @' + c.p_pseudo); fd.append('from_name', 'Formulaire Club Influence');
-      fd.append('Prénom', c.p_prenom); fd.append('Nom', c.p_nom); fd.append('Pseudo', c.p_pseudo); fd.append('email', c.p_email);
-      if (c.p_telephone) fd.append('Téléphone', c.p_telephone); if (c.p_ville) fd.append('Ville', c.p_ville);
-      fd.append('Réseaux', c.p_reseaux.map(r => libRes[r.reseau] + ' : ' + r.lien + (r.abonnes != null ? ' (' + r.abonnes + ' abonnés)' : '')).join('\n'));
-      if (c.p_audience_france != null) fd.append('Audience en France', c.p_audience_france + ' %');
-      fd.append('Lien au sans gluten / sans lactose', c.p_liens.join(', ') || 'non précisé');
-      fd.append('Contenu', c.p_contenu); fd.append('Envies', c.p_envies.join(', ') || 'non précisé');
-      if (c.p_message) fd.append('Message', c.p_message);
-      const r = await fetch('https://api.web3forms.com/submit', { method:'POST', body:fd });
-      const j = await r.json(); if (!j.success) throw new Error(j.message || 'envoi refusé');
-    }
-
-    form.addEventListener('submit', async function(e){
-      e.preventDefault(); msg.className = 'form-msg';
-      const reseaux = Array.from(zone.children).map(d => {
-        const r = d.querySelector('select').value, l = lien(r, d.querySelector('.res-lien').value), a = d.querySelector('input[type=number]').value;
-        return l ? Object.assign({ reseau:r, lien:l }, a !== '' ? { abonnes: Math.max(0, Math.round(+a)) } : {}) : null;
-      }).filter(Boolean);
-      if (!val('in-prenom') || !val('in-nom') || !val('in-pseudo') || !val('in-email')) return erreur('Indique ton prénom, ton nom, ton pseudo et ton e-mail.');
-      if (!reseaux.length) return erreur('Ajoute au moins un réseau avec ton compte.');
-      if (!val('in-contenu')) return erreur('Parle-nous de ton contenu en quelques mots.');
-      if (!document.getElementById('in-rgpd').checked) return erreur('Merci d\'accepter le traitement de tes informations avant l\'envoi.');
-      const fr = val('in-fr');
-      const c = { p_prenom: val('in-prenom'), p_nom: val('in-nom'), p_pseudo: val('in-pseudo'), p_email: val('in-email'), p_telephone: val('in-tel') || null,
-        p_ville: val('in-ville') || null, p_reseaux: reseaux, p_reseau_principal: null, p_audience_france: fr === '' ? null : Math.min(100, Math.max(0, Math.round(+fr))),
-        p_liens: coches('liens'), p_contenu: val('in-contenu'), p_envies: coches('envies'), p_message: val('in-message') || null, p_consentement: true,
-        p_piege: form.querySelector('[name=site_web]').value || null };
-      btn.disabled = true; btn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span> Envoi en cours…';
-      try {
-        const r = await fetch(SUPA + '/rest/v1/rpc/club_candidater', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:CLE, Authorization:'Bearer ' + CLE }, body: JSON.stringify(c) });
-        const j = await r.json().catch(() => ({}));
-        if (r.ok && j && j.ok) {
-          msg.className = 'form-msg ok'; msg.textContent = 'Merci, ta candidature est bien enregistrée. On revient vers toi rapidement.';
-          btn.textContent = 'Candidature envoyée ✓'; msg.scrollIntoView({ behavior:'smooth', block:'center' }); return;
-        }
-        if (j && j.code === '22023') { btn.disabled = false; btn.textContent = 'Demander à rejoindre le club →'; return erreur(j.message); }
-        // Candidatures fermées dans la base (ou base injoignable) : envoi par e-mail, comme avant
-        await parMail(c);
-        msg.className = 'form-msg ok'; msg.textContent = 'Candidature reçue ! On revient vers toi rapidement.'; btn.textContent = 'Candidature envoyée ✓';
-      } catch(err) {
-        btn.disabled = false; btn.textContent = 'Demander à rejoindre le club →';
-        return erreur('Envoi impossible pour le moment. Écris-nous à contact@flore-festival.fr si ça persiste.');
-      }
-      msg.scrollIntoView({ behavior:'smooth', block:'center' });
-    });
-  })();
   // Vitrine des membres validés (assets/data/club.json, généré par scripts/club/publier.py) : section masquée tant qu'elle est vide
   (function(){
     const NOMS = { instagram:'Instagram', tiktok:'TikTok', youtube:'YouTube', facebook:'Facebook', pinterest:'Pinterest', blog:'Blog', linkedin:'LinkedIn', twitch:'Twitch', autre:'Site' };

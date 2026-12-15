@@ -206,7 +206,7 @@
     <p>Le premier festival sans gluten et sans lactose de France, le samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse. Deux façons d'y associer votre marque.</p>
     <div class="dp-choix">
       <a href="#pack-digital" class="dp-carte"><b>Pack Partenaire Digital</b><span>Votre marque auprès de notre communauté, sans stand.</span><em>Découvrir →</em></a>
-      <a href="#devenir-partenaire" class="dp-carte"><b>Partenariat sur place</b><span>Stand, naming, activation le jour du festival.</span><em>Nous écrire →</em></a>
+      <a href="#devenir-partenaire" class="dp-carte"><b>Partenariat sur place</b><span>Stand, naming, activation le jour du festival.</span><em>Demander un accès →</em></a>
     </div>
     <p class="dp-merci"><a href="/partenaires/">Voir les partenaires qui nous font déjà confiance</a></p>
   </div>
@@ -240,35 +240,10 @@
           <li>Nous la validons et ouvrons votre espace partenaire</li>
           <li>Vous y complétez la facturation et réglez en ligne : nous préparons votre annonce</li>
         </ol>
-        <button type="button" class="pd-cta" id="pd-ouvrir" aria-controls="pd-form-carte" aria-expanded="false">Demander le Pack Digital →</button>
+        <a class="pd-cta" href="https://espace.flore-festival.fr/partenaire/?demande=digital">Demander le Pack Digital →</a>
       </div>
     </div>
 
-    <div class="pd-form-carte" id="pd-form-carte">
-      <h3>Votre demande de Pack Partenaire Digital</h3>
-      <p>Cinq champs pour commencer. Une fois votre demande validée, nous ouvrons votre espace partenaire : la facturation, le paiement et vos visuels se font là.</p>
-      <form id="pd-form" novalidate>
-        <div class="piege" aria-hidden="true"><label>Ne pas remplir<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
-        <div class="f-row two">
-          <div class="f-field"><label for="pd-marque">Marque <span class="f-required">*</span></label><input type="text" id="pd-marque" maxlength="120" autocomplete="organization" required></div>
-          <div class="f-field"><label for="pd-categorie">Vos produits <span class="f-required">*</span></label>
-            <select id="pd-categorie" required><option value="">Choisir</option><option value="alimentaire_sg">Aliments sans gluten sous votre marque</option><option value="alimentaire">Autres produits alimentaires</option><option value="boisson">Boissons</option><option value="sante">Santé, bien-être</option><option value="cosmetique">Cosmétique, hygiène</option><option value="service">Service, application, média</option><option value="autre">Autre</option></select></div>
-        </div>
-        <div class="f-row two">
-          <div class="f-field"><label for="pd-prenom">Prénom <span class="f-required">*</span></label><input type="text" id="pd-prenom" maxlength="80" autocomplete="given-name" required></div>
-          <div class="f-field"><label for="pd-nom">Nom <span class="f-required">*</span></label><input type="text" id="pd-nom" maxlength="80" autocomplete="family-name" required></div>
-        </div>
-        <div class="f-row">
-          <div class="f-field"><label for="pd-email">E-mail professionnel <span class="f-required">*</span></label><input type="email" id="pd-email" maxlength="300" autocomplete="email" required><span class="hint">Il servira à vous connecter à votre espace partenaire.</span></div>
-        </div>
-        <label class="consent-row">
-          <input type="checkbox" id="pd-rgpd">
-          <span>J'accepte que ces informations soient utilisées par MG Entertainment / FLORE Festival pour traiter ma demande (<button type="button" class="lgl-link" data-legal="confidentialite" style="display:inline;min-height:0;padding:0;text-decoration:underline;color:inherit;font:inherit">politique de confidentialité</button>).</span>
-        </label>
-        <button type="submit" class="btn-submit-form" id="pd-envoyer">Envoyer ma demande →</button>
-        <div class="form-msg" id="pd-msg" role="status" aria-live="polite"></div>
-      </form>
-    </div>
   </div>
 </section>
 
@@ -296,50 +271,6 @@
   const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 30);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive:true });
-</script>
-<script>
-  // Pack Partenaire Digital : demande enregistrée dans la base FLORE (fonction partenaire_digital_demander, clé publique)
-  // quand l'offre est ouverte ; fermée, la demande part par e-mail à contact@ (Web3Forms, clé du site).
-  (function(){
-    const SUPA = 'https://pgynroiarvigymgteoch.supabase.co', CLE = 'sb_publishable_HxZijXufjlaCgU2rhNXedw_ECRLb2RI';
-    const W3F = '0a67bd04-221b-4244-b5cb-796ec8dca7a9';
-    const carte = document.getElementById('pd-form-carte'), ouvrir = document.getElementById('pd-ouvrir');
-    function montrer(){ carte.classList.add('ouvert'); ouvrir.setAttribute('aria-expanded', 'true'); carte.scrollIntoView({ behavior:'smooth', block:'start' }); setTimeout(() => document.getElementById('pd-marque').focus({ preventScroll:true }), 500); }
-    ouvrir.addEventListener('click', montrer);
-    if (/pack-digital|demande/.test(location.hash)) setTimeout(montrer, 300);
-    const f = document.getElementById('pd-form'), msg = document.getElementById('pd-msg'), btn = document.getElementById('pd-envoyer');
-    const v = id => document.getElementById(id).value.trim();
-    function erreur(t){ msg.className = 'form-msg err'; msg.textContent = t; msg.scrollIntoView({ behavior:'smooth', block:'center' }); }
-    function fini(t){ msg.className = 'form-msg ok'; msg.textContent = t; btn.textContent = 'Demande envoyée ✓'; msg.scrollIntoView({ behavior:'smooth', block:'center' }); }
-    f.addEventListener('submit', async function(e){
-      e.preventDefault(); msg.className = 'form-msg';
-      if (!v('pd-marque') || !v('pd-categorie')) return erreur('Indiquez votre marque et la catégorie de vos produits.');
-      if (!v('pd-prenom') || !v('pd-nom') || !v('pd-email')) return erreur('Indiquez votre prénom, votre nom et votre e-mail.');
-      if (!document.getElementById('pd-rgpd').checked) return erreur('Merci d\'accepter le traitement de vos informations avant l\'envoi.');
-      const c = { p_marque:v('pd-marque'), p_site:null, p_instagram:null, p_categorie:v('pd-categorie'),
-        p_raison_sociale:null, p_siret:null, p_tva_intra:null, p_adresse:null,
-        p_prenom:v('pd-prenom'), p_nom:v('pd-nom'), p_fonction:null, p_email:v('pd-email'), p_telephone:null,
-        p_message:null, p_consentement:true, p_piege: f.querySelector('[name=site_web]').value || null };
-      btn.disabled = true; btn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span> Envoi en cours…';
-      try {
-        const r = await fetch(SUPA + '/rest/v1/rpc/partenaire_digital_demander', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:CLE, Authorization:'Bearer ' + CLE }, body:JSON.stringify(c) });
-        const j = await r.json().catch(() => ({}));
-        if (r.ok && j && j.ok) return fini('Merci, votre demande est bien enregistrée. Dès sa validation, vous recevez votre code pour entrer dans votre espace partenaire.');
-        if (j && j.code === '22023') { btn.disabled = false; btn.textContent = 'Envoyer ma demande →'; return erreur(j.message); }
-        // Offre fermée (ou base injoignable) : envoi par e-mail
-        const fd = new FormData();
-        fd.append('access_key', W3F); fd.append('subject', 'Pack Partenaire Digital : ' + c.p_marque); fd.append('from_name', 'Page Partenaires FLORE');
-        fd.append('Marque', c.p_marque); fd.append('Produits', document.getElementById('pd-categorie').selectedOptions[0].text);
-        fd.append('Contact', c.p_prenom + ' ' + c.p_nom); fd.append('email', c.p_email);
-        const w = await fetch('https://api.web3forms.com/submit', { method:'POST', body:fd }); const wj = await w.json();
-        if (!wj.success) throw new Error(wj.message || 'envoi refusé');
-        fini('Demande reçue ! Dès sa validation, vous recevez votre code pour entrer dans votre espace partenaire.');
-      } catch(err) {
-        btn.disabled = false; btn.textContent = 'Envoyer ma demande →';
-        erreur('Envoi impossible pour le moment. Écrivez-nous à contact@flore-festival.fr.');
-      }
-    });
-  })();
 </script>
 <script src="/assets/transitions.js" defer></script>
 <script src="/legal.js?v=20261216a" defer></script>
