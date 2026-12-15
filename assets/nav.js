@@ -194,6 +194,7 @@ if (location.hash) {
             '<a href="/benevoles/">' + proIco('picto-flore-equipe.png') + 'Devenir bénévole</a>' +
             '<a href="/club-influence/">' + proIco('picto-flore-bienveillance.png') + 'Club Influence</a>' +
             '<a href="/presse/">' + proIco('picto-flore-causeries.png') + 'Espace presse</a>' +
+            '<a href="https://espace.flore-festival.fr/" class="dd-connexion">Se connecter à mon espace →</a>' +
           '</div></div>' +
         '<a href="/programme/" class="nav-highlight"' + cur('/programme/') + '>Programme</a>' +
         billetBtn +
@@ -229,6 +230,7 @@ if (location.hash) {
       '<a class="m-sub" href="/benevoles/">' + proIco('picto-flore-equipe.png') + 'Devenir bénévole</a>' +
       '<a class="m-sub" href="/club-influence/">' + proIco('picto-flore-bienveillance.png') + 'Club Influence</a>' +
       '<a class="m-sub" href="/presse/">' + proIco('picto-flore-causeries.png') + 'Espace presse</a>' +
+      '<a class="m-sub m-connexion" href="https://espace.flore-festival.fr/">Se connecter à mon espace →</a>' +
     '</div>';
 
   var mount = document.getElementById('site-nav');
