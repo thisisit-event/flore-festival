@@ -233,6 +233,17 @@ if (location.hash) {
       '<a class="m-sub m-connexion" href="https://espace.flore-festival.fr/">Se connecter à mon espace →</a>' +
     '</div>';
 
+  // Ancres de la même page : défilement doux sans « # » dans l'adresse (adresses propres, 15/12/2026)
+  document.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1), cible = id && document.getElementById(id);
+    if (!cible) return;
+    ev.preventDefault();
+    cible.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+
   var mount = document.getElementById('site-nav');
   if (mount) mount.outerHTML = nav;
   else document.body.insertAdjacentHTML('afterbegin', nav);
