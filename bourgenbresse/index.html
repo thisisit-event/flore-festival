@@ -34,6 +34,8 @@
   .js-anim .bb-heures .trait.anime path{transition-duration:1.6s;transition-delay:.15s}
   .js-anim .trait.anime.trace path{stroke-dashoffset:0}
   .souligne{position:relative;display:inline-block;white-space:nowrap}
+  .nw{white-space:nowrap}
+  body.bb{overflow-x:clip}
   .souligne .trait{position:absolute;left:-3%;bottom:-.14em;width:106%;height:.34em;stroke:var(--lime);stroke-width:7;z-index:-1}
   h1 .souligne,h2 .souligne{z-index:0}
 
@@ -46,9 +48,10 @@
   .lien-main{background:none;border:0;color:inherit;font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:12px 4px;text-decoration:none}
   .lien-main .trait{width:44px;height:22px;stroke:currentColor;stroke-width:2.4}
   .lien-main:hover .trait{transform:translateX(4px);transition:transform .2s}
+  .mobile-cta-float .trait{width:34px;height:18px;stroke:currentColor;stroke-width:3.2}
 
   /* Autocollants (tampons) */
-  .sticker{display:inline-block;font-family:'Telegraf',sans-serif;font-weight:800;font-size:.86rem;letter-spacing:.04em;text-transform:uppercase;padding:9px 16px 8px;background:var(--lime);color:var(--encre);transform:rotate(-3deg);clip-path:polygon(1% 8%,97% 0,100% 90%,3% 100%)}
+  .sticker{display:inline-block;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.02rem;line-height:1.1;padding:9px 16px 8px;background:var(--lime);color:var(--encre);transform:rotate(-3deg);clip-path:polygon(1% 8%,97% 0,100% 90%,3% 100%)}
   .sticker.bleu{background:var(--ciel);color:#fff}
   .sticker.blanc{background:#fff}
 
@@ -108,7 +111,7 @@
   @media(prefers-reduced-motion:reduce){.bb-defile{animation:none}}
 
   /* ===== Sections ===== */
-  .bb-sec{padding:120px 0}
+  .bb-sec{padding:100px 0}
   .bb-titre{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:56px}
   .bb-titre h2{font-family:'Telegraf',sans-serif;font-weight:800;font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:.95;letter-spacing:-.02em;margin:0;max-width:14ch;color:var(--encre)}
   .bb-titre p{margin:0;max-width:34ch;color:var(--ink-soft);line-height:1.6;font-size:1.02rem}
@@ -136,9 +139,9 @@
 
   /* Vidéos */
   #prog{padding-bottom:70px}
-  .bb-videos{padding-top:0;padding-bottom:170px}
-  .bb-jour{padding:140px 0 130px}
-  .bb-lieu{padding:150px 0 90px}
+  .bb-videos{padding-top:0;padding-bottom:130px}
+  .bb-jour{padding:120px 0 110px}
+  .bb-lieu{padding:120px 0 80px}
   .bb-vgrille{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:34px;align-items:start}
   .bb-vgrille > figure{margin:0}
   .bb-vgrille > figure:nth-child(2){margin-top:110px}
@@ -203,7 +206,7 @@
   .bb-part{display:flex;flex-direction:column;align-items:center;gap:14px;text-decoration:none}
   .bb-part img{height:var(--h);width:auto;max-width:100%;display:block;transition:transform .25s var(--ease)}
   .bb-part:hover img{transform:rotate(-2deg) scale(1.03)}
-  .bb-part span{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  .bb-part span{font-size:.95rem;font-weight:700;color:var(--ink-soft)}
 
   /* Jardin vivant + pied de page de nuit */
   .bb-jardin{position:relative;height:clamp(220px,30vw,440px);overflow:hidden;background:#fff}
@@ -268,7 +271,7 @@
     .bb-estl-btns .btn{padding:12px 16px;font-size:.88rem}
     .bb-rang1{grid-template-columns:minmax(0,1fr);gap:34px}
     .bb-rang2{gap:14px}
-    .bb-rang2 .bb-part span{font-size:.6rem;letter-spacing:.05em}
+    .bb-rang2 .bb-part span{font-size:.8rem;line-height:1.25}
     .bb-heures{font-size:1.2rem}
     .bb-fiche-txt{padding:30px 24px}
     .bb-noel{padding-bottom:84px}
@@ -356,8 +359,7 @@
 <section class="bb-sec" id="prog">
   <div class="wrap">
     <div class="bb-titre">
-      <h2>Une journée de concerts <span class="souligne">pop<svg class="trait" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#trembl)" d="M4 15 C 46 8, 96 6, 150 11 S 248 17, 296 7"/></svg></span></h2>
-      <p>Cinq artistes déjà annoncés sur la Scène Schär. D'autres noms arrivent d'ici le printemps.</p>
+      <h2>Une journée de concerts pop</h2>
     </div>
     <div class="bb-estl">
       <span class="sticker">À l'affiche</span>
@@ -365,12 +367,12 @@
       <div class="bb-estl-txt">
         <div>
           <strong>ESTL</strong>
-          <span>« Te rencontrer encore » · Chanson française, piano-voix</span>
+          <span>Chanson française au piano-voix, avec « Te rencontrer encore ».</span>
           <span class="bb-prix">Sélectionnée parmi les Révélations des Victoires de la Musique 2027</span>
         </div>
         <div class="bb-estl-btns">
           <button type="button" class="btn btn-sun" data-jouer="estl">Voir le clip</button>
-          <button type="button" class="btn btn-ghost-w" data-artiste="estl">Découvrir ESTL</button>
+          <button type="button" class="lien-main" data-artiste="estl">Sa fiche <svg class="trait" viewBox="0 0 60 30" aria-hidden="true"><path pathLength="1" d="M3 18 C 18 9, 34 8, 52 15 M42 6 L53 15 L41 24"/></svg></button>
         </div>
       </div>
     </div>
@@ -382,7 +384,7 @@
 <section class="bb-sec bb-videos" id="videos">
   <div class="wrap">
     <div class="bb-titre">
-      <h2>Écoute avant de <span class="souligne">venir<svg class="trait" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#trembl)" d="M4 12 C 60 18, 120 5, 180 10 S 268 15, 296 8"/></svg></span></h2>
+      <h2>Écoute avant de venir</h2>
     </div>
     <div class="bb-vgrille">
       <figure>
@@ -428,7 +430,7 @@
 <section class="bb-sec bb-lieu" id="lieu">
   <div class="wrap">
     <div class="bb-titre">
-      <h2>Ainterexpo, à <span class="souligne">Bourg-en-Bresse<svg class="trait" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#trembl)" d="M4 12 C 60 18, 120 5, 180 10 S 268 15, 296 8"/></svg></span></h2>
+      <h2>Ainterexpo, à <span class="nw">Bourg-en-Bresse</span></h2>
     </div>
     <div class="bb-lieu-grille">
       <div>
@@ -464,7 +466,7 @@
 
 <section class="bb-parts">
   <div class="wrap">
-    <h2>Ils rendent FLORE possible</h2>
+    <h2>Avec le soutien de</h2>
     <div class="bb-rang1">
       <a class="bb-part" href="https://www.schaer.com/fr-fr" target="_blank" rel="noopener"><img src="https://enjoylife.b-cdn.net/Flore/web/logo-schar-flore-festival.webp" alt="Schär" style="--h:150px"><span>Parrain fondateur</span></a>
       <a class="bb-part" href="https://www.gut-sense.com/fr-fr" target="_blank" rel="noopener"><img src="https://enjoylife.b-cdn.net/Flore/web/logo-gutsense-flore-festival.webp" alt="Gutsense" style="--h:76px"><span>Partenaire des Causeries</span></a>
@@ -503,7 +505,7 @@
   </div>
 </footer>
 
-<button type="button" class="mobile-cta-float is-hidden" id="bbCtaFlottant" data-open-drawer>Réserver ma place <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+<button type="button" class="mobile-cta-float is-hidden" id="bbCtaFlottant" data-open-drawer>Réserver ma place <svg class="trait" viewBox="0 0 60 30" aria-hidden="true"><path pathLength="1" d="M3 18 C 18 9, 34 8, 52 15 M42 6 L53 15 L41 24"/></svg></button>
 
 <!-- Fiche artiste -->
 <div class="bb-fiche" id="bbFiche" role="dialog" aria-modal="true" aria-label="Fiche artiste">
@@ -543,7 +545,7 @@
     </div>
   </div>
 </div>
-<style>.drawer-extras{display:flex;flex-direction:column;gap:18px;margin-top:22px}.drawer-noel{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--sky-pale);border-radius:18px;padding:16px 20px;color:var(--ink);text-decoration:none}.drawer-noel span{font-size:.92rem;line-height:1.4;color:var(--ink-soft)}.drawer-noel strong{display:block;font-weight:800;font-size:1rem;color:var(--ink)}.drawer-noel svg{width:22px;height:22px;flex-shrink:0;color:var(--sky-deep)}.drawer-schar{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--ink-soft);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.drawer-schar img{width:78px;height:auto;display:block}
+<style>.drawer-extras{display:flex;flex-direction:column;gap:18px;margin-top:22px}.drawer-noel{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--sky-pale);border-radius:18px;padding:16px 20px;color:var(--ink);text-decoration:none}.drawer-noel span{font-size:.92rem;line-height:1.4;color:var(--ink-soft)}.drawer-noel strong{display:block;font-weight:800;font-size:1rem;color:var(--ink)}.drawer-noel svg{width:22px;height:22px;flex-shrink:0;color:var(--sky-deep)}.drawer-schar{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--ink-soft);font-size:.95rem;font-weight:700}.drawer-schar img{width:78px;height:auto;display:block}
 #ticketDrawer .ticket-drawer-inner{flex-direction:column;justify-content:center;align-items:stretch}.ticket-drawer{box-shadow:none}.ticket-drawer.open{box-shadow:-28px 0 70px rgba(11,24,50,.32)}</style>
 
 <script>
