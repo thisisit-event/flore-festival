@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le grand jeu FLORE x Schär · Gagnez des colis Schär jusqu'au festival</title>
+<meta name="description" content="Un colis de produits Schär chaque mois et un grand colis de 250 € le jour du festival. Gratuit, sans obligation d'achat.">
+<!-- Page du jeu FLORE x Schär : en attente de validation. Jamais liée depuis le site, cachée des moteurs. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#15395B">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
+<link rel="preconnect" href="https://widget.weezevent.com">
+<link rel="stylesheet" href="/assets/flore.css?v=20261215m1">
+<style>
+  :root{--papier:#F4F5EC;--encre:#15395B;--ciel:#3F93C4;--lime:#DAEF52;--jaune:#FFD200}
+  body{background:var(--papier) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .2 0 0 0 0 .32 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");color:var(--encre)}
+  html,body{overflow-x:clip}
+  .jx h1,.jx h2,.jx h3{font-family:'Telegraf',sans-serif;font-weight:800;letter-spacing:-.02em;color:var(--encre)}
+  .jx .btn{border-radius:4px}
+  .jx .btn-sun{box-shadow:3px 3px 0 var(--encre);border:2px solid var(--encre);transition:transform .15s,box-shadow .15s}
+  .jx .btn-sun:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--encre)}
+  .jx .btn-encre{background:var(--encre);color:#fff;border:2px solid var(--encre);box-shadow:3px 3px 0 var(--lime)}
+  .jx .btn-encre:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--lime)}
+  .trait{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .souligne{position:relative;display:inline-block;white-space:nowrap;z-index:0}
+  .souligne .trait{position:absolute;left:-3%;bottom:-.12em;width:106%;height:.34em;stroke:var(--lime);stroke-width:7;z-index:-1}
+  .sticker{display:inline-block;font-family:'Telegraf',sans-serif;font-weight:800;font-size:.86rem;letter-spacing:.04em;text-transform:uppercase;padding:9px 16px 8px;background:var(--lime);color:var(--encre);transform:rotate(-3deg);clip-path:polygon(1% 8%,97% 0,100% 90%,3% 100%)}
+
+  /* En-tête */
+  .jx-top{position:sticky;top:0;z-index:60;background:var(--encre)}
+  .jx-top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .jx-duo{display:flex;align-items:center;gap:14px;color:#fff;font-weight:800;font-family:'Telegraf',sans-serif}
+  .jx-duo img.flore{height:28px;width:auto;filter:brightness(0) invert(1)}
+  .jx-duo .fois{opacity:.7;font-size:1.1rem}
+  .jx-duo .ruban{position:relative;width:62px;height:70px}
+  .jx-duo .ruban img{position:absolute;top:0;left:0;width:62px;height:96px;object-fit:cover;object-position:center top;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+  .jx-top .btn{padding:10px 18px;font-size:.92rem}
+
+  /* Haut de page */
+  .jx-hero{padding:64px 0 56px}
+  .jx-hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .jx-hero h1{font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:.98;margin:18px 0 22px}
+  .jx-hero p.chapo{font-size:1.18rem;line-height:1.5;max-width:34em;margin:0 0 28px}
+  .jx-hero p.chapo strong{font-weight:800}
+  .jx-btns{display:flex;flex-wrap:wrap;gap:14px}
+  .jx-colis{position:relative;background:var(--encre);color:#fff;padding:34px 30px 30px;transform:rotate(1.5deg);box-shadow:8px 8px 0 var(--lime)}
+  .jx-colis .valeur{font-family:'Telegraf',sans-serif;font-weight:800;font-size:clamp(4rem,9vw,7rem);line-height:.9;color:var(--lime);letter-spacing:-.04em}
+  .jx-colis .valeur small{display:block;font-size:.3em;letter-spacing:0;color:#fff;margin-top:10px}
+  .jx-colis p{margin:12px 0 0;font-size:1.02rem;line-height:1.45}
+  .jx-colis .tampon{position:absolute;top:0;right:26px;width:64px;height:100px}
+  .jx-colis .tampon img{width:64px;height:100px;object-fit:cover;object-position:center top;display:block}
+
+  /* Sections */
+  .jx-sec{padding:64px 0}
+  .jx-sec h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.04;margin:0 0 30px}
+  .jx-lots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .jx-lot{background:#fff;border:2px solid var(--encre);box-shadow:4px 4px 0 var(--encre);padding:26px 24px}
+  .jx-lot h3{font-size:1.3rem;margin:0 0 10px}
+  .jx-lot p{margin:0;line-height:1.5;font-size:1rem}
+  .jx-lot .quand{display:block;font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ciel);margin-bottom:10px}
+  .jx-lot.grand{background:var(--lime)}
+  .jx-lot.grand .quand{color:var(--encre)}
+
+  /* Formulaire */
+  .jx-form-sec{background:var(--encre);color:#fff}
+  .jx-form-sec h2{color:#fff}
+  .jx-form-sec .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+  .jx-form-sec .intro p{line-height:1.55;font-size:1.05rem;margin:0 0 14px;opacity:.92}
+  .jx-form{background:var(--papier);color:var(--encre);padding:32px;box-shadow:8px 8px 0 var(--lime)}
+  .jx-champs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .jx-champ{display:flex;flex-direction:column;gap:6px}
+  .jx-champ.large{grid-column:1/-1}
+  .jx-champ label{font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+  .jx-champ input{font:inherit;font-size:1.02rem;padding:13px 14px;border:2px solid var(--encre);border-radius:4px;background:#fff;color:var(--encre)}
+  .jx-champ input:focus{outline:3px solid var(--lime);outline-offset:1px}
+  .jx-cases{margin:22px 0 6px;display:flex;flex-direction:column;gap:14px}
+  .jx-case{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;line-height:1.45;cursor:pointer}
+  .jx-case input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--encre)}
+  .jx-case a{color:var(--encre);font-weight:700}
+  .jx-case .fac{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ciel);margin-left:4px}
+  .jx-pot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .jx-form .btn{width:100%;margin-top:18px;font-size:1.05rem;padding:16px 20px}
+  .jx-mentions{font-size:.8rem;line-height:1.5;margin:16px 0 0;color:#4c6378}
+  .jx-mentions a{color:inherit}
+  .jx-msg{display:none;margin-top:16px;padding:14px 16px;border-radius:4px;font-weight:700;line-height:1.45}
+  .jx-msg.erreur{display:block;background:#FDE8E4;color:#8A1C0B}
+  .jx-msg.apercu{display:block;background:#FFF5C2;color:var(--encre)}
+  .jx-merci{display:none;text-align:left}
+  .jx-merci h3{font-size:1.7rem;margin:0 0 10px}
+  .jx-merci p{line-height:1.55;margin:0 0 18px}
+  .jx-form.fini form{display:none}
+  .jx-form.fini .jx-merci{display:block}
+
+  /* Le festival */
+  .jx-fest .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .jx-fest p{font-size:1.08rem;line-height:1.6;margin:0 0 16px}
+  .jx-fest .infos{font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.35rem;line-height:1.3;margin:0 0 24px}
+  .jx-fest .infos span{color:var(--ciel)}
+  .jx-fest video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border:2px solid var(--encre);box-shadow:8px 8px 0 var(--lime)}
+
+  /* Pied */
+  .jx-pied{background:var(--encre);color:#fff;padding:40px 0 110px;font-size:.88rem;line-height:1.6}
+  .jx-pied .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+  .jx-pied a,.jx-pied .lgl-link{color:#fff;opacity:.85}
+  .jx-pied nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+
+  .mobile-cta-float{border-radius:4px;border:2px solid var(--encre);box-shadow:3px 3px 0 var(--encre)}
+
+  @media(max-width:900px){
+    .jx-hero{padding:40px 0 44px}
+    .jx-hero .wrap,.jx-form-sec .wrap,.jx-fest .wrap{grid-template-columns:1fr;gap:40px}
+    .jx-lots{grid-template-columns:1fr}
+    .jx-colis{margin:0 8px}
+  }
+  @media(max-width:560px){
+    .jx-top .wrap{height:62px}
+    .jx-duo{gap:10px}
+    .jx-duo img.flore{height:22px}
+    .jx-duo .ruban{width:50px;height:62px}
+    .jx-duo .ruban img{width:50px;height:78px}
+    .jx-top .btn{padding:9px 13px;font-size:.84rem}
+    .jx-champs{grid-template-columns:1fr}
+    .jx-form{padding:24px 18px}
+    .jx-sec{padding:48px 0}
+  }
+</style>
+</head>
+<body class="jx">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><filter id="trembl" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+</svg>
+
+<header class="jx-top">
+  <div class="wrap">
+    <div class="jx-duo">
+      <img class="flore" src="https://enjoylife.b-cdn.net/Flore/FLORE-FESTIVAL-LOGO.svg" alt="FLORE Festival" width="106" height="30">
+      <span class="fois" aria-hidden="true">x</span>
+      <span class="ruban"><img src="https://enjoylife.b-cdn.net/Flore/web/logo-schar-flore-festival.webp" alt="Schär" width="640" height="640"></span>
+    </div>
+    <button type="button" class="btn btn-sun" data-open-drawer>Billetterie</button>
+  </div>
+</header>
+
+<main>
+<section class="jx-hero">
+  <div class="wrap">
+    <div>
+      <span class="sticker">Jeu gratuit</span>
+      <h1>Gagnez des colis Schär <span class="souligne">jusqu'au festival<svg class="trait" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#trembl)" d="M2 13 C 50 5, 110 17, 198 8"/></svg></span></h1>
+      <p class="chapo">FLORE et Schär vous offrent <strong>un colis de produits sans gluten chaque mois</strong>, et <strong>un grand colis de 250 €</strong> le jour du festival. Gratuit, sans obligation d'achat : une seule inscription vaut pour tous les tirages.</p>
+      <div class="jx-btns">
+        <button type="button" class="btn btn-sun" data-aller="participer">Je participe</button>
+        <button type="button" class="btn btn-encre" data-open-drawer>Prendre mon billet</button>
+      </div>
+    </div>
+    <div class="jx-colis">
+      <span class="tampon"><img src="https://enjoylife.b-cdn.net/Flore/web/logo-schar-flore-festival.webp" alt="" width="640" height="640"></span>
+      <div class="valeur">250 €<small>de produits</small></div>
+      <p>Le grand colis Schär, tiré au sort le samedi 17 avril 2027, jour du festival. Envoyé chez vous si vous n'êtes pas là.</p>
+    </div>
+  </div>
+</section>
+
+<section class="jx-sec">
+  <div class="wrap">
+    <h2>Ce que vous pouvez gagner</h2>
+    <div class="jx-lots">
+      <div class="jx-lot">
+        <span class="quand">Chaque mois</span>
+        <h3>Un colis de produits Schär</h3>
+        <p>Tirés au sort le 1er février, le 1er mars et le 1er avril 2027, parmi toutes les personnes inscrites.</p>
+      </div>
+      <div class="jx-lot grand">
+        <span class="quand">Le 17 avril 2027</span>
+        <h3>Le grand colis, 250 €</h3>
+        <p>Tiré au sort le jour du festival. Pas besoin d'être sur place ni d'avoir un billet pour gagner.</p>
+      </div>
+      <div class="jx-lot">
+        <span class="quand">Une seule fois</span>
+        <h3>Inscrit pour tous les tirages</h3>
+        <p>Plus tôt vous participez, plus vous avez de chances : votre inscription compte pour chaque tirage restant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jx-sec jx-form-sec" id="participer">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Je participe</h2>
+      <p>Trente secondes, et vous êtes inscrit pour tous les tirages jusqu'au 17 avril 2027.</p>
+      <p>Les gagnants sont prévenus par e-mail.</p>
+    </div>
+    <div class="jx-form" id="jxForm">
+      <form novalidate>
+        <div class="jx-champs">
+          <div class="jx-champ"><label for="jxPrenom">Prénom</label><input id="jxPrenom" name="prenom" autocomplete="given-name" maxlength="80" required></div>
+          <div class="jx-champ"><label for="jxNom">Nom</label><input id="jxNom" name="nom" autocomplete="family-name" maxlength="80" required></div>
+          <div class="jx-champ"><label for="jxEmail">E-mail</label><input id="jxEmail" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+          <div class="jx-champ"><label for="jxCp">Code postal</label><input id="jxCp" name="cp" autocomplete="postal-code" inputmode="numeric" maxlength="10" required></div>
+        </div>
+        <div class="jx-pot" aria-hidden="true"><label for="jxSite">Site web</label><input id="jxSite" name="site" tabindex="-1" autocomplete="off"></div>
+        <div class="jx-cases">
+          <label class="jx-case"><input type="checkbox" id="jxReglement" required><span>J'accepte le <a href="/jeu-schar-k7p2/reglement/" target="_blank" rel="noopener">règlement du jeu</a>.</span></label>
+          <label class="jx-case"><input type="checkbox" id="jxSchar"><span>J'accepte que Dr. Schär France reçoive mes coordonnées (prénom, nom, e-mail, code postal) pour m'envoyer ses offres et nouveautés. <span class="fac">Facultatif</span></span></label>
+          <label class="jx-case"><input type="checkbox" id="jxFlore"><span>Je souhaite recevoir les nouvelles de FLORE Festival. <span class="fac">Facultatif</span></span></label>
+        </div>
+        <button type="submit" class="btn btn-sun">Je participe</button>
+        <div class="jx-msg" id="jxMsg" role="status" aria-live="polite"></div>
+        <p class="jx-mentions">Jeu gratuit, sans obligation d'achat, organisé par MG Entertainment avec Dr. Schär France. Participer ne dépend pas des deux cases facultatives. Vos données : <a href="/confidentialite/" target="_blank" rel="noopener">confidentialité</a>. Instagram et Facebook ne sont ni organisateurs ni parrains du jeu.</p>
+      </form>
+      <div class="jx-merci" role="status">
+        <h3>C'est noté, bonne chance !</h3>
+        <p>Vous participez à tous les tirages jusqu'au 17 avril 2027. Les gagnants sont prévenus par e-mail.</p>
+        <p>Et si vous veniez fêter ça le 17 avril ?</p>
+        <button type="button" class="btn btn-encre" data-open-drawer>Prendre mon billet</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jx-sec jx-fest">
+  <div class="wrap">
+    <div>
+      <h2>Le 17 avril, venez fêter ça</h2>
+      <p class="infos">Samedi 17 avril 2027 <span>/</span> 11h à 22h<br>Ainterexpo, Bourg-en-Bresse<br><span>à une heure de Lyon et de Genève</span></p>
+      <p>FLORE, c'est le premier festival sans gluten et sans lactose de France : des concerts pop avec ESTL, Kristina Moe Hals, Lily, MARGO et RAYANN, un food court et des bars sans gluten et sans lactose, la Boutique et les Causeries.</p>
+      <p>Une vraie journée de festival, pensée pour vous. Schär en est le partenaire fondateur.</p>
+      <button type="button" class="btn btn-sun" data-open-drawer>Réserver ma place</button>
+    </div>
+    <video src="https://enjoylife.b-cdn.net/Flore/videos/pub-premier-4x5-flore-festival.mp4" muted loop playsinline preload="metadata" poster="https://enjoylife.b-cdn.net/Flore/web/affiche-premier-poster-flore-festival.webp" aria-label="FLORE, le premier festival sans gluten et sans lactose"></video>
+  </div>
+</section>
+</main>
+
+<footer class="jx-pied">
+  <div class="wrap">
+    <span>Le grand jeu FLORE x Schär · FLORE Festival, une organisation MG Entertainment</span>
+    <nav aria-label="Informations">
+      <a href="/jeu-schar-k7p2/reglement/">Règlement du jeu</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <button type="button" class="lgl-link" data-legal="mentions">Mentions légales</button>
+    </nav>
+  </div>
+</footer>
+
+<button type="button" class="mobile-cta-float is-hidden" id="jxCtaFlottant" data-open-drawer>Prendre mon billet <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+
+<!-- Billetterie : même widget et même tiroir que l'accueil, provenance « schar » -->
+<div class="ticket-drawer-backdrop" id="ticketDrawerBackdrop"></div>
+<div class="ticket-drawer" id="ticketDrawer" role="dialog" aria-modal="true" aria-label="Billetterie">
+  <button type="button" class="ticket-drawer-close" id="ticketDrawerClose" aria-label="Fermer la billetterie">✕</button>
+  <div class="ticket-drawer-inner">
+    <div class="weez-widget-block" id="billetterie-widget">
+      <a title="Logiciel billetterie en ligne"
+         href="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0032FA&amp;o=schar"
+         class="weezevent-widget-integration"
+         data-src="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0032FA&amp;o=schar"
+         data-id="2235763" data-resize="1" data-width_auto="1" data-noscroll="0" data-use-container="yes" data-type="neo"
+         target="_blank">Billetterie Weezevent</a>
+    </div>
+  </div>
+</div>
+<style>#ticketDrawer .ticket-drawer-inner{flex-direction:column;justify-content:center;align-items:stretch}.ticket-drawer{box-shadow:none}.ticket-drawer.open{box-shadow:-28px 0 70px rgba(11,24,50,.32)}</style>
+
+<script>
+(function(){
+  /* --- Le jeu : fermé tant que FLORE et Schär n'ont pas validé (ici et dans la base, parametres.jeu_schar_ouvert) --- */
+  var JEU_OUVERT = false;
+  var SUPABASE = 'https://pgynroiarvigymgteoch.supabase.co';
+  var CLE_PUBLIQUE = 'sb_publishable_HxZijXufjlaCgU2rhNXedw_ECRLb2RI';
+
+  var bloc = document.getElementById('jxForm'), form = bloc.querySelector('form'), msg = document.getElementById('jxMsg');
+  function dire(texte, genre){ msg.className = 'jx-msg ' + genre; msg.textContent = texte; }
+  function provenance(){
+    var m = /[?&]o=([a-z0-9-]{1,30})(?:&|$)/.exec(location.search);
+    return m ? m[1] : 'page-jeu';
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = function(id){ return document.getElementById(id).value.trim(); };
+    var prenom = v('jxPrenom'), nom = v('jxNom'), email = v('jxEmail').toLowerCase(), cp = v('jxCp').toUpperCase();
+    if (!prenom || !nom) return dire('Merci d\'indiquer votre prénom et votre nom.', 'erreur');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return dire('Cette adresse e-mail semble incomplète.', 'erreur');
+    if (!/^[0-9A-Z][0-9A-Z -]{2,9}$/.test(cp)) return dire('Ce code postal semble incomplet.', 'erreur');
+    if (/[<>]/.test(prenom + nom)) return dire('Merci d\'écrire votre prénom et votre nom sans < ni >.', 'erreur');
+    if (!document.getElementById('jxReglement').checked) return dire('Merci d\'accepter le règlement du jeu pour participer.', 'erreur');
+    if (document.getElementById('jxSite').value) { bloc.classList.add('fini'); return; }
+    if (!JEU_OUVERT) return dire('Aperçu : le jeu n\'est pas encore ouvert, votre participation n\'a pas été enregistrée.', 'apercu');
+    var bouton = form.querySelector('button[type=submit]'); bouton.disabled = true; dire('', '');
+    fetch(SUPABASE + '/rest/v1/rpc/jeu_participer', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': CLE_PUBLIQUE },
+      body: JSON.stringify({ p_email: email, p_prenom: prenom, p_nom: nom, p_code_postal: cp, p_reglement: true,
+        p_accord_schar: document.getElementById('jxSchar').checked, p_accord_flore: document.getElementById('jxFlore').checked,
+        p_origine: provenance() })
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(d){
+        // Seuls nos propres messages (code 22023, ou jeu fermé) sont montrés ; toute autre erreur reste générique
+        var lisible = d && d.message && (d.code === '22023' || /pas encore ouvert/.test(d.message));
+        if (!r.ok) throw new Error(lisible ? d.message : 'La participation n\'est pas passée.');
+        bloc.classList.add('fini');
+        if (window.fbq) window.fbq('track', 'Lead');
+      });
+    }).catch(function(err){
+      dire((err && err.message ? err.message : 'La participation n\'est pas passée.') + ' Si le problème continue : contact@flore-festival.fr', 'erreur');
+    }).then(function(){ bouton.disabled = false; });
+  });
+
+  /* --- Billetterie (tiroir) : widget chargé seulement à l'approche ou à l'ouverture --- */
+  var drawer = document.getElementById('ticketDrawer'), backdrop = document.getElementById('ticketDrawerBackdrop');
+  var weezLoaded = false;
+  function loadWeez(){
+    if (weezLoaded) return; weezLoaded = true;
+    var sc = document.createElement('script'); sc.src = 'https://widget.weezevent.com/weez.js'; sc.async = true; document.body.appendChild(sc);
+  }
+  ['pointerover','touchstart','focusin'].forEach(function(ev){
+    document.addEventListener(ev, function(e){ if (e.target.closest && e.target.closest('[data-open-drawer]')) loadWeez(); }, { passive: true });
+  });
+  function openDrawer(){ loadWeez(); if (window.fbq) window.fbq('track', 'InitiateCheckout'); drawer.classList.add('open'); backdrop.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeDrawer(){ drawer.classList.remove('open'); backdrop.classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('click', function(e){ var t = e.target.closest('[data-open-drawer]'); if (t){ e.preventDefault(); openDrawer(); } });
+  backdrop.addEventListener('click', closeDrawer);
+  document.getElementById('ticketDrawerClose').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDrawer(); });
+
+  /* --- Défilement vers le formulaire, sans « # » dans l'adresse --- */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-aller]'); if (!b) return;
+    document.getElementById(b.getAttribute('data-aller')).scrollIntoView({ behavior: 'smooth' });
+  });
+
+  /* --- Bouton billet flottant sur téléphone, caché en haut de page --- */
+  var cta = document.getElementById('jxCtaFlottant'), zones = [document.querySelector('.jx-hero'), document.getElementById('participer')], vues = {};
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ vues[e.target.className] = e.isIntersecting; });
+      cta.classList.toggle('is-hidden', Object.keys(vues).some(function(k){ return vues[k]; }));
+    });
+    zones.forEach(function(z){ io.observe(z); });
+  } else cta.classList.remove('is-hidden');
+
+  /* --- Vidéo : lecture muette quand elle est à l'écran --- */
+  var vid = document.querySelector('.jx-fest video');
+  if (vid && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ var p = vid.play(); if (p && p.catch) p.catch(function(){}); } else vid.pause(); }); }).observe(vid);
+  }
+})();
+</script>
+<script src="/legal.js?v=20261215f1" defer></script>
+</body>
+</html>
