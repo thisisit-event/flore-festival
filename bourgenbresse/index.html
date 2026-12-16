@@ -549,7 +549,7 @@
   ['pointerover','touchstart','focusin'].forEach(function(ev){
     document.addEventListener(ev, function(e){ if (e.target.closest && e.target.closest('[data-open-drawer]')) loadWeez(); }, { passive: true });
   });
-  function openDrawer(){ fermerFiche(); loadWeez(); drawer.classList.add('open'); backdrop.classList.add('open'); document.body.style.overflow = 'hidden'; if (window.lenis) lenis.stop(); }
+  function openDrawer(){ fermerFiche(); loadWeez(); if (window.fbq) window.fbq('track', 'InitiateCheckout'); drawer.classList.add('open'); backdrop.classList.add('open'); document.body.style.overflow = 'hidden'; if (window.lenis) lenis.stop(); }
   function closeDrawer(){ drawer.classList.remove('open'); backdrop.classList.remove('open'); document.body.style.overflow = ''; if (window.lenis) lenis.start(); }
   document.addEventListener('click', function(e){ var t = e.target.closest('[data-open-drawer]'); if (t){ e.preventDefault(); openDrawer(); } });
   backdrop.addEventListener('click', closeDrawer);
