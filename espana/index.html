@@ -914,9 +914,28 @@
       if (typeof e.origin !== 'string' || e.origin.indexOf('weezevent.com') === -1) return;
       if (e.data && e.data.message === 'WEEZ_GAT_QUESTION') hideSkeleton();
     });
+    // Provenance des ventes : un lien partenaire (flore-festival.fr/?o=schar) est transmis
+    // au widget Weezevent (colonne « Origine » de l'export), et garde pour la visite en cours.
+    function origineVente(){
+      var o = null;
+      try {
+        var m = /[?&]o=([a-z0-9-]{1,30})(?:&|$)/.exec(location.search);
+        if (m) { o = m[1]; sessionStorage.setItem('flore_o', o); }
+        else o = sessionStorage.getItem('flore_o');
+      } catch (e) {}
+      return o;
+    }
+    origineVente();
     function loadWeez(){
       if (weezLoaded) return;
       weezLoaded = true;
+      var origine = origineVente();
+      if (origine) document.querySelectorAll('.weezevent-widget-integration').forEach(function(a){
+        ['href', 'data-src'].forEach(function(k){
+          var v = a.getAttribute(k);
+          if (v && v.indexOf('&o=') === -1) a.setAttribute(k, v + '&o=' + origine);
+        });
+      });
       debutProgres = performance.now();
       rafProgres = requestAnimationFrame(animerProgres);
       var sc = document.createElement('script');
