@@ -32,6 +32,10 @@ SOIR = [
     ('ESTL, Kristina Moe Hals, Lily, MARGO, RAYANN. Une journée de concerts, food court et bars, de 11 h à 22 h, le samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse.',
      'ESTL en concert le samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse. Billet Soirée de 18h à 22h : concerts, cuisine et bars sans gluten et sans lactose.'),
     ('<strong>Samedi 17 avril 2027</strong>, de 11h à 22h<br>', '<strong>Samedi 17 avril 2027</strong>, de 18h à 22h<br>'),
+    # Transparence (Morgan, 19/12/2026) : ESTL joue dans le cadre du FLORE Festival, en fin de soirée (après 18h,
+    # en clôture ou presque), heure exacte pas encore fixée. On ne promet rien d'autre sur le Billet Soirée.
+    ('<h2>Une journée de concerts pop</h2>',
+     '<h2>Une journée de concerts pop</h2>\n      <p>ESTL joue dans le cadre du FLORE Festival, en fin de soirée : le Billet Soirée (18h → 22h) suffit pour la voir. L\'heure exacte sera annoncée avec le programme. Pour voir tous les artistes : le Pass Journée.</p>'),
     ('<p>11 heures de festival, un seul billet.</p>', '<p>Ta soirée, de 18h à 22h.</p>'),
     ('<h3>Les concerts</h3><p>De la pop et de la chanson toute la journée, sur la Scène Schär.</p>',
      '<h3>Les concerts</h3><p>De la pop et de la chanson jusqu\'à 22h, sur la Scène Schär.</p>'),
