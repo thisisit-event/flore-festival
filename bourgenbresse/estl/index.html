@@ -109,7 +109,7 @@
   .es-tete{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .es-radio{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
   .es-radio small{font-size:.62rem;font-weight:700;line-height:1.15;opacity:.6;max-width:92px}
-  .es-radio img{height:34px;width:auto;display:block}
+  .es-radio img{height:54px;width:auto;display:block}
   .es-nom .es-fest{margin-top:4px;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.02rem;opacity:1}
   .es-lignes{margin:0;padding:14px 22px 16px;display:grid;gap:10px}
   .es-lignes div{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:baseline}
@@ -218,6 +218,7 @@
 
   /* Noël : un vrai billet, avec ses encoches et sa ligne prédécoupée */
   .bb-noel{padding:20px 0 120px}
+  .bb-noel.bb-tout{padding:10px 0 70px}
   .bb-billet{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;background:var(--lime);color:var(--encre);transform:rotate(-1deg);
     -webkit-mask:radial-gradient(circle 20px at left center,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 20px at right center,#0000 97%,#000) right/51% 100% no-repeat;
             mask:radial-gradient(circle 20px at left center,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 20px at right center,#0000 97%,#000) right/51% 100% no-repeat}
@@ -369,7 +370,7 @@
           <dl class="es-lignes">
             <div><dt>Date</dt><dd>Samedi 17 avril 2027</dd></div>
             <div><dt>Horaires</dt><dd>18h → 22h</dd></div>
-            <div><dt>Lieu</dt><dd>Hall A, Ainterexpo</dd></div>
+            <div><dt>Lieu</dt><dd>Bourg-en-Bresse<small>Ainterexpo, Hall A</small></dd></div>
           </dl>
           <div class="es-talon">
             <div class="es-prix"><span>Billet Soirée</span><b>19,99 €</b></div>
@@ -405,7 +406,7 @@
   <div class="wrap">
     <div class="bb-titre">
       <h2>Une journée de concerts pop</h2>
-      <p>En fin de soirée, place à ESTL, en piano-voix sur la Scène Schär. Dans la journée, d'autres artistes à découvrir avec le <a href="/bourgenbresse/">Pass Journée</a>.</p>
+      <p>En fin de soirée, place à ESTL, en piano-voix sur la Scène Schär.</p>
     </div>
     <div class="bb-estl">
       <span class="sticker">À l'affiche</span>
@@ -469,6 +470,18 @@
       <span class="h">18h<svg class="trait anime" viewBox="0 0 120 70" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M62 6 C 28 4, 6 18, 8 36 C 10 58, 52 66, 84 60 C 110 55, 118 36, 108 22 C 98 8, 70 3, 44 9"/></svg></span>
       <span class="ligne"><svg class="trait anime" viewBox="0 0 600 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 12 C 100 6, 200 16, 300 11 S 480 6, 584 11 M570 3 L586 11 L571 19"/></svg></span>
       <span class="h">22h<svg class="trait anime" viewBox="0 0 120 70" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M58 5 C 92 4, 116 20, 112 38 C 108 60, 64 67, 36 60 C 10 53, 3 34, 14 20 C 25 7, 52 4, 76 10"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<section class="bb-noel bb-tout">
+  <div class="wrap">
+    <div class="bb-billet">
+      <div>
+        <h2>Envie de découvrir tout le festival ?</h2>
+        <p>Tous les artistes, toute la journée, avec le Pass Journée.</p>
+      </div>
+      <div class="talon"><a class="btn" href="/bourgenbresse/">Découvrir le festival</a></div>
     </div>
   </div>
 </section>
