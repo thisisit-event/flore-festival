@@ -24,5 +24,25 @@ COMPLET = "https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=f
 SOIREE = "https://widget.weezevent.com/ticket/eb4c113b-6f2e-48d4-b655-b1654a6d99ed?id_evenement=2235763&amp;locale=fr-FR&amp;code=15099&amp;width_auto=1&amp;color_primary=0032FA&amp;o=bourgenbresse-estl"
 assert html.count(COMPLET) == 2, "widget de billetterie introuvable"
 html = html.replace(COMPLET, SOIREE)
+# Page ESTL : la pub vend le Billet Soirée, donc partout les horaires de la soirée (18h → 22h), jamais 11h → 22h
+# (remarque de Morgan du 19/12/2026). La page affiche /bourgenbresse/ garde la journée.
+SOIR = [
+    ('<title>FLORE · Le nouveau festival pop de l\'Ain · Samedi 17 avril 2027, Bourg-en-Bresse</title>',
+     '<title>ESTL en concert à Bourg-en-Bresse · Samedi 17 avril 2027, 18h → 22h · FLORE</title>'),
+    ('ESTL, Kristina Moe Hals, Lily, MARGO, RAYANN. Une journée de concerts, food court et bars, de 11 h à 22 h, le samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse.',
+     'ESTL en concert le samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse. Billet Soirée de 18h à 22h : concerts, cuisine et bars sans gluten et sans lactose.'),
+    ('<strong>Samedi 17 avril 2027</strong>, de 11h à 22h<br>', '<strong>Samedi 17 avril 2027</strong>, de 18h à 22h<br>'),
+    ('<p>11 heures de festival, un seul billet.</p>', '<p>Ta soirée, de 18h à 22h.</p>'),
+    ('<h3>Les concerts</h3><p>De la pop et de la chanson toute la journée, sur la Scène Schär.</p>',
+     '<h3>Les concerts</h3><p>De la pop et de la chanson jusqu\'à 22h, sur la Scène Schär.</p>'),
+    ('<div class="bb-heures" aria-label="De 11 h à 22 h">', '<div class="bb-heures" aria-label="De 18 h à 22 h">'),
+    ('<span class="h">11h<svg', '<span class="h">18h<svg'),
+    ('<strong>Deux billets</strong>Pass Journée de 11h à 22h, ou Pass Soirée dès 18h.',
+     '<strong>Ton billet</strong>Billet Soirée, de 18h à 22h.'),
+    ('Samedi 17 avril 2027 <span>/</span> 11h → 22h', 'Samedi 17 avril 2027 <span>/</span> 18h → 22h'),
+]
+for avant, apres in SOIR:
+    assert html.count(avant) == 1, "texte horaire introuvable : " + avant[:60]
+    html = html.replace(avant, apres)
 cible.write_text(html.replace("<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + entete, 1), encoding="utf-8")
 print("Généré :", cible.relative_to(racine))

@@ -66,6 +66,8 @@
     '.lgl-cookie .ck-save:hover{background:var(--navy,#0B1832);transform:translateY(-2px)}',
     'body.lgl-locked{overflow:hidden}',
     '@media(max-width:480px){.lgl-cookie{left:14px;right:14px;bottom:14px;width:auto}.lgl-body{padding:42px 22px 28px}}',
+    /* Téléphone : bandeau compact en haut de l'écran (19/12/2026), il ne cache plus les boutons du premier écran ; mêmes choix qu'avant */
+    '@media(max-width:480px){.lgl-cookie{left:8px;right:8px;top:8px;bottom:auto;max-width:none;transform:translateY(-140%);padding:12px 14px 8px;border-radius:16px}.lgl-cookie .ck-top{display:none}.lgl-cookie p{font-size:.76rem;line-height:1.4;margin-bottom:9px}.lgl-cookie .ck-row{flex-wrap:nowrap;gap:8px}.lgl-cookie .ck-ok,.lgl-cookie .ck-decline{flex:1;padding:10px 10px;font-size:.86rem;text-align:center;white-space:nowrap}.lgl-cookie .ck-more{font-size:.76rem;margin-top:5px}.lgl-cookie .ck-custom{margin-top:10px;padding-top:10px;gap:10px}.lgl-cookie.show{transform:none}}',
     '@media(prefers-reduced-motion:reduce){.lgl-overlay,.lgl-card,.lgl-cookie{transition:none}.lgl-close:hover{transform:none}}',
     '.lgl-manage-cookies{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:700;font-size:.88rem;background:var(--sun,#DAEF52);color:var(--ink,#15395B);border:none;cursor:pointer;padding:10px 20px;border-radius:100px;transition:transform .2s,background .2s}',
     '.lgl-manage-cookies:hover{transform:translateY(-2px);background:var(--sun-deep,#92A824)}'
