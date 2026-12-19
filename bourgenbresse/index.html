@@ -105,6 +105,10 @@
   .es-nom{padding:14px 22px 0}
   .h-estl .es-nom h1{font-size:clamp(3.4rem,15vw,4.6rem);line-height:.88;margin:0;color:var(--encre)}
   .es-nom p{margin:6px 0 0;font-weight:700;font-size:.9rem;line-height:1.3;opacity:.8}
+  .es-tete{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .es-radio{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+  .es-radio small{font-size:.62rem;font-weight:700;line-height:1.15;opacity:.6;max-width:92px}
+  .es-radio img{height:34px;width:auto;display:block}
   .es-nom .es-fest{margin-top:4px;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.02rem;opacity:1}
   .es-lignes{margin:0;padding:14px 22px 16px;display:grid;gap:10px}
   .es-lignes div{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:baseline}
@@ -354,7 +358,10 @@
             <span class="sticker">En concert à Bourg-en-Bresse</span>
           </div>
           <div class="es-nom">
-            <h1>ESTL</h1>
+            <div class="es-tete">
+              <h1>ESTL</h1>
+              <div class="es-radio"><small>Radio partenaire officielle</small><img src="https://enjoylife.b-cdn.net/Flore/web/logo-radio-scoop-flore-festival.webp" alt="Radio Scoop" width="200" height="80"></div>
+            </div>
             <p class="es-fest">au FLORE Festival, le nouveau festival pop de l'Ain</p>
             <p>Sélectionnée parmi les Révélations des Victoires de la Musique 2027</p>
           </div>
