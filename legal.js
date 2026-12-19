@@ -41,6 +41,7 @@
     '.lgl-cookie .ck-emoji{font-size:1.45rem;line-height:1}',
     '.lgl-cookie h4{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:800;font-size:1.08rem;color:var(--ink,#15395B)}',
     '.lgl-cookie p{font-family:\'Telegraf\',system-ui,sans-serif;font-size:.86rem;line-height:1.55;color:var(--ink-soft,#5C7993);margin-bottom:14px}',
+    '.lgl-cookie .ck-court{display:none}',
     '.lgl-cookie .ck-learn{background:none;border:none;padding:0;font:inherit;color:var(--sky-deep,#2E7FB8);font-weight:700;text-decoration:underline;cursor:pointer}',
     '.lgl-cookie .ck-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}',
     '.lgl-cookie .ck-ok{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:700;font-size:.9rem;background:var(--ink,#15395B);color:var(--white,#fff);border:none;cursor:pointer;padding:11px 22px;border-radius:100px;transition:transform .2s,background .2s}',
@@ -66,8 +67,8 @@
     '.lgl-cookie .ck-save:hover{background:var(--navy,#0B1832);transform:translateY(-2px)}',
     'body.lgl-locked{overflow:hidden}',
     '@media(max-width:480px){.lgl-cookie{left:14px;right:14px;bottom:14px;width:auto}.lgl-body{padding:42px 22px 28px}}',
-    /* Téléphone : bandeau compact en haut de l'écran (19/12/2026), il ne cache plus les boutons du premier écran ; mêmes choix qu'avant */
-    '@media(max-width:480px){.lgl-cookie{left:8px;right:8px;top:8px;bottom:auto;max-width:none;transform:translateY(-140%);padding:12px 14px 8px;border-radius:16px}.lgl-cookie .ck-top{display:none}.lgl-cookie p{font-size:.76rem;line-height:1.4;margin-bottom:9px}.lgl-cookie .ck-row{flex-wrap:nowrap;gap:8px}.lgl-cookie .ck-ok,.lgl-cookie .ck-decline{flex:1;padding:10px 10px;font-size:.86rem;text-align:center;white-space:nowrap}.lgl-cookie .ck-more{font-size:.76rem;margin-top:5px}.lgl-cookie .ck-custom{margin-top:10px;padding-top:10px;gap:10px}.lgl-cookie.show{transform:none}}',
+    /* Téléphone : barre fine en haut de l'écran (19/12/2026), phrase courte, elle ne cache plus les boutons du premier écran ; mêmes choix qu'avant */
+    '@media(max-width:480px){.lgl-cookie{left:8px;right:8px;top:8px;bottom:auto;max-width:none;transform:translateY(-140%);padding:9px 12px;border-radius:14px}.lgl-cookie.show{transform:none}.lgl-cookie .ck-top,.lgl-cookie .ck-long{display:none}.lgl-cookie .ck-court{display:inline}.lgl-cookie p{font-size:.76rem;line-height:1.35;margin-bottom:7px}.lgl-cookie .ck-row{flex-wrap:nowrap;gap:6px}.lgl-cookie .ck-ok,.lgl-cookie .ck-decline{padding:7px 13px;font-size:.8rem;white-space:nowrap}.lgl-cookie .ck-more{width:auto;margin:0 0 0 auto;font-size:.74rem;white-space:nowrap}.lgl-cookie .ck-custom{margin-top:8px;padding-top:8px;gap:10px}}',
     '@media(prefers-reduced-motion:reduce){.lgl-overlay,.lgl-card,.lgl-cookie{transition:none}.lgl-close:hover{transform:none}}',
     '.lgl-manage-cookies{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:700;font-size:.88rem;background:var(--sun,#DAEF52);color:var(--ink,#15395B);border:none;cursor:pointer;padding:10px 20px;border-radius:100px;transition:transform .2s,background .2s}',
     '.lgl-manage-cookies:hover{transform:translateY(-2px);background:var(--sun-deep,#92A824)}'
@@ -241,6 +242,15 @@
   };
   var cookieLang = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
   var ct = COOKIE_I18N[cookieLang] || COOKIE_I18N.fr;
+  /* Phrase courte du bandeau sur téléphone (19/12/2026) */
+  var COOKIE_COURT = {
+    fr: 'Cookies de mesure : visites et pubs.',
+    en: 'Measurement cookies: visits and ads.',
+    it: 'Cookie di misura: visite e pubblicità.',
+    de: 'Mess-Cookies: Besuche und Werbung.',
+    es: 'Cookies de medición: visitas y anuncios.'
+  };
+  var ctCourt = COOKIE_COURT[cookieLang] || COOKIE_COURT.fr;
   function toggleRow(id, title, desc) {
     return '<label class="ck-toggle" for="' + id + '">' +
       '<span class="ck-toggle-text"><strong>' + title + '</strong><small>' + desc + '</small></span>' +
@@ -253,7 +263,7 @@
       '<span class="ck-emoji" aria-hidden="true">🍪</span>' +
       '<h4>' + ct.title + '</h4>' +
     '</div>' +
-    '<p>' + ct.text + ' <button type="button" class="ck-learn" data-legal="confidentialite">' + ct.learn + '</button></p>' +
+    '<p><span class="ck-long">' + ct.text + '</span><span class="ck-court">' + ctCourt + '</span> <button type="button" class="ck-learn" data-legal="confidentialite">' + ct.learn + '</button></p>' +
     '<div class="ck-row">' +
       '<button type="button" class="ck-ok" data-choice="granted">' + ct.accept + '</button>' +
       '<button type="button" class="ck-decline" data-choice="denied">' + ct.decline + '</button>' +
