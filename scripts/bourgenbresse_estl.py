@@ -39,6 +39,8 @@ SOIR = [
     # Idée de Morgan (20/12/2026) : une porte vers tout le festival, plus bas que le billet Soirée
     ('<section class="bb-sec bb-lieu" id="lieu">',
      '<section class="bb-noel bb-tout">\n  <div class="wrap">\n    <div class="bb-billet">\n      <div>\n        <h2>Envie de découvrir tout le festival ?</h2>\n        <p>Tous les artistes, toute la journée, avec le Pass Journée.</p>\n      </div>\n      <div class="talon"><a class="btn" href="/bourgenbresse/">Découvrir le festival</a></div>\n    </div>\n  </div>\n</section>\n\n<section class="bb-sec bb-lieu" id="lieu">'),
+    # Bouton qui suit en bas : le prix, comme sur les billetteries (Dice, Shotgun), 20/12/2026
+    ('id="bbCtaFlottant" data-open-drawer>Réserver ma place <svg', 'id="bbCtaFlottant" data-open-drawer>Prendre mon billet, 19,99 € <svg'),
     ('<p>11 heures de festival, un seul billet.</p>', '<p>Ta soirée, de 18h à 22h.</p>'),
     ('<h3>Les concerts</h3><p>De la pop et de la chanson toute la journée, sur la Scène Schär.</p>',
      '<h3>Les concerts</h3><p>De la pop et de la chanson jusqu\'à 22h, sur la Scène Schär.</p>'),
