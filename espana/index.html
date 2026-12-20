@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/flore.css?v=20261215m1">
+<link rel="stylesheet" href="/assets/flore.css?v=20261220nf">
 <style>
   .pro-box{background:var(--sun-pale);border:1.5px solid var(--sun);border-radius:var(--r-lg);padding:34px 38px;text-align:center;max-width:700px;margin:0 auto}
   .pro-box h3{font-size:1.3rem;color:var(--ink);margin-bottom:10px}
@@ -95,7 +95,23 @@
       "name": "¿Cuándo y dónde tendrá lugar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sábado 17 de abril de 2027, en Ainterexpo, Bourg-en-Bresse, Francia, entre Lyon y Ginebra."
+        "text": "Sábado 17 de abril de 2027, de 11h a 22h, en Ainterexpo, el recinto ferial de Bourg-en-Bresse, Francia (25 avenue du Maréchal Juin), entre Lyon y Ginebra. Todo se celebra bajo techo, llueva o no."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuestan las entradas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pase Día (11h a 22h): 35 €, o 29,99 € por persona con el Pase Dúo para dos, y 28 € por persona con el Pase Grupo a partir de 4 entradas. Pase Noche (18h a 22h): 19,99 €. Niños de 6 a 14 años: 10 € el día, 5 € la noche. Gratis para menores de 6 años, con una entrada Bambin a 0 € en la taquilla online. Los gastos de gestión de la taquilla se añaden al pagar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El Pase Día incluye la noche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí: el Pase Día da acceso de 11h a 22h, conciertos de la noche incluidos. No hace falta añadir un Pase Noche."
       }
     },
     {
@@ -103,7 +119,7 @@
       "name": "¿Ya se venden las entradas?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. La preventa está agotada y la venta general ya está abierta: Pase Día (11h a 22h), Pase Noche (18h a 22h), entradas de grupo e infantiles, y entrada gratuita para menores de 6 años. Solo tienes que usar el botón Consigue tu entrada."
+        "text": "Sí, la venta está abierta en nuestra taquilla oficial Weezevent: solo tienes que usar el botón Consigue tu entrada. El pago se hace online con tarjeta y las entradas llegan por correo electrónico."
       }
     },
     {
@@ -111,7 +127,7 @@
       "name": "¿La entrada incluye comida y bebida?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No: como en cualquier festival, concierto o parque de atracciones, la entrada da acceso al recinto (escenario, tienda, charlas), pero el Jardin des Saveurs y los bares se pagan aparte, en el lugar. Es justo lo que nos permite mantener un precio de entrada tan accesible: fomentamos formatos asequibles, para que puedas disfrutar de varios puestos sin arruinarte."
+        "text": "No: como en cualquier festival, concierto o parque de atracciones, la entrada da acceso al recinto (escenario, tienda, charlas), pero el Jardin des Saveurs y los bares se pagan aparte, en el lugar. Es justo lo que nos permite mantener un precio de entrada tan accesible. En el Jardin des Saveurs, cada puesto ofrece además un formato mini a precio pequeño, para probar varios puestos."
       }
     },
     {
@@ -124,10 +140,50 @@
     },
     {
       "@type": "Question",
-      "name": "¿Tengo que viajar desde muy lejos para asistir?",
+      "name": "¿Sin lactosa significa sin lácteos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "FLORE se celebra en Ainterexpo, a unos 50 minutos de Lyon y 1h15 de Ginebra, fácil de alcanzar en coche, tren o avión. Todavía no existe un festival así en España, así que muchos asistentes vendrán de fuera."
+        "text": "No, y la diferencia importa. Sin lactosa significa sin el azúcar de la leche: los lácteos sin lactosa conservan el verdadero sabor de la leche, y sus proteínas. Si eres alérgico a la proteína de la leche, elige las alternativas vegetales, fáciles de identificar gracias a los alérgenos indicados en cada puesto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo llegar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En coche: autopista A40 o A39, salida 7, a unos 50 minutos de Lyon y 1h15 de Ginebra, con aparcamiento gratuito en el recinto (más de 2.000 plazas). En tren: estación de Bourg-en-Bresse (TGV desde París y Ginebra, TER desde Lyon), y luego el autobús línea 2, que llega a Ainterexpo en 10 minutos. En avión: los aeropuertos de Lyon-Saint Exupéry y Ginebra están a aproximadamente 1 hora en coche."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo pedir un reembolso?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Si el organizador cancela el festival, todas las entradas se reembolsan íntegramente. Si no, las entradas no se cambian ni se reembolsan, salvo si contrataste el seguro de cancelación opcional ofrecido al comprar (gestionado por Protect Group), que cubre ciertos imprevistos graves y justificables."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El festival es accesible y apto para familias?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Ainterexpo es totalmente accesible, con 40 plazas de aparcamiento reservadas, rampas, ascensores y aseos accesibles, y los carritos de bebé son bienvenidos. Un espacio tranquilo, el Cocon, permite hacer una pausa lejos del ruido."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se paga en el festival?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Directamente en cada puesto y en cada barra: sin fichas ni tarjeta cashless que recargar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo ir con mi perro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No se admiten animales, salvo los perros de asistencia."
       }
     }
   ]
@@ -796,36 +852,71 @@
       <h2>Tus preguntas, nuestras respuestas</h2>
     </div>
     <div class="faq-list" style="max-width:780px;margin:0 auto">
-      <div class="faq-item" data-aos="fade-up">
-        <h3>¿Qué es exactamente el FLORE Festival?</h3>
-        <p>FLORE es el primer festival de música y gastronomía sin gluten y sin lactosa: un día de conciertos, una zona gastronómica, una tienda y espacios de bienestar, todo en un mismo recinto, con cada producto verificado por FLORE antes del festival.</p>
-      </div>
-      <div class="faq-item" data-aos="fade-up">
-        <h3>¿Es un festival solo para intolerantes o celíacos?</h3>
-        <p>En absoluto. FLORE es un festival para todo el mundo, que además resulta ser sin gluten y sin lactosa. Line-up, comida, ambiente: un festival como cualquier otro, simplemente sin el estrés alimentario habitual para quienes lo necesitan.</p>
-      </div>
-      <div class="faq-item" data-aos="fade-up">
-        <h3>¿Cuándo y dónde tendrá lugar?</h3>
-        <p>Sábado 17 de abril de 2027, en Ainterexpo, Bourg-en-Bresse, Francia, entre Lyon y Ginebra.</p>
-      </div>
-      <div class="faq-item" data-aos="fade-up">
-        <h3>¿Ya se venden las entradas?</h3>
-        <p>Sí. La preventa está agotada y la venta general ya está abierta: Pase Día (11h a 22h), Pase Noche (18h a 22h), entradas de grupo e infantiles, y entrada gratuita para menores de 6 años. Solo tienes que usar el botón Consigue tu entrada.</p>
-      </div>
-      <div class="faq-item" data-aos="fade-up">
-        <h3>¿La entrada incluye comida y bebida?</h3>
-        <p>No: como en cualquier festival, concierto o parque de atracciones, la entrada da acceso al recinto (escenario, tienda, charlas), pero el Jardin des Saveurs y los bares se pagan aparte, en el lugar. Es justo lo que nos permite mantener un precio de entrada tan accesible: fomentamos formatos asequibles, para que puedas disfrutar de varios puestos sin arruinarte.</p>
-      </div>
-      <div class="faq-item" data-aos="fade-up">
-        <h3>¿La comida es realmente segura para celíacos?</h3>
-        <p>Esa es justamente la idea. Cada producto es declarado y documentado por el expositor (mención sin gluten, menos de 20 mg/kg, el umbral reconocido para la celiaquía) y verificado por FLORE antes del festival. Los alérgenos se muestran en cada puesto.</p>
-      </div>
-      <div class="faq-item" data-aos="fade-up">
-        <h3>¿Tengo que viajar desde muy lejos para asistir?</h3>
-        <p>FLORE se celebra en Ainterexpo, a unos 50 minutos de Lyon y 1h15 de Ginebra, fácil de alcanzar en coche, tren o avión. Todavía no existe un festival así en España, así que muchos asistentes vendrán de fuera.</p>
-      </div>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿Qué es exactamente el FLORE Festival?</summary>
+        <div class="faq-a">FLORE es el primer festival de música y gastronomía sin gluten y sin lactosa: un día de conciertos, una zona gastronómica, una tienda y espacios de bienestar, todo en un mismo recinto, con cada producto verificado por FLORE antes del festival.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿Es un festival solo para intolerantes o celíacos?</summary>
+        <div class="faq-a">En absoluto. FLORE es un festival para todo el mundo, que además resulta ser sin gluten y sin lactosa. Line-up, comida, ambiente: un festival como cualquier otro, simplemente sin el estrés alimentario habitual para quienes lo necesitan.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿Cuándo y dónde tendrá lugar?</summary>
+        <div class="faq-a">Sábado 17 de abril de 2027, de 11h a 22h, en Ainterexpo, el recinto ferial de Bourg-en-Bresse, Francia (25 avenue du Maréchal Juin), entre Lyon y Ginebra. Todo se celebra bajo techo, llueva o no.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿Cuánto cuestan las entradas?</summary>
+        <div class="faq-a">Pase Día (11h a 22h): 35 €, o 29,99 € por persona con el Pase Dúo para dos, y 28 € por persona con el Pase Grupo a partir de 4 entradas. Pase Noche (18h a 22h): 19,99 €. Niños de 6 a 14 años: 10 € el día, 5 € la noche. Gratis para menores de 6 años, con una entrada Bambin a 0 € en la taquilla online. Los gastos de gestión de la taquilla se añaden al pagar.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿El Pase Día incluye la noche?</summary>
+        <div class="faq-a">Sí: el Pase Día da acceso de 11h a 22h, conciertos de la noche incluidos. No hace falta añadir un Pase Noche.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿Ya se venden las entradas?</summary>
+        <div class="faq-a">Sí, la venta está abierta en nuestra taquilla oficial Weezevent: solo tienes que usar el botón Consigue tu entrada. El pago se hace online con tarjeta y las entradas llegan por correo electrónico.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿La entrada incluye comida y bebida?</summary>
+        <div class="faq-a">No: como en cualquier festival, concierto o parque de atracciones, la entrada da acceso al recinto (escenario, tienda, charlas), pero el Jardin des Saveurs y los bares se pagan aparte, en el lugar. Es justo lo que nos permite mantener un precio de entrada tan accesible. En el Jardin des Saveurs, cada puesto ofrece además un formato mini a precio pequeño, para probar varios puestos.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿La comida es realmente segura para celíacos?</summary>
+        <div class="faq-a">Esa es justamente la idea. Cada producto es declarado y documentado por el expositor (mención sin gluten, menos de 20 mg/kg, el umbral reconocido para la celiaquía) y verificado por FLORE antes del festival. Los alérgenos se muestran en cada puesto.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿Sin lactosa significa sin lácteos?</summary>
+        <div class="faq-a">No, y la diferencia importa. Sin lactosa significa sin el azúcar de la leche: los lácteos sin lactosa conservan el verdadero sabor de la leche, y sus proteínas. Si eres alérgico a la proteína de la leche, elige las alternativas vegetales, fáciles de identificar gracias a los alérgenos indicados en cada puesto.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿Cómo llegar?</summary>
+        <div class="faq-a">En coche: autopista A40 o A39, salida 7, a unos 50 minutos de Lyon y 1h15 de Ginebra, con aparcamiento gratuito en el recinto (más de 2.000 plazas). En tren: estación de Bourg-en-Bresse (TGV desde París y Ginebra, TER desde Lyon), y luego el autobús línea 2, que llega a Ainterexpo en 10 minutos. En avión: los aeropuertos de Lyon-Saint Exupéry y Ginebra están a aproximadamente 1 hora en coche.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿Puedo pedir un reembolso?</summary>
+        <div class="faq-a">Si el organizador cancela el festival, todas las entradas se reembolsan íntegramente. Si no, las entradas no se cambian ni se reembolsan, salvo si contrataste el seguro de cancelación opcional ofrecido al comprar (gestionado por Protect Group), que cubre ciertos imprevistos graves y justificables.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿El festival es accesible y apto para familias?</summary>
+        <div class="faq-a">Sí. Ainterexpo es totalmente accesible, con 40 plazas de aparcamiento reservadas, rampas, ascensores y aseos accesibles, y los carritos de bebé son bienvenidos. Un espacio tranquilo, el Cocon, permite hacer una pausa lejos del ruido.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿Cómo se paga en el festival?</summary>
+        <div class="faq-a">Directamente en cada puesto y en cada barra: sin fichas ni tarjeta cashless que recargar.</div>
+      </details>
+      <details class="faq-item">
+        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>¿Puedo ir con mi perro?</summary>
+        <div class="faq-a">No se admiten animales, salvo los perros de asistencia.</div>
+      </details>
     </div>
   </div>
+  <style>
+    #faq .faq-item{padding:0}
+    @media(max-width:640px){
+      #faq .faq-item summary{padding:16px 16px}
+      #faq .faq-item .faq-a{padding:0 16px 18px 16px}
+    }
+  </style>
 </section>
 
 <div class="ticket-drawer-backdrop" id="ticketDrawerBackdrop"></div>
@@ -1047,6 +1138,7 @@
       <nav class="sf-col" aria-label="Información práctica">
         <h4>Información práctica</h4>
         <ul>
+          <li><a href="#" class="sf-billet" data-open-drawer>Entradas</a></li>
           <li><a href="#visit">Cómo llegar</a></li>
           <li><a href="#faq">Preguntas frecuentes</a></li>
           <li><a href="/">Site en français</a></li>
@@ -1055,7 +1147,6 @@
       <nav class="sf-col" aria-label="Participa">
         <h4>Participa</h4>
         <ul>
-          <li><a href="#" data-open-drawer>Entradas</a></li>
           <li><a href="/exposants/">Expositores</a></li>
           <li><a href="/devenir-partenaire/">Hazte socio</a></li>
         </ul>

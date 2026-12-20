@@ -103,23 +103,51 @@
       },
       {
         "q": "When and where will it take place?",
-        "a": "Saturday 17 April 2027, at Ainterexpo in Bourg-en-Bresse, France, between Lyon and Geneva."
+        "a": "Saturday 17 April 2027, 11am to 10pm, at Ainterexpo, the exhibition centre of Bourg-en-Bresse, France (25 avenue du Maréchal Juin), between Lyon and Geneva. Everything takes place indoors, rain or shine."
+      },
+      {
+        "q": "How much are tickets?",
+        "a": "Day Pass (11am to 10pm): €35, or €29.99 per person with the Duo Pass for two, and €28 per person with the Group Pass from 4 tickets. Evening Pass (6pm to 10pm): €19.99. Children aged 6 to 14: €10 for the day, €5 for the evening. Free for under-6s, with a €0 Bambin ticket on the ticketing page. Ticketing service fees are added at checkout."
+      },
+      {
+        "q": "Does the Day Pass include the evening?",
+        "a": "Yes: the Day Pass gives access from 11am to 10pm, evening concerts included. No need to add an Evening Pass."
       },
       {
         "q": "Are tickets on sale yet?",
-        "a": "Yes. Presales are sold out and general sale is now open: Day Pass (11am to 10pm), Evening Pass (6pm to 10pm), group and kids tickets, and free entry for under-6s. Just use the Get my ticket button."
+        "a": "Yes, general sale is open on our official Weezevent ticketing: just use the Get my ticket button. Payment is made online by card, and your tickets arrive by email."
       },
       {
         "q": "Does the ticket include food and drinks?",
-        "a": "No: like at any festival, concert or theme park, your ticket gives you access to the site (stage, shop, talks), but the Jardin des Saveurs food court and the bars are paid for separately, on site. That's exactly what keeps the ticket price so accessible, and we encourage affordable formats so you can enjoy several stands without breaking the bank."
+        "a": "No: like at any festival, concert or theme park, your ticket gives you access to the site (stage, shop, talks), but the Jardin des Saveurs food court and the bars are paid for separately, on site. That's exactly what keeps the ticket price so accessible. At the Jardin des Saveurs, every stand also offers a mini format at a small price, so you can try several."
       },
       {
         "q": "Is the food really safe for coeliacs?",
         "a": "That's the whole idea. Every product is declared and documented by the exhibitor (labelled gluten-free, below 20 mg/kg, the threshold recognised for coeliac disease) and checked by FLORE before the festival. Allergens are displayed on every stand."
       },
       {
-        "q": "Do I need to travel far to get there?",
-        "a": "No. Ainterexpo is about 50 minutes from Lyon and 1h15 from Geneva, easily reached by car, train or plane."
+        "q": "Does lactose-free mean dairy-free?",
+        "a": "No, and the difference matters. Lactose-free means without milk sugar: lactose-free dairy keeps the real taste of milk, and its proteins. If you are allergic to cow's milk protein, choose the plant-based alternatives, easy to spot thanks to the allergen information displayed on every stand."
+      },
+      {
+        "q": "How do I get there?",
+        "a": "By car: A40 or A39 motorway, exit 7, about 50 minutes from Lyon and 1h15 from Geneva, with free parking on site (over 2,000 spaces). By train: Bourg-en-Bresse station (TGV from Paris and Geneva, TER from Lyon), then bus line 2, which reaches Ainterexpo in 10 minutes. By plane: Lyon-Saint Exupéry and Geneva airports are about 1 hour away by car."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "If the festival is cancelled by the organiser, all tickets are fully refunded. Otherwise, tickets cannot be exchanged or refunded, unless you took the optional cancellation insurance offered at checkout (managed by Protect Group), which covers certain serious and justifiable events."
+      },
+      {
+        "q": "Is the festival accessible and family-friendly?",
+        "a": "Yes. Ainterexpo is fully accessible, with 40 reserved parking spaces, ramps, lifts and accessible toilets, and strollers are welcome. A quiet space, the Cocon, lets you take a break away from the noise."
+      },
+      {
+        "q": "How do I pay on site?",
+        "a": "Directly at each stand and bar: no tokens or cashless card to top up."
+      },
+      {
+        "q": "Can I bring my dog?",
+        "a": "Pets are not allowed, except assistance dogs."
       }
     ]
   },

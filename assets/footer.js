@@ -61,40 +61,44 @@
               '<a href="https://www.instagram.com/flore.festival/" target="_blank" rel="noopener" aria-label="Instagram de FLORE Festival">' + ico.insta + '</a>' +
             '</div>' +
           '</div>' +
+          // Colonnes regroupées par public (20/12/2026) : d'abord ce qui sert
+          // au festivalier (billet, venue, réponses), puis le festival, puis l'Espace pro.
+          '<nav class="sf-col" aria-label="Venir au festival">' +
+            '<h4>Venir au festival</h4>' +
+            '<ul>' +
+              // Sur l'accueil, il n'y a pas de section #billetterie : le lien ouvre le tiroir.
+              '<li><a href="' + h('billetterie') + '" class="sf-billet"' + (onHome ? ' data-open-drawer' : '') + '>Billetterie</a></li>' +
+              '<li><a href="/programme/">Programme</a></li>' +
+              '<li><a href="/infos-pratiques/">Infos pratiques</a></li>' +
+              '<li><a href="/faq/">Questions fréquentes</a></li>' +
+              '<li><a href="/sans-gluten-sans-lactose/">Sans gluten et sans lactose</a></li>' +
+            '</ul>' +
+          '</nav>' +
           '<nav class="sf-col" aria-label="Le festival">' +
             '<h4>Le festival</h4>' +
             '<ul>' +
               '<li><a href="' + h('festival') + '">Le concept</a></li>' +
-              '<li><a href="' + h('espaces') + '">Les espaces</a></li>' +
-              '<li><a href="/programme/">Le programme</a></li>' +
-              '<li><a href="/partenaires/">Nos partenaires</a></li>' +
               '<li><a href="/a-propos/">Qui sommes-nous</a></li>' +
-            '</ul>' +
-          '</nav>' +
-          '<nav class="sf-col" aria-label="Infos pratiques">' +
-            '<h4>Infos pratiques</h4>' +
-            '<ul>' +
-              '<li><a href="/infos-pratiques/">Préparer sa venue</a></li>' +
-              '<li><a href="/sans-gluten-sans-lactose/">Sans gluten et sans lactose</a></li>' +
-              '<li><a href="' + h('faq') + '">FAQ</a></li>' +
+              '<li><a href="/partenaires/">Nos partenaires</a></li>' +
+              '<li><a href="/sejour/">Le week-end dans l\'Ain</a></li>' +
               '<li><a href="/guide/">Guide FLORE</a></li>' +
             '</ul>' +
           '</nav>' +
-          '<nav class="sf-col" aria-label="Participer">' +
-            '<h4>Participer</h4>' +
+          '<nav class="sf-col sf-col-pro" aria-label="Espace pro">' +
+            '<h4>Espace pro</h4>' +
             '<ul>' +
-              '<li><a href="' + h('billetterie') + '">Billetterie</a></li>' +
               '<li><a href="/exposants/">Exposants</a></li>' +
               '<li><a href="/devenir-partenaire/">Devenir partenaire</a></li>' +
-              '<li><a href="/benevoles/">Devenir bénévole</a></li>' +
+              '<li><a href="/benevoles/">Bénévoles</a></li>' +
+              '<li><a href="/presse/">Presse</a></li>' +
               '<li><a href="/club-influence/">Club Influence</a></li>' +
+              '<li><a href="https://espace.flore-festival.fr/">Se connecter</a></li>' +
             '</ul>' +
           '</nav>' +
-          '<div class="sf-col">' +
+          '<div class="sf-col sf-col-contact">' +
             '<h4>Contact</h4>' +
             '<ul>' +
               '<li><a class="sf-mail" href="mailto:contact@flore-festival.fr"><span class="sf-mail-full">contact@flore-festival.fr</span><span class="sf-mail-short">Nous écrire</span></a></li>' +
-              '<li><a href="/presse/">Espace presse</a></li>' +
             '</ul>' +
             donBtnHtml +
           '</div>' +

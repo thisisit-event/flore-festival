@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<!-- Suivi des erreurs (Sentry, UE) : réglages puis Loader Script, en premier -->
+<script src="/assets/sentry-init.js?v=20261215b"></script>
+<script src="https://js-de.sentry-cdn.com/0b144e0ba9fae2bce688acb0d4967d56.min.js" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questions fréquentes · Billets, accès, sans gluten · FLORE Festival 2027</title>
+<meta name="description" content="Billets, tarifs, parking, accès, enfants, accessibilité, sans gluten et sans lactose : les réponses aux questions sur FLORE, le 17 avril 2027 à Ainterexpo (Bourg-en-Bresse).">
+<meta name="author" content="MG Entertainment">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2D5479">
+<link rel="canonical" href="https://flore-festival.fr/faq/">
+<link rel="alternate" hreflang="fr" href="https://flore-festival.fr/faq/">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="FLORE Festival">
+<meta property="og:title" content="Questions fréquentes · FLORE Festival 2027">
+<meta property="og:description" content="Billets, accès, parking, enfants, sans gluten et sans lactose : toutes les réponses sur FLORE, le 17 avril 2027 à Bourg-en-Bresse.">
+<meta property="og:url" content="https://flore-festival.fr/faq/">
+<meta property="og:image" content="https://enjoylife.b-cdn.net/Flore/mail-flore-festival.png">
+<meta property="og:image:width" content="920">
+<meta property="og:image:height" content="474">
+<meta property="og:image:alt" content="FLORE Festival - questions fréquentes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Questions fréquentes · FLORE Festival 2027">
+<meta name="twitter:description" content="Billets, accès, parking, enfants, sans gluten et sans lactose : toutes les réponses sur FLORE.">
+<meta name="twitter:image" content="https://enjoylife.b-cdn.net/Flore/mail-flore-festival.png">
+
+<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
+<link rel="stylesheet" href="/assets/flore.css?v=20261220nf">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Accueil","item":"https://flore-festival.fr/"},
+    {"@type":"ListItem","position":2,"name":"Questions fréquentes","item":"https://flore-festival.fr/faq/"}
+  ]
+}
+</script>
+<style>
+  /* Page FAQ (20/12/2026) : liste éditoriale (thème à gauche, questions à droite,
+     traits dessinés, « + » tracé à la main), recherche en tête, rien d'autre. */
+  .faq-hero{padding:150px 0 34px;color:#fff}
+  .faq-hero h1{font-size:clamp(2.5rem,6.4vw,4.4rem);font-weight:800;line-height:1;letter-spacing:-.025em;color:#fff;margin:0 0 16px}
+  .souligne{position:relative;display:inline-block;white-space:nowrap;z-index:0}
+  .souligne .trait{position:absolute;left:-3%;bottom:-.13em;width:106%;height:.34em;fill:none;stroke:var(--sun);stroke-width:7;stroke-linecap:round;z-index:-1;overflow:visible}
+  .faq-lead{font-size:1.12rem;line-height:1.5;max-width:34em;color:rgba(255,255,255,.92);margin:0 0 26px}
+  .faq-cherche{position:relative;max-width:580px}
+  .faq-cherche input{width:100%;font-family:'Telegraf',sans-serif;font-size:1.05rem;font-weight:600;color:var(--ink);padding:16px 18px 16px 52px;border:2px solid var(--ink);border-radius:6px;background:#fff;box-shadow:3px 3px 0 var(--ink);-webkit-appearance:none;appearance:none}
+  .faq-cherche input::placeholder{color:#7d93a8;font-weight:500}
+  .faq-cherche input:focus{outline:3px solid var(--sun);outline-offset:2px}
+  .faq-cherche svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;pointer-events:none}
+  .faq-themes{display:flex;flex-wrap:wrap;align-items:center;margin-top:20px;font-weight:700;font-size:1rem}
+  .faq-themes a{color:#fff;padding:7px 0;text-decoration:none}
+  .faq-themes a:hover{color:var(--sun)}
+  .faq-themes a:not(:last-child)::after{content:"/";display:inline-block;margin:0 11px;color:rgba(255,255,255,.45);font-weight:400}
+  .faq-theme[hidden],.fq[hidden]{display:none}
+
+  .faq-feuille{background:#FBFAF6;color:var(--ink);border-radius:8px;padding:14px 44px 34px;margin:0 0 90px}
+  .faq-statut{font-weight:700;color:var(--ink-soft);margin:18px 0 0}
+  .faq-statut:empty{display:none}
+  .faq-vide{padding:26px 0 8px;font-size:1.05rem;line-height:1.55}
+  .faq-vide q{font-weight:700}
+  .faq-theme{display:grid;grid-template-columns:210px 1fr;gap:0 48px;padding:22px 0 10px}
+  .faq-theme+.faq-theme,.faq-fin{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 C 150 2, 300 8, 450 5 S 750 1, 900 5 S 1100 8, 1200 4' fill='none' stroke='%2315395B' stroke-opacity='.55' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left top/100% 10px no-repeat}
+  .faq-theme h2{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;margin:16px 0 8px;align-self:start}
+  .fq{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 C 200 1, 400 7, 600 4 S 1000 1, 1200 5' fill='none' stroke='%2315395B' stroke-opacity='.18' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom/100% 8px no-repeat}
+  .fq:last-child{background:none}
+  .fq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0;font-weight:700;font-size:1.1rem;line-height:1.3;color:var(--ink)}
+  .fq summary::-webkit-details-marker{display:none}
+  .fq summary:hover span{color:var(--sky-deep)}
+  .fq summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+  .fq .plus{flex:none;width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;transition:transform .25s var(--ease)}
+  .fq[open] .plus{transform:rotate(45deg)}
+  .fq-r{padding:0 44px 20px 0;font-size:1.02rem;line-height:1.6;color:#2B4863}
+  .fq-r p+p{margin-top:10px}
+  .fq-r b{color:var(--ink)}
+  .fq-lien,.fq-r .lgl-link.fq-lien{color:var(--sky-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+  .fq-r .lgl-link.fq-lien{display:inline;min-height:0;padding:0;background:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+  .faq-fin{margin-top:18px;padding-top:30px}
+  .faq-fin h2{font-size:1.5rem;font-weight:800;margin:0 0 6px}
+  .faq-fin p{font-size:1.05rem;margin:0}
+  @media(max-width:860px){
+    .faq-hero{padding:118px 0 26px}
+    .faq-lead{font-size:1.02rem;margin-bottom:20px}
+    .faq-feuille{padding:4px 20px 26px;margin:0 -8px 70px}
+    .faq-theme{grid-template-columns:1fr;padding:16px 0 4px}
+    .faq-theme h2{font-size:1.35rem;margin:12px 0 2px}
+    .fq summary{font-size:1.02rem;padding:15px 0;gap:14px}
+    .fq-r{padding-right:0;font-size:.98rem}
+    .faq-themes{font-size:.95rem}
+    .faq-themes a:not(:last-child)::after{margin:0 9px}
+  }
+  @media(prefers-reduced-motion:reduce){.fq .plus{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="sky-bg"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="clouds" aria-hidden="true">
+  <svg aria-hidden="true" class="cloud cA"><use href="#cloud"/></svg>
+  <svg aria-hidden="true" class="cloud cB"><use href="#cloud"/></svg>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cloud" viewBox="0 0 230 110">
+      <g fill="currentColor">
+        <circle cx="62" cy="66" r="40"/><circle cx="108" cy="50" r="50"/>
+        <circle cx="158" cy="62" r="42"/><circle cx="196" cy="74" r="30"/>
+        <circle cx="32" cy="78" r="28"/><rect x="30" y="64" width="170" height="40" rx="20"/>
+      </g>
+    </symbol>
+    <symbol id="daisy" viewBox="0 0 100 100">
+      <g transform="translate(50 50)" fill="currentColor">
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(315)"/>
+      </g>
+      <circle cx="50" cy="50" r="13.5" fill="#DAEF52"/>
+    </symbol>
+    <filter id="trembl" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+  </defs>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<div id="site-nav"></div>
+<script src="/assets/gate.js?v=3"></script>
+<script src="/assets/nav.js?v=20261220nf"></script>
+
+<header class="faq-hero">
+  <div class="wrap">
+    <h1>Questions <span class="souligne">fréquentes<svg class="trait" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#trembl)" d="M4 15 C 46 8, 96 6, 150 11 S 248 17, 296 7"/></svg></span></h1>
+    <p class="faq-lead">Billets, accès, ce qu'on mange : les réponses aux questions qu'on nous pose vraiment.</p>
+    <form class="faq-cherche" role="search" onsubmit="return false">
+      <label for="faqQ" class="sr-only">Chercher une réponse</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 3.4 C 6.4 3.2, 3.3 6.3, 3.5 10.4 C 3.7 14.4, 6.8 17.3, 10.8 17.1 C 14.6 16.9, 17.4 13.9, 17.2 10.1 C 17 6.4, 14.2 3.6, 10.6 3.4 Z M15.4 15.6 L 20.6 20.7"/></svg>
+      <input id="faqQ" type="search" placeholder="Parking, enfant, remboursement" autocomplete="off" enterkeyhint="search" aria-describedby="faqStatut">
+    </form>
+    <nav class="faq-themes" aria-label="Thèmes des questions"><a href="#billets">Billets</a><a href="#manger">Ce qu&#x27;on mange</a><a href="#venir">Venir</a><a href="#sur-place">Sur place</a><a href="#familles">En famille</a><a href="#accessibilite">Accessibilité</a><a href="#festival">Le festival</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="faq-feuille">
+    <p class="faq-statut" id="faqStatut" aria-live="polite"></p>
+    <div class="faq-vide" id="faqVide" hidden>Pas encore de réponse à <q></q> ici. Écris-nous à <a class="fq-lien" href="mailto:contact@flore-festival.fr">contact@flore-festival.fr</a> : on te répond.</div>
+    <section class="faq-theme" id="billets" aria-labelledby="t-billets">
+      <h2 id="t-billets">Billets</h2>
+      <div class="faq-qs">
+        <details class="fq" id="tarifs" data-mots="prix tarif combien coute cher duo groupe soiree journee enfant bambin gratuit frais">
+          <summary><span>Combien coûte un billet ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Pour la journée, de 11h à 22h : <b>35 €</b>. À deux, le Pass Duo passe à <b>29,99 € la place</b>, et dès 4 billets, le Pass Groupe à <b>28 € la place</b>. Pour la soirée, de 18h à 22h : <b>19,99 €</b>.</p><p>De 6 à 14 ans : <b>10 €</b> la journée, <b>5 €</b> le soir. Gratuit pour les moins de 6 ans, avec un billet Bambin à 0 € prévu sur la billetterie. Les frais de service de la billetterie s'ajoutent au moment du paiement.</p></div>
+        </details>
+        <details class="fq" id="journee-soiree" data-mots="journee soiree comprise inclus 22h pass soir double les deux">
+          <summary><span>Le Pass Journée comprend-il la soirée ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Oui : le Pass Journée donne accès au festival de 11h à 22h, soirée et derniers concerts compris. Pas besoin d'ajouter un Pass Soirée.</p></div>
+        </details>
+        <details class="fq" id="nom" data-mots="nom prenom changer modifier nominatif titulaire identite">
+          <summary><span>Le nom sur le billet est-il important ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Non : à l'entrée, c'est le QR code de ton billet qui est contrôlé. Tu veux quand même changer le nom, pour un billet que tu donnes par exemple ? Écris-nous à <a class="fq-lien" href="mailto:contact@flore-festival.fr">contact@flore-festival.fr</a> avec le nom et le prénom souhaités : c'est sans frais.</p></div>
+        </details>
+        <details class="fq" id="acheter" data-mots="acheter reserver billetterie weezevent payer paiement carte bancaire commander">
+          <summary><span>Comment acheter mon billet ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Sur notre billetterie officielle Weezevent, avec le bouton <a class="fq-lien" href="/#billetterie">Réserver ma place</a>. Le paiement se fait en ligne, par carte bancaire, et tes billets arrivent par e-mail juste après l'achat.</p></div>
+        </details>
+        <details class="fq" id="duo-groupe" data-mots="duo deux couple groupe copines amis famille reduction">
+          <summary><span>On vient à deux ou en groupe : il y a un tarif ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Oui. Avec le Pass Duo, c'est <b>29,99 € la place</b> pour deux billets Journée pris ensemble. Avec le Pass Groupe, c'est <b>28 € la place</b> dès 4 billets Journée achetés ensemble. Le bon plan entre copines, en famille ou entre amis.</p></div>
+        </details>
+        <details class="fq" id="inclus" data-mots="inclus nourriture manger boire repas boisson compris">
+          <summary><span>Le billet comprend-il à manger et à boire ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Non : comme dans n'importe quel festival ou concert, ton billet donne accès au site (concerts, Boutique, Causeries). Le Jardin des Saveurs et les bars se paient à part, sur place. C'est ce qui garde le prix du billet accessible. Au Jardin des Saveurs, chaque stand propose aussi un format mini à petit prix, pour goûter à plusieurs stands.</p></div>
+        </details>
+        <details class="fq" id="billet-recu" data-mots="recu perdu mail email confirmation spam retrouver billet introuvable">
+          <summary><span>Je n'ai pas reçu mon billet, ou je l'ai perdu</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Tes billets sont dans l'e-mail de confirmation envoyé par Weezevent juste après l'achat : regarde aussi dans tes courriers indésirables. Tu peux les récupérer à tout moment depuis la billetterie, avec le lien « Déjà commandé ? Récupérez vos billets ». Toujours rien ? Écris-nous à <a class="fq-lien" href="mailto:contact@flore-festival.fr">contact@flore-festival.fr</a> : on te les renvoie.</p></div>
+        </details>
+        <details class="fq" id="imprimer" data-mots="imprimer papier telephone mobile qr code e-billet entree">
+          <summary><span>Faut-il imprimer mon billet ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Non : ton billet est accepté sur papier ou sur ton téléphone, c'est son QR code qui est scanné à l'entrée.</p></div>
+        </details>
+        <details class="fq" id="soiree" data-mots="soir soiree 18h tard apres-midi">
+          <summary><span>Je ne peux venir que le soir, c'est possible ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Oui : le Pass Soirée, à <b>19,99 €</b>, donne accès au festival de 18h à 22h. Idéal pour profiter des derniers concerts sans bloquer toute ta journée.</p></div>
+        </details>
+        <details class="fq" id="rembourser" data-mots="rembourser remboursement annulation annuler echange report assurance protect group retractation">
+          <summary><span>Puis-je me faire rembourser mon billet ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Si le festival est annulé par l'organisateur, tous les billets sont intégralement remboursés. En cas de report, ils restent valables pour la nouvelle date.</p><p>Hors annulation, les billets ne sont ni repris ni échangés, sauf si tu as souscrit l'assurance annulation optionnelle proposée à l'achat. Gérée par notre partenaire Protect Group, elle couvre certains imprévus graves et justifiables, pas un simple changement d'avis : la demande se fait directement auprès de Protect Group, avec le lien de ton e-mail de confirmation. Le détail est dans nos <button type="button" class="lgl-link fq-lien" data-legal="cgv">conditions générales de vente</button>.</p></div>
+        </details>
+        <details class="fq" id="donner" data-mots="donner revendre revente ceder transferer nom nominatif changer personne">
+          <summary><span>Je ne peux plus venir : puis-je donner ou revendre mon billet ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Tu peux le donner à la personne de ton choix : le billet est personnel à l'acheteur ou à la personne qu'il désigne. En revanche, revendre des billets de façon habituelle sans l'accord de l'organisateur est interdit par la loi. Et achète toujours sur la billetterie officielle : un billet acheté ailleurs peut être refusé à l'entrée.</p></div>
+        </details>
+        <details class="fq" id="facture" data-mots="facture recu justificatif releve bancaire paiement ce comite entreprise">
+          <summary><span>Comment obtenir ma facture ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Elle se télécharge depuis l'e-mail de confirmation envoyé par Weezevent. Sur ton relevé bancaire, l'achat apparaît au nom de Weezevent, notre billetterie.</p></div>
+        </details>
+        <details class="fq" id="offrir" data-mots="offrir cadeau carte noel anniversaire">
+          <summary><span>Puis-je offrir un billet ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Oui. Achète le billet sur la billetterie, puis imprime notre carte cadeau à glisser dans une enveloppe : elle se télécharge sur la page <a class="fq-lien" href="/noel/">Offrir FLORE</a>.</p></div>
+        </details>
+      </div>
+    </section>
+    <section class="faq-theme" id="manger" aria-labelledby="t-manger">
+      <h2 id="t-manger">Ce qu&#x27;on mange</h2>
+      <div class="faq-qs">
+        <details class="fq" id="tout-sg-sl" data-mots="vraiment tout sans gluten sans lactose food court bar boutique garanti">
+          <summary><span>Tout est vraiment sans gluten et sans lactose ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Oui, pour tout ce qui se mange et se boit sur place : le Jardin des Saveurs, notre food court, et les bars sont entièrement sans gluten et sans lactose. Chaque produit est déclaré par l'exposant et vérifié par FLORE avant le festival, et les allergènes sont affichés sur chaque stand.</p><p>En Boutique, tout est sans gluten. Un produit avec lactose n'y est vendu qu'emballé : tout ce qui est déballé ou goûté est sans gluten et sans lactose.</p></div>
+        </details>
+        <details class="fq" id="coeliaque" data-mots="coeliaque celiaque maladie coeliaque gluten intolerant intolerance traces">
+          <summary><span>Je suis cœliaque : c'est adapté pour moi ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>C'est toute l'idée. Chaque produit est déclaré et prouvé par l'exposant (mention « sans gluten », moins de 20 mg/kg, le seuil reconnu pour la maladie cœliaque), puis vérifié par FLORE avant le festival. Le jour J, le comité FLORE passe sur les stands, et les allergènes sont affichés partout.</p></div>
+        </details>
+        <details class="fq" id="lait" data-mots="lait laitier aplv allergie proteines lactose delactose vegetal fromage beurre creme">
+          <summary><span>Sans lactose, ça veut dire sans produits laitiers ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Non, et la nuance compte. Sans lactose veut dire sans le sucre du lait : les produits laitiers délactosés gardent le vrai goût du lait, et ses protéines. Si tu es allergique aux protéines de lait (APLV), choisis les alternatives à base de laits végétaux, que tu repères grâce à l'affichage des allergènes sur chaque stand.</p></div>
+        </details>
+        <details class="fq" id="definition" data-mots="definition seuil 20 mg norme reglementation">
+          <summary><span>Sans gluten et sans lactose, ça veut dire quoi exactement ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p><b>Sans gluten :</b> chaque produit est déclaré et prouvé par l'exposant (mention « sans gluten », moins de 20 mg/kg), vérifié par FLORE avant le festival. <b>Sans lactose :</b> au Jardin des Saveurs, aux bars et en dégustation, les produits laitiers sont délactosés ou naturellement sans lactose.</p></div>
+        </details>
+        <details class="fq" id="controle" data-mots="contamination croisee traces controle verification securite erreur comite charte">
+          <summary><span>Comment évitez-vous la contamination croisée ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Chaque exposant signe la charte FLORE, reçoit un guide détaillé sur la contamination croisée, l'hygiène et la traçabilité, et prouve chaque produit dans son dossier, vérifié par FLORE avant le festival. Sur les stands, le matériel est dédié. Le comité FLORE passe sur les stands avant et pendant l'ouverture. Un produit non déclaré ou non conforme est retiré de la vente.</p></div>
+        </details>
+        <details class="fq" id="allergies" data-mots="allergie allergique allergenes arachide fruits a coque oeuf soja composition ingredients">
+          <summary><span>J'ai d'autres allergies : comment savoir ce que je mange ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Les allergènes sont affichés sur chaque stand. En cas de doute, demande à l'exposant : chaque produit qu'il vend a été déclaré à FLORE avec sa composition.</p></div>
+        </details>
+        <details class="fq" id="vegan" data-mots="vegan vegetalien vegetarien vegetal plant based viande">
+          <summary><span>Il y a des options vegan ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>FLORE n'est pas un festival vegan : notre engagement porte sur le gluten et le lactose. Tu trouveras des alternatives à base de laits végétaux, et l'affichage des allergènes sur chaque stand t'aide à choisir.</p></div>
+        </details>
+      </div>
+    </section>
+    <section class="faq-theme" id="venir" aria-labelledby="t-venir">
+      <h2 id="t-venir">Venir</h2>
+      <div class="faq-qs">
+        <details class="fq" id="ou-quand" data-mots="ou quand date lieu adresse ekinox equinox salle parc expositions horaires heure ouverture fermeture 11h 22h ainterexpo bourg">
+          <summary><span>Où et quand a lieu le festival ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Samedi 17 avril 2027, de 11h à 22h, à Ainterexpo, le parc des expositions de Bourg-en-Bresse (et non la salle Ekinox voisine) : 25 avenue du Maréchal Juin, 01000 Bourg-en-Bresse, dans l'Ain, entre Lyon et Genève. <a class="fq-lien" href="https://www.google.com/maps/search/?api=1&amp;query=Ainterexpo+25+avenue+du+Mar%C3%A9chal+Juin+Bourg-en-Bresse" target="_blank" rel="noopener">Ouvrir l'itinéraire</a></p></div>
+        </details>
+        <details class="fq" id="parking" data-mots="parking garer stationnement voiture gratuit places">
+          <summary><span>Y a-t-il un parking ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Oui : le parking d'Ainterexpo est gratuit et compte plus de 2 000 places, dont 40 réservées aux personnes à mobilité réduite.</p></div>
+        </details>
+        <details class="fq" id="transports" data-mots="venir acces transport train gare tgv ter bus rubis ligne navette avion aeroport velo voiture autoroute covoiturage lyon geneve paris">
+          <summary><span>Comment venir en voiture, en train ou en bus ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p><b>En voiture :</b> autoroute A40 ou A39, sortie 7, à environ 50 minutes de Lyon et 1h15 de Genève.</p><p><b>En train :</b> gare de Bourg-en-Bresse (TER depuis Lyon, TGV depuis Paris et Genève), puis la ligne 2 du bus Rubis, qui rejoint Ainterexpo en 10 minutes. Les lignes 2 et 6 desservent aussi le site depuis le centre-ville.</p><p><b>En avion :</b> Lyon-Saint Exupéry et Genève sont à environ 1h en voiture. <b>À vélo :</b> une station Rubis'Vélo est installée à l'entrée du site.</p><p><a class="fq-lien" href="/infos-pratiques/#acces">Tous les détails d'accès</a></p></div>
+        </details>
+        <details class="fq" id="retour-soir" data-mots="rentrer retour soir nuit 22h bus navette taxi sans voiture">
+          <summary><span>Comment rentrer après 22h sans voiture ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Le réseau Rubis propose un service de soirée sur réservation, Rubis'Plus Time : réserve ton trajet à l'avance dans l'application Rubis'Plus.</p></div>
+        </details>
+        <details class="fq" id="dormir" data-mots="dormir hotel hebergement logement gite airbnb chambre nuit week-end">
+          <summary><span>Où dormir ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Hôtels, gîtes et chambres d'hôtes autour de Bourg-en-Bresse : retrouve <a class="fq-lien" href="/infos-pratiques/#loger">les adresses pour se loger</a> et <a class="fq-lien" href="/sejour/">nos idées pour faire de FLORE un vrai week-end dans l'Ain</a>.</p></div>
+        </details>
+      </div>
+    </section>
+    <section class="faq-theme" id="sur-place" aria-labelledby="t-sur-place">
+      <h2 id="t-sur-place">Sur place</h2>
+      <div class="faq-qs">
+        <details class="fq" id="payer" data-mots="payer paiement carte bancaire cb especes liquide cashless jetons sans contact">
+          <summary><span>Comment payer sur place ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Directement sur chaque stand et à chaque bar : pas de jetons ni de carte cashless à recharger.</p></div>
+        </details>
+        <details class="fq" id="interdit" data-mots="interdit autorise objets sac verre bouteille boisson exterieur fouille controle securite">
+          <summary><span>Qu'est-ce qui est interdit à l'entrée ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Les objets dangereux, le verre et les boissons venues de l'extérieur. Un contrôle bienveillant est fait à l'entrée, avec des agents de sécurité sur place.</p></div>
+        </details>
+        <details class="fq" id="pluie" data-mots="pluie meteo temps froid interieur exterieur couvert">
+          <summary><span>Et s'il pleut ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Aucun souci : tout le festival se tient à l'intérieur, dans les halls d'Ainterexpo.</p></div>
+        </details>
+        <details class="fq" id="securite" data-mots="securite harcelement agression violence ecoute aide malaise">
+          <summary><span>Si je ne me sens pas en sécurité ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Tolérance zéro pour les violences et le harcèlement sexistes et sexuels. Une équipe formée et un point d'écoute identifiable sont là toute la journée, avec des agents de sécurité sur place : va les voir, sans hésiter.</p></div>
+        </details>
+        <details class="fq" id="chien" data-mots="chien animal animaux chat chien d&#x27;assistance garde pension">
+          <summary><span>Puis-je venir avec mon chien ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Les animaux ne sont pas admis, sauf les chiens d'assistance. Si tu fais le voyage avec ton chien, notre partenaire Bonnes Pattes de l'Ain l'accueille pour la journée à Monthieux, à quelques minutes d'Ainterexpo. <a class="fq-lien" href="/infos-pratiques/#loger">Plus de détails</a></p></div>
+        </details>
+      </div>
+    </section>
+    <section class="faq-theme" id="familles" aria-labelledby="t-familles">
+      <h2 id="t-familles">En famille</h2>
+      <div class="faq-qs">
+        <details class="fq" id="enfants" data-mots="enfant enfants bebe bambin age gratuit tarif ado 6 ans 14 ans">
+          <summary><span>Combien pour les enfants ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>De 6 à 14 ans : <b>10 €</b> la journée et <b>5 €</b> le soir. Gratuit pour les moins de 6 ans, avec un billet Bambin à 0 € prévu sur la billetterie.</p></div>
+        </details>
+        <details class="fq" id="poussette" data-mots="poussette bebe famille enfants adapte calme">
+          <summary><span>Peut-on venir avec des enfants et une poussette ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Oui, FLORE est pensé pour les familles et les poussettes sont les bienvenues. Les halls sont reliés de plain-pied, par des plans inclinés ou des ascenseurs, et le Cocon offre un coin calme quand il faut souffler.</p></div>
+        </details>
+      </div>
+    </section>
+    <section class="faq-theme" id="accessibilite" aria-labelledby="t-accessibilite">
+      <h2 id="t-accessibilite">Accessibilité</h2>
+      <div class="faq-qs">
+        <details class="fq" id="pmr" data-mots="pmr fauteuil roulant handicap mobilite reduite accessible accessibilite rampe ascenseur sanitaires">
+          <summary><span>Le festival est-il accessible en fauteuil roulant ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Oui. Ainterexpo est entièrement accessible : 40 places de parking réservées, rampes, ascenseurs, cheminements contrastés, halls reliés de plain-pied ou par des plans inclinés, et des sanitaires accessibles. <a class="fq-lien" href="/infos-pratiques/#accessibilite">En savoir plus</a></p></div>
+        </details>
+        <details class="fq" id="calme" data-mots="calme cocon bruit foule hypersensible autisme anxiete pause repos fatigue">
+          <summary><span>Y a-t-il un endroit calme pour souffler ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Oui, le Cocon : un espace apaisé, à l'écart du bruit et de la foule. Pensé pour celles et ceux qui en ont besoin : hypersensibilité, fatigue, anxiété, ou juste l'envie d'une pause.</p></div>
+        </details>
+      </div>
+    </section>
+    <section class="faq-theme" id="festival" aria-labelledby="t-festival">
+      <h2 id="t-festival">Le festival</h2>
+      <div class="faq-qs">
+        <details class="fq" id="cest-quoi" data-mots="c&#x27;est quoi concept festival presentation organisateur mg entertainment">
+          <summary><span>C'est quoi, FLORE ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Le premier festival sans gluten et sans lactose : une journée de concerts, de food court, de Boutique et de causeries, imaginée par MG Entertainment, une association loi 1901.</p></div>
+        </details>
+        <details class="fq" id="intolerant" data-mots="intolerant intolerance obligatoire tout le monde public pour qui">
+          <summary><span>Faut-il être intolérant·e pour venir ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Pas du tout. FLORE est ouvert à tout le monde : curieux, gourmands, familles et amis. C'est avant tout une cuisine créative et une belle fête que chacun peut savourer.</p></div>
+        </details>
+        <details class="fq" id="programme" data-mots="programme programmation artistes concerts affiche line-up musique scene">
+          <summary><span>Qui est à l'affiche ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Les premiers artistes sont annoncés, et d'autres noms arrivent d'ici le printemps. <a class="fq-lien" href="/programme/">Voir la programmation</a></p></div>
+        </details>
+        <details class="fq" id="causeries" data-mots="causeries talks conferences sante gutsense">
+          <summary><span>C'est quoi, les Causeries ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Un espace cosy d'échanges et de talks autour de la santé et du mieux-vivre, en partenariat avec Gutsense. Des professionnels de santé et des experts y interviennent tout au long de la journée.</p></div>
+        </details>
+        <details class="fq" id="ecolo" data-mots="ecolo ecologie environnement durable dechets">
+          <summary><span>FLORE est-il un festival écolo ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>On n'aime pas les grands discours verts. FLORE se déroule dans un lieu existant, déjà équipé : pas de construction, pas de démolition d'un site éphémère. Côté scène, on mise sur des artistes émergents qui s'adaptent à notre dispositif plutôt que d'imposer leur propre convoi. On ne se prétend pas parfaits, mais notre format est structurellement plus sobre que la plupart des grands festivals.</p></div>
+        </details>
+        <details class="fq" id="annonces" data-mots="newsletter instagram annonces nouvelles suivre actualite">
+          <summary><span>Comment suivre les annonces ?</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Inscris-toi à la newsletter en bas de cette page, et suis <a class="fq-lien" href="https://www.instagram.com/flore.festival/" target="_blank" rel="noopener">@flore.festival</a> sur Instagram.</p></div>
+        </details>
+        <details class="fq" id="pro" data-mots="exposer exposant stand partenaire sponsor benevole presse journaliste">
+          <summary><span>Je veux exposer, devenir partenaire ou bénévole</span><svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 3.5 C 11.7 8.5, 12.4 14.6, 11.8 20.5"/><path d="M3.6 12.3 C 8.6 11.6, 14.8 12.5, 20.4 11.7"/></svg></summary>
+          <div class="fq-r"><p>Tout se passe dans l'Espace pro : <a class="fq-lien" href="/exposants/">demander un stand</a>, <a class="fq-lien" href="/devenir-partenaire/">devenir partenaire</a>, <a class="fq-lien" href="/benevoles/">rejoindre l'équipe bénévole</a> ou contacter <a class="fq-lien" href="/presse/">l'espace presse</a>.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="faq-fin">
+      <h2>Ta question n'est pas là ?</h2>
+      <p>Écris-nous à <a class="fq-lien" href="mailto:contact@flore-festival.fr">contact@flore-festival.fr</a> : on te répond.</p>
+    </section>
+  </div>
+</main>
+
+<!-- ===================== FOOTER (partagé) ===================== -->
+<div id="site-footer"></div>
+<script src="/assets/footer.js?v=20261220nf"></script>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 30);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
+
+  /* Recherche, liens directs et données structurées, tirés des questions de la page :
+     une seule source, rien à recopier quand une réponse change. */
+  (function () {
+    var input = document.getElementById('faqQ');
+    var statut = document.getElementById('faqStatut');
+    var vide = document.getElementById('faqVide');
+    var items = [].slice.call(document.querySelectorAll('.fq'));
+    var themes = [].slice.call(document.querySelectorAll('.faq-theme'));
+    var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2019'\u00b7-]/g, ' '); };
+    items.forEach(function (d) {
+      d._txt = norm(d.querySelector('summary').textContent + ' ' + d.querySelector('.fq-r').textContent + ' ' + (d.getAttribute('data-mots') || ''));
+    });
+    function filtre() {
+      var brut = input.value.trim();
+      var mots = norm(brut).split(/\s+/).filter(function (m) { return m.length > 1; })
+        .map(function (m) { return m.length > 3 ? m.replace(/s$/, '') : m; });
+      var n = 0;
+      items.forEach(function (d) {
+        var ok = !mots.length || mots.every(function (m) { return d._txt.indexOf(m) > -1; });
+        d.hidden = !ok; if (ok) n++;
+      });
+      themes.forEach(function (t) { t.hidden = !t.querySelector('.fq:not([hidden])'); });
+      if (!mots.length) {
+        statut.textContent = ''; vide.hidden = true;
+        items.forEach(function (d) { if (d._auto) { d.open = false; d._auto = false; } });
+        return;
+      }
+      statut.textContent = n === 0 ? '' : (n === 1 ? '1 réponse' : n + ' réponses');
+      vide.hidden = n > 0;
+      if (!n) vide.querySelector('q').textContent = brut;
+      items.forEach(function (d) {
+        var ouvrir = !d.hidden && n <= 3;
+        if (ouvrir && !d.open) { d.open = true; d._auto = true; }
+        else if (!ouvrir && d._auto) { d.open = false; d._auto = false; }
+      });
+    }
+    input.addEventListener('input', filtre);
+
+    // /faq/?q=parking (recherche pré-remplie) ou /faq/?question=parking (question ouverte)
+    var params = new URLSearchParams(location.search);
+    if (params.get('q')) { input.value = params.get('q'); filtre(); }
+    var cible = params.get('question') || location.hash.slice(1);
+    var el = cible && document.getElementById(cible);
+    if (el && el.classList.contains('fq')) {
+      el.open = true;
+      requestAnimationFrame(function () { el.scrollIntoView({ block: 'start' }); });
+    }
+
+    // Données structurées FAQPage générées depuis la page
+    var ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(function (d) {
+      return { '@type': 'Question', name: d.querySelector('summary').textContent.trim(),
+        acceptedAnswer: { '@type': 'Answer', text: d.querySelector('.fq-r').textContent.replace(/\s+/g, ' ').trim() } };
+    }) };
+    var s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld);
+    document.head.appendChild(s);
+  })();
+</script>
+<script src="/assets/transitions.js?v=20261215f1" defer></script>
+<script src="/legal.js?v=20261219ck2" defer></script>
+</body>
+</html>

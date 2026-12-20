@@ -118,13 +118,15 @@ def build_geo_chips_html(chips):
 
 
 def build_faq_items_html(items):
+    # Questions repliables (20/12/2026), comme la FAQ de l'accueil FR :
+    # 14 réponses ouvertes d'un coup faisaient une page sans fin sur téléphone.
     blocks = []
     for item in items:
         blocks.append(
-            '      <div class="faq-item" data-aos="fade-up">\n'
-            f'        <h3>{esc(item["q"])}</h3>\n'
-            f'        <p>{esc(item["a"])}</p>\n'
-            '      </div>'
+            '      <details class="faq-item">\n'
+            f'        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>{esc(item["q"])}</summary>\n'
+            f'        <div class="faq-a">{esc(item["a"])}</div>\n'
+            '      </details>'
         )
     return "\n".join(blocks)
 
