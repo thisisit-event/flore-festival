@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/flore.css?v=20261215m1">
+<link rel="stylesheet" href="/assets/flore.css?v=20261220nf">
 <style>
   .pro-box{background:var(--sun-pale);border:1.5px solid var(--sun);border-radius:var(--r-lg);padding:34px 38px;text-align:center;max-width:700px;margin:0 auto}
   .pro-box h3{font-size:1.3rem;color:var(--ink);margin-bottom:10px}
@@ -721,6 +721,13 @@
 {{FAQ_ITEMS_HTML}}
     </div>
   </div>
+  <style>
+    #faq .faq-item{padding:0}
+    @media(max-width:640px){
+      #faq .faq-item summary{padding:16px 16px}
+      #faq .faq-item .faq-a{padding:0 16px 18px 16px}
+    }
+  </style>
 </section>
 
 <div class="ticket-drawer-backdrop" id="ticketDrawerBackdrop"></div>
@@ -942,6 +949,7 @@
       <nav class="sf-col" aria-label="{{t:home.footer.col_info}}">
         <h4>{{t:home.footer.col_info}}</h4>
         <ul>
+          <li><a href="#" class="sf-billet" data-open-drawer>{{t:home.footer.l_tickets}}</a></li>
           <li><a href="#visit">{{t:home.footer.l_visit}}</a></li>
           <li><a href="#faq">{{t:home.footer.l_faq}}</a></li>
           <li><a href="/">{{FOOTER_LANG_SWITCH}}</a></li>
@@ -950,7 +958,6 @@
       <nav class="sf-col" aria-label="{{t:home.footer.col_join}}">
         <h4>{{t:home.footer.col_join}}</h4>
         <ul>
-          <li><a href="#" data-open-drawer>{{t:home.footer.l_tickets}}</a></li>
           <li><a href="/exposants/">{{t:home.footer.l_exhib}}</a></li>
           <li><a href="/devenir-partenaire/">{{t:home.footer.l_partner}}</a></li>
         </ul>

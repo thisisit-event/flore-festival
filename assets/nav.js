@@ -22,6 +22,7 @@ if (location.hash) {
   var h = function (id) { return onHome ? '#' + id : '/#' + id; };
   var caret = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
   var cur = function (href) { return p === href ? ' aria-current="page"' : ''; };
+  var mLink = function (href, label) { return '<a href="' + href + '"' + cur(href) + '>' + label + '</a>'; };
   var flag = function (country) { return '<img class="lang-flag" src="https://enjoylife.b-cdn.net/Flore/web/drapeau-' + country + '-flore-festival.webp" alt="" loading="lazy">'; };
   var proIco = function (name) { return '<img class="dropdown-ico" src="https://enjoylife.b-cdn.net/Flore/web/' + name.replace(/^picto-flore-/, 'picto-').replace(/\.png$/, '-flore-festival.webp') + '" alt="" loading="lazy">'; };
 
@@ -63,15 +64,20 @@ if (location.hash) {
     var toggle = document.getElementById('navToggle');
     var menu = document.getElementById('mobileMenu');
     if (!toggle || !menu) return;
-    toggle.addEventListener('click', function () {
-      menu.classList.toggle('open');
-      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
-    });
+    toggle.setAttribute('aria-controls', 'mobileMenu');
+    toggle.setAttribute('aria-expanded', 'false');
+    function setOpen(open) {
+      menu.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+    toggle.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
     menu.querySelectorAll('a, button').forEach(function (a) {
-      a.addEventListener('click', function () {
-        menu.classList.remove('open');
-        document.body.style.overflow = '';
-      });
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); toggle.focus(); }
     });
   }
 
@@ -170,7 +176,7 @@ if (location.hash) {
             item('/sans-gluten-sans-lactose/', 'https://enjoylife.b-cdn.net/Flore/web/picto-gluten-flore-festival.webp', 'Sans gluten et sans lactose', 'Notre engagement santé') +
             item('/partenaires/', 'https://enjoylife.b-cdn.net/Flore/web/picto-engages-flore-festival.webp', 'Nos partenaires', 'Ils rendent FLORE possible') +
           '</div></div>' +
-        '<div class="nav-item"><a class="nav-trigger" href="/infos-pratiques/">Préparer sa venue ' + caret + '</a>' +
+        '<div class="nav-item"><a class="nav-trigger" href="/infos-pratiques/"' + cur('/infos-pratiques/') + '>Infos pratiques ' + caret + '</a>' +
           '<div class="dropdown mega">' +
             item('/infos-pratiques/#acces', 'https://enjoylife.b-cdn.net/Flore/web/picto-voiture-flore-festival.webp', 'Accès &amp; transport', 'Voiture, train, avion, bus') +
             item('/infos-pratiques/#loger', 'https://enjoylife.b-cdn.net/Flore/web/picto-loger-flore-festival.webp', 'Se loger', 'Hôtels, gîtes, le week-end') +
@@ -179,7 +185,7 @@ if (location.hash) {
             item('/infos-pratiques/#securite', 'https://enjoylife.b-cdn.net/Flore/web/picto-medical-flore-festival.webp', 'Sécurité &amp; prévention', 'Dispositif &amp; écoute') +
             item('/sejour/', 'https://enjoylife.b-cdn.net/Flore/web/picto-weekend-flore-festival.webp', 'Le week-end', 'Prolonger la fête dans l\'Ain') +
           '</div></div>' +
-        '<a href="' + h('faq') + '">FAQ</a>' +
+        '<a href="/faq/"' + cur('/faq/') + '>FAQ</a>' +
         '<div class="nav-item"><button class="nav-trigger" aria-expanded="false">' + flag('france') + ' FR ' + caret + '</button>' +
           '<div class="dropdown dd-right">' +
             '<a href="/en/">' + flag('angleterre') + ' English</a>' +
@@ -202,35 +208,37 @@ if (location.hash) {
       '<div class="nav-mobile-actions">' + billetIconBtn + progIconBtn +
         '<button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div>' +
     '</div></div></nav>' +
-    '<div class="mobile-menu" id="mobileMenu">' +
+    // Menu mobile allégé (20/12/2026) : un écran au lieu de trois.
+    // Billetterie en tête, 6 entrées pour le public, l'Espace pro en petit,
+    // les langues en une ligne. Le reste (espaces, accès détaillé, week-end,
+    // Club Influence...) vit dans le pied de page et sur les pages elles-mêmes.
+    '<div class="mobile-menu" id="mobileMenu" aria-label="Menu">' +
       billetBtn +
-      '<span class="m-label">Le festival</span>' +
-      '<a class="m-sub" href="' + h('festival') + '">Le concept</a>' +
-      '<a class="m-sub" href="' + h('espaces') + '">Les espaces</a>' +
-      '<a class="m-sub" href="/programme/">Le programme</a>' +
-      '<a class="m-sub" href="' + h('public') + '">Pour qui ?</a>' +
-      '<a class="m-sub" href="/a-propos/">Qui sommes-nous ?</a>' +
-      '<a class="m-sub" href="/partenaires/">Nos partenaires</a>' +
-      '<a class="m-label" href="/infos-pratiques/">Préparer sa venue</a>' +
-      '<a class="m-sub" href="/infos-pratiques/#acces">Accès &amp; transport</a>' +
-      '<a class="m-sub" href="/infos-pratiques/#loger">Se loger</a>' +
-      '<a class="m-sub" href="/infos-pratiques/#accessibilite">Accessibilité</a>' +
-      '<a class="m-sub" href="/infos-pratiques/#securite">Sécurité &amp; prévention</a>' +
-      '<a class="m-sub" href="/sejour/">Le week-end</a>' +
-      '<span class="m-label">Et aussi</span>' +
-      '<a class="m-sub" href="/sans-gluten-sans-lactose/">Sans gluten et sans lactose</a>' +
-      '<span class="m-label">Autres langues</span>' +
-      '<a class="m-sub" href="/en/">' + flag('angleterre') + ' English</a>' +
-      '<a class="m-sub" href="/italia/">' + flag('italia') + ' Italiano</a>' +
-      '<a class="m-sub" href="/deutschland/">' + flag('allemagne') + ' Deutsch</a>' +
-      '<a class="m-sub" href="/espana/">' + flag('espagne') + ' Español</a>' +
-      '<span class="m-label">Espace Pro</span>' +
-      '<a class="m-sub" href="/devenir-partenaire/">' + proIco('picto-flore-engages.png') + 'Devenir partenaire</a>' +
-      '<a class="m-sub" href="/exposants/">' + proIco('picto-flore-jardin.png') + 'Demander un stand</a>' +
-      '<a class="m-sub" href="/benevoles/">' + proIco('picto-flore-equipe.png') + 'Devenir bénévole</a>' +
-      '<a class="m-sub" href="/club-influence/">' + proIco('picto-flore-bienveillance.png') + 'Club Influence</a>' +
-      '<a class="m-sub" href="/presse/">' + proIco('picto-flore-causeries.png') + 'Espace presse</a>' +
-      '<a class="m-sub m-connexion" href="https://espace.flore-festival.fr/">Se connecter à mon espace →</a>' +
+      '<nav class="m-main" aria-label="Menu principal">' +
+        mLink('/programme/', 'Programme') +
+        mLink('/infos-pratiques/', 'Infos pratiques') +
+        mLink('/faq/', 'Questions fréquentes') +
+        mLink(h('festival'), 'Le festival') +
+        mLink('/sans-gluten-sans-lactose/', 'Sans gluten et sans lactose') +
+        mLink('/partenaires/', 'Nos partenaires') +
+      '</nav>' +
+      '<div class="m-pro">' +
+        '<p class="m-titre">Espace pro</p>' +
+        '<div class="m-pro-liens">' +
+          mLink('/exposants/', 'Exposants') +
+          mLink('/devenir-partenaire/', 'Devenir partenaire') +
+          mLink('/benevoles/', 'Bénévoles') +
+          mLink('/presse/', 'Presse') +
+        '</div>' +
+        '<a class="m-connexion" href="https://espace.flore-festival.fr/">Se connecter à mon espace</a>' +
+      '</div>' +
+      '<div class="m-langues" aria-label="Langue du site">' +
+        '<a href="/" lang="fr" aria-current="true">FR</a>' +
+        '<a href="/en/" lang="en">EN</a>' +
+        '<a href="/italia/" lang="it">IT</a>' +
+        '<a href="/deutschland/" lang="de">DE</a>' +
+        '<a href="/espana/" lang="es">ES</a>' +
+      '</div>' +
     '</div>';
 
   // Ancres de la même page : défilement doux sans « # » dans l'adresse (adresses propres, 15/12/2026)

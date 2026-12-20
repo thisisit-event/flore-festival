@@ -103,23 +103,51 @@
       },
       {
         "q": "Wann und wo findet es statt?",
-        "a": "Samstag, 17. April 2027, in Ainterexpo in Bourg-en-Bresse, Frankreich, zwischen Lyon und Genf."
+        "a": "Samstag, 17. April 2027, von 11 bis 22 Uhr, im Ainterexpo, dem Messegelände von Bourg-en-Bresse, Frankreich (25 avenue du Maréchal Juin), zwischen Lyon und Genf. Alles findet drinnen statt, bei jedem Wetter."
+      },
+      {
+        "q": "Was kosten die Tickets?",
+        "a": "Tagesticket (11 bis 22 Uhr): 35 €, mit dem Duo-Pass zu zweit 29,99 € pro Person und mit dem Gruppen-Pass ab 4 Tickets 28 € pro Person. Abendticket (18 bis 22 Uhr): 19,99 €. Kinder von 6 bis 14 Jahren: 10 € für den Tag, 5 € für den Abend. Kostenlos unter 6 Jahren, mit einem Bambin-Ticket für 0 € im Ticketshop. Die Servicegebühren des Ticketshops kommen beim Bezahlen hinzu."
+      },
+      {
+        "q": "Gilt das Tagesticket auch für den Abend?",
+        "a": "Ja: Das Tagesticket gilt von 11 bis 22 Uhr, Abendkonzerte inklusive. Ein zusätzliches Abendticket ist nicht nötig."
       },
       {
         "q": "Sind Tickets schon erhältlich?",
-        "a": "Ja. Der Vorverkauf ist ausverkauft, der allgemeine Verkauf ist jetzt geöffnet: Tagesticket (11 bis 22 Uhr), Abendticket (18 bis 22 Uhr), Gruppen- und Kindertickets, und freier Eintritt für Kinder unter 6 Jahren. Einfach über den Button Ticket sichern."
+        "a": "Ja, der Verkauf läuft über unseren offiziellen Ticketshop Weezevent: einfach über den Button Ticket sichern. Bezahlt wird online per Karte, die Tickets kommen per E-Mail."
       },
       {
         "q": "Ist Essen und Trinken im Ticket enthalten?",
-        "a": "Nein: wie bei jedem Festival, Konzert oder Freizeitpark gibt dein Ticket Zugang zum Gelände (Bühne, Shop, Talks), aber der Jardin des Saveurs und die Bars werden separat vor Ort bezahlt. Genau das erlaubt uns, den Ticketpreis so zugänglich zu halten: wir fördern günstige Formate, damit du mehrere Stände genießen kannst, ohne dein Budget zu sprengen."
+        "a": "Nein: wie bei jedem Festival, Konzert oder Freizeitpark gibt dein Ticket Zugang zum Gelände (Bühne, Shop, Talks), aber der Jardin des Saveurs und die Bars werden separat vor Ort bezahlt. Genau das erlaubt uns, den Ticketpreis so zugänglich zu halten. Im Jardin des Saveurs bietet jeder Stand außerdem ein Mini-Format zum kleinen Preis an, damit du mehrere Stände probieren kannst."
       },
       {
         "q": "Ist das Essen wirklich sicher für Menschen mit Zöliakie?",
         "a": "Genau darum geht es. Jedes Produkt wird vom Aussteller angegeben und belegt (Kennzeichnung glutenfrei, unter 20 mg/kg, die anerkannte Schwelle für Zöliakie) und vor dem Festival von FLORE geprüft. Die Allergene werden an jedem Stand angezeigt."
       },
       {
-        "q": "Muss ich von weit her anreisen?",
-        "a": "Nein. Ainterexpo liegt etwa 50 Minuten von Lyon und 1h15 von Genf entfernt, gut erreichbar mit Auto, Zug oder Flugzeug."
+        "q": "Heißt laktosefrei auch milchfrei?",
+        "a": "Nein, und der Unterschied ist wichtig. Laktosefrei bedeutet ohne Milchzucker: Laktosefreie Milchprodukte behalten den echten Milchgeschmack und auch das Milcheiweiß. Bei einer Milcheiweißallergie wähle die pflanzlichen Alternativen, die du dank der Allergenangaben an jedem Stand leicht erkennst."
+      },
+      {
+        "q": "Wie komme ich hin?",
+        "a": "Mit dem Auto: Autobahn A40 oder A39, Ausfahrt 7, etwa 50 Minuten von Lyon und 1 Std. 15 von Genf, mit kostenlosem Parkplatz vor Ort (über 2.000 Plätze). Mit dem Zug: Bahnhof Bourg-en-Bresse (TGV aus Paris und Genf, TER aus Lyon), dann die Buslinie 2, die Ainterexpo in 10 Minuten erreicht. Mit dem Flugzeug: Die Flughäfen Lyon-Saint Exupéry und Genf liegen etwa eine Autostunde entfernt."
+      },
+      {
+        "q": "Kann ich mein Ticket erstatten lassen?",
+        "a": "Wird das Festival vom Veranstalter abgesagt, werden alle Tickets vollständig erstattet. Ansonsten sind Tickets weder umtauschbar noch erstattbar, außer du hast beim Kauf die optionale Rücktrittsversicherung (von Protect Group) abgeschlossen, die bestimmte schwerwiegende und nachweisbare Ereignisse abdeckt."
+      },
+      {
+        "q": "Ist das Festival barrierefrei und familienfreundlich?",
+        "a": "Ja. Ainterexpo ist vollständig barrierefrei, mit 40 reservierten Parkplätzen, Rampen, Aufzügen und barrierefreien Toiletten, und Kinderwagen sind willkommen. Ein ruhiger Bereich, der Cocon, lädt zu einer Pause abseits vom Lärm ein."
+      },
+      {
+        "q": "Wie bezahle ich vor Ort?",
+        "a": "Direkt an jedem Stand und an jeder Bar: keine Wertmarken und keine Cashless-Karte zum Aufladen."
+      },
+      {
+        "q": "Darf ich meinen Hund mitbringen?",
+        "a": "Tiere sind nicht erlaubt, mit Ausnahme von Assistenzhunden."
       }
     ]
   },
