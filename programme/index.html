@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
 <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/flore.css?v=20261215cx">
+<link rel="stylesheet" href="/assets/flore.css?v=20261220nf">
 <style>
 /* =====================================================================
    Programme FLORE · page « application » (téléphone d'abord)
@@ -396,7 +396,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
 
 <div id="site-nav"></div>
 <script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261215an"></script>
+<script src="/assets/nav.js?v=20261220nf"></script>
 
 <header class="pa-bar" aria-label="Programme">
   <div class="pa-bar-id">
@@ -531,7 +531,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
   /* Les espaces du festival (couleurs du code officiel des plans). Textes génériques :
      aucun nom de prestataire, de partenaire ni d'exposant non annoncé. */
   var LIEUX = {
-    'scene':{ nom:'La Scène', ou:'Hall A', picto:'note', c:'#22689B', on:'#fff', txt:'Les concerts de la journée, face aux gradins.' },
+    'scene':{ nom:'La Scène Schär', ou:'Hall A', picto:'note', c:'#22689B', on:'#fff', txt:'Les concerts de la journée, face aux gradins.' },
     'causeries':{ nom:'Les Causeries', ou:'Auditorium', picto:'bulle', c:'#5C4E92', on:'#fff', txt:'Rencontres et échanges autour de la santé et du mieux-vivre, dans l’auditorium, accessible depuis le Hall B.' },
     'jardin':{ nom:'Jardin des Saveurs', ou:'Hall A', picto:'couverts', c:'#92A824', on:'#0B1832', txt:'Le food court : tout y est sans gluten et sans lactose, contrôlé stand par stand.' },
     'boutique':{ nom:'La Boutique', ou:'Hall B', picto:'sac', c:'#DAEF52', on:'#0B1832', txt:'Les exposants et leurs produits à emporter.' },
@@ -541,7 +541,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
     'accueil':{ nom:'Accueil et services', ou:'Entre les halls', picto:'info', c:'#22689B', on:'#fff', txt:'Accueil, vestiaire et toilettes, dans le hall d’accueil, juste après l’entrée.', zone:'accueil,vestiaire,toilettes,entree,sortie' }
   };
   var ZONES = {
-    'scene':['La Scène','Les concerts de la journée, dans le Hall A.'],
+    'scene':['La Scène Schär','Les concerts de la journée, dans le Hall A.'],
     'gradins':['Gradins','Des places assises face à la scène.'],
     'repas':['Espace repas','Des tables pour manger, au cœur du Hall A.'],
     'jardin':['Jardin des Saveurs',LIEUX.jardin.txt],
@@ -998,7 +998,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
         var x = (p[0] - M.vb[0]) * M.k, y = (p[1] - M.vb[1]) * M.k;
         h += '<div class="pa-poi" data-zone="'+id+'" data-rang="'+(i ? 3 : g.dataset.rang)+'" style="--x:'+x.toFixed(1)+';--y:'+y.toFixed(1)+';--c:'+c+';--on:'+on+'">' +
           '<button type="button" data-z="'+id+'" aria-label="'+esc(nom)+'">'+zoneGlyph(g.dataset.picto)+'</button>' +
-          (i === 0 ? '<span class="lab">'+esc(g.dataset.nom)+'</span>' : '') + '</div>';
+          (i === 0 ? '<span class="lab">'+esc(id === 'scene' ? nom : g.dataset.nom)+'</span>' : '') + '</div>';
       });
     });
     poisEl.innerHTML = h;
@@ -1332,6 +1332,6 @@ html.pa-vt .pa-hero .u-bg{transition:none}
 })();
 </script>
 
-<script src="/legal.js?v=20261216a" defer></script>
+<script src="/legal.js?v=20261219ck2" defer></script>
 </body>
 </html>
