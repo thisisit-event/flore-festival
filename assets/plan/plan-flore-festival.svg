@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="1.73 3.51 114.22 102.47" width="913.76" height="819.76" role="img" aria-labelledby="pf-t pf-d" data-rev="54">
 <title id="pf-t">Plan du FLORE Festival, Ainterexpo</title>
-<desc id="pf-d">Plan indicatif : Hall A (scène, gradins, Jardin des Saveurs, bar, espace repas), hall d’accueil (entrée, accueil, vestiaire, toilettes), Hall B (Boutique, bar, guinguette, espace bien-être, espace enfants, poste de secours) et auditorium des Causeries.</desc>
+<desc id="pf-d">Plan indicatif : Hall A (scène, gradins, Jardin des Saveurs, bar, espace repas), hall d’accueil (entrée, accueil, toilettes), Hall B (Boutique, bar, guinguette, espace bien-être, espace enfants, poste de secours) et auditorium des Causeries.</desc>
 <defs><pattern id="pf-hach" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="1.2" fill="#EEF2F6"/><line x1="0" y1="0" x2="0" y2="1.2" stroke="#C9D3DE" stroke-width=".35"/></pattern></defs>
 <g class="pf-batiment" fill="#FFFFFF" stroke="#15395B" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke">
 <rect x="4.93" y="39.98" width="44.8" height="62.8" rx="0.8" vector-effect="non-scaling-stroke"/>
@@ -59,9 +59,6 @@
 </g>
 <g class="pf-z" id="pf-accueil" data-zone="accueil" data-nom="Accueil" data-picto="info" data-rang="2" data-px="54.2" data-py="38" fill="#2E7FB8">
 <rect x="53.2" y="35" width="2" height="6" rx="0.3"/>
-</g>
-<g class="pf-z" id="pf-vestiaire" data-zone="vestiaire" data-nom="Vestiaire" data-picto="cintre" data-rang="3" data-px="64.2" data-py="40.3" fill="#BFE4F7">
-<rect x="60.5" y="35.8" width="7.4" height="9" rx="0.4"/>
 </g>
 <g class="pf-z" id="pf-toilettes" data-zone="toilettes" data-nom="Toilettes" data-picto="wc" data-rang="2" data-px="55.5" data-py="63.75" fill="#BFE4F7" data-px2="64.5" data-py2="62.45">
 <rect x="50.1" y="58.6" width="10.8" height="10.3" rx="0.4"/>
