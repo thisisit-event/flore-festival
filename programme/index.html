@@ -489,7 +489,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
   var VUES = { tout:'', artiste:'concerts', causerie:'causeries', exposant:'exposants', favoris:'mon-programme' };
   var FAV_KEY = 'flore-mon-programme';
   var CACHE_PREFIX = 'flore-cache:';
-  var PLAN_SRC = '/assets/plan/plan-flore-festival.svg?v=20261220a';
+  var PLAN_SRC = '/assets/plan/plan-flore-festival.svg?v=20261221a';
 
   var I = {
     plan:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/>',
@@ -506,7 +506,6 @@ html.pa-vt .pa-hero .u-bg{transition:none}
     secours:'<path d="M9.8 4h4.4v5.8H20v4.4h-5.8V20H9.8v-5.8H4V9.8h5.8z"/>',
     entree:'<path d="M10 16.5 14.5 12 10 7.5M14.5 12H3"/><path d="M13.5 4H19a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5.5"/>',
     sortie:'<path d="M15 16.5 19.5 12 15 7.5M19.5 12H8.5"/><path d="M10.5 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5.5"/>',
-    cintre:'<path d="M12 8.4a2 2 0 1 1 2-2c0 1-2 1.4-2 2.6l8.2 5.7c.7.5.4 1.6-.5 1.6H4.3c-.9 0-1.2-1.1-.5-1.6L12 9"/>',
     gradins:'<path d="M4 19h16M6 19v-4h12v4M8 15v-4h8v4"/>',
     table:'<path d="M4 9h16M6.5 9v11M17.5 9v11M6.5 14h11"/>',
     drapeau:'<path d="M6 21V4M6 4.5h11l-2 4 2 4H6"/>',
@@ -538,7 +537,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
     'bien-etre':{ nom:'Espace bien-être', ou:'Hall B', picto:'feuille', c:'#F2A7BB', on:'#0B1832', txt:'Une pause au calme, au fond du Hall B. Le programme sera dévoilé bientôt.' },
     'enfants':{ nom:'Espace enfants', ou:'Hall B', picto:'ballon', c:'#84C254', on:'#0B1832', txt:'Un espace pour les plus petits, au fond du Hall B.' },
     'bars':{ nom:'Les bars', ou:'Halls A et B', picto:'verre', c:'#F4EE34', on:'#0B1832', txt:'Un bar dans chaque hall. Là aussi, tout est sans gluten et sans lactose.', zone:'bar-a,bar-b' },
-    'accueil':{ nom:'Accueil et services', ou:'Entre les halls', picto:'info', c:'#22689B', on:'#fff', txt:'Accueil, vestiaire et toilettes, dans le hall d’accueil, juste après l’entrée.', zone:'accueil,vestiaire,toilettes,entree,sortie' }
+    'accueil':{ nom:'Accueil et services', ou:'Entre les halls', picto:'info', c:'#22689B', on:'#fff', txt:'Accueil et toilettes, dans le hall d’accueil, juste après l’entrée.', zone:'accueil,toilettes,entree,sortie' }
   };
   var ZONES = {
     'scene':['La Scène Schär','Les concerts de la journée, dans le Hall A.'],
@@ -550,7 +549,6 @@ html.pa-vt .pa-hero .u-bg{transition:none}
     'entree':['Entrée','Contrôle des billets, entre le Hall A et le Hall B.'],
     'sortie':['Sortie','Juste à côté de l’entrée.'],
     'accueil':['Accueil','Les infos et les réponses à vos questions.'],
-    'vestiaire':['Vestiaire','Pour déposer vos affaires, dans le hall d’accueil.'],
     'toilettes':['Toilettes','Deux blocs dans le hall d’accueil, entre les deux halls.'],
     'boutique':['La Boutique',LIEUX.boutique.txt+' Dans le Hall B.'],
     'guinguette':['Guinguette','Des tables pour faire une pause, autour du bar du Hall B.'],
@@ -561,7 +559,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
     'secours':['Poste de secours','Des secouristes toute la journée, dans le Hall B.'],
     'causeries':['Les Causeries',LIEUX.causeries.txt]
   };
-  var LEGENDE = ['scene','jardin','boutique','causeries','bien-etre','enfants','bar-a','bar-b','entree','accueil','toilettes','vestiaire','secours','gradins','repas','guinguette'];
+  var LEGENDE = ['scene','jardin','boutique','causeries','bien-etre','enfants','bar-a','bar-b','entree','accueil','toilettes','secours','gradins','repas','guinguette'];
 
   var state = { items:[], tab:'tout', q:'', filtre:'tout', scroll:{}, ready:false };
   var root = document.body;
@@ -1008,7 +1006,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
     });
   }
   var ctrlEl = document.querySelector('.pa-ctrl'), ctlKey = '', ctlBox = null;
-  var PRIO = ['entree','scene','jardin','boutique','bien-etre','enfants','causeries','bar-a','bar-b','toilettes','accueil','secours','gradins','repas','vestiaire','guinguette','partenaires','flore','sortie'];
+  var PRIO = ['entree','scene','jardin','boutique','bien-etre','enfants','causeries','bar-a','bar-b','toilettes','accueil','secours','gradins','repas','guinguette','partenaires','flore','sortie'];
   function declutter(lod){
     if(!M.pois || !M.pois.length) return;
     var v = vpSize(); if(!v.w) return;
@@ -1110,7 +1108,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
   }
 
   /* --- focus sur un espace --- */
-  var MULTI = { 'bar-a,bar-b':['Les bars', LIEUX.bars.txt, 'bar-a'], 'accueil,vestiaire,toilettes,entree,sortie':['Accueil et services', LIEUX.accueil.txt, 'accueil'] };
+  var MULTI = { 'bar-a,bar-b':['Les bars', LIEUX.bars.txt, 'bar-a'], 'accueil,toilettes,entree,sortie':['Accueil et services', LIEUX.accueil.txt, 'accueil'] };
   function focusZone(id, dur){
     var ids = String(id).split(','), gs = ids.map(function(x){ return M.svg && M.svg.querySelector('#pf-' + x); }).filter(Boolean);
     if(!gs.length){ clearFocus(); return; }
