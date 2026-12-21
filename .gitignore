@@ -12,3 +12,16 @@ assets/pdf/
 outil-boutique.html
 tracker-prospects.html
 prod.html
+
+# Secrets : jamais dans ce dépôt public (audit sécurité du 21/12/2026, iCloud/FLORE/securite/AUDIT-2026-12-21.md).
+# Les clés vivent dans le Trousseau du Mac ; un fichier de ce type ici est une erreur.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+*service-account*.json
+*service_account*.json
+*.local.*
