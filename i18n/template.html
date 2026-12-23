@@ -818,6 +818,49 @@
     });
     // Provenance des ventes : un lien partenaire (flore-festival.fr/?o=schar) est transmis
     // au widget Weezevent (colonne « Origine » de l'export), et garde pour la visite en cours.
+    // Provenance de la visite (utm, site d'origine) : même logique que assets/nav.js (23/12/2026).
+    (function () {
+      try {
+        var q = location.search, o = null;
+        var m = /[?&]o=([a-z0-9-]{1,30})(?:&|$)/.exec(q);
+        if (m) o = m[1];
+        else {
+          var par = function (k) {
+            var r = new RegExp('[?&]' + k + '=([^&#]*)').exec(q);
+            try { return r ? decodeURIComponent(r[1].replace(/\+/g, ' ')) : ''; } catch (e) { return ''; }
+          };
+          var src = par('utm_source'), camp = par('utm_campaign');
+          if (src || camp) o = (src && camp) ? src + '-' + camp : (src || camp);
+          else if (document.referrer) {
+            var ref = document.referrer, h = '';
+            if (ref.indexOf('android-app://com.instagram') === 0) h = 'instagram.com';
+            else { try { h = new URL(ref).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) {} }
+            if (h && h !== location.hostname.replace(/^www\./, '')) {
+              var fin = function (d) { return h === d || h.slice(-(d.length + 1)) === '.' + d; };
+              if (/^(mail|webmail)\./.test(h) || fin('outlook.live.com') || fin('mail.yahoo.com')) o = 'email';
+              else if (fin('instagram.com')) o = 'instagram';
+              else if (fin('facebook.com') || fin('fb.com') || fin('fb.me') || fin('messenger.com')) o = 'facebook';
+              else if (/(^|\.)google\.[a-z.]{2,6}$/.test(h)) o = 'google';
+              else if (fin('bing.com')) o = 'bing';
+              else if (fin('qwant.com')) o = 'qwant';
+              else if (fin('ecosia.org')) o = 'ecosia';
+              else if (fin('duckduckgo.com')) o = 'duckduckgo';
+              else if (/(^|\.)yahoo\.[a-z.]{2,6}$/.test(h)) o = 'yahoo';
+              else if (fin('tiktok.com')) o = 'tiktok';
+              else if (fin('linkedin.com') || fin('lnkd.in')) o = 'linkedin';
+              else if (fin('t.co') || fin('twitter.com') || fin('x.com')) o = 'x';
+              else if (fin('youtube.com') || fin('youtu.be')) o = 'youtube';
+              else if (/(^|\.)pinterest\.[a-z.]{2,6}$/.test(h) || fin('pin.it')) o = 'pinterest';
+              else if (/brevo|sendibt|sendinblue/.test(h)) o = 'newsletter';
+              else o = 'ref-' + h;
+            }
+          }
+          if (o) o = o.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+            .replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').slice(0, 30).replace(/-+$/, '');
+        }
+        if (o) sessionStorage.setItem('flore_o', o);
+      } catch (e) {}
+    })();
     function origineVente(){
       var o = null;
       try {

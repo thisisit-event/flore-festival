@@ -12,6 +12,55 @@ if (location.hash) {
   });
 }
 
+/* FLORE · provenance des ventes (23/12/2026). À l'arrivée sur le site, on note d'où vient la
+   visite (lien ?o=, sinon utm_source + utm_campaign, sinon le site d'où l'on vient : instagram,
+   facebook, google, e-mail…) dans sessionStorage « flore_o ». Le module Weezevent de l'accueil
+   la reçoit en paramètre o= (colonne « Origine » des exports). Navigation interne ou visite
+   directe : la valeur déjà notée est gardée. Rien n'est gardé après la fermeture de l'onglet,
+   aucune donnée personnelle. Même logique dans i18n/template.html (accueils en langues). */
+(function () {
+  try {
+    var q = location.search, o = null;
+    var m = /[?&]o=([a-z0-9-]{1,30})(?:&|$)/.exec(q);
+    if (m) o = m[1];
+    else {
+      var par = function (k) {
+        var r = new RegExp('[?&]' + k + '=([^&#]*)').exec(q);
+        try { return r ? decodeURIComponent(r[1].replace(/\+/g, ' ')) : ''; } catch (e) { return ''; }
+      };
+      var src = par('utm_source'), camp = par('utm_campaign');
+      if (src || camp) o = (src && camp) ? src + '-' + camp : (src || camp);
+      else if (document.referrer) {
+        var ref = document.referrer, h = '';
+        if (ref.indexOf('android-app://com.instagram') === 0) h = 'instagram.com';
+        else { try { h = new URL(ref).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) {} }
+        if (h && h !== location.hostname.replace(/^www\./, '')) {
+          var fin = function (d) { return h === d || h.slice(-(d.length + 1)) === '.' + d; };
+          if (/^(mail|webmail)\./.test(h) || fin('outlook.live.com') || fin('mail.yahoo.com')) o = 'email';
+          else if (fin('instagram.com')) o = 'instagram';
+          else if (fin('facebook.com') || fin('fb.com') || fin('fb.me') || fin('messenger.com')) o = 'facebook';
+          else if (/(^|\.)google\.[a-z.]{2,6}$/.test(h)) o = 'google';
+          else if (fin('bing.com')) o = 'bing';
+          else if (fin('qwant.com')) o = 'qwant';
+          else if (fin('ecosia.org')) o = 'ecosia';
+          else if (fin('duckduckgo.com')) o = 'duckduckgo';
+          else if (/(^|\.)yahoo\.[a-z.]{2,6}$/.test(h)) o = 'yahoo';
+          else if (fin('tiktok.com')) o = 'tiktok';
+          else if (fin('linkedin.com') || fin('lnkd.in')) o = 'linkedin';
+          else if (fin('t.co') || fin('twitter.com') || fin('x.com')) o = 'x';
+          else if (fin('youtube.com') || fin('youtu.be')) o = 'youtube';
+          else if (/(^|\.)pinterest\.[a-z.]{2,6}$/.test(h) || fin('pin.it')) o = 'pinterest';
+          else if (/brevo|sendibt|sendinblue/.test(h)) o = 'newsletter';
+          else o = 'ref-' + h;
+        }
+      }
+      if (o) o = o.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').slice(0, 30).replace(/-+$/, '');
+    }
+    if (o) sessionStorage.setItem('flore_o', o);
+  } catch (e) {}
+})();
+
 /* FLORE Festival · navigation partagée (méga-menu) injectée sur toutes les pages FR.
    Une seule source : modifier le menu ici se répercute partout. */
 (function () {
