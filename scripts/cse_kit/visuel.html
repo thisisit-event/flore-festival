@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Visuel intranet CSE · Soirée ESTL · FLORE Festival</title>
+<!-- Modèle du visuel 1200 × 628 du kit CSE (intranet, newsletter, écrans, aperçu des liens) : rendu par scripts/cse_kit.py -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  @font-face{font-family:'Telegraf';src:url('/assets/fonts/telegraf-regular.woff2') format('woff2');font-weight:400}
+  @font-face{font-family:'Telegraf';src:url('/assets/fonts/telegraf-ultrabold.woff2') format('woff2');font-weight:800}
+  :root{--ink:#15395B;--sun:#DAEF52}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'Telegraf',sans-serif;-webkit-font-smoothing:antialiased}
+  .v{width:1200px;height:628px;background:linear-gradient(160deg,#4FA0D2 0%,#3F93C4 50%,#2E7FB8 100%);color:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 430px;gap:48px;padding:54px 60px 0 64px}
+  .fleur{position:absolute;left:330px;top:-120px;width:520px;opacity:.16}
+  .txt{position:relative}
+  .pastille{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.5);font-weight:800;font-size:18px;padding:9px 17px;border-radius:100px}
+  .pastille b{width:9px;height:9px;border-radius:50%;background:var(--sun)}
+  h1{margin:22px 0 0;font-weight:800;letter-spacing:-.04em;line-height:.84}
+  h1 .estl{display:block;font-size:150px}
+  h1 .suite{display:block;font-size:40px;letter-spacing:-.02em;line-height:1.05;margin-top:12px}
+  h1 .suite span{color:var(--sun)}
+  .quand{font-size:23px;line-height:1.35;margin:20px 0 0}
+  .quand b{font-weight:800}
+  .prix{display:inline-flex;align-items:baseline;gap:14px;margin-top:24px;background:#fff;color:var(--ink);border-radius:22px;padding:12px 22px;font-weight:800;font-size:21px}
+  .prix b{font-size:44px;letter-spacing:-.03em;line-height:1}
+  .prix s{opacity:.55;font-size:19px}
+  .photo{position:relative;border-radius:30px;overflow:hidden;height:520px;border:10px solid #fff;box-shadow:0 24px 50px rgba(11,24,50,.3)}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .photo .badge{position:absolute;left:18px;top:18px;background:var(--sun);color:var(--ink);font-weight:800;font-size:18px;padding:8px 15px;border-radius:100px}
+  .photo .sgsl{position:absolute;left:18px;right:18px;bottom:18px;margin:0;background:rgba(21,57,91,.9);border-radius:18px;padding:12px 16px;font-weight:800;font-size:17px;line-height:1.25}
+  .photo .sgsl span{color:var(--sun)}
+  .url{position:absolute;left:64px;bottom:26px;margin:0;font-weight:800;font-size:19px;display:flex;align-items:center;gap:16px}
+  .url img{height:28px;filter:brightness(0) invert(1)}
+</style>
+</head>
+<body>
+<div class="v">
+  <img class="fleur" src="https://enjoylife.b-cdn.net/Flore/web/fleur-flore-festival.webp" alt="">
+  <div class="txt">
+    <span class="pastille"><b></b>Offre réservée aux CSE</span>
+    <h1><span class="estl">ESTL</span><span class="suite">en concert à <span>Bourg-en-Bresse</span></span></h1>
+    <p class="quand"><b>Samedi 17 avril 2027, en soirée</b>, au FLORE Festival,<br>avec Kristina Moe Hals juste avant.</p>
+    <p class="prix"><b>15 €</b>la soirée<s>19,99 €</s></p>
+  </div>
+  <div class="photo">
+    <img src="/assets/artistes/estl-flore-festival-web.jpg" alt="ESTL">
+    <span class="badge">À l'affiche</span>
+    <p class="sgsl">Food court et bars <span>sans gluten et sans lactose</span> : tout le monde mange.</p>
+  </div>
+  <p class="url"><img src="https://enjoylife.b-cdn.net/Flore/FLORE-FESTIVAL-LOGO.svg" alt="FLORE Festival">flore-festival.fr/cse</p>
+</div>
+</body>
+</html>

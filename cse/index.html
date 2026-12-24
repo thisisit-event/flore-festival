@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESTL en concert à Bourg-en-Bresse · Offre CSE · FLORE Festival, samedi 17 avril 2027</title>
+<meta name="description" content="Offre réservée aux CSE : la soirée ESTL au FLORE Festival, samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse, avec Kristina Moe Hals juste avant. 15 € au lieu de 19,99 €.">
+<!-- Page spéciale CSE (offre Soirée ESTL) : envoyée seulement par mail, jamais liée depuis le site, cachée des moteurs.
+     Lien des mails : /cse/?pour=Nom%20de%20l%27entreprise (affiche le nom, note la provenance cse-nom-de-l-entreprise dans Weezevent). -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3F93C4">
+<meta property="og:title" content="ESTL en concert à Bourg-en-Bresse, au tarif CSE">
+<meta property="og:description" content="Samedi 17 avril 2027, en soirée, au FLORE Festival à Ainterexpo. Offre réservée aux CSE.">
+<meta property="og:image" content="https://flore-festival.fr/cse/kit/visuel-intranet-cse-flore-festival.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
+<link rel="preconnect" href="https://widget.weezevent.com">
+<link rel="stylesheet" href="/assets/flore.css?v=20261220nf">
+<style>
+  /* Page CSE · Soirée ESTL. Même univers que le site : ciel, Telegraf, lime, cartes blanches arrondies. */
+  body.cse{background:linear-gradient(180deg,#4FA0D2 0%,#3F93C4 38%,#2E7FB8 100%);color:#fff;overflow-x:clip}
+  .cse h1,.cse h2,.cse h3{font-family:'Telegraf',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1}
+  .cse .hl{color:var(--sun)}
+  .cse section{position:relative}
+  .sec{padding:110px 0}
+  .titre{font-size:clamp(2.3rem,4.8vw,4rem);max-width:16ch;margin-bottom:18px}
+  .titre-c{text-align:center;margin-left:auto;margin-right:auto}
+  .chapo{font-size:1.15rem;line-height:1.6;color:rgba(255,255,255,.9);max-width:52ch}
+  .chapo-c{text-align:center;margin:0 auto}
+  .pastille{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:700;font-size:.92rem;padding:9px 16px;border-radius:100px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .pastille b{width:8px;height:8px;border-radius:50%;background:var(--sun);display:inline-block}
+
+  /* En-tête */
+  .cse-haut{position:fixed;inset:0 0 auto;z-index:80;padding:16px 0;transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+  .cse-haut.colle{background:rgba(46,127,184,.94);box-shadow:0 10px 30px rgba(11,24,50,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .cse-haut .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .cse-haut img{height:30px;width:auto;filter:brightness(0) invert(1)}
+  .cse-haut .btn{padding:12px 22px;font-size:.95rem}
+
+  /* Premier écran : le clip en grand */
+  .une{padding:128px 0 70px;overflow:hidden}
+  .une::before{content:"";position:absolute;right:-6%;top:-4%;width:min(620px,52vw);aspect-ratio:1;background:url("https://enjoylife.b-cdn.net/Flore/web/fleur-flore-festival.webp") center/contain no-repeat;opacity:.22;pointer-events:none}
+  .une-grille{position:relative;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:52px;align-items:center}
+  .nw{white-space:nowrap}
+  .une h1{margin:22px 0 0}
+  .une h1 .estl{display:block;font-size:clamp(5.4rem,13vw,11rem);line-height:.82;letter-spacing:-.045em}
+  .une h1 .suite{display:block;font-size:clamp(1.8rem,3.1vw,2.8rem);line-height:1.04;margin-top:14px}
+  .une-txt{margin:24px 0 0;font-size:1.15rem;line-height:1.55;color:rgba(255,255,255,.92);max-width:40ch}
+  .une-txt strong{color:#fff}
+  .prix-une{display:inline-flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:28px 0 30px;background:#fff;color:var(--ink);border-radius:var(--r-md);padding:14px 22px;box-shadow:var(--shadow)}
+  .prix-une b{font-size:2.6rem;line-height:1;letter-spacing:-.03em}
+  .prix-une span{font-weight:700}
+  .prix-une s{color:var(--ink-soft);font-weight:700}
+  .une-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .clip{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:#0b1832;box-shadow:var(--shadow-lg);cursor:pointer;border:0;padding:0;isolation:isolate;font:inherit;color:inherit}
+  .clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.23);transition:transform .8s var(--ease)}
+  .clip:hover img{transform:scale(1.27)}
+  .clip::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,24,50,.72) 0%,rgba(11,24,50,0) 55%);z-index:1}
+  .clip .lecture{position:absolute;left:50%;top:50%;z-index:2;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 14px 40px rgba(146,168,36,.55);transition:transform .3s cubic-bezier(.34,1.45,.5,1)}
+  .clip:hover .lecture{transform:scale(1.08)}
+  .clip .lecture svg{width:34px;height:34px;margin-left:5px}
+  .clip .legende{position:absolute;left:26px;right:26px;bottom:22px;z-index:2;text-align:left;color:#fff}
+  .clip .legende strong{display:block;font-size:1.5rem;font-weight:800;line-height:1.1}
+  .clip .legende small{font-size:.95rem;opacity:.85}
+  .clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5}
+  .clip.joue{cursor:default}
+  .references{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .references span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:100px;padding:8px 14px;font-weight:700;font-size:.88rem;line-height:1.25}
+
+  /* La soirée */
+  .etapes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:56px;max-width:1040px;margin-left:auto;margin-right:auto}
+  .etape{background:#fff;color:var(--ink);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .etape .ph{position:relative;aspect-ratio:5/4;overflow:hidden;background:var(--sky-soft)}
+  .etape .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+  .etape:hover .ph img{transform:scale(1.04)}
+  .etape .quand{position:absolute;left:16px;top:16px;background:var(--sun);color:var(--ink);font-weight:800;font-size:.9rem;padding:7px 13px;border-radius:100px}
+  .etape .corps{padding:24px 26px 28px}
+  .etape h3{font-size:1.7rem;margin-bottom:8px}
+  .etape p{color:var(--ink-soft);line-height:1.55}
+  .etape.vedette{outline:4px solid var(--sun);outline-offset:-4px}
+  .etape .ecoute{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:800;color:var(--sky-deep);text-decoration:none;background:none;border:0;padding:6px 0;font-size:1rem;cursor:pointer;font-family:inherit}
+  .note-horaires{text-align:center;margin-top:26px;color:rgba(255,255,255,.85);font-size:.98rem}
+
+  /* Tout le monde mange */
+  .manger{background:#fff;color:var(--ink);border-radius:var(--r-xl);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);box-shadow:var(--shadow-lg)}
+  .manger-txt{padding:60px 56px}
+  .manger .pastille{background:var(--sky-pale);border-color:var(--sky-soft);color:var(--ink)}
+  .manger h2{font-size:clamp(2.2rem,4.2vw,3.5rem);margin:20px 0 18px;max-width:13ch}
+  .manger h2 .hl{color:var(--sky-deep)}
+  .manger p{color:var(--ink-soft);font-size:1.1rem;line-height:1.6;max-width:46ch}
+  .manger p strong{color:var(--ink)}
+  .puces{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .puces span{background:var(--sky-pale);color:var(--ink);font-weight:700;font-size:.95rem;padding:9px 15px;border-radius:100px}
+  .manger-media{position:relative;min-height:460px;background:var(--ink);overflow:hidden}
+  .manger-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .manger-media .voile{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:44px 42px;background:linear-gradient(0deg,rgba(11,24,50,.82) 0%,rgba(11,24,50,.35) 55%,rgba(11,24,50,0) 100%)}
+  .manger-media .gros{font-family:'Telegraf',sans-serif;font-weight:800;font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.02;letter-spacing:-.025em;color:#fff;max-width:13ch}
+  .manger-media .gros span{display:block;color:var(--sun)}
+  .manger-media .sous{margin-top:14px;color:rgba(255,255,255,.85);font-weight:700;font-size:1rem}
+
+  /* Le tarif et la billetterie */
+  .offre-grille{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;align-items:start;margin-top:50px}
+  .billet{position:relative;background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:34px 32px 30px;box-shadow:var(--shadow-lg)}
+  .billet .surt{display:inline-block;font-weight:800;font-size:.85rem;background:var(--sun);color:var(--ink);padding:6px 12px;border-radius:100px}
+  .billet h3{font-size:2.4rem;margin:6px 0 4px}
+  .billet .infos{font-weight:700;line-height:1.45;margin-bottom:22px}
+  .billet ul{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+  .billet li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px 0;border-bottom:1.5px solid var(--line)}
+  .billet li span{font-weight:700;font-size:1.05rem;line-height:1.3}
+  .billet li span small{display:block;font-weight:400;font-size:.88rem;opacity:.8}
+  .billet li b{font-size:2rem;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+  .billet li b s{font-size:1rem;font-weight:700;color:var(--ink-soft);margin-left:6px;letter-spacing:0}
+  .billet .acces{margin-top:18px;font-weight:700;line-height:1.45}
+  .billet .petit{margin-top:10px;font-size:.88rem;color:var(--ink-soft);line-height:1.45}
+  .guichet{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:30px 30px 24px;box-shadow:var(--shadow-lg);min-height:360px}
+  .guichet-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap;margin-bottom:16px}
+  .guichet-tete h3{font-size:1.6rem}
+  .guichet-tete p{color:var(--ink-soft);font-size:.95rem}
+  .attente{border:2px dashed var(--sky-mid);border-radius:var(--r-md);padding:44px 24px;text-align:center;color:var(--ink-soft);line-height:1.5}
+  .attente strong{display:block;color:var(--ink);font-size:1.15rem;margin-bottom:6px}
+  .guichet .sur{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:.88rem;color:var(--ink-soft)}
+  .guichet .sur svg{width:16px;height:16px;flex:none}
+
+  /* Pour l'élu */
+  .elu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:50px}
+  .elu > div{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:var(--r-lg);padding:30px 28px}
+  .elu .num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:800;font-size:1.1rem;margin-bottom:18px}
+  .elu h3{font-size:1.45rem;margin-bottom:10px}
+  .elu p{color:rgba(255,255,255,.9);line-height:1.55}
+  .elu p a{color:#fff;font-weight:700}
+
+  /* Le kit */
+  .kit{background:#fff;color:var(--ink);border-radius:var(--r-xl);padding:56px 52px;box-shadow:var(--shadow-lg)}
+  .kit .titre{color:var(--ink)}
+  .kit .chapo{color:var(--ink-soft)}
+  .kit-grille{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;margin-top:40px;align-items:start}
+  .kit h3{font-size:1.3rem;margin-bottom:12px}
+  .message{white-space:pre-line;font-size:.98rem;line-height:1.55;background:var(--sky-pale);border-radius:var(--r-sm);padding:20px 22px;margin-bottom:16px;color:var(--ink)}
+  .lien-cse{display:flex;gap:10px;flex-wrap:wrap}
+  .lien-cse input{flex:1 1 220px;min-width:0;height:50px;border:2px solid var(--line);border-radius:100px;padding:0 18px;font:400 .98rem 'Telegraf',sans-serif;color:var(--ink);background:#fff}
+  .copie-ok{display:inline-block;font-weight:800;font-size:.92rem;margin-left:10px;color:var(--sun-deep);opacity:0;transition:opacity .2s}
+  .copie-ok.vu{opacity:1}
+  .docs{display:grid;gap:18px}
+  .doc{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;background:var(--sky-pale);border-radius:var(--r-md);padding:14px;text-decoration:none;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .doc:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+  .doc img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 6px 16px rgba(21,57,91,.15)}
+  .doc strong{display:block;font-size:1.12rem;line-height:1.2}
+  .doc small{display:block;font-size:.9rem;color:var(--ink-soft);margin-top:4px}
+  .doc em{display:inline-block;margin-top:8px;font-style:normal;font-weight:800;font-size:.92rem;color:var(--sky-deep)}
+
+  /* Questions */
+  .q-grille{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:start;margin-top:44px}
+  .faq{display:grid;gap:12px}
+  .faq details{background:#fff;color:var(--ink);border-radius:var(--r-md);box-shadow:var(--shadow-sm)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:800;font-size:1.1rem;line-height:1.3}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sky-pale);display:grid;place-items:center;font-style:normal;font-size:1.3rem;transition:transform .25s var(--ease),background .25s}
+  .faq details[open] summary i{transform:rotate(45deg);background:var(--sun)}
+  .faq details p{padding:0 24px 22px;color:var(--ink-soft);line-height:1.6}
+  .contact{background:var(--ink);border-radius:var(--r-lg);padding:32px 30px;position:sticky;top:96px;box-shadow:var(--shadow-lg)}
+  .contact h3{font-size:1.6rem;margin-bottom:12px}
+  .contact p{color:rgba(255,255,255,.85);line-height:1.55;margin-bottom:20px}
+  .contact .btn{width:100%;margin-bottom:10px}
+
+  /* Partenaires et pied de page */
+  .parts{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:34px 36px;box-shadow:var(--shadow)}
+  .parts p{font-weight:800;margin-bottom:22px}
+  .parts-ligne{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 36px}
+  .parts-ligne img{height:var(--h);width:auto;display:block}
+  .pied{padding:70px 0 40px;color:rgba(255,255,255,.8);font-size:.92rem}
+  .pied .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+  .pied img{width:min(300px,70vw);height:auto;display:block;margin-bottom:14px}
+  .pied strong{color:#fff}
+  .pied .lgl-link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:10px 6px}
+
+  /* Bouton qui suit sur téléphone */
+  .suit{display:none}
+  @media(max-width:760px){
+    .suit{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:70;transition:transform .3s var(--ease),opacity .3s}
+    .suit.cache{transform:translateY(140%);opacity:0;pointer-events:none}
+    .suit .btn{width:100%}
+  }
+  @media(max-width:980px){
+    .une-grille,.offre-grille,.kit-grille,.q-grille,.manger{grid-template-columns:minmax(0,1fr)}
+    .etapes,.elu{grid-template-columns:minmax(0,1fr)}
+    .etapes{max-width:560px;margin-left:auto;margin-right:auto}
+    .contact{position:relative;top:0}
+    .manger-media{min-height:380px}
+    .manger-media .voile{padding:30px 24px}
+  }
+  @media(max-width:980px){
+    .une-grille{display:flex;flex-direction:column;align-items:stretch;gap:0}
+    .une-texte{display:contents}
+    .une .pastille{order:1;align-self:flex-start}
+    .une h1{order:2}
+    .une-clip{order:3;margin-top:26px}
+    .une-txt{order:4}
+    .prix-une{order:5;align-self:flex-start}
+    .une-cta{order:6}
+  }
+  @media(max-width:560px){
+    .sec{padding:80px 0}
+    .une h1 .estl{font-size:4.6rem}
+    .une h1 .suite{font-size:1.7rem;margin-top:10px}
+    .une-txt{font-size:1.02rem}
+    .clip .legende{left:16px;right:16px;bottom:12px}
+    .clip .legende strong{font-size:1.05rem}
+    .clip .legende small{display:none}
+    .references span{font-size:.8rem;padding:7px 12px}
+    .prix-une{padding:12px 18px;gap:4px 12px}
+    .prix-une b{font-size:2.2rem}
+    .prix-une span{order:3;flex-basis:100%;font-size:.95rem}
+    .une{padding-top:104px}
+    .une-cta .btn{width:100%}
+    .clip .lecture{width:76px;height:76px;margin:-38px 0 0 -38px}
+    .manger-txt{padding:40px 24px}
+    .kit{padding:40px 22px}
+    .guichet{padding:22px 16px 18px}
+    .billet{padding:28px 22px 24px}
+    .doc{grid-template-columns:92px minmax(0,1fr);gap:14px}
+    .parts{padding:28px 22px}
+    .parts-ligne{justify-content:center}
+  }
+</style>
+</head>
+<body class="cse">
+<div class="grain" aria-hidden="true"></div>
+
+<header class="cse-haut" id="haut">
+  <div class="wrap">
+    <img src="https://enjoylife.b-cdn.net/Flore/FLORE-FESTIVAL-LOGO.svg" alt="FLORE Festival" width="106" height="30">
+    <button type="button" class="btn btn-sun" data-aller="guichet">Réserver au tarif CSE</button>
+  </div>
+</header>
+
+<main>
+<section class="une">
+  <div class="wrap une-grille">
+    <div class="une-texte">
+      <span class="pastille" id="pourPastille"><b></b>Offre réservée aux CSE</span>
+      <h1><span class="estl">ESTL</span><span class="suite">en concert à<br><span class="hl nw">Bourg-en-Bresse</span></span></h1>
+      <p class="une-txt"><strong>Samedi 17 avril 2027, en soirée</strong>, au FLORE Festival à Ainterexpo, avec Kristina Moe Hals juste avant. Et sur place, un food court et des bars <strong>entièrement sans gluten et sans lactose</strong> : tout le monde mange.</p>
+      <p class="prix-une"><b>15 €</b><span>la soirée pour vos salariés</span><s>19,99 €</s></p>
+      <div class="une-cta">
+        <button type="button" class="btn btn-sun" data-aller="guichet">Réserver au tarif CSE</button>
+        <button type="button" class="btn btn-ghost-w" data-jouer>Regarder le clip</button>
+      </div>
+    </div>
+    <div class="une-clip">
+      <button type="button" class="clip" id="clip" data-clip="43u3XFk1SDo" aria-label="Lire le clip d'ESTL, Te rencontrer encore">
+        <img src="https://i.ytimg.com/vi/43u3XFk1SDo/maxresdefault.jpg" alt="" fetchpriority="high">
+        <span class="lecture" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#15395B"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <span class="legende"><strong>« Te rencontrer encore »</strong><small>Le clip d'ESTL</small></span>
+      </button>
+      <div class="references">
+        <span>Sélectionnée parmi les Révélations des Victoires de la Musique 2027</span>
+        <span>Vue sur la scène des NRJ Music Awards</span>
+        <span>Invitée d'un prime de la Star Academy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="soiree">
+  <div class="wrap">
+    <h2 class="titre titre-c">Une soirée de concerts, <span class="hl">à deux pas</span> de chez vous</h2>
+    <p class="chapo chapo-c">FLORE, c'est le nouveau festival pop de l'Ain, au parc des expositions de <span class="nw">Bourg-en-Bresse</span>. Dès 18 h, on se gare gratuitement, on dîne, on fait un tour à la Boutique, puis le hall se remplit pour deux artistes.</p>
+    <div class="etapes">
+      <article class="etape">
+        <div class="ph"><img src="https://enjoylife.b-cdn.net/Flore/web/kristina-moe-hals-flore-festival.webp" alt="Kristina Moe Hals" loading="lazy"><span class="quand">En première partie</span></div>
+        <div class="corps"><h3>Kristina Moe Hals</h3><p>De la pop nordique, pour sa première date en France.</p>
+          <a class="ecoute" href="https://www.youtube.com/watch?v=OHD0swef490" target="_blank" rel="noopener">L'écouter →</a></div>
+      </article>
+      <article class="etape vedette">
+        <div class="ph"><img src="/assets/artistes/estl-flore-festival-web.jpg" alt="ESTL" loading="lazy" style="object-position:50% 25%"><span class="quand">À l'affiche</span></div>
+        <div class="corps"><h3>ESTL</h3><p>Chanson française au piano-voix : « Te rencontrer encore », son nouvel EP « On ne rattrape pas le vent », et 170 000 abonnés sur Instagram.</p>
+          <button type="button" class="ecoute" data-jouer>Revoir le clip →</button></div>
+      </article>
+    </div>
+    <p class="note-horaires">Horaires précis annoncés au printemps. Fin des concerts à 22 h. Photo d'ESTL © Clara Ruby.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="manger">
+      <div class="manger-txt">
+        <span class="pastille"><b></b>Le Jardin des Saveurs</span>
+        <h2>Ici, <span class="hl">tout le monde</span> mange de tout</h2>
+        <p>Le Jardin des Saveurs, le food court du festival, et les bars sont <strong>entièrement sans gluten et sans lactose</strong>, vérifiés par FLORE avant le festival. Les collègues qui font attention à leur assiette mangent comme tout le monde, sans rien demander.</p>
+        <div class="puces"><span>Stands de cuisine</span><span>Pizzas de Sans Gluten Pizza</span><span>Bars</span><span>Boutique de créateurs</span></div>
+        <p style="margin-top:20px;font-size:.95rem">Les repas et les boissons se paient sur place.</p>
+      </div>
+      <div class="manger-media">
+        <video autoplay muted loop playsinline preload="metadata" poster="https://enjoylife.b-cdn.net/Flore/videos/jardin-marguerites-affiche-flore-festival.webp" aria-hidden="true"><source src="https://enjoylife.b-cdn.net/Flore/videos/jardin-marguerites-flore-festival.mp4" type="video/mp4"></video>
+        <div class="voile">
+          <p class="gros">Sans gluten et sans lactose, <span>de l'assiette au verre.</span></p>
+          <p class="sous">Le premier festival sans gluten et sans lactose</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tarif">
+  <div class="wrap">
+    <h2 class="titre">Le tarif de <span class="hl">vos salariés</span></h2>
+    <p class="chapo">Réservé aux CSE, et visible seulement sur cette page.</p>
+    <div class="offre-grille">
+      <div class="billet">
+        <p class="surt" id="billetPour">Offre CSE</p>
+        <h3>Soirée ESTL</h3>
+        <p class="infos">Samedi 17 avril 2027, 18 h → 22 h<br>Ainterexpo, Bourg-en-Bresse</p>
+        <ul>
+          <li><span>Adulte</span><b>15 €<s>19,99 €</s></b></li>
+          <li><span>Enfant<small>de 6 à 14 ans</small></span><b>5 €</b></li>
+          <li><span>Moins de 6 ans</span><b>Gratuit</b></li>
+        </ul>
+        <p class="acces">Accès à tout le festival de 18 h à 22 h : concerts, food court, bars et Boutique.</p>
+        <p class="petit">Jusqu'au 5 avril 2027, dans la limite des places réservées aux CSE. Prix par billet, hors frais de service.</p>
+      </div>
+      <div class="guichet" id="guichet">
+        <div class="guichet-tete"><h3>Réserver</h3><p>Seul le tarif CSE s'affiche ici.</p></div>
+        <div id="weezCse"></div>
+        <p class="sur"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Billetterie officielle Weezevent, paiement sécurisé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:10px">
+  <div class="wrap">
+    <h2 class="titre">Pour le CSE, <span class="hl">rien à gérer</span></h2>
+    <div class="elu">
+      <div><span class="num">1</span><h3>Aucun stock, aucune avance</h3><p>Vous transférez le lien de cette page. Chaque salarié réserve, paie en ligne et reçoit son billet par e-mail.</p></div>
+      <div><span class="num">2</span><h3>Une facture au nom du CSE</h3><p>Vous préférez commander pour tout le monde ? Réglez en ligne et recevez une facture au nom du CSE. Par virement, <a href="mailto:contact@flore-festival.fr?subject=CSE%2C%20commande%20par%20virement">écrivez-nous</a> avant le 26 mars.</p></div>
+      <div><span class="num">3</span><h3>Tout est prêt à envoyer</h3><p>Le message, le lien de votre CSE, l'affiche et le visuel pour l'intranet sont juste en dessous.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kit" style="padding-top:10px">
+  <div class="wrap">
+    <div class="kit">
+      <h2 class="titre">Le kit de l'élu</h2>
+      <p class="chapo">Tout est rédigé et mis en page. Vous copiez, vous affichez, c'est tout.</p>
+      <div class="kit-grille">
+        <div>
+          <h3>Le message pour vos salariés</h3>
+          <div class="message" id="kitMessage"></div>
+          <button type="button" class="btn btn-sun" data-copier="kitMessage">Copier le message</button><span class="copie-ok" id="ok-kitMessage">Copié</span>
+          <h3 style="margin-top:30px">Le lien de votre CSE</h3>
+          <div class="lien-cse"><input id="kitLien" type="text" readonly aria-label="Lien de la page CSE"><button type="button" class="btn btn-ink" data-copier="kitLien">Copier</button></div>
+          <span class="copie-ok" id="ok-kitLien" style="margin:8px 0 0">Copié</span>
+        </div>
+        <div class="docs">
+          <a class="doc" href="/cse/kit/affiche-cse-estl-flore-festival.pdf" download>
+            <img src="/cse/kit/affiche-cse-estl-flore-festival-apercu.png" alt="" loading="lazy" width="236" height="334">
+            <span><strong>L'affiche A4</strong><small>Pour le panneau du CSE et la salle de pause</small><em>Télécharger le PDF</em></span></a>
+          <a class="doc" href="/cse/kit/visuel-intranet-cse-flore-festival.png" download>
+            <img src="/cse/kit/visuel-intranet-cse-flore-festival.png" alt="" loading="lazy" width="1200" height="628">
+            <span><strong>Le visuel pour l'intranet</strong><small>Pour la newsletter, l'intranet et les écrans</small><em>Télécharger l'image</em></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="questions" style="padding-top:10px">
+  <div class="wrap">
+    <h2 class="titre">Les questions des élus</h2>
+    <div class="q-grille">
+      <div class="faq">
+        <details><summary>Faut-il avancer de l'argent ?<i aria-hidden="true">+</i></summary><p>Non. Chaque salarié réserve et paie lui-même au tarif CSE, avec le lien de cette page. Le CSE ne paie que s'il choisit de commander pour tout le monde.</p></details>
+        <details><summary>Y a-t-il un minimum de billets ?<i aria-hidden="true">+</i></summary><p>Non, le tarif CSE vaut dès le premier billet.</p></details>
+        <details><summary>Peut-on avoir une facture ?<i aria-hidden="true">+</i></summary><p>Oui, au nom du CSE, quand le CSE commande pour ses salariés.</p></details>
+        <details><summary>Comment les salariés reçoivent-ils leurs billets ?<i aria-hidden="true">+</i></summary><p>Par e-mail. Ils le montrent à l'entrée sur leur téléphone ou imprimé.</p></details>
+        <details><summary>Et si un salarié ne peut plus venir ?<i aria-hidden="true">+</i></summary><p>Il peut donner son billet à un collègue ou à un proche : le billet vaut pour la personne que l'acheteur désigne. Les billets ne sont ni repris ni échangés, sauf annulation du festival.</p></details>
+        <details><summary>Et ceux qui veulent toute la journée ?<i aria-hidden="true">+</i></summary><p>Le festival ouvre dès 11 h, avec aussi Lily, MARGO et RAYANN. Le Pass Journée est en vente au tarif public : 35 €, ou 28 € la place dès 4 billets.</p></details>
+        <details><summary>Comment venir ?<i aria-hidden="true">+</i></summary><p>Ainterexpo, 25 avenue du Maréchal Juin à Bourg-en-Bresse. A40 ou A39, sortie 7, et parking gratuit de plus de 2 000 places. Tout se passe à l'intérieur et de plain-pied.</p></details>
+      </div>
+      <aside class="contact">
+        <h3>Une question avant de commander ?</h3>
+        <p>Une personne de l'équipe vous répond, et vous rappelle si vous préférez.</p>
+        <a class="btn btn-sun" href="mailto:contact@flore-festival.fr?subject=CSE%2C%20soir%C3%A9e%20ESTL%20du%2017%20avril">Nous écrire</a>
+        <a class="btn btn-ghost-w" href="mailto:contact@flore-festival.fr?subject=CSE%2C%20merci%20de%20me%20rappeler&amp;body=Mon%20num%C3%A9ro%20%3A%20%0AMon%20entreprise%20%3A%20%0ALe%20meilleur%20moment%20pour%20m%27appeler%20%3A%20">Être rappelé</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section style="padding:10px 0 0">
+  <div class="wrap">
+    <div class="parts">
+      <p>Avec le soutien de</p>
+      <div class="parts-ligne">
+        <img src="https://enjoylife.b-cdn.net/Flore/web/logo-schar-flore-festival.webp" alt="Schär, parrain fondateur" style="--h:84px" loading="lazy">
+        <img src="https://enjoylife.b-cdn.net/Flore/web/logo-gutsense-flore-festival.webp" alt="Gutsense" style="--h:44px" loading="lazy">
+        <img src="https://enjoylife.b-cdn.net/Flore/web/logo-afdiag-flore-festival.webp" alt="AFDIAG" style="--h:38px" loading="lazy">
+        <img src="https://enjoylife.b-cdn.net/Flore/web/logo-sans-gluten-pizza-flore-festival.webp" alt="Sans Gluten Pizza" style="--h:66px" loading="lazy">
+        <img src="https://enjoylife.b-cdn.net/Flore/web/logo-radio-scoop-flore-festival.webp" alt="Radio Scoop" style="--h:50px" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div>
+      <img src="/assets/logo-flore-white.png" alt="FLORE Festival" width="1800" height="780" loading="lazy">
+      <strong>Samedi 17 avril 2027, 11 h → 22 h</strong><br>Ainterexpo, Bourg-en-Bresse
+    </div>
+    <div>FLORE Festival, une organisation MG Entertainment<br><button type="button" class="lgl-link" data-legal="mentions">Mentions légales</button> <button type="button" class="lgl-link" data-legal="cgv">CGV</button></div>
+  </div>
+</footer>
+
+<div class="suit cache" id="suit"><button type="button" class="btn btn-sun" data-aller="guichet">Réserver au tarif CSE, 15 €</button></div>
+
+<script>
+(function(){
+  /* ---------------------------------------------------------------
+     Module Weezevent filtré « CSE Soirée ESTL » (id 31314, créé le
+     24/12/2026 après le oui de Morgan) : n'affiche que les 3 tarifs du
+     groupe OFFRE CSE. Le paramètre o est ajouté plus bas.
+     --------------------------------------------------------------- */
+  var WEEZ_CSE = 'https://widget.weezevent.com/ticket/7ce9b339-f605-46de-9fd6-acb2b9266eaa?id_evenement=2235763&locale=fr-FR&code=15099&width_auto=1&color_primary=0032FA';
+
+  /* --- Entreprise : /cse/?pour=Nom affiche le nom et note la provenance cse-nom --- */
+  var q = new URLSearchParams(location.search);
+  var pour = (q.get('pour') || '').replace(/\s+/g, ' ').trim().slice(0, 48);
+  function slug(t){ return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); }
+  var o = (q.get('o') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  if (!o) o = pour ? 'cse-' + slug(pour) : 'cse';
+  if (o.indexOf('cse') !== 0) o = 'cse-' + o;
+  if (pour){
+    var p = document.getElementById('pourPastille'); p.lastChild.textContent = 'Pour les salariés de ' + pour;
+    document.getElementById('billetPour').textContent = 'Offre CSE, ' + pour;
+  }
+  var lienPage = location.origin + '/cse/' + (pour ? '?pour=' + encodeURIComponent(pour) : '');
+
+  /* --- Le clip : lu sur place, au clic --- */
+  var clip = document.getElementById('clip');
+  function jouer(){
+    if (clip.classList.contains('joue')) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + clip.getAttribute('data-clip') + '?autoplay=1&rel=0&playsinline=1';
+    f.title = 'ESTL, Te rencontrer encore (clip)'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    clip.appendChild(f); clip.classList.add('joue');
+  }
+  clip.addEventListener('click', jouer);
+  document.addEventListener('click', function(ev){
+    if (!ev.target.closest('[data-jouer]')) return;
+    var y = clip.getBoundingClientRect().top + window.scrollY - 110;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    setTimeout(jouer, 450);
+  });
+
+  /* --- Kit : le message et le lien, avec le nom de l'entreprise --- */
+  var msg = 'ESTL en concert à Bourg-en-Bresse, au tarif CSE\n\n' +
+    'Samedi 17 avril 2027, en soirée, au FLORE Festival à Ainterexpo : ESTL, sélectionnée parmi les Révélations des Victoires de la Musique 2027, avec Kristina Moe Hals juste avant.\n\n' +
+    'Tarif CSE : 15 € l\'adulte au lieu de 19,99 €, 5 € l\'enfant de 6 à 14 ans, gratuit pour les moins de 6 ans (hors frais de service). Accès à tout le festival de 18 h à 22 h.\n\n' +
+    'Parking gratuit. Food court et bars sur place, entièrement sans gluten et sans lactose : tout le monde mange de tout.\n\n' +
+    'Réservez avant le 5 avril 2027 : ' + lienPage;
+  document.getElementById('kitMessage').textContent = msg;
+  document.getElementById('kitLien').value = lienPage;
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-copier]'); if (!b) return;
+    var id = b.getAttribute('data-copier'), el = document.getElementById(id);
+    var texte = el.tagName === 'INPUT' ? el.value : el.textContent;
+    function ok(){ var s = document.getElementById('ok-' + id); s.classList.add('vu'); setTimeout(function(){ s.classList.remove('vu'); }, 2200); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texte).then(ok, function(){});
+    else { var t = document.createElement('textarea'); t.value = texte; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); }
+  });
+
+  /* --- Billetterie CSE : chargée à l'approche de la section --- */
+  var zone = document.getElementById('weezCse'), weezPret = false;
+  function chargerWeez(){
+    if (weezPret) return; weezPret = true;
+    if (!WEEZ_CSE){
+      zone.innerHTML = '<div class="attente"><strong>Ici, la billetterie des CSE</strong>Le module Weezevent qui n\'affiche que le tarif CSE sera branché ici dès sa création.</div>';
+      return;
+    }
+    var src = WEEZ_CSE + (WEEZ_CSE.indexOf('?') < 0 ? '?' : '&') + 'o=' + encodeURIComponent(o);
+    var a = document.createElement('a');
+    a.className = 'weezevent-widget-integration'; a.title = 'Billetterie CSE'; a.target = '_blank';
+    a.href = src; a.setAttribute('data-src', src); a.setAttribute('data-id', '2235763');
+    a.setAttribute('data-resize', '1'); a.setAttribute('data-width_auto', '1'); a.setAttribute('data-noscroll', '0');
+    a.setAttribute('data-use-container', 'yes'); a.setAttribute('data-type', 'neo');
+    a.textContent = 'Billetterie CSE';
+    zone.appendChild(a);
+    var sc = document.createElement('script'); sc.src = 'https://widget.weezevent.com/weez.js'; sc.async = true; document.body.appendChild(sc);
+  }
+  var guichet = document.getElementById('guichet');
+  if ('IntersectionObserver' in window){
+    var ioW = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ chargerWeez(); ioW.disconnect(); } }, { rootMargin: '700px 0px' });
+    ioW.observe(guichet);
+  } else chargerWeez();
+
+  /* --- Défilement vers une section, sans « # » dans l'adresse --- */
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-aller]'); if (!b) return;
+    var cible = document.getElementById(b.getAttribute('data-aller'));
+    if (cible === guichet){ chargerWeez(); if (window.fbq) window.fbq('track', 'InitiateCheckout'); }
+    var y = cible.getBoundingClientRect().top + window.scrollY - 100;
+    window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+
+  /* --- En-tête qui se pose au défilement, bouton qui suit sur téléphone --- */
+  var haut = document.getElementById('haut'), suit = document.getElementById('suit');
+  var uneVue = true, guichetVu = false;
+  function majSuit(){ suit.classList.toggle('cache', uneVue || guichetVu); }
+  window.addEventListener('scroll', function(){ haut.classList.toggle('colle', window.scrollY > 30); }, { passive: true });
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ uneVue = es[0].isIntersecting; majSuit(); }).observe(document.querySelector('.une'));
+    new IntersectionObserver(function(es){ guichetVu = es[0].isIntersecting; majSuit(); }).observe(guichet);
+  }
+
+  /* --- Vidéo du jardin : en pause hors écran --- */
+  var v = document.querySelector('.manger-media video');
+  if (v && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } else v.pause(); }); }).observe(v);
+  }
+})();
+</script>
+<script src="/legal.js?v=20261219ck2" defer></script>
+</body>
+</html>
