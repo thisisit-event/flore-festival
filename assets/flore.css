@@ -1140,3 +1140,75 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
 .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-8.6px) rotate(-45deg)}
 @media(max-height:640px){.mobile-menu .m-main a{font-size:1.3rem;padding:10px 0}}
+
+/* ============================================================
+   PASSE TÉLÉPHONE (24/12/2026)
+   Sous 768 px ou au doigt seulement, sauf la première règle.
+   ============================================================ */
+/* Tiroir fermé : son ombre dépassait en gris sur le bord droit de la page (déjà réglé sur l'accueil) */
+.ticket-drawer:not(.open){box-shadow:none}
+@media(max-width:768px){
+  /* Titres et questions : plus de mot seul sur la dernière ligne (« flou », « FLORE », « ? ») */
+  h1,h2,h3,summary{text-wrap:balance}
+  .sec-head p{text-wrap:pretty}
+
+  /* Petits textes : 12 px au moins en capitales, 13 px en minuscules */
+  .kicker{font-size:.82rem}
+  .sf-nl-legal,p.legal-mini,p.legal-mini .lgl-link{font-size:.8125rem}
+  p.legal-mini,p.legal-mini .lgl-link{color:#46627C}
+  body .hero-dl-label{font-size:.78rem}
+  body .hero-dl-corner{font-size:.75rem}
+  body .cd-label{font-size:.75rem;letter-spacing:.02em}
+  body .sponsor-tier{font-size:.75rem;letter-spacing:.02em}
+  body .la-badge{font-size:.75rem;letter-spacing:.03em}
+  body .la-genre{font-size:.82rem}
+  body .ip-dl-label{font-size:.78rem}
+  body .dog-price span,body .ht-marks span,body .artist-photo-credit,body .embed-gate>small{font-size:.75rem}
+  .espace-card .e-kicker{font-size:.78rem;letter-spacing:.08em}
+  .tl-card .tl-tag{font-size:.75rem;letter-spacing:.06em}
+
+  /* Bouton posé juste sous un paragraphe : il ne touche plus le texte */
+  .value-card p+.btn,body #loger .value-card>.btn{margin-top:18px;padding-top:15px}
+  .pa-renvoi a{white-space:nowrap}
+}
+@media(max-width:680px){
+  /* Questions dépliables : une seule marge, comme sur l'accueil (la carte et la question s'additionnaient) */
+  .faq-item:has(>summary){padding:0}
+  .faq-item summary{padding:16px}
+  .faq-item .faq-a{padding:0 16px 18px}
+}
+@media(max-width:640px){
+  /* Fiches artistes et causeries : retour et fermer restent en haut de la page
+     au lieu de suivre la lecture par-dessus le texte */
+  a.artist-close,a.back-btn{position:absolute}
+}
+@media(max-width:480px){
+  /* Première visite : le bandeau cookies (en haut sur téléphone) recouvrait la croix de la billetterie */
+  body:has(.lgl-cookie.show) .ticket-drawer{padding-top:152px}
+  body:has(.lgl-cookie.show) .ticket-drawer-close{top:98px}
+}
+@media(pointer:coarse){
+  /* iPhone : un champ sous 16 px fait zoomer toute la page quand on le touche */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+  .sf-nl input[type=email],.sf-nl form button{min-height:44px}
+
+  /* Zone de toucher de 44 px sans changer le dessin */
+  .nav .logo,.nav-ticket-mobile,.nav-highlight-mobile,.pro-onglets-liste a,.v-link,.sf-logo,.sf-social a,.sf-col a,.sf-col .sf-don,.sf-nl-legal .lgl-link,.nl-act,.pro-lien a,.sc-more,.sc-back a,.pa-billets,.pa-more{position:relative}
+  .nav .logo::before,.nav-ticket-mobile::before,.nav-highlight-mobile::before,.pro-onglets-liste a::before,.v-link::before,.sf-logo::before,.sf-social a::before,.sf-col a::before,.sf-col .sf-don::before,.sf-nl-legal .lgl-link::before,.nl-act::before,.pro-lien a::before,.sc-more::before,.sc-back a::before,.pa-billets::before,.pa-more::before{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+  .nav-ticket-mobile::before{left:-3px;right:-3px}
+  .sf-social a::before{left:-1px;right:-1px}
+  .pro-onglets-liste{padding:6px 0;margin:-6px 0}
+
+  .sf-col ul{gap:0}
+  .sf-col a:not(.sf-don){display:inline-block;min-width:44px;padding:10px 0;line-height:1.3}
+  .sf-lang{gap:6px 30px}
+  .sf-lang a::before{left:-15px;right:-15px}
+  .sf-legal .lgl-link::before{left:-9px;right:-9px}
+
+  body .faq-themes a{padding:10px 0}
+  body .bio-more summary{padding:11px 0;margin:-4px 0 0}
+  .fmz-btn,.ticket-drawer-close,a.artist-close{width:44px;height:44px}
+  a.back-btn{height:44px;min-width:44px}
+  .acces-map-cta{display:inline-flex;align-items:center;min-height:44px}
+  body .leaflet-bar a.leaflet-control-zoom-in,body .leaflet-bar a.leaflet-control-zoom-out{width:44px;height:44px;line-height:44px}
+}

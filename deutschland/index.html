@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/flore.css?v=20261220nf">
+<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
 <style>
   .pro-box{background:var(--sun-pale);border:1.5px solid var(--sun);border-radius:var(--r-lg);padding:34px 38px;text-align:center;max-width:700px;margin:0 auto}
   .pro-box h3{font-size:1.3rem;color:var(--ink);margin-bottom:10px}
@@ -66,6 +66,8 @@
   "location": { "@type": "Place", "name": "Ainterexpo", "address": { "@type": "PostalAddress", "streetAddress": "25 avenue du Maréchal Juin", "addressLocality": "Bourg-en-Bresse", "postalCode": "01000", "addressCountry": "FR" } },
   "image": "https://enjoylife.b-cdn.net/Flore/picto-flore-logo.png",
   "organizer": {"@type":"Organization","name":"MG Entertainment"},
+  "offers": {"@type":"AggregateOffer","lowPrice":"5.00","highPrice":"35.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://flore-festival.fr/#billetterie"},
+  "performer": [{"@type":"MusicGroup","name":"ESTL"},{"@type":"MusicGroup","name":"Kristina Moe Hals"},{"@type":"MusicGroup","name":"RAYANN"},{"@type":"MusicGroup","name":"MARGO"},{"@type":"MusicGroup","name":"Lily"}],
   "inLanguage": "de"
 }
 </script>
@@ -87,7 +89,7 @@
       "name": "Ist das Festival nur für Allergiker oder Zöliakiebetroffene?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Überhaupt nicht. FLORE ist ein Festival für alle, das zufällig glutenfrei und laktosefrei ist. Line-up, Essen, Atmosphäre: ein Festival wie jedes andere, nur ohne den üblichen Ernährungsstress für diejenigen, die ihn brauchen."
+        "text": "Überhaupt nicht. FLORE ist ein Festival für alle, das zufällig glutenfrei und laktosefrei ist. Line-up, Essen, Atmosphäre: ein Festival wie jedes andere, nur ohne den üblichen Stress für alle, die beim Essen aufpassen müssen."
       }
     },
     {
@@ -151,7 +153,7 @@
       "name": "Wie komme ich hin?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mit dem Auto: Autobahn A40 oder A39, Ausfahrt 7, etwa 50 Minuten von Lyon und 1 Std. 15 von Genf, mit kostenlosem Parkplatz vor Ort (über 2.000 Plätze). Mit dem Zug: Bahnhof Bourg-en-Bresse (TGV aus Paris und Genf, TER aus Lyon), dann die Buslinie 2, die Ainterexpo in 10 Minuten erreicht. Mit dem Flugzeug: Die Flughäfen Lyon-Saint Exupéry und Genf liegen etwa eine Autostunde entfernt."
+        "text": "Mit dem Auto: Autobahn A40 oder A39, Ausfahrt 7, etwa 50 Minuten von Lyon und 1 Std. 15 von Genf, mit kostenlosem Parkplatz vor Ort (über 2.000 Plätze). Mit dem Zug: Bahnhof Bourg-en-Bresse (TGV aus Paris und Genf, TER aus Lyon), dann die Buslinie 2, die Ainterexpo in 10 Minuten erreicht. Mit dem Flugzeug: Der Flughafen Lyon-Saint Exupéry liegt etwa 50 Autominuten entfernt, der Flughafen Genf etwa 1 Std. 15."
       }
     },
     {
@@ -358,6 +360,7 @@
     @media(max-width:640px){
       .hero-schar-badge:not(.hero-schar-badge--mobile){display:none}
       .hero-schar-badge--mobile{display:block;right:30px}
+      .hero:not(:has(.hero-urgency)){padding-bottom:110px} /* le ruban Schär ne passe plus sur le dernier bouton */
       .hero-urgency{width:auto!important;justify-content:flex-start!important}
     }
   </style>
@@ -614,7 +617,8 @@
           prevUne = !!une;
           card.href = '/artistes/' + a.slug + '/';
           var img = document.createElement('img');
-          img.src = a.photo_url; img.alt = a.nom; img.loading = 'lazy';
+          // Version légère des photos d'origine (979 Ko et 338 Ko) ; une nouvelle photo dans artistes.json s'affiche telle quelle
+          img.src = {'/assets/artistes/estl-flore-festival.jpg':'/artistes/estl/photo.webp','/assets/artistes/lily-flore-festival.jpg':'/artistes/lily/photo.webp'}[a.photo_url] || a.photo_url; img.alt = a.nom; img.loading = 'lazy';
           var info = document.createElement('span'); info.className = 'la-info';
           var name = document.createElement('span'); name.className = 'la-name'; name.textContent = a.nom;
           var genre = document.createElement('span'); genre.className = 'la-genre'; genre.textContent = (a.genres || []).join(' · ');
@@ -638,7 +642,7 @@
     </div>
     <div class="espaces-grid">
       <details class="espace-card" data-aos="fade-up">
-        <summary><img class="e-pic" src="https://enjoylife.b-cdn.net/Flore/web/picto-scene-flore-festival.webp" alt="" loading="lazy"><span class="e-head"><span class="e-kicker">Das Herzstück</span><h3>La Scène Flore</h3></span></summary>
+        <summary><img class="e-pic" src="https://enjoylife.b-cdn.net/Flore/web/picto-scene-flore-festival.webp" alt="" loading="lazy"><span class="e-head"><span class="e-kicker">Das Herzstück</span><h3>La Scène Schär</h3></span></summary>
         <div class="e-body">
           <p>Die Musikbühne des Festivals: Live-Konzerte und ein Stehbereich, ergänzt durch einen Sitzbereich zum Durchatmen.</p>
           <ul>
@@ -650,7 +654,7 @@
       <details class="espace-card" data-aos="fade-up">
         <summary><img class="e-pic" src="https://enjoylife.b-cdn.net/Flore/web/picto-jardin-flore-festival.webp" alt="" loading="lazy"><span class="e-head"><span class="e-kicker">Der Food Court</span><h3>Le Jardin des Saveurs</h3></span></summary>
         <div class="e-body">
-          <p>Der Food Court des Festivals, mit Bierbar. Alles, was man auf einem Festival gerne findet, nur dass du hier <strong>alles glutenfrei und laktosefrei ist</strong>.</p>
+          <p>Der Food Court des Festivals, mit Bierbar. Alles, was man auf einem Festival gerne findet, nur dass hier <strong>alles glutenfrei und laktosefrei ist</strong>.</p>
           <ul>
             <li><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Leckere Stände im Jardin des Saveurs</li>
             <li><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Zentrale Bar: glutenfreie Biere</li>
@@ -743,9 +747,9 @@
       <div class="tl-row">
         <div class="tl-time">Vormittag</div>
         <div class="tl-card">
-          <span class="tl-tag">Scène FLORE</span>
+          <span class="tl-tag">Scène Schär</span>
           <h4>Erstes Konzert</h4>
-          <p>Die Scène FLORE erwacht mit den ersten Artists des Tages.</p>
+          <p>Die Scène Schär erwacht mit den ersten Artists des Tages.</p>
         </div>
       </div>
       <div class="tl-row">
@@ -858,7 +862,7 @@
       </details>
       <details class="faq-item">
         <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Ist das Festival nur für Allergiker oder Zöliakiebetroffene?</summary>
-        <div class="faq-a">Überhaupt nicht. FLORE ist ein Festival für alle, das zufällig glutenfrei und laktosefrei ist. Line-up, Essen, Atmosphäre: ein Festival wie jedes andere, nur ohne den üblichen Ernährungsstress für diejenigen, die ihn brauchen.</div>
+        <div class="faq-a">Überhaupt nicht. FLORE ist ein Festival für alle, das zufällig glutenfrei und laktosefrei ist. Line-up, Essen, Atmosphäre: ein Festival wie jedes andere, nur ohne den üblichen Stress für alle, die beim Essen aufpassen müssen.</div>
       </details>
       <details class="faq-item">
         <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Wann und wo findet es statt?</summary>
@@ -890,7 +894,7 @@
       </details>
       <details class="faq-item">
         <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Wie komme ich hin?</summary>
-        <div class="faq-a">Mit dem Auto: Autobahn A40 oder A39, Ausfahrt 7, etwa 50 Minuten von Lyon und 1 Std. 15 von Genf, mit kostenlosem Parkplatz vor Ort (über 2.000 Plätze). Mit dem Zug: Bahnhof Bourg-en-Bresse (TGV aus Paris und Genf, TER aus Lyon), dann die Buslinie 2, die Ainterexpo in 10 Minuten erreicht. Mit dem Flugzeug: Die Flughäfen Lyon-Saint Exupéry und Genf liegen etwa eine Autostunde entfernt.</div>
+        <div class="faq-a">Mit dem Auto: Autobahn A40 oder A39, Ausfahrt 7, etwa 50 Minuten von Lyon und 1 Std. 15 von Genf, mit kostenlosem Parkplatz vor Ort (über 2.000 Plätze). Mit dem Zug: Bahnhof Bourg-en-Bresse (TGV aus Paris und Genf, TER aus Lyon), dann die Buslinie 2, die Ainterexpo in 10 Minuten erreicht. Mit dem Flugzeug: Der Flughafen Lyon-Saint Exupéry liegt etwa 50 Autominuten entfernt, der Flughafen Genf etwa 1 Std. 15.</div>
       </details>
       <details class="faq-item">
         <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Kann ich mein Ticket erstatten lassen?</summary>

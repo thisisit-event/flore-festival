@@ -131,7 +131,7 @@
       },
       {
         "q": "¿Cómo llegar?",
-        "a": "En coche: autopista A40 o A39, salida 7, a unos 50 minutos de Lyon y 1h15 de Ginebra, con aparcamiento gratuito en el recinto (más de 2.000 plazas). En tren: estación de Bourg-en-Bresse (TGV desde París y Ginebra, TER desde Lyon), y luego el autobús línea 2, que llega a Ainterexpo en 10 minutos. En avión: los aeropuertos de Lyon-Saint Exupéry y Ginebra están a aproximadamente 1 hora en coche."
+        "a": "En coche: autopista A40 o A39, salida 7, a unos 50 minutos de Lyon y 1h15 de Ginebra, con aparcamiento gratuito en el recinto (más de 2.000 plazas). En tren: estación de Bourg-en-Bresse (TGV desde París y Ginebra, TER desde Lyon), y luego el autobús línea 2, que llega a Ainterexpo en 10 minutos. En avión: el aeropuerto de Lyon-Saint Exupéry está a unos 50 minutos en coche y el de Ginebra a 1h15 aproximadamente."
       },
       {
         "q": "¿Puedo pedir un reembolso?",
@@ -346,9 +346,9 @@
         },
         {
           "time": "Mañana",
-          "tag": "Scène FLORE",
+          "tag": "Scène Schär",
           "title": "Primer concierto",
-          "text": "La Scène FLORE cobra vida con los primeros artistas del día."
+          "text": "La Scène Schär cobra vida con los primeros artistas del día."
         },
         {
           "time": "Mediodía",

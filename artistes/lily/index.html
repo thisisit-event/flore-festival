@@ -27,14 +27,14 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/flore.css?v=20261220nf">
+<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
 <style>
   /* ===== Page artiste : gabarit de test, v2 ===== */
   .artist-hero{
     position:relative;padding:170px 0 60px;overflow:hidden;
     background:linear-gradient(165deg,var(--sky-deep) 0%,var(--dusk) 55%,var(--navy) 100%);
   }
-  @media(max-width:640px){.artist-hero{padding:140px 0 40px}}
+  @media(max-width:640px){.artist-hero{padding:176px 0 40px}} /* laisse la place aux boutons retour / fermer au-dessus de la pastille */
   .artist-hero .wrap{position:relative;z-index:2}
   .artist-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
   @media(max-width:860px){.artist-grid{grid-template-columns:1fr;gap:32px}}
@@ -256,7 +256,7 @@
 
       if(a.photo_url){
         var photoFrame = document.getElementById('art-photo-frame');
-        photoFrame.innerHTML = '<img src="' + a.photo_url + '" alt="Photo de ' + a.nom + '" loading="lazy">';
+        photoFrame.innerHTML = '<img src="' + ({'/assets/artistes/estl-flore-festival.jpg':'/artistes/estl/photo.webp','/assets/artistes/lily-flore-festival.jpg':'/artistes/lily/photo.webp'}[a.photo_url] || a.photo_url) + '" alt="Photo de ' + a.nom + '" loading="lazy">';
       }
 
       var tagsEl = document.getElementById('art-tags');

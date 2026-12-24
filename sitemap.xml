@@ -24,7 +24,7 @@
     </image:image>
     <image:image>
       <image:loc>https://enjoylife.b-cdn.net/Flore/web/picto-scene-flore-festival.webp</image:loc>
-      <image:title>La Scène Flore - espace musical</image:title>
+      <image:title>La Scène Schär, concerts</image:title>
     </image:image>
     <image:image>
       <image:loc>https://enjoylife.b-cdn.net/Flore/web/picto-jardin-flore-festival.webp</image:loc>
@@ -32,11 +32,11 @@
     </image:image>
     <image:image>
       <image:loc>https://enjoylife.b-cdn.net/Flore/web/picto-boutique-flore-festival.webp</image:loc>
-      <image:title>La Boutique Flore - épicerie sans gluten et lactose</image:title>
+      <image:title>La Boutique Flore, marques et artisans sans gluten</image:title>
     </image:image>
     <image:image>
       <image:loc>https://enjoylife.b-cdn.net/Flore/web/picto-causeries-flore-festival.webp</image:loc>
-      <image:title>Les Causeries Flore - talks santé AFDIAG</image:title>
+      <image:title>Les Causeries Flore, rencontres et échanges</image:title>
     </image:image>
     <image:image>
       <image:loc>https://enjoylife.b-cdn.net/Flore/web/picto-salon-flore-festival.webp</image:loc>
@@ -187,6 +187,24 @@
   <url>
     <loc>https://flore-festival.fr/noel/</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://flore-festival.fr/programme/</loc>
+  </url>
+  <url>
+    <loc>https://flore-festival.fr/artistes/estl/</loc>
+  </url>
+  <url>
+    <loc>https://flore-festival.fr/artistes/kristina-moe-hals/</loc>
+  </url>
+  <url>
+    <loc>https://flore-festival.fr/artistes/rayann/</loc>
+  </url>
+  <url>
+    <loc>https://flore-festival.fr/artistes/margo/</loc>
+  </url>
+  <url>
+    <loc>https://flore-festival.fr/artistes/lily/</loc>
   </url>
   <!-- GUIDE:debut -->
   <!-- GUIDE:fin -->
