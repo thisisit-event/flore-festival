@@ -37,10 +37,26 @@
   .cse-haut .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
   .cse-haut img{height:30px;width:auto;filter:brightness(0) invert(1)}
   .cse-haut .btn{padding:12px 22px;font-size:.95rem}
+  /* Menu de la page */
+  .menu{display:flex;gap:4px;align-items:center;margin:0 auto 0 28px}
+  .menu a{color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;padding:9px 13px;border-radius:100px;white-space:nowrap;transition:background .2s}
+  .menu a:hover{background:rgba(255,255,255,.18)}
+  .menu a.actif,.menu a.actif:hover{background:#fff;color:var(--ink)}
+  @media(max-width:1100px){ .menu a{padding:9px 9px;font-size:.9rem} }
+  @media(max-width:980px){
+    .cse-haut{padding:12px 0 0}
+    .cse-haut .wrap{flex-wrap:wrap;row-gap:10px}
+    .menu{order:3;flex-basis:100%;margin:0 -24px;padding:0 24px 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .menu::-webkit-scrollbar{display:none}
+    .menu a{background:rgba(255,255,255,.14);font-size:.88rem;padding:8px 13px}
+    .cse-haut{background:rgba(46,127,184,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  }
 
   /* Premier écran : le clip en grand */
   .une{padding:128px 0 70px;overflow:hidden}
-  .une::before{content:"";position:absolute;right:-6%;top:-4%;width:min(620px,52vw);aspect-ratio:1;background:url("https://enjoylife.b-cdn.net/Flore/web/fleur-flore-festival.webp") center/contain no-repeat;opacity:.22;pointer-events:none}
+  .une::before{content:"";position:absolute;right:max(-60px,-4vw);bottom:0;width:min(440px,32vw);aspect-ratio:1;background:url("https://enjoylife.b-cdn.net/Flore/web/fleur-flore-festival.webp") center bottom/contain no-repeat;opacity:.3;pointer-events:none;z-index:0}
+  .une .wrap{z-index:1}
+  @media(max-width:980px){ .une::before{display:none} }
   .une-grille{position:relative;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:52px;align-items:center}
   .nw{white-space:nowrap}
   .une h1{margin:22px 0 0}
@@ -81,6 +97,44 @@
   .etape.vedette{outline:4px solid var(--sun);outline-offset:-4px}
   .etape .ecoute{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:800;color:var(--sky-deep);text-decoration:none;background:none;border:0;padding:6px 0;font-size:1rem;cursor:pointer;font-family:inherit}
   .note-horaires{text-align:center;margin-top:26px;color:rgba(255,255,255,.85);font-size:.98rem}
+
+  /* Kristina à The Voice */
+  .voice{max-width:1040px;margin:56px auto 0;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:var(--r-xl);padding:34px 32px 32px}
+  .voice-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 30px;flex-wrap:wrap;margin-bottom:22px}
+  .voice-tete h3{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+  .voice-tete p{color:rgba(255,255,255,.9);max-width:42ch;line-height:1.5}
+  .voice-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:#0b1832;border:0;padding:0;cursor:pointer;isolation:isolate;font:inherit;color:#fff;box-shadow:var(--shadow)}
+  .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .6s var(--ease)}
+  .vid:hover img{transform:scale(1.07)}
+  .vid::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,24,50,.78) 0%,rgba(11,24,50,0) 60%);z-index:1}
+  .vid .lecture{position:absolute;left:50%;top:44%;z-index:2;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--sun);display:grid;place-items:center;transition:transform .3s cubic-bezier(.34,1.45,.5,1)}
+  .vid:hover .lecture{transform:scale(1.1)}
+  .vid .lecture svg{width:22px;height:22px;margin-left:3px}
+  .vid .legende{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;text-align:left}
+  .vid .legende strong{display:block;font-size:1.05rem;line-height:1.15}
+  .vid .legende small{font-size:.85rem;opacity:.85}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5}
+
+  /* Ainterexpo */
+  .lieu{background:#fff;color:var(--ink);border-radius:var(--r-xl);overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);box-shadow:var(--shadow-lg)}
+  .lieu-photo{position:relative;min-height:520px;background:var(--sky-soft)}
+  .lieu-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+  .lieu-adresse{position:absolute;left:18px;bottom:18px;background:#fff;color:var(--ink);font-weight:800;line-height:1.3;padding:12px 16px;border-radius:var(--r-sm);box-shadow:var(--shadow)}
+  .lieu-txt{padding:56px 52px}
+  .lieu .pastille{background:var(--sky-pale);border-color:var(--sky-soft);color:var(--ink)}
+  .lieu h2{font-size:clamp(2.1rem,3.8vw,3.2rem);margin:20px 0 16px;max-width:15ch}
+  .lieu h2 .hl{color:var(--sky-deep)}
+  .lieu-txt > p{color:var(--ink-soft);font-size:1.08rem;line-height:1.6;max-width:50ch}
+  .atouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+  .atouts div{background:var(--sky-pale);border-radius:var(--r-md);padding:16px 18px}
+  .atouts strong{display:block;font-size:1.05rem;margin-bottom:4px}
+  .atouts span{color:var(--ink-soft);font-size:.93rem;line-height:1.45}
+  .trajets-titre{margin-top:24px;font-weight:800}
+  .trajets{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .trajets li{border:1.5px solid var(--line);border-radius:100px;padding:7px 13px;font-size:.93rem}
+  .trajets b{color:var(--sky-deep)}
+  .lieu-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 
   /* Tout le monde mange */
   .manger{background:#fff;color:var(--ink);border-radius:var(--r-xl);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);box-shadow:var(--shadow-lg)}
@@ -188,6 +242,9 @@
     .contact{position:relative;top:0}
     .manger-media{min-height:380px}
     .manger-media .voile{padding:30px 24px}
+    .lieu{grid-template-columns:minmax(0,1fr)}
+    .lieu-photo{min-height:340px}
+    .une{padding-top:150px}
   }
   @media(max-width:980px){
     .une-grille{display:flex;flex-direction:column;align-items:stretch;gap:0}
@@ -215,6 +272,11 @@
     .une-cta .btn{width:100%}
     .clip .lecture{width:76px;height:76px;margin:-38px 0 0 -38px}
     .manger-txt{padding:40px 24px}
+    .lieu-txt{padding:36px 22px}
+    .atouts{grid-template-columns:minmax(0,1fr)}
+    .voice{padding:24px 18px 20px}
+    .voice-grille{grid-template-columns:minmax(0,1fr)}
+    .une{padding-top:140px}
     .kit{padding:40px 22px}
     .guichet{padding:22px 16px 18px}
     .billet{padding:28px 22px 24px}
@@ -230,6 +292,14 @@
 <header class="cse-haut" id="haut">
   <div class="wrap">
     <img src="https://enjoylife.b-cdn.net/Flore/FLORE-FESTIVAL-LOGO.svg" alt="FLORE Festival" width="106" height="30">
+    <nav class="menu" aria-label="Sur cette page">
+      <a href="#soiree" data-aller="soiree">Les concerts</a>
+      <a href="#ainterexpo" data-aller="ainterexpo">Ainterexpo</a>
+      <a href="#manger" data-aller="manger">À table</a>
+      <a href="#tarif" data-aller="tarif">Le tarif</a>
+      <a href="#kit" data-aller="kit">Le kit</a>
+      <a href="#questions" data-aller="questions">Questions</a>
+    </nav>
     <button type="button" class="btn btn-sun" data-aller="guichet">Réserver au tarif CSE</button>
   </div>
 </header>
@@ -269,8 +339,8 @@
     <div class="etapes">
       <article class="etape">
         <div class="ph"><img src="https://enjoylife.b-cdn.net/Flore/web/kristina-moe-hals-flore-festival.webp" alt="Kristina Moe Hals" loading="lazy"><span class="quand">En première partie</span></div>
-        <div class="corps"><h3>Kristina Moe Hals</h3><p>De la pop nordique, pour sa première date en France.</p>
-          <a class="ecoute" href="https://www.youtube.com/watch?v=OHD0swef490" target="_blank" rel="noopener">L'écouter →</a></div>
+        <div class="corps"><h3>Kristina Moe Hals</h3><p>Révélée par The Voice en Norvège, une voix pop qui passe du murmure à la puissance. Sa toute première date en France.</p>
+          <button type="button" class="ecoute" data-aller="voice">La voir à The Voice →</button></div>
       </article>
       <article class="etape vedette">
         <div class="ph"><img src="/assets/artistes/estl-flore-festival-web.jpg" alt="ESTL" loading="lazy" style="object-position:50% 25%"><span class="quand">À l'affiche</span></div>
@@ -278,11 +348,61 @@
           <button type="button" class="ecoute" data-jouer>Revoir le clip →</button></div>
       </article>
     </div>
-    <p class="note-horaires">Horaires précis annoncés au printemps. Fin des concerts à 22 h. Photo d'ESTL © Clara Ruby.</p>
+    <div class="voice" id="voice">
+      <div class="voice-tete">
+        <h3>Kristina Moe Hals à <span class="hl">The Voice</span></h3>
+        <p>En 2024, à 19 ans, elle se fait connaître dans The Voice Norway, sur TV 2. Trois passages à voir ici.</p>
+      </div>
+      <div class="voice-grille">
+        <button type="button" class="vid" data-video="EJ2MqeUv7NI" aria-label="Lire : Love In The Dark, auditions à l'aveugle">
+          <img src="https://i.ytimg.com/vi/EJ2MqeUv7NI/hqdefault.jpg" alt="" loading="lazy"><span class="lecture" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#15395B"><path d="M6 4l14 8-14 8z"/></svg></span>
+          <span class="legende"><strong>Love In The Dark</strong><small>Auditions à l'aveugle</small></span></button>
+        <button type="button" class="vid" data-video="Hij1lIAmqnc" aria-label="Lire : i love you, les battles">
+          <img src="https://i.ytimg.com/vi/Hij1lIAmqnc/hqdefault.jpg" alt="" loading="lazy"><span class="lecture" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#15395B"><path d="M6 4l14 8-14 8z"/></svg></span>
+          <span class="legende"><strong>i love you</strong><small>Les battles</small></span></button>
+        <button type="button" class="vid" data-video="OHD0swef490" aria-label="Lire : Writings On The Wall, les knockouts">
+          <img src="https://i.ytimg.com/vi/OHD0swef490/hqdefault.jpg" alt="" loading="lazy"><span class="lecture" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#15395B"><path d="M6 4l14 8-14 8z"/></svg></span>
+          <span class="legende"><strong>Writings On The Wall</strong><small>Les knockouts</small></span></button>
+      </div>
+    </div>
+    <p class="note-horaires">Horaires précis annoncés au printemps. Fin des concerts à 22 h. Photo d'ESTL © Clara Ruby. Vidéos : The Voice Norway, TV 2.</p>
   </div>
 </section>
 
-<section class="sec" style="padding-top:20px">
+<section class="sec" id="ainterexpo" style="padding-top:20px">
+  <div class="wrap">
+    <div class="lieu">
+      <div class="lieu-photo">
+        <img src="https://enjoylife.b-cdn.net/Flore/web/ainterexpo-ekinox-bourg-en-bresse-flore-festival.webp" alt="L'entrée d'Ainterexpo, le parc des expositions de Bourg-en-Bresse" loading="lazy" width="787" height="1400">
+        <span class="lieu-adresse">25 avenue du Maréchal Juin<br>Bourg-en-Bresse</span>
+      </div>
+      <div class="lieu-txt">
+        <span class="pastille"><b></b>Le lieu</span>
+        <h2>Ainterexpo, <span class="hl">le parc des expos</span> que tout le monde connaît</h2>
+        <p>Pas besoin d'expliquer où c'est à vos salariés : le festival se tient au parc des expositions de Bourg-en-Bresse, juste à côté d'Ekinox. Tout se passe à l'intérieur, dans les halls, alors la pluie ne change rien.</p>
+        <div class="atouts">
+          <div><strong>Parking gratuit</strong><span>Plus de 2 000 places, dont 40 réservées aux personnes à mobilité réduite</span></div>
+          <div><strong>A40 ou A39, sortie 7</strong><span>Et une aire de covoiturage sur place</span></div>
+          <div><strong>Sans voiture</strong><span>Gare de Bourg à quelques minutes, bus Rubis lignes 2 et 6</span></div>
+          <div><strong>De plain-pied</strong><span>Accessible en fauteuil et en poussette, sanitaires adaptés</span></div>
+        </div>
+        <p class="trajets-titre">En voiture, environ :</p>
+        <ul class="trajets">
+          <li><b>10 min</b> du centre de Bourg</li>
+          <li><b>30 min</b> d'Ambérieu et de Villars-les-Dombes</li>
+          <li><b>40 min</b> d'Oyonnax, de Mâcon et de la Plaine de l'Ain</li>
+          <li><b>50 min</b> de Lyon</li>
+        </ul>
+        <div class="lieu-cta">
+          <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ainterexpo+25+avenue+du+Mar%C3%A9chal+Juin+01000+Bourg-en-Bresse" target="_blank" rel="noopener">Itinéraire Google Maps</a>
+          <a class="btn btn-ghost" href="https://waze.com/ul?q=Ainterexpo%2025%20avenue%20du%20Mar%C3%A9chal%20Juin%2001000%20Bourg-en-Bresse&amp;navigate=yes" target="_blank" rel="noopener">Ouvrir dans Waze</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="manger" style="padding-top:20px">
   <div class="wrap">
     <div class="manger">
       <div class="manger-txt">
@@ -334,7 +454,7 @@
     <h2 class="titre">Pour le CSE, <span class="hl">rien à gérer</span></h2>
     <div class="elu">
       <div><span class="num">1</span><h3>Aucun stock, aucune avance</h3><p>Vous transférez le lien de cette page. Chaque salarié réserve, paie en ligne et reçoit son billet par e-mail.</p></div>
-      <div><span class="num">2</span><h3>Une facture au nom du CSE</h3><p>Vous préférez commander pour tout le monde ? Réglez en ligne et recevez une facture au nom du CSE. Par virement, <a href="mailto:contact@flore-festival.fr?subject=CSE%2C%20commande%20par%20virement">écrivez-nous</a> avant le 26 mars.</p></div>
+      <div><span class="num">2</span><h3>Une facture au nom du CSE</h3><p>Vous préférez commander pour tout le monde ? Réglez en ligne au nom du CSE : la facture se télécharge depuis l'e-mail de confirmation. Par virement, <a href="mailto:contact@flore-festival.fr?subject=CSE%2C%20commande%20par%20virement">écrivez-nous</a> avant le 26 mars.</p></div>
       <div><span class="num">3</span><h3>Tout est prêt à envoyer</h3><p>Le message, le lien de votre CSE, l'affiche et le visuel pour l'intranet sont juste en dessous.</p></div>
     </div>
   </div>
@@ -374,11 +494,13 @@
       <div class="faq">
         <details><summary>Faut-il avancer de l'argent ?<i aria-hidden="true">+</i></summary><p>Non. Chaque salarié réserve et paie lui-même au tarif CSE, avec le lien de cette page. Le CSE ne paie que s'il choisit de commander pour tout le monde.</p></details>
         <details><summary>Y a-t-il un minimum de billets ?<i aria-hidden="true">+</i></summary><p>Non, le tarif CSE vaut dès le premier billet.</p></details>
-        <details><summary>Peut-on avoir une facture ?<i aria-hidden="true">+</i></summary><p>Oui, au nom du CSE, quand le CSE commande pour ses salariés.</p></details>
+        <details><summary>Peut-on avoir une facture ?<i aria-hidden="true">+</i></summary><p>Oui. Chaque commande en ligne a sa facture, à télécharger depuis l'e-mail de confirmation. Si le CSE commande pour ses salariés, il suffit de passer la commande au nom du CSE.</p></details>
         <details><summary>Comment les salariés reçoivent-ils leurs billets ?<i aria-hidden="true">+</i></summary><p>Par e-mail. Ils le montrent à l'entrée sur leur téléphone ou imprimé.</p></details>
-        <details><summary>Et si un salarié ne peut plus venir ?<i aria-hidden="true">+</i></summary><p>Il peut donner son billet à un collègue ou à un proche : le billet vaut pour la personne que l'acheteur désigne. Les billets ne sont ni repris ni échangés, sauf annulation du festival.</p></details>
+        <details><summary>Et si un salarié ne peut plus venir ?<i aria-hidden="true">+</i></summary><p>Il peut donner son billet à un collègue ou à un proche : à l'entrée, c'est le QR code qui est contrôlé. Pour changer le nom sur le billet, il suffit de nous écrire, c'est sans frais. Les billets ne sont ni repris ni échangés, sauf annulation du festival ou assurance annulation prise lors de la commande.</p></details>
+        <details><summary>Les enfants sont-ils les bienvenus ?<i aria-hidden="true">+</i></summary><p>Oui, FLORE est pensé pour les familles et les poussettes passent partout. Les moins de 16 ans viennent avec un adulte. Pensez au casque anti-bruit pour les plus petits : les concerts peuvent être forts.</p></details>
+        <details><summary>Peut-on sortir et revenir ?<i aria-hidden="true">+</i></summary><p>Oui. À la première entrée, chacun reçoit un bracelet FLORE qui permet de sortir et de revenir pendant la soirée.</p></details>
         <details><summary>Et ceux qui veulent toute la journée ?<i aria-hidden="true">+</i></summary><p>Le festival ouvre dès 11 h, avec aussi Lily, MARGO et RAYANN. Le Pass Journée est en vente au tarif public : 35 €, ou 28 € la place dès 4 billets.</p></details>
-        <details><summary>Comment venir ?<i aria-hidden="true">+</i></summary><p>Ainterexpo, 25 avenue du Maréchal Juin à Bourg-en-Bresse. A40 ou A39, sortie 7, et parking gratuit de plus de 2 000 places. Tout se passe à l'intérieur et de plain-pied.</p></details>
+        <details><summary>Comment venir ?<i aria-hidden="true">+</i></summary><p>Ainterexpo, 25 avenue du Maréchal Juin à Bourg-en-Bresse (et non la salle Ekinox voisine). A40 ou A39, sortie 7, parking gratuit de plus de 2 000 places. En train, la gare de Bourg est à quelques minutes, avec les bus Rubis lignes 2 et 6.</p></details>
       </div>
       <aside class="contact">
         <h3>Une question avant de commander ?</h3>
@@ -501,9 +623,10 @@
   /* --- Défilement vers une section, sans « # » dans l'adresse --- */
   document.addEventListener('click', function(ev){
     var b = ev.target.closest('[data-aller]'); if (!b) return;
-    var cible = document.getElementById(b.getAttribute('data-aller'));
+    var cible = document.getElementById(b.getAttribute('data-aller')); if (!cible) return;
+    ev.preventDefault();
     if (cible === guichet){ chargerWeez(); if (window.fbq) window.fbq('track', 'InitiateCheckout'); }
-    var y = cible.getBoundingClientRect().top + window.scrollY - 100;
+    var y = cible.getBoundingClientRect().top + window.scrollY - (document.getElementById('haut').offsetHeight + 16);
     window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 
@@ -515,6 +638,27 @@
   if ('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ uneVue = es[0].isIntersecting; majSuit(); }).observe(document.querySelector('.une'));
     new IntersectionObserver(function(es){ guichetVu = es[0].isIntersecting; majSuit(); }).observe(guichet);
+  }
+
+  /* --- Kristina à The Voice : la vidéo se lit sur place --- */
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest('.vid[data-video]'); if (!b || b.classList.contains('joue')) return;
+    document.querySelectorAll('.vid.joue').forEach(function(x){ var fr = x.querySelector('iframe'); if (fr) fr.remove(); x.classList.remove('joue'); });
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-video') + '?autoplay=1&rel=0&playsinline=1';
+    f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    b.appendChild(f); b.classList.add('joue');
+  });
+
+  /* --- Menu : la rubrique à l'écran est surlignée --- */
+  var liens = document.querySelectorAll('.menu a');
+  if ('IntersectionObserver' in window && liens.length){
+    var ioM = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (!e.isIntersecting) return;
+        liens.forEach(function(a){ var on = a.getAttribute('data-aller') === e.target.id; a.classList.toggle('actif', on);
+          if (on){ var m = a.parentNode; if (m.scrollWidth > m.clientWidth) m.scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' }); } }); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['soiree','ainterexpo','manger','tarif','kit','questions'].forEach(function(id){ var el = document.getElementById(id); if (el) ioM.observe(el); });
   }
 
   /* --- Vidéo du jardin : en pause hors écran --- */
