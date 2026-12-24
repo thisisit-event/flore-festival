@@ -6,12 +6,12 @@
 <title>ESTL en concert à Bourg-en-Bresse · Offre CSE · FLORE Festival, samedi 17 avril 2027</title>
 <meta name="description" content="Offre réservée aux CSE : la soirée ESTL au FLORE Festival, samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse, avec Kristina Moe Hals juste avant. 15 € au lieu de 19,99 €.">
 <!-- Page spéciale CSE (offre Soirée ESTL) : envoyée seulement par mail, jamais liée depuis le site, cachée des moteurs.
-     Lien des mails : /cse/?pour=Nom%20de%20l%27entreprise (affiche le nom, note la provenance cse-nom-de-l-entreprise dans Weezevent). -->
+     Lien des mails : /cse-r7k4/?pour=Nom%20de%20l%27entreprise (affiche le nom, note la provenance cse-nom-de-l-entreprise dans Weezevent). -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#3F93C4">
 <meta property="og:title" content="ESTL en concert à Bourg-en-Bresse, au tarif CSE">
 <meta property="og:description" content="Samedi 17 avril 2027, en soirée, au FLORE Festival à Ainterexpo. Offre réservée aux CSE.">
-<meta property="og:image" content="https://flore-festival.fr/cse/kit/visuel-intranet-cse-flore-festival.png">
+<meta property="og:image" content="https://flore-festival.fr/cse-r7k4/kit/visuel-intranet-cse-flore-festival.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
@@ -355,11 +355,11 @@
           <span class="copie-ok" id="ok-kitLien" style="margin:8px 0 0">Copié</span>
         </div>
         <div class="docs">
-          <a class="doc" href="/cse/kit/affiche-cse-estl-flore-festival.pdf" download>
-            <img src="/cse/kit/affiche-cse-estl-flore-festival-apercu.png" alt="" loading="lazy" width="236" height="334">
+          <a class="doc" href="/cse-r7k4/kit/affiche-cse-estl-flore-festival.pdf" download>
+            <img src="/cse-r7k4/kit/affiche-cse-estl-flore-festival-apercu.png" alt="" loading="lazy" width="236" height="334">
             <span><strong>L'affiche A4</strong><small>Pour le panneau du CSE et la salle de pause</small><em>Télécharger le PDF</em></span></a>
-          <a class="doc" href="/cse/kit/visuel-intranet-cse-flore-festival.png" download>
-            <img src="/cse/kit/visuel-intranet-cse-flore-festival.png" alt="" loading="lazy" width="1200" height="628">
+          <a class="doc" href="/cse-r7k4/kit/visuel-intranet-cse-flore-festival.png" download>
+            <img src="/cse-r7k4/kit/visuel-intranet-cse-flore-festival.png" alt="" loading="lazy" width="1200" height="628">
             <span><strong>Le visuel pour l'intranet</strong><small>Pour la newsletter, l'intranet et les écrans</small><em>Télécharger l'image</em></span></a>
         </div>
       </div>
@@ -427,7 +427,7 @@
      --------------------------------------------------------------- */
   var WEEZ_CSE = 'https://widget.weezevent.com/ticket/7ce9b339-f605-46de-9fd6-acb2b9266eaa?id_evenement=2235763&locale=fr-FR&code=15099&width_auto=1&color_primary=0032FA';
 
-  /* --- Entreprise : /cse/?pour=Nom affiche le nom et note la provenance cse-nom --- */
+  /* --- Entreprise : /cse-r7k4/?pour=Nom affiche le nom et note la provenance cse-nom --- */
   var q = new URLSearchParams(location.search);
   var pour = (q.get('pour') || '').replace(/\s+/g, ' ').trim().slice(0, 48);
   function slug(t){ return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); }
@@ -438,7 +438,7 @@
     var p = document.getElementById('pourPastille'); p.lastChild.textContent = 'Pour les salariés de ' + pour;
     document.getElementById('billetPour').textContent = 'Offre CSE, ' + pour;
   }
-  var lienPage = location.origin + '/cse/' + (pour ? '?pour=' + encodeURIComponent(pour) : '');
+  var lienPage = location.origin + '/cse-r7k4/' + (pour ? '?pour=' + encodeURIComponent(pour) : '');
 
   /* --- Le clip : lu sur place, au clic --- */
   var clip = document.getElementById('clip');
