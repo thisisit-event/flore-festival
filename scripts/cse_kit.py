@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Génère les pièces du kit CSE, offre Soirée ESTL (page /cse/) depuis leurs modèles HTML, avec le serveur local du site (port 8792).
+"""Génère les pièces du kit CSE, offre Soirée ESTL (page /cse-r7k4/) depuis leurs modèles HTML, avec le serveur local du site (port 8792).
 
     python3 scripts/cse_kit.py
 
-Sorties dans cse/kit/ :
+Sorties dans cse-r7k4/kit/ :
   affiche-cse-estl-flore-festival.pdf          A4, pour le panneau du CSE (modèle scripts/cse_kit/affichette.html)
-  affiche-cse-estl-flore-festival-apercu.png   vignette de la page /cse/
+  affiche-cse-estl-flore-festival-apercu.png   vignette de la page /cse-r7k4/
   visuel-intranet-cse-flore-festival.png     1200 × 628, intranet, newsletter, aperçu des liens (scripts/cse_kit/visuel.html)
 Tout visuel produit ici est montré à Morgan et validé avant usage (BAT).
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 RACINE = Path(__file__).resolve().parent.parent
-SORTIE = RACINE / "cse" / "kit"
+SORTIE = RACINE / "cse-r7k4" / "kit"
 BASE = "http://127.0.0.1:8792"
 
 
