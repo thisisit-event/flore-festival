@@ -131,7 +131,7 @@
       },
       {
         "q": "How do I get there?",
-        "a": "By car: A40 or A39 motorway, exit 7, about 50 minutes from Lyon and 1h15 from Geneva, with free parking on site (over 2,000 spaces). By train: Bourg-en-Bresse station (TGV from Paris and Geneva, TER from Lyon), then bus line 2, which reaches Ainterexpo in 10 minutes. By plane: Lyon-Saint Exupéry and Geneva airports are about 1 hour away by car."
+        "a": "By car: A40 or A39 motorway, exit 7, about 50 minutes from Lyon and 1h15 from Geneva, with free parking on site (over 2,000 spaces). By train: Bourg-en-Bresse station (TGV from Paris and Geneva, TER from Lyon), then bus line 2, which reaches Ainterexpo in 10 minutes. By plane: Lyon-Saint Exupéry airport is about 50 minutes away by car, Geneva airport about 1h15."
       },
       {
         "q": "Can I get a refund?",
@@ -346,9 +346,9 @@
         },
         {
           "time": "Morning",
-          "tag": "Scène FLORE",
+          "tag": "Scène Schär",
           "title": "First concert",
-          "text": "The Scène FLORE comes alive with the day's first artists."
+          "text": "The Scène Schär comes alive with the day's first artists."
         },
         {
           "time": "Noon",

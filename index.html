@@ -103,13 +103,12 @@
       "offers": [
         {
           "@type": "Offer",
-          "name": "Pass Journée · Prévente",
-          "description": "Accès 11h-22h, dans la limite des 1000 premiers billets",
-          "availability": "https://schema.org/SoldOut",
+          "name": "Pass Journée · Duo",
+          "description": "Accès 11h-22h, tarif par place pour deux",
+          "availability": "https://schema.org/InStock",
           "url": "https://flore-festival.fr/#billetterie",
           "price": "29.99",
-          "priceCurrency": "EUR",
-          "validFrom": "2026-08-22T10:00:00+02:00"
+          "priceCurrency": "EUR"
         },
         {
           "@type": "Offer",
@@ -140,7 +139,32 @@
           "price": "19.99",
           "priceCurrency": "EUR",
           "validFrom": "2026-08-22T10:00:00+02:00"
+        },
+        {
+          "@type": "Offer",
+          "name": "Enfant 6-14 ans · Journée",
+          "description": "Accès 11h-22h, gratuit avant 6 ans",
+          "availability": "https://schema.org/InStock",
+          "url": "https://flore-festival.fr/#billetterie",
+          "price": "10.00",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Enfant 6-14 ans · Soirée",
+          "description": "Accès 18h-22h, gratuit avant 6 ans",
+          "availability": "https://schema.org/InStock",
+          "url": "https://flore-festival.fr/#billetterie",
+          "price": "5.00",
+          "priceCurrency": "EUR"
         }
+      ],
+      "performer": [
+        {"@type": "MusicGroup", "name": "ESTL", "url": "https://flore-festival.fr/artistes/estl/"},
+        {"@type": "MusicGroup", "name": "Kristina Moe Hals", "url": "https://flore-festival.fr/artistes/kristina-moe-hals/"},
+        {"@type": "MusicGroup", "name": "RAYANN", "url": "https://flore-festival.fr/artistes/rayann/"},
+        {"@type": "MusicGroup", "name": "MARGO", "url": "https://flore-festival.fr/artistes/margo/"},
+        {"@type": "MusicGroup", "name": "Lily", "url": "https://flore-festival.fr/artistes/lily/"}
       ],
       "audience": {
         "@type": "PeopleAudience",
@@ -154,7 +178,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="/assets/flore.css?v=20261220nf">
+<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
 </head>
 <body>
 
@@ -290,6 +314,7 @@
     @media(max-width:640px){
       .hero-schar-badge:not(.hero-schar-badge--mobile){display:none}
       .hero-schar-badge--mobile{display:block;right:30px}
+      .hero:not(:has(.hero-urgency)){padding-bottom:110px} /* le ruban Schär ne passe plus sur le dernier bouton */
       .hero-urgency{width:auto!important;justify-content:flex-start!important}
     }
   </style>
@@ -548,7 +573,8 @@
           prevUne = !!une;
           card.href = '/artistes/' + a.slug + '/';
           var img = document.createElement('img');
-          img.src = a.photo_url; img.alt = a.nom; img.loading = 'lazy';
+          // Version légère des photos d'origine (979 Ko et 338 Ko) ; une nouvelle photo dans artistes.json s'affiche telle quelle
+          img.src = {'/assets/artistes/estl-flore-festival.jpg':'/artistes/estl/photo.webp','/assets/artistes/lily-flore-festival.jpg':'/artistes/lily/photo.webp'}[a.photo_url] || a.photo_url; img.alt = a.nom; img.loading = 'lazy';
           var info = document.createElement('span'); info.className = 'la-info';
           var name = document.createElement('span'); name.className = 'la-name'; name.textContent = a.nom;
           var genre = document.createElement('span'); genre.className = 'la-genre'; genre.textContent = (a.genres || []).join(' · ');
@@ -572,7 +598,7 @@
     </div>
     <div class="espaces-grid">
       <details class="espace-card" data-aos="fade-up">
-        <summary><img class="e-pic" src="https://enjoylife.b-cdn.net/Flore/web/picto-scene-flore-festival.webp" alt="Picto La Scène Flore" loading="lazy"><span class="e-head"><span class="e-kicker">Le cœur de vie</span><h3>La Scène Flore</h3></span></summary>
+        <summary><img class="e-pic" src="https://enjoylife.b-cdn.net/Flore/web/picto-scene-flore-festival.webp" alt="Picto La Scène Schär" loading="lazy"><span class="e-head"><span class="e-kicker">Le cœur de vie</span><h3>La Scène Schär</h3></span></summary>
         <div class="e-body">
           <p>La scène musicale du festival : concerts live et une fosse debout, prolongée d'une zone assise pour souffler.</p>
           <ul>
@@ -677,9 +703,9 @@
       <div class="tl-row">
         <div class="tl-time">Matinée</div>
         <div class="tl-card">
-          <span class="tl-tag">Scène FLORE</span>
+          <span class="tl-tag">Scène Schär</span>
           <h4>Premier concert</h4>
-          <p>La Scène FLORE s'anime avec les premiers artistes de la journée.</p>
+          <p>La Scène Schär s'anime avec les premiers artistes de la journée.</p>
         </div>
       </div>
       <div class="tl-row">
@@ -1066,14 +1092,14 @@
       </details>
       <details class="faq-item">
         <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Comment venir en voiture, en train ou en bus ?</summary>
-        <div class="faq-a"><p><b>En voiture :</b> autoroute A40 ou A39, sortie 7, à environ 50 minutes de Lyon et 1h15 de Genève.</p><p><b>En train :</b> gare de Bourg-en-Bresse (TER depuis Lyon, TGV depuis Paris et Genève), puis la ligne 2 du bus Rubis, qui rejoint Ainterexpo en 10 minutes. Les lignes 2 et 6 desservent aussi le site depuis le centre-ville.</p><p><b>En avion :</b> Lyon-Saint Exupéry et Genève sont à environ 1h en voiture. <b>À vélo :</b> une station Rubis'Vélo est installée à l'entrée du site.</p><p><a style="color:var(--sky-deep);font-weight:700" href="/infos-pratiques/#acces">Tous les détails d'accès</a></p></div>
+        <div class="faq-a"><p><b>En voiture :</b> autoroute A40 ou A39, sortie 7, à environ 50 minutes de Lyon et 1h15 de Genève.</p><p><b>En train :</b> gare de Bourg-en-Bresse (TER depuis Lyon, TGV depuis Paris et Genève), puis la ligne 2 du bus Rubis, qui rejoint Ainterexpo en 10 minutes. Les lignes 2 et 6 desservent aussi le site depuis le centre-ville.</p><p><b>En avion :</b> Lyon-Saint Exupéry est à environ 50 minutes en voiture, Genève à environ 1h15. <b>À vélo :</b> une station Rubis'Vélo est installée à l'entrée du site.</p><p><a style="color:var(--sky-deep);font-weight:700" href="/infos-pratiques/#acces">Tous les détails d'accès</a></p></div>
       </details>
       <details class="faq-item">
         <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Le billet comprend-il à manger et à boire ?</summary>
         <div class="faq-a"><p>Non : comme dans n'importe quel festival ou concert, ton billet donne accès au site (concerts, Boutique, Causeries). Le Jardin des Saveurs et les bars se paient à part, sur place. C'est ce qui garde le prix du billet accessible. Au Jardin des Saveurs, chaque stand propose aussi un format mini à petit prix, pour goûter à plusieurs stands.</p></div>
       </details>
     </div>
-    <p class="faq-toutes" data-aos="fade-up"><a href="/faq/" class="btn btn-ink">Toutes les questions (41)</a></p>
+    <p class="faq-toutes" data-aos="fade-up"><a href="/faq/" class="btn btn-ink">Toutes les questions (49)</a></p>
   </div>
   <style>
     #faq .faq-item{padding:0}

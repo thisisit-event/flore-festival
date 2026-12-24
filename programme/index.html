@@ -7,6 +7,7 @@
 <title>Programme · FLORE Festival</title>
 <meta name="description" content="Le programme du FLORE Festival, samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse : concerts, causeries, exposants et plan du festival.">
 <link rel="canonical" href="https://flore-festival.fr/programme/">
+<meta property="og:url" content="https://flore-festival.fr/programme/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FLORE Festival">
 <meta property="og:title" content="Programme · FLORE Festival">
@@ -17,7 +18,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
 <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/flore.css?v=20261220nf">
+<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
 <style>
 /* =====================================================================
    Programme FLORE · page « application » (téléphone d'abord)
@@ -396,7 +397,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
 
 <div id="site-nav"></div>
 <script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261220nf"></script>
+<script src="/assets/nav.js?v=20261223o"></script>
 
 <header class="pa-bar" aria-label="Programme">
   <div class="pa-bar-id">
@@ -596,10 +597,12 @@ html.pa-vt .pa-hero .u-bg{transition:none}
     return (g||[]).slice(0,2).map(function(x, i){ return i && /^[A-ZÀ-Ý][a-zà-ÿ]/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x; }).join(', ');
   }
   var RE_HEURE = /^\d{1,2}h\d{0,2}$/;
+  // Version légère des photos d'origine (979 Ko et 338 Ko) ; une nouvelle photo dans artistes.json s'affiche telle quelle
+  var PHOTO_LEGERE = {'/assets/artistes/estl-flore-festival.jpg':'/artistes/estl/photo.webp','/assets/artistes/lily-flore-festival.jpg':'/artistes/lily/photo.webp'};
   function normalize(type, raw){
     if(!Array.isArray(raw)) return [];
     return raw.filter(function(a){ return a && a.slug && (LOCAL || !a.test); }).map(function(a){
-      if(type === 'artiste') return { type:type, slug:a.slug, titre:a.nom, heure:RE_HEURE.test(a.heure||'') ? a.heure : '', sous:a.scene||'', meta:genres(a.genres), href:'/artistes/'+a.slug+'/', photo:a.photo_url||'', une:((a.a_la_une && a.a_la_une.fr) || '').replace(/«\s*/g, '«\u00a0').replace(/\s*»/g, '\u00a0»') };
+      if(type === 'artiste') return { type:type, slug:a.slug, titre:a.nom, heure:RE_HEURE.test(a.heure||'') ? a.heure : '', sous:a.scene||'', meta:genres(a.genres), href:'/artistes/'+a.slug+'/', photo:PHOTO_LEGERE[a.photo_url]||a.photo_url||'', une:((a.a_la_une && a.a_la_une.fr) || '').replace(/«\s*/g, '«\u00a0').replace(/\s*»/g, '\u00a0»') };
       if(type === 'causerie'){
         var noms = (a.intervenants||[]).map(function(i){ return i.nom; }).filter(Boolean).join(', ');
         return { type:type, slug:a.slug, titre:a.titre, heure:RE_HEURE.test(a.heure||'') ? a.heure : '', sous:a.lieu||'', meta:noms, href:'/causeries/'+a.slug+'/', tags:a.tags||[] };

@@ -27,7 +27,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/flore.css?v=20261220nf">
+<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
 <style>
   /* ===== Page artiste : gabarit de test, v2 ===== */
   .artist-hero{
@@ -263,7 +263,7 @@
 
       if(a.photo_url){
         var photoFrame = document.getElementById('art-photo-frame');
-        photoFrame.innerHTML = '<img src="' + a.photo_url + '" alt="Photo de ' + a.nom + '" loading="lazy">';
+        photoFrame.innerHTML = '<img src="' + ({'/assets/artistes/estl-flore-festival.jpg':'/artistes/estl/photo.webp','/assets/artistes/lily-flore-festival.jpg':'/artistes/lily/photo.webp'}[a.photo_url] || a.photo_url) + '" alt="Photo de ' + a.nom + '" loading="lazy">';
         if(a.photo_credit){
           var credit = document.createElement('span');
           credit.className = 'artist-photo-credit';

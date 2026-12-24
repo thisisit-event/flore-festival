@@ -99,7 +99,7 @@
       },
       {
         "q": "Ist das Festival nur für Allergiker oder Zöliakiebetroffene?",
-        "a": "Überhaupt nicht. FLORE ist ein Festival für alle, das zufällig glutenfrei und laktosefrei ist. Line-up, Essen, Atmosphäre: ein Festival wie jedes andere, nur ohne den üblichen Ernährungsstress für diejenigen, die ihn brauchen."
+        "a": "Überhaupt nicht. FLORE ist ein Festival für alle, das zufällig glutenfrei und laktosefrei ist. Line-up, Essen, Atmosphäre: ein Festival wie jedes andere, nur ohne den üblichen Stress für alle, die beim Essen aufpassen müssen."
       },
       {
         "q": "Wann und wo findet es statt?",
@@ -131,7 +131,7 @@
       },
       {
         "q": "Wie komme ich hin?",
-        "a": "Mit dem Auto: Autobahn A40 oder A39, Ausfahrt 7, etwa 50 Minuten von Lyon und 1 Std. 15 von Genf, mit kostenlosem Parkplatz vor Ort (über 2.000 Plätze). Mit dem Zug: Bahnhof Bourg-en-Bresse (TGV aus Paris und Genf, TER aus Lyon), dann die Buslinie 2, die Ainterexpo in 10 Minuten erreicht. Mit dem Flugzeug: Die Flughäfen Lyon-Saint Exupéry und Genf liegen etwa eine Autostunde entfernt."
+        "a": "Mit dem Auto: Autobahn A40 oder A39, Ausfahrt 7, etwa 50 Minuten von Lyon und 1 Std. 15 von Genf, mit kostenlosem Parkplatz vor Ort (über 2.000 Plätze). Mit dem Zug: Bahnhof Bourg-en-Bresse (TGV aus Paris und Genf, TER aus Lyon), dann die Buslinie 2, die Ainterexpo in 10 Minuten erreicht. Mit dem Flugzeug: Der Flughafen Lyon-Saint Exupéry liegt etwa 50 Autominuten entfernt, der Flughafen Genf etwa 1 Std. 15."
       },
       {
         "q": "Kann ich mein Ticket erstatten lassen?",
@@ -283,7 +283,7 @@
         },
         {
           "kicker": "Der Food Court",
-          "p": "Der Food Court des Festivals, mit Bierbar. Alles, was man auf einem Festival gerne findet, nur dass du hier <strong>alles glutenfrei und laktosefrei ist</strong>.",
+          "p": "Der Food Court des Festivals, mit Bierbar. Alles, was man auf einem Festival gerne findet, nur dass hier <strong>alles glutenfrei und laktosefrei ist</strong>.",
           "li": [
             "Leckere Stände im Jardin des Saveurs",
             "Zentrale Bar: glutenfreie Biere",
@@ -346,9 +346,9 @@
         },
         {
           "time": "Vormittag",
-          "tag": "Scène FLORE",
+          "tag": "Scène Schär",
           "title": "Erstes Konzert",
-          "text": "Die Scène FLORE erwacht mit den ersten Artists des Tages."
+          "text": "Die Scène Schär erwacht mit den ersten Artists des Tages."
         },
         {
           "time": "Mittag",

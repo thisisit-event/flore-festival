@@ -131,7 +131,7 @@
       },
       {
         "q": "Come arrivare?",
-        "a": "In auto: autostrada A40 o A39, uscita 7, circa 50 minuti da Lione e 1h15 da Ginevra, con parcheggio gratuito sul posto (oltre 2.000 posti). In treno: stazione di Bourg-en-Bresse (TGV da Parigi e Ginevra, TER da Lione), poi l'autobus linea 2, che raggiunge Ainterexpo in 10 minuti. In aereo: gli aeroporti di Lione-Saint Exupéry e Ginevra sono a circa 1 ora d'auto."
+        "a": "In auto: autostrada A40 o A39, uscita 7, circa 50 minuti da Lione e 1h15 da Ginevra, con parcheggio gratuito sul posto (oltre 2.000 posti). In treno: stazione di Bourg-en-Bresse (TGV da Parigi e Ginevra, TER da Lione), poi l'autobus linea 2, che raggiunge Ainterexpo in 10 minuti. In aereo: l'aeroporto di Lione-Saint Exupéry è a circa 50 minuti d'auto, quello di Ginevra a circa 1h15."
       },
       {
         "q": "Posso ottenere un rimborso?",
@@ -346,9 +346,9 @@
         },
         {
           "time": "Mattina",
-          "tag": "Scène FLORE",
+          "tag": "Scène Schär",
           "title": "Primo concerto",
-          "text": "La Scène FLORE si anima con i primi artisti della giornata."
+          "text": "La Scène Schär si anima con i primi artisti della giornata."
         },
         {
           "time": "Mezzogiorno",
