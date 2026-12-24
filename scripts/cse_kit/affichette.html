@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Affiche CSE · Soirée ESTL · FLORE Festival</title>
+<!-- Modèle de l'affiche A4 du kit CSE (offre Soirée ESTL) : rendu en PDF et en aperçu par scripts/cse_kit.py.
+     Même univers que la page /cse/ : ciel, Telegraf, lime, cartes blanches arrondies. -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+  @font-face{font-family:'Telegraf';src:url('/assets/fonts/telegraf-regular.woff2') format('woff2');font-weight:400}
+  @font-face{font-family:'Telegraf';src:url('/assets/fonts/telegraf-ultrabold.woff2') format('woff2');font-weight:800}
+  @page{size:A4;margin:0}
+  :root{--ink:#15395B;--ink-soft:#5C7993;--sun:#DAEF52;--sun-pale:#F7FBD0;--sky-deep:#2E7FB8}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'Telegraf',sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+  .a4{width:210mm;height:297mm;position:relative;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,#4FA0D2 0%,#3F93C4 55%,#2E7FB8 100%)}
+  .fleur{position:absolute;right:-26mm;top:-18mm;width:120mm;opacity:.2}
+  .haut{display:flex;justify-content:space-between;align-items:center;padding:12mm 13mm 0;position:relative}
+  .logo{height:10mm;width:auto;filter:brightness(0) invert(1)}
+  .pastille{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.5);font-weight:800;font-size:14px;padding:7px 14px;border-radius:100px}
+  .pastille b{width:8px;height:8px;border-radius:50%;background:var(--sun)}
+  .scene{display:grid;grid-template-columns:1fr 82mm;gap:8mm;padding:11mm 13mm 0;position:relative}
+  h1{margin:0;font-weight:800;letter-spacing:-.04em;line-height:.84}
+  h1 .estl{display:block;font-size:118px}
+  h1 .suite{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.04;margin-top:4mm}
+  h1 .suite span{color:var(--sun);white-space:nowrap}
+  .quand{margin:7mm 0 0;font-size:16.5px;line-height:1.4}
+  .quand strong{display:block;font-size:21px;line-height:1.2;margin-bottom:1.5mm}
+  .refs{display:flex;flex-direction:column;align-items:flex-start;gap:2mm;margin-top:6mm}
+  .refs span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:100px;padding:5px 11px;font-weight:800;font-size:11px;line-height:1.2}
+  .photo{position:relative;border-radius:7mm;overflow:hidden;height:114mm;box-shadow:0 18px 40px rgba(11,24,50,.3);border:2.5mm solid #fff}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .photo .badge{position:absolute;left:4mm;top:4mm;background:var(--sun);color:var(--ink);font-weight:800;font-size:13px;padding:5px 11px;border-radius:100px}
+  .photo small{position:absolute;right:3mm;bottom:2.5mm;font-size:8px;opacity:.85}
+  .offre{display:grid;grid-template-columns:1fr 50mm;gap:7mm;padding:11mm 13mm 0;align-items:stretch}
+  .billet{background:#fff;color:var(--ink);border-radius:6mm;padding:6mm 7mm 5mm;box-shadow:0 14px 30px rgba(11,24,50,.2)}
+  .billet .t{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2mm}
+  .billet .t b{font-size:24px;letter-spacing:-.02em}
+  .billet .t span{font-weight:800;font-size:11px;background:var(--sun);padding:3px 9px;border-radius:100px}
+  .billet ul{list-style:none;margin:0;padding:0;border-top:1.3px solid rgba(21,57,91,.14)}
+  .billet li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2.6mm 0;border-bottom:1.3px solid rgba(21,57,91,.14);font-weight:800;font-size:15px}
+  .billet li small{font-weight:400;font-size:11px;opacity:.8;margin-left:4px}
+  .billet li b{font-size:27px;letter-spacing:-.02em;line-height:1}
+  .billet li b s{font-size:13px;opacity:.6;margin-left:5px;letter-spacing:0}
+  .billet .p{margin:2.5mm 0 0;font-size:10.5px;line-height:1.35;opacity:.85}
+  .qr{background:#fff;color:var(--ink);border-radius:6mm;padding:4mm;text-align:center;display:flex;flex-direction:column;justify-content:center;box-shadow:0 14px 30px rgba(11,24,50,.2)}
+  .qr img{width:100%;height:auto;display:block}
+  .qr p{margin:2.5mm 0 0;font-weight:800;font-size:13px;line-height:1.25}
+  .qr p span{display:block;font-weight:400;font-size:11px;color:var(--ink-soft)}
+  .manger{margin:7mm 13mm 0;background:var(--ink);color:#fff;border-radius:6mm;padding:5mm 7mm}
+  .manger p{margin:0;font-size:15px;line-height:1.4}
+  .manger p strong{display:block;font-size:21px;line-height:1.15;letter-spacing:-.01em;margin-bottom:1mm}
+  .manger p span{color:var(--sun);font-weight:800}
+  .limite{margin:6mm 13mm 0;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px}
+  .limite span{background:var(--ink);color:#fff;padding:6px 14px;border-radius:100px}
+  .parts{margin-top:auto;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:6mm;padding:4mm 13mm}
+  .parts small{font-size:10px;font-weight:800;color:var(--ink-soft);white-space:nowrap}
+  .parts img{height:var(--h);width:auto;display:block}
+</style>
+</head>
+<body>
+<div class="a4">
+  <img class="fleur" src="https://enjoylife.b-cdn.net/Flore/web/fleur-flore-festival.webp" alt="">
+  <div class="haut">
+    <img class="logo" src="https://enjoylife.b-cdn.net/Flore/FLORE-FESTIVAL-LOGO.svg" alt="FLORE Festival">
+    <span class="pastille"><b></b>Offre réservée aux CSE</span>
+  </div>
+  <div class="scene">
+    <div>
+      <h1><span class="estl">ESTL</span><span class="suite">en concert à<br><span>Bourg-en-Bresse</span></span></h1>
+      <p class="quand"><strong>Samedi 17 avril 2027, en soirée</strong>Au FLORE Festival, à Ainterexpo, avec Kristina Moe Hals juste avant.</p>
+      <div class="refs">
+        <span>Sélectionnée parmi les Révélations des Victoires de la Musique 2027</span>
+        <span>Vue sur la scène des NRJ Music Awards</span>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="/assets/artistes/estl-flore-festival-web.jpg" alt="ESTL">
+      <span class="badge">À l'affiche</span>
+      <small>Photo © Clara Ruby</small>
+    </div>
+  </div>
+  <div class="offre">
+    <div class="billet">
+      <p class="t"><b>Votre tarif CSE</b><span>18 h → 22 h</span></p>
+      <ul>
+        <li><span>Adulte</span><b>15 €<s>19,99 €</s></b></li>
+        <li><span>Enfant<small>de 6 à 14 ans</small></span><b>5 €</b></li>
+        <li><span>Moins de 6 ans</span><b>Gratuit</b></li>
+      </ul>
+      <p class="p">Accès à tout le festival de 18 h à 22 h. Prix par billet, hors frais de service.</p>
+    </div>
+    <div class="qr">
+      <img src="/scripts/cse_kit/qr-affichette.svg" alt="QR code vers la billetterie CSE">
+      <p>Réservez ici<span>flore-festival.fr/cse</span></p>
+    </div>
+  </div>
+  <div class="manger">
+    <p><strong>Ici, tout le monde mange de tout.</strong>Food court et bars entièrement <span>sans gluten et sans lactose</span>. Parking gratuit.</p>
+  </div>
+  <p class="limite"><span>Réservez avant le 5 avril 2027</span>Places limitées</p>
+  <div class="parts">
+    <small>Avec le soutien de</small>
+    <img src="https://enjoylife.b-cdn.net/Flore/web/logo-schar-flore-festival.webp" alt="Schär" style="--h:15mm">
+    <img src="https://enjoylife.b-cdn.net/Flore/web/logo-gutsense-flore-festival.webp" alt="Gutsense" style="--h:7mm">
+    <img src="https://enjoylife.b-cdn.net/Flore/web/logo-afdiag-flore-festival.webp" alt="AFDIAG" style="--h:6mm">
+    <img src="https://enjoylife.b-cdn.net/Flore/web/logo-sans-gluten-pizza-flore-festival.webp" alt="Sans Gluten Pizza" style="--h:11mm">
+    <img src="https://enjoylife.b-cdn.net/Flore/web/logo-radio-scoop-flore-festival.webp" alt="Radio Scoop" style="--h:8mm">
+  </div>
+</div>
+</body>
+</html>
