@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<!-- Suivi des erreurs (Sentry, UE) : réglages puis Loader Script, en premier -->
+<script src="/assets/sentry-init.js?v=20261215b"></script>
+<script src="https://js-de.sentry-cdn.com/0b144e0ba9fae2bce688acb0d4967d56.min.js" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Causeries de Flore · Santé et mieux-vivre · FLORE Festival 2027</title>
+<meta name="description" content="Les Causeries de Flore en partenariat avec Gutsense : on s'assoit et on parle santé et mieux-vivre, le samedi 17 avril 2027 dans l'auditorium d'Ainterexpo, à Bourg-en-Bresse. Compris dans le billet.">
+<meta name="author" content="MG Entertainment">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5C4E92">
+<link rel="canonical" href="https://flore-festival.fr/causeries/">
+<link rel="alternate" hreflang="fr" href="https://flore-festival.fr/causeries/">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="FLORE Festival">
+<meta property="og:title" content="Les Causeries de Flore en partenariat avec Gutsense">
+<meta property="og:description" content="On s'assoit et on parle santé et mieux-vivre. Samedi 17 avril 2027, dans l'auditorium d'Ainterexpo, à Bourg-en-Bresse.">
+<meta property="og:url" content="https://flore-festival.fr/causeries/">
+<meta property="og:image" content="https://flore-festival.fr/causeries/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Les Causeries de Flore en partenariat avec Gutsense, samedi 17 avril 2027 à Bourg-en-Bresse">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Les Causeries de Flore en partenariat avec Gutsense">
+<meta name="twitter:description" content="On s'assoit et on parle santé et mieux-vivre. Samedi 17 avril 2027 à Bourg-en-Bresse.">
+<meta name="twitter:image" content="https://flore-festival.fr/causeries/partage.jpg">
+
+<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
+<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://flore-festival.fr/causeries/",
+      "url": "https://flore-festival.fr/causeries/",
+      "name": "Les Causeries de Flore en partenariat avec Gutsense",
+      "description": "Des rencontres et des échanges autour de la santé et du mieux-vivre, dans l'auditorium d'Ainterexpo, pendant le FLORE Festival.",
+      "inLanguage": "fr-FR",
+      "isPartOf": {"@type": "WebSite", "name": "FLORE Festival", "url": "https://flore-festival.fr/"},
+      "primaryImageOfPage": "https://flore-festival.fr/causeries/partage.jpg",
+      "about": {
+        "@type": "Event",
+        "name": "FLORE Festival 2027",
+        "url": "https://flore-festival.fr/",
+        "image": "https://flore-festival.fr/causeries/partage.jpg",
+        "startDate": "2027-04-17T11:00:00+02:00",
+        "endDate": "2027-04-17T22:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Ainterexpo",
+          "address": {"@type": "PostalAddress", "streetAddress": "25 avenue du Maréchal Juin", "postalCode": "01000", "addressLocality": "Bourg-en-Bresse", "addressCountry": "FR"}
+        },
+        "organizer": {"@type": "Organization", "name": "MG Entertainment", "url": "https://flore-festival.fr/a-propos/"}
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://flore-festival.fr/"},
+        {"@type": "ListItem", "position": 2, "name": "Les Causeries de Flore", "item": "https://flore-festival.fr/causeries/"}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  /* Page Les Causeries (25/12/2026) : même langage que /bourgenbresse/ (papier, grain,
+     traits à la main, liste éditoriale), couleur des Causeries du Programme et du plan.
+     Le dessin du haut reprend l'auditorium d'Ainterexpo : fauteuils olive, vus de derrière. */
+  .cz{--papier:#F4F5EC;--encre:#15395B;--soir:#5C4E92;--siege:#92A824}
+  .trait{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .cz-haut .btn,.cz-billet .btn{border-radius:4px}
+  .cz-haut .btn-sun{box-shadow:3px 3px 0 var(--encre);border:2px solid var(--encre);transition:transform .15s,box-shadow .15s}
+  .cz-haut .btn-sun:hover{background:var(--sun);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--encre)}
+  .cz-haut .btn-sun:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--encre)}
+
+  /* Premier écran */
+  .cz-haut{position:relative;overflow:hidden;background:var(--soir);color:#fff;padding:150px 0 0}
+  .cz-haut .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0 64px;align-items:end}
+  .cz-haut h1{font-size:clamp(3rem,6.6vw,6.4rem);font-weight:800;line-height:.92;letter-spacing:-.03em;margin:0;max-width:9.5em}
+  .souligne{position:relative;display:inline-block;white-space:nowrap;z-index:0}
+  .souligne .trait{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.26em;stroke:var(--sun);stroke-width:7;z-index:-1}
+  .cz-avec{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:34px 0 0;font-weight:800;font-size:clamp(1.2rem,2.1vw,1.7rem);line-height:1.1;letter-spacing:-.01em}
+  .cz-avec img{width:clamp(168px,17vw,224px);height:auto;display:block}
+  .cz-phrase{margin:0;max-width:31em;font-size:1.16rem;line-height:1.5;color:rgba(255,255,255,.94)}
+  .cz-quand{margin:16px 0 0;font-size:1.05rem;line-height:1.5;color:rgba(255,255,255,.94)}
+  .cz-quand strong{color:#fff;font-weight:800}
+  .cz-agir{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:26px}
+  .cz-agir p{margin:0;font-weight:700;font-size:1rem}
+  .cz-salle{display:block;width:100%;height:clamp(250px,26.25vw,520px);margin-top:clamp(20px,3vw,56px)}
+  .cz-salle use{stroke:var(--encre);stroke-width:3.2}
+  .cz-salle use.av{fill:var(--siege)}
+  .cz-salle use.ar{fill:#748822}
+  .cz-salle .cote{fill:none;stroke-width:2;opacity:.42}
+  .cz-tete{transform-box:fill-box;transform-origin:50% 100%;animation:czTete 7s ease-in-out infinite alternate}
+  @keyframes czTete{from{transform:rotate(-2.4deg)}to{transform:rotate(2.6deg)}}
+  .cz-place path{fill:var(--sun);stroke:var(--encre);stroke-width:2.4;stroke-linejoin:round}
+  .cz-place text{font-family:'Telegraf',sans-serif;font-weight:800;font-size:31px;letter-spacing:-.02em;fill:var(--encre)}
+  @media(prefers-reduced-motion:reduce){.cz-tete{animation:none}}
+
+  /* Papier */
+  .cz-papier{color:var(--encre);background:var(--papier) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .2 0 0 0 0 .32 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");border-top:2px solid var(--encre);padding:104px 0 110px}
+  .cz-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 70px;align-items:end;margin-bottom:64px}
+  .cz h2{font-weight:800;font-size:clamp(2.3rem,5vw,4.2rem);line-height:.96;letter-spacing:-.025em;margin:0}
+  .cz-intro p{margin:0;font-size:1.14rem;line-height:1.6;color:#2B4863;max-width:36em}
+  /* La vraie salle (octobre 2026) : seule la lumière est corrigée */
+  .cz-photo{position:relative;margin:0 0 72px}
+  .cz-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--encre)}
+  .cz-photo figcaption{position:absolute;left:36px;bottom:-24px;background:var(--sun);color:var(--encre);border:2px solid var(--encre);padding:12px 20px 13px;font-weight:800;font-size:clamp(1.15rem,1.9vw,1.6rem);line-height:1.1;letter-spacing:-.01em;transform:rotate(-2deg)}
+  .cz-liste{list-style:none;margin:0;padding:0}
+  .cz-liste li{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 70px;align-items:baseline;padding:30px 0 32px}
+  .cz-liste li>.trait{position:absolute;left:0;top:0;width:100%;height:12px;stroke:var(--encre);stroke-width:1.8;opacity:.5}
+  .cz-liste h3{margin:0;font-weight:800;font-size:clamp(1.6rem,3.2vw,2.7rem);line-height:1.02;letter-spacing:-.02em}
+  .cz-liste p{margin:0;font-size:1.1rem;line-height:1.58;color:#2B4863;max-width:36em}
+  .cz-lien{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-weight:700;color:var(--encre)}
+  .cz-lien .trait{width:40px;height:20px;stroke:currentColor;stroke-width:2.6;transition:transform .2s}
+  .cz-lien:hover .trait{transform:translateX(4px)}
+
+  /* Programme : rempli par assets/data/talks.json, invisible tant que la liste est vide */
+  .cz-prog{margin-top:80px}
+  .cz-prog[hidden]{display:none}
+  .cz-prog h2{margin-bottom:34px}
+  .cz-prog ol{list-style:none;margin:0;padding:0}
+  .cz-prog li{border-top:2px solid var(--encre)}
+  .cz-prog li a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 30px;padding:20px 0 22px;color:var(--encre);align-items:baseline}
+  .cz-prog li a.sans-heure{grid-template-columns:minmax(0,1fr)}
+  .cz-prog time{font-weight:800;font-size:1.4rem}
+  .cz-prog strong{display:block;font-weight:800;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.1;letter-spacing:-.01em}
+  .cz-prog span{display:block;margin-top:6px;color:#2B4863}
+  .cz-prog li a:hover strong{text-decoration:underline;text-decoration-color:var(--siege);text-decoration-thickness:3px;text-underline-offset:4px}
+
+  /* Le billet, repris de /bourgenbresse/ */
+  .cz-billet{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;margin-top:72px;background:var(--sun);color:var(--encre);transform:rotate(-1deg);
+    -webkit-mask:radial-gradient(circle 20px at left center,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 20px at right center,#0000 97%,#000) right/51% 100% no-repeat;
+            mask:radial-gradient(circle 20px at left center,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 20px at right center,#0000 97%,#000) right/51% 100% no-repeat}
+  .cz-billet>div{padding:46px 56px}
+  .cz-billet h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1;margin:0 0 12px}
+  .cz-billet p{margin:0;max-width:46ch;line-height:1.55;font-size:1.08rem}
+  .cz-billet p b{font-weight:800}
+  .cz-billet .talon{display:flex;align-items:center;justify-content:center;padding:30px 50px;border-left:3px dashed var(--encre)}
+  .cz-billet .btn{background:var(--encre);color:#fff;border:2px solid var(--encre)}
+
+  /* Gutsense : logo en couleurs, sur fond blanc */
+  .cz-gutsense{background:#fff;color:var(--encre);padding:84px 0 90px}
+  .cz-gutsense .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:30px 70px;align-items:center}
+  .cz-gutsense img{width:min(330px,80%);height:auto;display:block}
+  .cz-gutsense h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.04;margin:0 0 12px}
+  .cz-gutsense p{margin:0;font-size:1.08rem;line-height:1.6;color:#2B4863;max-width:38em}
+  .cz-gutsense .cz-note{margin-top:18px;font-size:.95rem}
+
+  @media(max-width:860px){
+    .cz-haut{padding-top:112px}
+    .cz-haut .wrap{grid-template-columns:minmax(0,1fr)}
+    .cz-avec{margin-top:26px}
+    .cz-phrase{margin-top:20px;font-size:1.08rem}
+    .cz-quand{margin-top:12px;font-size:1rem}
+    .cz-agir{margin-top:22px}
+    .cz-salle{height:250px;margin-top:10px}
+    .cz-papier{padding:72px 0 84px}
+    .cz-intro{grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:44px}
+    .cz-intro p{font-size:1.06rem}
+    .cz-photo{margin:0 -24px 58px}
+    .cz-photo img{aspect-ratio:4/3;object-position:30% 50%;border-width:2px 0}
+    .cz-photo figcaption{left:24px;bottom:-20px}
+    .cz-liste li{grid-template-columns:minmax(0,1fr);gap:8px;padding:26px 0 24px}
+    .cz-liste p{font-size:1.04rem}
+    .cz-prog{margin-top:56px}
+    .cz-prog li a{grid-template-columns:74px minmax(0,1fr);gap:4px 14px}
+    .cz-prog time{font-size:1.15rem}
+    .cz-billet{grid-template-columns:minmax(0,1fr);margin-top:48px}
+    .cz-billet>div{padding:34px 30px 28px}
+    .cz-billet .talon{border-left:0;border-top:3px dashed var(--encre);padding:24px 30px 32px}
+    .cz-billet .btn{width:100%}
+    .cz-gutsense{padding:60px 0 66px}
+    .cz-gutsense .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+    .cz-gutsense img{width:230px}
+  }
+  @media(max-width:560px){
+    .cz-agir .btn{width:100%}
+  }
+</style>
+</head>
+<body class="cz">
+
+<div class="grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="daisy" viewBox="0 0 100 100">
+      <g transform="translate(50 50)" fill="currentColor">
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(315)"/>
+      </g>
+      <circle cx="50" cy="50" r="13.5" fill="#DAEF52"/>
+    </symbol>
+    <filter id="trembl" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+  </defs>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<div id="site-nav"></div>
+<script src="/assets/gate.js?v=3"></script>
+<script src="/assets/nav.js?v=20261225cz"></script>
+
+<!-- id="accueil" et id="billetterie" : le bouton flottant du téléphone (nav.js) se cache quand
+     un autre bouton d'achat est déjà à l'écran -->
+<header class="cz-haut" id="accueil">
+  <div class="wrap">
+    <div>
+    <h1>Les <span class="souligne">Causeries<svg class="trait" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#trembl)" d="M4 15 C 46 8, 96 6, 150 11 S 248 17, 296 7"/></svg></span> de&nbsp;Flore</h1>
+    <p class="cz-avec">en partenariat avec <img src="/assets/gutsense-logo-blanc.webp" alt="Gutsense" width="468" height="125"></p>
+    </div>
+    <div>
+    <p class="cz-phrase">Entre deux concerts, on s'assoit, on écoute et on pose ses questions. Un temps pour parler santé et mieux-vivre, tranquillement.</p>
+    <p class="cz-quand"><strong>Samedi 17 avril 2027</strong><br>Auditorium d'Ainterexpo, Bourg-en-Bresse</p>
+    <div class="cz-agir">
+      <a class="btn btn-sun" href="/#billetterie">Réserver ma place</a>
+      <p>C'est compris dans ton billet.</p>
+    </div>
+    </div>
+  </div>
+  <svg class="cz-salle" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <g id="cz-siege">
+        <path d="M13 262 C 7 172, 5 92, 17 42 C 23 15, 46 6, 96 6 C 147 5, 169 15, 175 42 C 187 92, 185 172, 179 262 Z"/>
+        <path class="cote" d="M48 20 C 41 92, 42 176, 46 262 M80 12 C 77 90, 77 176, 79 262 M113 12 C 116 90, 116 176, 114 262 M145 20 C 152 92, 151 176, 147 262"/>
+      </g>
+    </defs>
+    <g transform="translate(632 0)"><g class="cz-tete" style="animation-delay:-1.2s"><image href="/causeries/marguerite-a.webp" x="-75" y="70" width="150" height="110"/></g></g><g transform="translate(1136 0) scale(-1 1)"><g class="cz-tete" style="animation-delay:-3.4s"><image href="/causeries/marguerite-b.webp" x="-73" y="62" width="146" height="120"/></g></g><g transform="translate(296 0) scale(-1 1)"><g class="cz-tete" style="animation-delay:-2.1s"><image href="/causeries/marguerite-a.webp" x="-75" y="74" width="150" height="110"/></g></g><g transform="translate(1472 0)"><g class="cz-tete" style="animation-delay:-0.6s"><image href="/causeries/marguerite-b.webp" x="-73" y="60" width="146" height="120"/></g></g>
+    <g filter="url(#trembl)"><use href="#cz-siege" class="ar" transform="translate(-117 168) scale(0.8)"/><use href="#cz-siege" class="ar" transform="translate(51 168) scale(0.8)"/><use href="#cz-siege" class="ar" transform="translate(219 168) scale(0.8)"/><use href="#cz-siege" class="ar" transform="translate(387 168) scale(0.8)"/><use href="#cz-siege" class="ar" transform="translate(555 168) scale(0.8)"/><use href="#cz-siege" class="ar" transform="translate(723 168) scale(0.8)"/><use href="#cz-siege" class="ar" transform="translate(891 168) scale(0.8)"/><use href="#cz-siege" class="ar" transform="translate(1059 168) scale(0.8)"/><use href="#cz-siege" class="ar" transform="translate(1227 168) scale(0.8)"/><use href="#cz-siege" class="ar" transform="translate(1395 168) scale(0.8)"/><use href="#cz-siege" class="ar" transform="translate(1563 168) scale(0.8)"/></g>
+    <g transform="translate(698 0)"><g class="cz-tete" style="animation-delay:-2.6s"><image href="/causeries/marguerite-b.webp" x="-107" y="96" width="214" height="176"/></g></g><g transform="translate(1106 0) scale(-1 1)"><g class="cz-tete" style="animation-delay:-4.1s"><image href="/causeries/marguerite-a.webp" x="-98" y="122" width="196" height="144"/></g></g><g transform="translate(290 0)"><g class="cz-tete" style="animation-delay:-0.4s"><image href="/causeries/marguerite-a.webp" x="-98" y="120" width="196" height="144"/></g></g><g transform="translate(86 0) scale(-1 1)"><g class="cz-tete" style="animation-delay:-3.1s"><image href="/causeries/marguerite-b.webp" x="-107" y="98" width="214" height="176"/></g></g><g transform="translate(1514 0)"><g class="cz-tete" style="animation-delay:-1.7s"><image href="/causeries/marguerite-b.webp" x="-107" y="96" width="214" height="176"/></g></g>
+    <g filter="url(#trembl)"><use href="#cz-siege" class="av" transform="translate(-14 236) scale(1.04)"/><use href="#cz-siege" class="av" transform="translate(190 236) scale(1.04)"/><use href="#cz-siege" class="av" transform="translate(394 236) scale(1.04)"/><use href="#cz-siege" class="av" transform="translate(598 236) scale(1.04)"/><use href="#cz-siege" class="av" transform="translate(802 236) scale(1.04)"/><use href="#cz-siege" class="av" transform="translate(1006 236) scale(1.04)"/><use href="#cz-siege" class="av" transform="translate(1210 236) scale(1.04)"/><use href="#cz-siege" class="av" transform="translate(1414 236) scale(1.04)"/></g>
+    <g class="cz-place" transform="translate(902 330) rotate(-5)">
+      <path d="M-79 -27 L78 -33 L82 25 L-75 31 Z"/>
+      <text y="9" text-anchor="middle">Ta place</text>
+    </g>
+  </svg>
+</header>
+
+<main>
+<section class="cz-papier">
+  <div class="wrap">
+    <div class="cz-intro">
+      <h2>Un moment assis, au milieu de la&nbsp;fête</h2>
+      <p>À FLORE, il y a des concerts, un food court, et un auditorium. Tout au long de la journée, des professionnels de santé et des experts y prennent le temps d'échanger avec toi.</p>
+    </div>
+
+    <figure class="cz-photo">
+      <img src="/causeries/auditorium-ainterexpo-1000.webp" srcset="/causeries/auditorium-ainterexpo-1000.webp 1000w, /causeries/auditorium-ainterexpo-1800.webp 1800w" sizes="(max-width:860px) 134vw, 1272px" alt="L'auditorium d'Ainterexpo : des rangées de fauteuils en velours côtelé olive, un pupitre au fond et des murs bleus" width="1800" height="1012" loading="lazy" decoding="async">
+      <figcaption>C'est ici que ça se passe</figcaption>
+    </figure>
+
+    <ul class="cz-liste">
+      <li><svg class="trait" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#trembl)" d="M0 6 C 200 2, 400 10, 600 6 S 1000 2, 1200 7"/></svg>
+        <h3>C'est pour qui ?</h3>
+        <p>Pour tout le monde. Toi qui vis sans gluten ou sans lactose, toi qui accompagnes quelqu'un que tu aimes, et tous les curieux.</p></li>
+      <li id="czSujets"><svg class="trait" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#trembl)" d="M0 6 C 200 2, 400 10, 600 6 S 1000 2, 1200 7"/></svg>
+        <h3>On y parle de quoi ?</h3>
+        <p>De santé et de mieux-vivre. Les sujets et les invités seront annoncés au fil des semaines, sur cette page et sur <a href="https://www.instagram.com/flore.festival/" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">Instagram</a>.</p></li>
+      <li><svg class="trait" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#trembl)" d="M0 6 C 200 2, 400 10, 600 6 S 1000 2, 1200 7"/></svg>
+        <h3>Ça se passe où ?</h3>
+        <div><p>Dans l'auditorium d'Ainterexpo, côté Hall B. De vrais fauteuils, du calme, et le festival juste à côté.</p>
+        <a class="cz-lien" href="/plan-interactif/?lieu=causeries">Voir l'auditorium sur le plan <svg class="trait" viewBox="0 0 60 30" aria-hidden="true"><path d="M3 18 C 18 9, 34 8, 52 15 M42 6 L53 15 L41 24"/></svg></a></div></li>
+      <li><svg class="trait" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#trembl)" d="M0 6 C 200 2, 400 10, 600 6 S 1000 2, 1200 7"/></svg>
+        <h3>Il faut s'inscrire ?</h3>
+        <p>Non. Ton billet suffit : l'accès est libre, dans la limite des places disponibles.</p></li>
+    </ul>
+
+    <div class="cz-prog" id="czProg" hidden>
+      <h2>Le programme</h2>
+      <ol id="czListe"></ol>
+    </div>
+
+    <div id="billetterie"><div class="cz-billet">
+      <div>
+        <h2>Un seul billet pour la&nbsp;journée</h2>
+        <p>Les Causeries, les concerts et la Boutique, de 11h à 22h avec le <b>Pass Journée à 35 €</b>, hors frais de service. À deux, c'est 29,99 € la place.</p>
+      </div>
+      <div class="talon"><a class="btn" href="/#billetterie">Réserver ma place</a></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="cz-gutsense">
+  <div class="wrap">
+    <a href="https://www.gut-sense.com/fr-fr" target="_blank" rel="noopener"><img src="https://enjoylife.b-cdn.net/Flore/web/logo-gutsense-flore-festival.webp" alt="Gutsense" width="640" height="171" loading="lazy"></a>
+    <div>
+      <h2>Merci à Gutsense</h2>
+      <p>Gutsense est la plateforme d'information dédiée à la santé intestinale. C'est le partenaire des Causeries de Flore.</p>
+      <a class="cz-lien" href="https://www.gut-sense.com/fr-fr" target="_blank" rel="noopener">Découvrir Gutsense <svg class="trait" viewBox="0 0 60 30" aria-hidden="true"><path d="M3 18 C 18 9, 34 8, 52 15 M42 6 L53 15 L41 24"/></svg></a>
+      <p class="cz-note">Les Causeries informent et font échanger. Elles ne remplacent pas l'avis d'un médecin.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== FOOTER (partagé) ===================== -->
+<div id="site-footer"></div>
+<script src="/assets/footer.js?v=20261225cz"></script>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 30);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
+
+  /* Futures causeries : la même liste que la page Programme (assets/data/talks.json).
+     Vide = rien ne s'affiche. Une entrée : slug, titre, heure (14h00), intervenants [nom, role]. */
+  (function () {
+    fetch('/assets/data/talks.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (l) {
+      l = (Array.isArray(l) ? l : []).filter(function (c) { return c && c.slug && c.titre && !c.test; });
+      if (!l.length) return;
+      var min = function (c) { var m = /^(\d{1,2})\s*[h:]\s*(\d{2})?$/.exec(c.heure || ''); return m ? m[1] * 60 + (+m[2] || 0) : null; };
+      l.sort(function (a, b) { return (min(a) === null ? 9999 : min(a)) - (min(b) === null ? 9999 : min(b)); });
+      var ol = document.getElementById('czListe'), el = function (n, t) { var e = document.createElement(n); e.textContent = t; return e; };
+      l.forEach(function (c) {
+        var li = document.createElement('li'), a = document.createElement('a'), d = document.createElement('div');
+        a.href = '/causeries/' + encodeURIComponent(c.slug) + '/';
+        if (min(c) !== null) a.appendChild(el('time', c.heure)); else a.className = 'sans-heure';
+        d.appendChild(el('strong', c.titre));
+        var qui = (c.intervenants || []).map(function (i) { return i.nom ? i.nom + (i.role ? ', ' + i.role : '') : ''; }).filter(Boolean).join(' et ');
+        if (qui) d.appendChild(el('span', qui));
+        a.appendChild(d); li.appendChild(a); ol.appendChild(li);
+      });
+      document.getElementById('czProg').hidden = false;
+      document.getElementById('czSujets').querySelector('p').textContent = 'De santé et de mieux-vivre. Le programme est juste en dessous.';
+    }).catch(function () {});
+  })();
+</script>
+<script src="/assets/transitions.js?v=20261215f1" defer></script>
+<script src="/legal.js?v=20261219ck2" defer></script>
+</body>
+</html>
