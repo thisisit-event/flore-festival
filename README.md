@@ -1,16 +1,18 @@
 # FLORE Festival · Site officiel
 
-Site web du **FLORE Festival**, le premier festival musical et culinaire 100 % sans gluten
-et sans lactose. Une production de **MG Entertainment**.
+Site du **FLORE Festival**, le premier festival sans gluten et sans lactose :
+une journée de concerts, avec un food court et des bars entièrement sans gluten et sans lactose.
 
-🌐 **Production :** https://flore-festival.fr
-📍 **Édition 2027 :** samedi 17 avril 2027, à Ainterexpo (Bourg-en-Bresse, Ain) — date/lieu volontairement absents du site public tant que le reveal officiel n'a pas eu lieu, voir mémoire projet.
+- **Date :** samedi 17 avril 2027, de 11h à 22h
+- **Lieu :** Ainterexpo, 25 avenue du Maréchal Juin, 01000 Bourg-en-Bresse (Ain)
+- **Site et billetterie :** https://flore-festival.fr
+- **Organisation :** MG Entertainment, association loi 1901
 
 ## Stack
 
-Site statique, sans build : HTML/CSS/JS en un seul fichier ([index.html](index.html)).
+Site statique multi-pages, sans build en production.
 
-- Polices : Fraunces + DM Sans (Google Fonts)
+- Police : Telegraf (`assets/fonts`), Inter pour `/programme/`
 - Animations au scroll : [AOS](https://github.com/michalsnik/aos) (CDN)
 - Hébergement : GitHub Pages + domaine `flore-festival.fr` (voir [CNAME](CNAME))
 
@@ -176,11 +178,3 @@ compris les cases à cocher `.f-check` imbriquées dans un `.f-field` : le
 texte des engagements s'affichait tout en majuscules avec un espacement de
 lettres illisible sur les phrases longues. Corrigé en `.f-field>label`
 (enfant direct uniquement).
-
-## À compléter / confirmer
-
-- Lieu exact et adresse à Lagnieu
-- Programmation artistique (line-up)
-- Visuel de partage `og:image` pour les réseaux sociaux
-- Lien réel de billetterie (formulaire newsletter actuellement en `mailto:`)
-- Liens des réseaux sociaux (Instagram, etc.)
