@@ -7,8 +7,9 @@
 <script src="/assets/sentry-init.js?v=20261215b"></script>
 <script src="https://js-de.sentry-cdn.com/0b144e0ba9fae2bce688acb0d4967d56.min.js" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ESTL · FLORE Festival</title>
-<meta name="description" content="ESTL, à l'affiche de FLORE Festival, en concert sur la Scène Schär le samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse.">
+<title>ESTL en concert à Bourg-en-Bresse le 17 avril 2027 · FLORE Festival</title>
+<meta name="description" content="ESTL en concert au FLORE Festival, samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse (Ain). Portrait, clip, écoute et billets.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://flore-festival.fr/artistes/estl/">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="fr_FR">
@@ -105,6 +106,7 @@
   .artist-more h3{font-size:1.15rem;color:var(--ink);margin-bottom:4px}
   .artist-more p{color:var(--ink-soft);font-size:.92rem}
   .artist-more a{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;font-weight:800;font-size:.9rem;padding:13px 22px;border-radius:100px;flex:none}
+  .artist-more a.autre{display:inline;background:none;color:var(--sky-deep);font-size:inherit;padding:12px 0;border-radius:0;text-decoration:underline;text-underline-offset:3px}
 
   .test-banner{position:fixed;bottom:0;left:0;right:0;z-index:999;background:var(--navy);color:#fff;text-align:center;padding:10px 16px;font-size:.85rem;font-weight:700}
   .test-banner span{color:var(--sun)}
@@ -141,6 +143,114 @@
   #video-cards .video-card + .video-card-label{margin-top:28px}
   #video-cards .video-card-label{font-size:.88rem;font-weight:700;color:var(--ink-soft);margin-bottom:10px}
 </style>
+<!-- donnees:debut -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://flore-festival.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Programme",
+     "item": "https://flore-festival.fr/programme/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ESTL",
+     "item": "https://flore-festival.fr/artistes/estl/"
+    }
+   ]
+  },
+  {
+   "@type": "MusicEvent",
+   "@id": "https://flore-festival.fr/artistes/estl/#concert",
+   "name": "ESTL en concert au FLORE Festival",
+   "description": "ESTL en concert au FLORE Festival, samedi 17 avril 2027 à Ainterexpo, Bourg-en-Bresse (Ain). Portrait, clip, écoute et billets.",
+   "url": "https://flore-festival.fr/artistes/estl/",
+   "image": [
+    "https://flore-festival.fr/artistes/estl/photo.webp"
+   ],
+   "startDate": "2027-04-17",
+   "endDate": "2027-04-17",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Ainterexpo",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "25 avenue du Maréchal Juin",
+     "addressLocality": "Bourg-en-Bresse",
+     "postalCode": "01000",
+     "addressCountry": "FR"
+    }
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "MG Entertainment",
+    "url": "https://flore-festival.fr/"
+   },
+   "performer": {
+    "@type": "MusicGroup",
+    "name": "ESTL",
+    "url": "https://flore-festival.fr/artistes/estl/",
+    "image": "https://flore-festival.fr/artistes/estl/photo.webp",
+    "genre": [
+     "Chanson française",
+     "Piano-voix"
+    ],
+    "sameAs": [
+     "https://www.instagram.com/estl_dsv/",
+     "https://www.tiktok.com/@estl_dsv",
+     "https://www.deezer.com/fr/artist/258440642",
+     "https://linktr.ee/estlmusique",
+     "https://open.spotify.com/artist/06iezeOUHGb86SaoYTyexg"
+    ]
+   },
+   "offers": {
+    "@type": "Offer",
+    "name": "Pass Journée",
+    "description": "Accès de 11h à 22h, tous les concerts compris",
+    "price": "35.00",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+    "validFrom": "2026-12-05T10:00:00+01:00",
+    "url": "https://flore-festival.fr/#billetterie"
+   },
+   "superEvent": {
+    "@type": "Festival",
+    "@id": "https://flore-festival.fr/#event",
+    "name": "FLORE Festival 2027",
+    "startDate": "2027-04-17T11:00:00+02:00",
+    "endDate": "2027-04-17T22:00:00+02:00",
+    "url": "https://flore-festival.fr/",
+    "location": {
+     "@type": "Place",
+     "name": "Ainterexpo",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "25 avenue du Maréchal Juin",
+      "addressLocality": "Bourg-en-Bresse",
+      "postalCode": "01000",
+      "addressCountry": "FR"
+     }
+    }
+   }
+  }
+ ]
+}
+</script>
+<!-- donnees:fin -->
 </head>
 <body>
 
@@ -164,8 +274,8 @@
           <span class="artist-kicker artist-kicker-une">« Te rencontrer encore »</span>
           <span class="artist-kicker">La Scène Schär</span>
         </div>
-        <h1 class="artist-name" id="art-nom">Nom de<br>l'artiste</h1>
-        <div class="artist-tags" id="art-tags"></div>
+        <h1 class="artist-name" id="art-nom">ESTL</h1>
+        <div class="artist-tags" id="art-tags"><span class="artist-tag">Chanson française</span><span class="artist-tag">Piano-voix</span></div>
         <div class="artist-meta">
           <span class="artist-meta-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
@@ -174,6 +284,10 @@
           <span class="artist-meta-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
             Samedi 17 avril 2027
+          </span>
+          <span class="artist-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Ainterexpo, Bourg-en-Bresse
           </span>
         </div>
         <div class="artist-cta-row">
@@ -184,12 +298,7 @@
           </button>
         </div>
       </div>
-      <div class="artist-photo-frame" id="art-photo-frame" data-aos="fade-up" data-aos-delay="100">
-        <div class="artist-photo-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
-          <span>Photo de l'artiste</span>
-        </div>
-      </div>
+      <div class="artist-photo-frame" id="art-photo-frame" data-aos="fade-up" data-aos-delay="100"><img src="/artistes/estl/photo.webp" alt="Portrait d'ESTL" fetchpriority="high"><span class="artist-photo-credit">Photo © Clara Ruby</span></div>
     </div>
   </div>
 </header>
@@ -197,30 +306,19 @@
 <section class="artist-bio">
   <div class="wrap">
     <div class="artist-bio-kicker">✦ Portrait</div>
-    <h2 id="art-titre-bio">[Nom de l'artiste] à FLORE</h2>
-    <div id="art-bio"></div>
+    <h2 id="art-titre-bio">ESTL à FLORE</h2>
+    <div id="art-bio"><p>Elle a ce raffinement d'enrubanner ses mots à la manière d'offrandes douces et palpables. ESTL, homophone de son prénom Estelle à l'ère du numérique et du langage SMS, cultive une mélancolie taillée aux ciseaux de couturière en même temps qu'elle affiche un songwriting en dentelle, impulsé par le piano et irrigué d'une élégance vibratile. Dans ses morceaux, se nichent des questionnements intérieurs et des conflits intimes, des ressentis vifs et réparateurs, des couplets d'incertitude et des refrains de lumière. L'auteure-compositrice-interprète de vingt-trois ans réclame protection à sa musique pour affronter les morsures du passé qu'appelle la nostalgie et qui s'érige déjà en obsession prégnante au sein du répertoire. Entre constat lucide de l'inexorable marche en avant du temps qui passe et illusion de projections antérieures, <em>Te rencontrer encore</em> qui cumule déjà plus de 7M de streams en quelques mois, embrasse le désir intense de revenir à l'aurore ardente d'une idylle, à ses premiers frissons et moments exaltants. La chanson, dont le clip à la tendresse diffuse met en scène un couple gay senior, se pare d'un crescendo orchestral et de la dramaturgie du spoken word. Parce qu'elle est aussi là la particularité de cette jeune bordelaise, capable de basculer avec l'agilité du chat d'un chant sensible et aérien à un avenant phrasé-parlé qui prend des allures de missive. Du Fauve, sans tempête ni urgence incandescence ou verbe cru. Du Ben Mazué, artiste pour lequel elle a assuré deux premières parties, dans la sincérité émotive et introspective. Cabrel (pilier de son enfance et vénérée), November Ultra, Iliona s'avancent également pour baliser le territoire.</p><details class="bio-more"><summary>Voir plus</summary><p>Repérée sur Instagram par Chad Boccara, producteur à la tête de Faubourg26 et alerte dénicheur de talents (Solann, Suzane, Foé, Jeanne), ESTL chante depuis ses trois ans et s'est initiée au piano à l'âge de onze ans à l'école de musique de Cestas. Chant et piano, c'est le combo de prédilection des architectes sensoriels et des rêveurs enjôleurs. Évoluant dans un environnement propice aux disciplines médicales (père anesthésiste, mère infirmière), elle tient prioritairement à aller au bout de son cycle d'études d'orthoptie avant d'effectuer le grand saut. Ce qui ne l'empêche pas de poster à rythme régulier, notamment à partir de la crise sanitaire, des reprises en piano-voix sur les réseaux sociaux (fanbase imposante : 170K sur Instagram, 435,2K sur TikTok) puis sur les plateformes. Au sein de l'EP huit titres Parenthèses publié l'an dernier, cette férue de crochet et puzzle y chante notamment <em>Partir un jour</em>, <em>Le lundi au soleil</em> (interprétée aussi dans l'émission <em>Le grand échiquier</em>). Elle y chante surtout une version renversante et d'un minimalisme épuré de <em>Voyage Voyage</em>. Qui se rapproche actuellement des vingt millions de streams, qui console les âmes, s'invite aux enterrements. Sa voix foudroie les oreilles de Joachim Garraud, un des ambassadeurs de la French Touch mais aussi programmateur du Bastille Day à New York. Au cours de l'été 2025, celui-ci la propulse sur une scène nichée dans Central Park devant 15 000 personnes et au sein d'un plateau partagé avec Bigflo &amp; Oli, Bob Sinclar. Difficile de ne pas connaître plus vertigineux comme premier concert.</p><p>Sur son premier titre original, lancé en éclaireur indépendamment de l'EP il y a quelques mois (<em>Le nom des fleurs</em>), ESTL confesse des doutes inhérents au passage à l'âge adulte. Effet miroir d'un tempérament timide et angoissé. Il y a dans ses chansons co-écrites et co-composées avec Noé Trystram (Marso intervenant également ici et là) un spleen enveloppant autour du temps qui passe (<em>On ne rattrape pas le vent</em>), l'affirmation sous couvert de légère ironie d'un caractère solitaire (<em>Ce soir tu sors seul</em>). Se dessinent aussi d'autres inquiétudes affolées et fragilités qu'on devine liées à l'enfance : sentiment de vide lorsque son petit-frère a quitté le foyer familial pour suivre des études supérieures (<em>La chambre d'en face</em>), peur de la maladie d'alzheimer qu'elle puisse croiser d'un peu trop près (<em>Une dernière fois</em>), peur obsédante de perdre ses proches et d'imaginer le pire (<em>Les lucioles</em>). Une plongée intérieure aux mélodies attrape-cœurs, magnétique et vibrante.</p></details></div>
 
     <div class="artist-quote" data-aos="fade-up">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7c-2.2 0-4 1.8-4 4s1.8 4 4 4c.3 0 .6 0 .9-.1-.4 2-2 3.6-4 4v2c3.9-.5 7-3.9 7-8v-2c0-2.2-1.8-4-4-4zm10 0c-2.2 0-4 1.8-4 4s1.8 4 4 4c.3 0 .6 0 .9-.1-.4 2-2 3.6-4 4v2c3.9-.5 7-3.9 7-8v-2c0-2.2-1.8-4-4-4z"/></svg>
       <p>
-        <span id="art-quote">Une phrase qui explique pourquoi l'équipe FLORE a eu un coup de cœur pour cet artiste, ce qui le rend spécial à leurs yeux.</span>
+        <span id="art-quote">Une voix qui suspend le temps et des chansons qui consolent : ESTL fait partie de ces artistes qu'on écoute les yeux fermés. On a hâte de l'entendre résonner sur la scène de FLORE.</span>
         <cite>L'équipe FLORE</cite>
       </p>
     </div>
 
     <div class="artist-bio-kicker" id="listen-kicker" style="margin-top:36px">🎧 Écouter</div>
-    <div id="spotify-embed-wrap">
-      <a href="#" id="sp-card-link" class="spotify-card" style="text-decoration:none;cursor:default">
-        <div class="sp-art"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.6 14.4c-.2.3-.6.4-.9.2-2.5-1.5-5.6-1.9-9.3-1-.4.1-.7-.1-.8-.5-.1-.4.1-.7.5-.8 4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9zm1.2-2.7c-.2.4-.7.5-1.1.3-2.9-1.8-7.3-2.3-10.7-1.2-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.9-1.2 8.7-.6 12 1.4.4.2.5.7.3 1zm.1-2.8C14.4 8.8 8.7 8.6 5.4 9.6c-.5.2-1.1-.1-1.3-.7-.2-.5.1-1.1.7-1.3 3.8-1.2 10.1-.9 14 1.4.5.3.7.9.4 1.4-.3.5-.9.7-1.4.4z"/></svg></div>
-        <div class="sp-body">
-          <div class="sp-label">Spotify</div>
-          <div class="sp-title" id="sp-titre">Titre du dernier morceau</div>
-          <div class="sp-sub" id="sp-nom">Nom de l'artiste</div>
-        </div>
-        <div class="sp-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
-      </a>
-      <p class="note" id="sp-note">Widget réel une fois le lien Spotify de l'artiste renseigné, aucune clé technique requise.</p>
-    </div>
+    <div id="spotify-embed-wrap"><a href="https://open.spotify.com/artist/06iezeOUHGb86SaoYTyexg" target="_blank" rel="noopener" class="artist-link">Écouter ESTL sur Spotify</a></div>
 
     <div class="artist-bio-kicker" id="video-kicker" style="margin-top:36px">▶ En vidéo</div>
     <div id="video-cards"></div>
@@ -229,7 +327,7 @@
 
 <section class="artist-listen">
   <div class="wrap">
-    <div class="artist-links" id="art-links"></div>
+    <div class="artist-links" id="art-links"><a href="https://www.instagram.com/estl_dsv/" target="_blank" rel="noopener" class="artist-link">📷 Suivre sur Instagram</a><a href="https://www.tiktok.com/@estl_dsv" target="_blank" rel="noopener" class="artist-link">🎬 Suivre sur TikTok</a><a href="https://www.deezer.com/fr/artist/258440642" target="_blank" rel="noopener" class="artist-link">🎵 Écouter sur Deezer</a><a href="https://linktr.ee/estlmusique" target="_blank" rel="noopener" class="artist-link">🔗 Tous ses liens</a></div>
   </div>
 </section>
 
@@ -237,7 +335,7 @@
   <div class="wrap">
     <div>
       <h3>D'autres artistes à découvrir</h3>
-      <p>La programmation complète de FLORE se dévoile petit à petit.</p>
+      <p><a class="autre" href="/artistes/kristina-moe-hals/">Kristina Moe Hals</a>, <a class="autre" href="/artistes/rayann/">RAYANN</a>, <a class="autre" href="/artistes/margo/">MARGO</a> et <a class="autre" href="/artistes/lily/">Lily</a>.</p>
     </div>
     <a href="/programme/">Voir le programme &rarr;</a>
   </div>
@@ -256,14 +354,15 @@
       var a = artistes.find(function(x){ return x.slug === SLUG; });
       if(!a) return;
 
-      document.title = a.nom + ' · FLORE Festival';
+      // Le contenu est aussi écrit dans le HTML (scripts/artistes_statique.py) : on vide avant de réécrire.
+      // Le titre de l'onglet reste celui du HTML, lu par Google.
       document.getElementById('art-nom').innerHTML = a.nom.replace(' ', '<br>');
       document.getElementById('art-heure-scene').textContent = a.heure + ' · ' + a.scene;
       document.getElementById('art-titre-bio').textContent = a.nom + ' à FLORE';
 
       if(a.photo_url){
         var photoFrame = document.getElementById('art-photo-frame');
-        photoFrame.innerHTML = '<img src="' + ({'/assets/artistes/estl-flore-festival.jpg':'/artistes/estl/photo.webp','/assets/artistes/lily-flore-festival.jpg':'/artistes/lily/photo.webp'}[a.photo_url] || a.photo_url) + '" alt="Photo de ' + a.nom + '" loading="lazy">';
+        photoFrame.innerHTML = '<img src="' + ({'/assets/artistes/estl-flore-festival.jpg':'/artistes/estl/photo.webp','/assets/artistes/lily-flore-festival.jpg':'/artistes/lily/photo.webp'}[a.photo_url] || a.photo_url) + '" alt="Portrait ' + (/^[AEIOUY]/.test(a.nom) ? "d'" : 'de ') + a.nom + '">';
         if(a.photo_credit){
           var credit = document.createElement('span');
           credit.className = 'artist-photo-credit';
@@ -273,6 +372,7 @@
       }
 
       var tagsEl = document.getElementById('art-tags');
+      tagsEl.textContent = '';
       (a.genres || []).forEach(function(g){
         var span = document.createElement('span');
         span.className = 'artist-tag';
@@ -282,6 +382,7 @@
 
       var bioEl = document.getElementById('art-bio');
       var bioParas = a.bio || [];
+      bioEl.textContent = '';
       // Les titres entre *astérisques* s'affichent en italique (comme dans le dossier de presse de l'artiste)
       function texteRiche(el, texte){
         String(texte).split('*').forEach(function(morceau, i){
@@ -379,6 +480,7 @@
       (a.videos_extra || []).forEach(function(v){ addVideoCard(v.url, v.label, a.nom); });
 
       var linksEl = document.getElementById('art-links');
+      linksEl.textContent = '';
       function addLink(url, label){
         if(!url) return;
         var link = document.createElement('a');
