@@ -598,8 +598,25 @@
   /* --- Billetterie (tiroir) : widget chargé seulement à l'approche ou à l'ouverture --- */
   var drawer = document.getElementById('ticketDrawer'), backdrop = document.getElementById('ticketDrawerBackdrop');
   var weezLoaded = false;
+  // Même note que sur l'accueil (sessionStorage « flore_o ») : seulement le temps de la visite, aucune donnée personnelle
+  function origineVente(){
+    try {
+      var m = /[?&]o=([a-z0-9-]{1,30})(?:&|$)/.exec(location.search), o = m ? m[1] : sessionStorage.getItem('flore_o');
+      if (m) sessionStorage.setItem('flore_o', o);
+      return o;
+    } catch (e) { return null; }
+  }
+  origineVente();
   function loadWeez(){
     if (weezLoaded) return; weezLoaded = true;
+    // Provenance des ventes : la page garde son nom et ajoute d'où vient la visite (?o=meta-estl donne bourg-meta-estl)
+    var venu = origineVente();
+    if (venu) document.querySelectorAll('.weezevent-widget-integration').forEach(function(a){
+      ['href', 'data-src'].forEach(function(k){
+        var v = a.getAttribute(k);
+        if (v) a.setAttribute(k, v.replace(/([?&]o=)bourgenbresse$/, '$1' + ('bourg-' + venu).slice(0, 30).replace(/-+$/, '')));
+      });
+    });
     var sc = document.createElement('script'); sc.src = 'https://widget.weezevent.com/weez.js'; sc.async = true; document.body.appendChild(sc);
   }
   ['pointerover','touchstart','focusin'].forEach(function(ev){
