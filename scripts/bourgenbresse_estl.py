@@ -4,26 +4,25 @@
 La page détecte elle-même l'adresse /bourgenbresse/estl/ et affiche le premier écran ESTL.
 À relancer après chaque modification de bourgenbresse/index.html :
     python3 scripts/bourgenbresse_estl.py
+
+Garde-fou : si la page ESTL contient une correction faite à la main, que ce script ne sait pas refaire,
+il s'arrête, montre les lignes et n'écrit rien. Il faut alors ajouter la correction ici (liste PROVENANCE
+ou SOIR), ou relancer avec --forcer pour l'effacer en connaissance de cause.
 """
+import difflib
+import subprocess
+import sys
 from pathlib import Path
 
 racine = Path(__file__).resolve().parent.parent
 source = racine / "bourgenbresse" / "index.html"
 cible = racine / "bourgenbresse" / "estl" / "index.html"
 
-html = source.read_text(encoding="utf-8")
 entete = "<!-- COPIE GÉNÉRÉE par scripts/bourgenbresse_estl.py : ne pas modifier, modifier bourgenbresse/index.html -->\n"
-cible.parent.mkdir(exist_ok=True)
-# Provenance des ventes dans Weezevent (colonne « Origine Marketing » de l'export) :
-# bourgenbresse pour la page affiche, bourgenbresse-estl pour la page ESTL.
-assert html.count("o=bourgenbresse\"") == 2, "marqueur de provenance introuvable dans le widget"
-html = html.replace("o=bourgenbresse\"", "o=bourgenbresse-estl\"")
 # Page ESTL : module Weezevent filtré « ESTL Soirée » (créé le 19/12/2026), seulement les billets Soirée
 # (Soirée, Enfant Soirée, Bambin Soirée) : la pub promet ESTL en concert, le billet d'appel est le Soirée.
 COMPLET = "https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0032FA&amp;o=bourgenbresse-estl"
 SOIREE = "https://widget.weezevent.com/ticket/eb4c113b-6f2e-48d4-b655-b1654a6d99ed?id_evenement=2235763&amp;locale=fr-FR&amp;code=15099&amp;width_auto=1&amp;color_primary=0032FA&amp;o=bourgenbresse-estl"
-assert html.count(COMPLET) == 2, "widget de billetterie introuvable"
-html = html.replace(COMPLET, SOIREE)
 # Page ESTL : la pub vend le Billet Soirée, donc partout les horaires de la soirée (18h → 22h), jamais 11h → 22h
 # (remarque de Morgan du 19/12/2026). La page affiche /bourgenbresse/ garde la journée.
 SOIR = [
@@ -50,8 +49,51 @@ SOIR = [
      '<strong>Ton billet</strong>Billet Soirée, de 18h à 22h.'),
     ('Samedi 17 avril 2027 <span>/</span> 11h → 22h', 'Samedi 17 avril 2027 <span>/</span> 18h → 22h'),
 ]
-for avant, apres in SOIR:
-    assert html.count(avant) == 1, "texte horaire introuvable : " + avant[:60]
-    html = html.replace(avant, apres)
-cible.write_text(html.replace("<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + entete, 1), encoding="utf-8")
+# Origine de la visite (?o=meta-estl, 25/12/2026) : la page ESTL garde son propre nom dans Weezevent (bourg-estl-…).
+# Sans ces deux lignes, les ventes venues des pubs ESTL perdent leur origine.
+PROVENANCE = [
+    ("(?o=meta-estl donne bourg-meta-estl)", "(?o=meta-estl donne bourg-estl-meta-estl)"),
+    ("v.replace(/([?&]o=)bourgenbresse$/, '$1' + ('bourg-' + venu)",
+     "v.replace(/([?&]o=)bourgenbresse-estl$/, '$1' + ('bourg-estl-' + venu)"),
+]
+
+
+def generer(html):
+    """La page ESTL tirée du texte de /bourgenbresse/."""
+    # Provenance des ventes dans Weezevent (colonne « Origine Marketing » de l'export) :
+    # bourgenbresse pour la page affiche, bourgenbresse-estl pour la page ESTL.
+    assert html.count("o=bourgenbresse\"") == 2, "marqueur de provenance introuvable dans le widget"
+    html = html.replace("o=bourgenbresse\"", "o=bourgenbresse-estl\"")
+    assert html.count(COMPLET) == 2, "widget de billetterie introuvable"
+    html = html.replace(COMPLET, SOIREE)
+    for avant, apres in PROVENANCE:
+        assert html.count(avant) == 1, "origine des ventes introuvable : " + avant[:60]
+        html = html.replace(avant, apres)
+    for avant, apres in SOIR:
+        assert html.count(avant) == 1, "texte horaire introuvable : " + avant[:60]
+        html = html.replace(avant, apres)
+    return html.replace("<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + entete, 1)
+
+
+def version_git(chemin):
+    r = subprocess.run(["git", "-C", str(racine), "show", "HEAD:" + chemin.relative_to(racine).as_posix()], capture_output=True)
+    return r.stdout.decode("utf-8") if r.returncode == 0 else None
+
+
+nouvelle = generer(source.read_text(encoding="utf-8"))
+if cible.exists() and "--forcer" not in sys.argv:
+    actuelle = cible.read_text(encoding="utf-8")
+    # La page actuelle doit venir de ce script : à partir de la source d'aujourd'hui, ou de la dernière enregistrée
+    ancienne = version_git(source)
+    try:
+        attendue = generer(ancienne) if ancienne else nouvelle
+    except AssertionError:
+        attendue = nouvelle
+    if actuelle not in (nouvelle, attendue):
+        print("ARRÊT, rien n'est écrit : la page ESTL contient des lignes que ce script effacerait.\n")
+        for ligne in difflib.unified_diff(attendue.splitlines(), actuelle.splitlines(), "ce que le script ferait", "la page actuelle", lineterm="", n=0):
+            print(ligne[:260])
+        sys.exit(1)
+cible.parent.mkdir(exist_ok=True)
+cible.write_text(nouvelle, encoding="utf-8")
 print("Généré :", cible.relative_to(racine))
