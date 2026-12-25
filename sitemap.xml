@@ -36,7 +36,7 @@
     </image:image>
     <image:image>
       <image:loc>https://enjoylife.b-cdn.net/Flore/web/picto-causeries-flore-festival.webp</image:loc>
-      <image:title>Les Causeries Flore, rencontres et échanges</image:title>
+      <image:title>Les Causeries de Flore, rencontres et échanges</image:title>
     </image:image>
     <image:image>
       <image:loc>https://enjoylife.b-cdn.net/Flore/web/picto-salon-flore-festival.webp</image:loc>
@@ -75,6 +75,17 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/faq/"/>
+  </url>
+  <url>
+    <loc>https://flore-festival.fr/causeries/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flore-festival.fr/causeries/"/>
+    <image:image>
+      <image:loc>https://flore-festival.fr/causeries/partage.jpg</image:loc>
+      <image:title>Les Causeries de Flore en partenariat avec Gutsense</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://flore-festival.fr/en/</loc>

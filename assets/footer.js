@@ -78,6 +78,7 @@
             '<h4>Le festival</h4>' +
             '<ul>' +
               '<li><a href="' + h('festival') + '">Le concept</a></li>' +
+              '<li><a href="/causeries/">Les Causeries</a></li>' +
               '<li><a href="/a-propos/">Qui sommes-nous</a></li>' +
               '<li><a href="/partenaires/">Nos partenaires</a></li>' +
               '<li><a href="/sejour/">Le week-end dans l\'Ain</a></li>' +

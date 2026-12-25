@@ -397,7 +397,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
 
 <div id="site-nav"></div>
 <script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261223o"></script>
+<script src="/assets/nav.js?v=20261225cz"></script>
 
 <header class="pa-bar" aria-label="Programme">
   <div class="pa-bar-id">
@@ -663,7 +663,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
   }
   function byLine(type, small){
     if(type === 'artiste' && SCHAR_BY) return '<a class="pa-by" href="/partenaires/schar/">by <img class="flag" src="https://enjoylife.b-cdn.net/Flore/web/logo-schar-flore-festival.webp" alt="Schär" width="640" height="640"></a>';
-    if(type === 'causerie') return '<a class="pa-by" href="https://www.gut-sense.com/fr-fr" target="_blank" rel="noopener">by <img src="https://enjoylife.b-cdn.net/Flore/web/logo-gutsense-flore-festival.webp" alt="Gutsense" width="640" height="171"></a>';
+    if(type === 'causerie') return '<a class="pa-by" href="https://www.gut-sense.com/fr-fr" target="_blank" rel="noopener">en partenariat avec <img src="https://enjoylife.b-cdn.net/Flore/web/logo-gutsense-flore-festival.webp" alt="Gutsense" width="640" height="171"></a>';
     return '';
   }
   function secHead(titre, type, goto, extra){
@@ -748,6 +748,7 @@ html.pa-vt .pa-hero .u-bg{transition:none}
       favoris:['u-favoris','on-dark','coeur','Composez votre journée','Touchez le cœur d’un concert, d’une causerie ou d’un exposant : il se range ici, sur votre téléphone.','','']
     }[type];
     var btn = E[5] ? '<button class="pa-btn" type="button" data-plan="'+E[5]+'">'+ico('plan')+E[6]+'</button>' : (type === 'favoris' ? '<button class="pa-btn" type="button" data-goto="artiste">Voir les concerts</button>' : '');
+    if(type === 'causerie') btn = '<span style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px"><a class="pa-btn" href="/causeries/">Découvrir les Causeries</a>' + btn + '</span>';
     return '<div class="pa-empty '+E[1]+'"><span class="u-bg '+E[0]+' pa-grain"></span><div class="ic">'+ico(E[2])+'</div><h3>'+E[3]+'</h3><p>'+E[4]+'</p>'+btn+'</div>';
   }
 

@@ -545,7 +545,7 @@
         </div>
       </details>
       <details class="espace-card" data-aos="fade-up">
-        <summary><img class="e-pic" src="https://enjoylife.b-cdn.net/Flore/web/picto-causeries-flore-festival.webp" alt="" loading="lazy"><span class="e-head"><span class="e-kicker">{{t:home.espaces.items.3.kicker}}</span><h3>Les Causeries Flore</h3><span class="e-partner" style="display:block;margin:-4px 0 10px;font-size:.84rem;font-weight:600;color:var(--ink-soft);position:relative;z-index:1">{{t:home.espaces.items.3.partner}}</span></span></summary>
+        <summary><img class="e-pic" src="https://enjoylife.b-cdn.net/Flore/web/picto-causeries-flore-festival.webp" alt="" loading="lazy"><span class="e-head"><span class="e-kicker">{{t:home.espaces.items.3.kicker}}</span><h3>Les Causeries de Flore</h3><span class="e-partner" style="display:block;margin:-4px 0 10px;font-size:.84rem;font-weight:600;color:var(--ink-soft);position:relative;z-index:1">{{t:home.espaces.items.3.partner}}</span></span></summary>
         <div class="e-body">
           <p>{{h:home.espaces.items.3.p}}</p>
           <ul>
@@ -766,6 +766,10 @@
         <span>{{t:tickets.support}}</span>
         <img src="https://enjoylife.b-cdn.net/Flore/web/logo-schar-centre-flore-festival.webp" alt="Schär" width="1000" height="1000" loading="lazy">
       </a>
+      <p class="drawer-causeries">
+        <span>{{t:home.partners.talks}}</span>
+        <img src="/assets/gutsense-logo-blanc.webp" alt="Gutsense" width="468" height="125" loading="lazy">
+      </p>
     </div>
   </div>
 </div>
@@ -782,6 +786,9 @@
   .drawer-extras{display:flex;flex-direction:column;gap:18px;margin-top:22px}
   .drawer-schar{display:flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;color:rgba(255,255,255,.88);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
   .drawer-schar img{width:78px;height:auto;display:block}
+  /* Gutsense, partenaire des Causeries : sous Schär et plus discret. 156 px : ne pas réduire, la phrase du logo deviendrait illisible. */
+  .drawer-causeries{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:6px 0 0;color:rgba(255,255,255,.88);font-size:.8rem;font-weight:400;line-height:1.3}
+  .drawer-causeries img{width:156px;height:auto;display:block}
 </style>
 <script>
   (function(){

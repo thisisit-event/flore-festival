@@ -224,6 +224,7 @@ if (location.hash) {
             item('/a-propos/', 'https://enjoylife.b-cdn.net/Flore/web/picto-equipe-flore-festival.webp', 'Qui sommes-nous ?', 'L\'histoire &amp; l\'équipe') +
             item('/sans-gluten-sans-lactose/', 'https://enjoylife.b-cdn.net/Flore/web/picto-gluten-flore-festival.webp', 'Sans gluten et sans lactose', 'Notre engagement santé') +
             item('/partenaires/', 'https://enjoylife.b-cdn.net/Flore/web/picto-engages-flore-festival.webp', 'Nos partenaires', 'Ils rendent FLORE possible') +
+            item('/causeries/', 'https://enjoylife.b-cdn.net/Flore/web/picto-causeries-flore-festival.webp', 'Les Causeries de Flore', 'Parler santé et mieux-vivre').replace('<a ', '<a style="grid-column:1/-1" ') +
           '</div></div>' +
         '<div class="nav-item"><a class="nav-trigger" href="/infos-pratiques/"' + cur('/infos-pratiques/') + '>Infos pratiques ' + caret + '</a>' +
           '<div class="dropdown mega">' +
