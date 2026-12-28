@@ -1,0 +1,50 @@
+{
+ "maj": "2026-12-28T11:28+01:00",
+ "lieux": [
+  {
+   "slug": "appart-city-classic-bourg-en-bresse",
+   "nom": "Appart'City Classic Bourg-en-Bresse",
+   "type": "hotel",
+   "commune": "Bourg-en-Bresse",
+   "adresse": "190 Boulevard du 8 Mai 1945, 01000 Bourg-en-Bresse",
+   "site": "https://www.appartcity.com/fr/destinations/france/auvergne-rhone-alpes/bourg-en-bresse/bourg-en-bresse",
+   "photos": [
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/appart-city-classic-bourg-en-bresse-flore-festival.webp",
+     "credit": "Appart'City Classic Bourg-en-Bresse"
+    },
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/appart-city-classic-bourg-en-bresse-exterieur-flore-festival.webp",
+     "credit": "Appart'City Classic Bourg-en-Bresse"
+    },
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/appart-city-classic-bourg-en-bresse-petit-dejeuner-flore-festival.webp",
+     "credit": "Appart'City Classic Bourg-en-Bresse"
+    },
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/appart-city-classic-bourg-en-bresse-appartement-familial-flore-festival.webp",
+     "credit": "Appart'City Classic Bourg-en-Bresse"
+    },
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/appart-city-classic-bourg-en-bresse-kitchenette-flore-festival.webp",
+     "credit": "Appart'City Classic Bourg-en-Bresse"
+    },
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/appart-city-classic-bourg-en-bresse-salle-de-bain-flore-festival.webp",
+     "credit": "Appart'City Classic Bourg-en-Bresse"
+    }
+   ],
+   "distance_km": 1.5,
+   "duree_min": 3,
+   "lat": 46.19461,
+   "lng": 5.23311,
+   "offre": null,
+   "infos": {
+    "accessibilite": "Bâtiment accessible aux personnes à mobilité réduite et en fauteuil",
+    "petit_dej": "Le dimanche de 7h30 à 10h30, 10,90 € au tarif plein"
+   },
+   "pastilles": [],
+   "lien_fiche": "https://flore-festival.fr/sejour/#appart-city-classic-bourg-en-bresse"
+  }
+ ]
+}
