@@ -94,7 +94,7 @@ for l in lieux:
     n = len(l['photos']); nom = l['alt'] or l['nom']
     ph = ''.join(f'<img src="{p}" alt="{e(nom)}{f", photo {i + 1}" if n > 1 else ""}" width="1400" height="934" {"fetchpriority" if i == 0 else "loading"}="{"high" if i == 0 else "lazy"}" decoding="async">' for i, p in enumerate(l['photos']))
     dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in l['savoir'])
-    route = f'<b>{l["min"]} min</b> en voiture d’Ainterexpo' + (f' ({str(l["km"]).replace(".", ",")}\u00a0km)' if l['km'] else '')
+    route = f'<b>{l["min"]} min</b> en voiture d’Ainterexpo' + (f' ({format(l["km"], "g").replace(".", ",")}\u00a0km)' if l['km'] else '')
     iti = 'https://www.google.com/maps/dir/?api=1&destination=' + (re.sub(r'[ ,]+', '+', l['adresse']) if l['adresse'] else f'{l["lat"]},{l["lng"]}')
     bouton = f'<a class="btn btn-ink" href="{e(l["site"])}" target="_blank" rel="noopener">{"Réserver chez eux" if l["cat"] == "dormir" else "Voir leur site"}</a>' if l['site'] else ''
     o = l['offre'] or {}
