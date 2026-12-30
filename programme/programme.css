@@ -240,7 +240,8 @@ html.js .onglet:not(.la){display:none}
 .bio.court p:nth-child(n+2){display:none}
 .bio.court p:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
 .v-nom{margin-top:14px!important}.fiche-t .t-note{margin-top:10px}.fiche-t .credit{margin-top:26px}
-.video{position:relative;display:block!important;width:100%;aspect-ratio:16/9;background:#15395B center/cover no-repeat!important;margin-top:10px;overflow:hidden}
+.video{position:relative;display:block!important;width:100%;aspect-ratio:16/9;background:#15395B!important;margin-top:10px;overflow:hidden}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.video:hover img{filter:brightness(1.08)}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video span{position:absolute;left:12px;bottom:12px;transform:none!important}
 .liens{display:flex;flex-wrap:wrap;gap:0 22px}
@@ -438,8 +439,8 @@ html.js .onglet:not(.la){display:none}
   .l-manger .ecran-d{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto 1fr}.m-tete,.onglet .cherche{grid-column:1/-1}.onglet .cherche{padding:24px var(--large) 0}.m-bloc{grid-row:3;padding:34px 36px 40px}.m-bloc:first-of-type{padding-left:var(--large)}.m-bloc:last-of-type{padding-right:var(--large)}
   .m-r .garder{margin:-4px 0 0}
   /* la fiche */
-  .fiche .ecran-d{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);overflow:hidden}
-  .fiche-photo{height:100%;max-height:none;aspect-ratio:auto}.fiche-photo img{object-position:50% 14%}.fiche-photo::after{inset:0 -1px 0 72%;background:linear-gradient(90deg,rgba(14,30,61,0),#0E1E3D)}
+  .fiche .ecran-d{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden}
+  .fiche-photo{height:100%;min-height:0;max-height:none;aspect-ratio:auto}.fiche-photo img{object-position:50% 14%}.fiche-photo::after{inset:0 -1px 0 72%;background:linear-gradient(90deg,rgba(14,30,61,0),#0E1E3D)}
   .fiche-t{--marge:clamp(40px,5vw,84px);margin:0;padding:clamp(40px,8vh,92px) var(--marge) 120px;overflow:hidden auto;scrollbar-width:none}
   .fiche-t>*{max-width:640px}
   .passe{position:absolute;z-index:3;right:0;bottom:0;left:46%;border-bottom:0;height:74px}.passe img{height:74px;width:66px}.passe .avant{width:86px}.passe .apres{padding-right:28px;gap:18px}.passe .q span{font-size:var(--info)}.passe a:hover{background:#1C4A74}
