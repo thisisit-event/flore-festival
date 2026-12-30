@@ -125,7 +125,7 @@ def entete(titre, description, canonique, indexer, jsonld, avec_carte=True):
 <meta property="og:title" content="%(t)s">
 <meta property="og:description" content="%(d)s">
 <meta property="og:url" content="%(c)s">
-<meta property="og:image" content="https://enjoylife.b-cdn.net/Flore/mail-flore-festival.png">
+<meta property="og:image" content="https://flore-festival.fr/assets/partage-flore-festival.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/inter-gras.woff2" as="font" type="font/woff2" crossorigin>
 %(l)s<link rel="stylesheet" href="/assets/flore.css?v=%(vf)s">
