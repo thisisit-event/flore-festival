@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30T14:23+01:00",
+ "maj": "2026-12-30T14:24+01:00",
  "lieux": [
   {
    "slug": "defi01-live-escape-game",
@@ -35,7 +35,7 @@
     "duree": "1 heure",
     "age": "À partir de 8 ans",
     "reservation": "Obligatoire, sur le site internet",
-    "accessibilite": "Oui",
+    "accessibilite": "Accessible en fauteuil",
     "parking": "Oui",
     "dimanche": "Oui, ouvert 7j/7"
    },
