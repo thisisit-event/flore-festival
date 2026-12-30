@@ -121,6 +121,7 @@ for l in lieux:
     titre = base + (' : photos et itinéraire' if len(base) < 40 else '') + (' · FLORE' if len(base) < 58 else '')
     desc = f"{l['court']} À {l['min']} min en voiture d'Ainterexpo, à Bourg-en-Bresse" + (', avec une offre pour les festivaliers FLORE.' if o.get('texte') else ' : photos, carte et itinéraire.')
     if len(desc) > 160: desc = f"{l['court']} À {l['min']} min en voiture d'Ainterexpo, à Bourg-en-Bresse."
+    al = l.get('alerte'); alerte = f'<div class="we-alerte" role="note"><p><b>{e(al["titre"])}</b></p><p>{e(al["texte"])}</p></div>' if al else ''
     p = tete(titre, desc, f'/sejour/{l["slug"]}/', [('Accueil', '/'), ('Prolonge ton week-end', '/sejour/'), (l['nom'], f'/sejour/{l["slug"]}/')],
              '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n', l['photos'][0], nom)
     p += '<body class="fm clair">\n' + NAV + f'''
@@ -130,7 +131,7 @@ for l in lieux:
   <h1 class="titre">{T(l['nom'])}</h1>
   <p class="we-sous">{ou(l)}, à {route}.</p>
   <div class="{'we-solo' if n < 5 else 'we-large'}"><div class="we-vues"><div class="we-cadre"><div class="we-galerie n{min(n, 5)}">{ph}</div>{f'<button class="we-tout" type="button">Voir les {n} photos</button>' if n > 1 else ''}</div>{f'<p class="note we-credit">Photos : {e(l["credit"])}</p>' if l['credit'] else ''}</div>
-  <div class="we-corps"><div class="we-texte"><p class="we-long">{e(l['long'])}</p>{f'<dl>{dl}</dl>' if dl else ''}{offre}</div>
+  <div class="we-corps"><div class="we-texte"><p class="we-long">{e(l['long'])}</p>{alerte}{f'<dl>{dl}</dl>' if dl else ''}{offre}</div>
   <aside class="we-boite" aria-label="Y aller">{bouton}<a class="btn btn-ink we-iti" href="{e(iti)}" target="_blank" rel="noopener">Itinéraire</a>{f'<a class="lien-main we-insta" href="https://www.instagram.com/{l["insta"]}/" target="_blank" rel="noopener"><span>Leur Instagram</span></a>' if l['insta'] else ''}{f'<p>{T(l["adresse"])}</p>' if l['adresse'] else ''}<div id="we-map" class="petite"></div></aside></div></div>
 </div></section>
 <section class="bande we-pres" style="--fond:var(--papier-2)"><div class="wrap"><h2>{'À faire à côté' if l['cat'] == 'dormir' else 'Dans le même coin'}</h2><div class="we-rang trois">{''.join(map(carte, pres))}</div>{'' if l['cat'] == 'dormir' else f'<a class="lien-main we-dodo" href="/sejour/#dormir"><span>Où dormir près du festival</span>{FL}</a>'}</div></section>

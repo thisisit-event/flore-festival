@@ -60,14 +60,18 @@
   "min": 20,
   "lat": 46.052,
   "lng": 5.34554,
-  "court": "Des eaux claires et sauvages, parfaites pour une baignade, un canoë ou juste les pieds dans l'eau.",
-  "long": "Une des rivières les plus sauvages et préservées de France, réputée pour ses eaux claires et ses reflets turquoise. L'été, c'est l'endroit rêvé pour une baignade, une descente en canoë ou simplement tremper les pieds à l'ombre des falaises. Un vrai bol d'air pour une famille qui veut se rafraîchir après une journée de festival.",
+  "court": "Des eaux claires et sauvages, pour une descente en canoë, une balade ou les pieds dans l'eau.",
+  "long": "Une des rivières les plus sauvages et préservées de France, réputée pour ses eaux claires et ses reflets turquoise. L'été, on y vient pour le canoë, la baignade ou la fraîcheur des falaises. Un vrai bol d'air pour une famille qui veut se rafraîchir après une journée de festival.",
   "photos": [
    "https://enjoylife.b-cdn.net/Flore/web/riviere-d-ain-baignade-pont-d-ain-flore-festival.webp"
   ],
   "alt": "Les eaux claires et les berges boisées de la rivière d'Ain",
   "site": null,
-  "petite": "https://enjoylife.b-cdn.net/Flore/web/riviere-d-ain-flore-festival.webp"
+  "petite": "https://enjoylife.b-cdn.net/Flore/web/riviere-d-ain-flore-festival.webp",
+  "alerte": {
+   "titre": "Avant de te baigner",
+   "texte": "Le niveau de l'eau peut monter d'un coup, même par beau temps, à cause des barrages en amont. Respecte les panneaux, reste près du bord et garde toujours les enfants à côté de toi. La baignade se fait sous ta responsabilité."
+  }
  },
  {
   "slug": "lac-bleu-d-amberieu",
@@ -78,7 +82,7 @@
   "lat": 45.95474,
   "lng": 5.38225,
   "court": "Une ancienne carrière devenue un lac aux eaux turquoise surprenantes, niché au pied de la montagne.",
-  "long": "Une ancienne carrière abandonnée, envahie par une eau d'un bleu turquoise presque irréel, qui en a fait l'un des spots les plus photographiés de la région. Un lieu étonnant à découvrir en famille, même si la baignade y est généralement déconseillée (l'eau y est très fraîche et profonde) : on vient surtout pour la balade et la photo souvenir.",
+  "long": "Une ancienne carrière abandonnée, envahie par une eau d'un bleu turquoise presque irréel, qui en a fait l'un des spots les plus photographiés de la région. Un lieu étonnant à découvrir en famille. La baignade y est interdite : on vient pour la balade et la photo souvenir.",
   "photos": [
    "https://enjoylife.b-cdn.net/Flore/web/lac-bleu-amberieu-en-bugey-flore-festival.webp"
   ],
@@ -148,7 +152,7 @@
   "lat": 45.89565,
   "lng": 5.25347,
   "court": "Un beau parc et une vue imprenable sur toute la plaine de l'Ain, idéal pour une balade tranquille.",
-  "long": "Un parc à l'anglaise qui s'ouvre sur un panorama à couper le souffle sur toute la vallée de l'Ain : parfait pour une pause pique-nique en hauteur, loin de l'agitation. Les enfants adorent généralement courir sur les grandes pelouses pendant que les parents profitent de la vue. Un bon compromis entre nature et patrimoine pour une sortie d'une heure ou deux, sans prise de tête.",
+  "long": "Un parc à l'anglaise qui s'ouvre sur un panorama à couper le souffle sur toute la vallée de l'Ain : parfait pour une pause pique-nique en hauteur, loin de l'agitation. Les enfants adorent généralement courir sur les grandes pelouses pendant que les parents profitent de la vue. Un bon compromis entre nature et patrimoine pour une sortie d'une heure ou deux, sans prise de tête. Le château est fermé pour travaux, le parc reste ouvert.",
   "photos": [
    "https://enjoylife.b-cdn.net/Flore/web/chateau-de-chazey-sur-ain-flore-festival.webp"
   ],
