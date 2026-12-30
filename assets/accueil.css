@@ -106,7 +106,7 @@
 .fm #situe{padding:0}
 .fm .situe-deux{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch}
 .fm .situe-texte{padding:var(--grand) var(--moyen) var(--grand) max(var(--marge),calc((100vw - 1200px)/2))}
-.fm .jours{display:flex;align-items:flex-end;gap:.12em;margin:0;--p:var(--police-titre);font-weight:var(--gras-titre);font-size:clamp(150px,19.4vw,304px);line-height:.74;color:var(--bleu)}
+.fm .jours{display:flex;align-items:flex-end;gap:.12em;margin:0;--p:var(--police-titre);font-weight:var(--gras-titre);font-size:clamp(120px,15.4vw,242px);line-height:.74;color:var(--bleu)}
 .fm p.jours b{font-family:var(--police-titre)!important;font-weight:var(--gras-titre)!important}
 .fm .jours span{font-size:.265em;line-height:.8;color:var(--encre)}
 .fm .cd-phrase{display:flex;flex-wrap:wrap;gap:0 .8em;margin:var(--moyen) 0;font-size:var(--texte);line-height:var(--i-info)}
@@ -120,7 +120,7 @@
 @media(max-width:900px){
   .fm .situe-deux{grid-template-columns:minmax(0,1fr)}
   .fm .situe-texte{padding:calc(var(--grand)*.62) var(--marge) calc(var(--grand)*.5)}
-  .fm .jours{font-size:min(41vw,300px)}
+  .fm .jours{font-size:min(34vw,260px)}
   .fm .cd-phrase{margin:22px 0}
   .fm .situe-carte{min-height:300px}
 }
