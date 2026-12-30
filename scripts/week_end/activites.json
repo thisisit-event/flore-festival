@@ -31,7 +31,8 @@
   ],
   "alt": "Ruelle pavée et façades colorées du centre historique de Bourg-en-Bresse",
   "site": null,
-  "petite": "https://enjoylife.b-cdn.net/Flore/web/centre-bourg-en-bresse-flore-festival.webp"
+  "petite": "https://enjoylife.b-cdn.net/Flore/web/centre-bourg-en-bresse-flore-festival.webp",
+  "repere": "Centre-ville"
  },
  {
   "slug": "les-etangs-de-la-dombes",
@@ -48,7 +49,8 @@
   ],
   "alt": "Un des mille étangs de la Dombes, reflet d'arbres sur l'eau calme",
   "site": null,
-  "petite": "https://enjoylife.b-cdn.net/Flore/web/la-dombes-flore-festival.webp"
+  "petite": "https://enjoylife.b-cdn.net/Flore/web/la-dombes-flore-festival.webp",
+  "repere": "La Dombes"
  },
  {
   "slug": "riviere-d-ain",
@@ -82,7 +84,8 @@
   ],
   "alt": "L'eau turquoise du Lac Bleu d'Ambérieu-en-Bugey, entre les arbres",
   "site": null,
-  "petite": "https://enjoylife.b-cdn.net/Flore/web/lac-bleu-flore-festival.webp"
+  "petite": "https://enjoylife.b-cdn.net/Flore/web/lac-bleu-flore-festival.webp",
+  "repere": "Lac Bleu"
  },
  {
   "slug": "etang-de-meximieux",
@@ -99,7 +102,8 @@
   ],
   "alt": "L'étang de Meximieux entouré d'arbres, sous un ciel bleu",
   "site": null,
-  "petite": "https://enjoylife.b-cdn.net/Flore/web/meximieux-perouges-flore-festival.webp"
+  "petite": "https://enjoylife.b-cdn.net/Flore/web/meximieux-perouges-flore-festival.webp",
+  "repere": "Étang de Meximieux"
  },
  {
   "slug": "parc-des-oiseaux",

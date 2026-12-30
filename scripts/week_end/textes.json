@@ -9,10 +9,12 @@
    4,
    2,
    5
-  ]
+  ],
+  "repere": "Appart'City"
  },
  "defi01-live-escape-game": {
   "sorte": "Escape game",
-  "court": "Un escape game en famille ou entre amis, dès 8 ans, ouvert tous les jours."
+  "court": "Un escape game en famille ou entre amis, dès 8 ans, ouvert tous les jours.",
+  "repere": "Défi01"
  }
 }

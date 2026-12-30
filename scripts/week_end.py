@@ -29,7 +29,7 @@ for h in charge(R + '/assets/data/sejour.json')['lieux']:
     ordre = [i for i in t.get('ordre_photos', range(len(ph))) if i < len(ph)]; ordre += [i for i in range(len(ph)) if i not in ordre]
     mots = inf.get('presentation') if isinstance(inf.get('presentation'), str) else ''
     phrase = f"{sorte} à {h['duree_min']} min d'Ainterexpo."
-    lieux.append(dict(slug=h['slug'], cat=cat, sorte=sorte, nom=h['nom'], court=t.get('court') or (re.split(r'(?<=[.!?])\s', mots)[0] if mots else phrase), long=mots or t.get('long') or phrase,
+    lieux.append(dict(slug=h['slug'], repere=t.get('repere'), cat=cat, sorte=sorte, nom=h['nom'], court=t.get('court') or (re.split(r'(?<=[.!?])\s', mots)[0] if mots else phrase), long=mots or t.get('long') or phrase,
                       commune=h['commune'], adresse=h.get('adresse'), min=h['duree_min'], km=h.get('distance_km'), lat=h['lat'], lng=h['lng'], photos=[ph[i]['url'] for i in ordre], alt=None,
                       credit=ph[0].get('credit'), site=web(h.get('site')), insta=(re.fullmatch(r'@?([\w.]+)', str(inf.get('instagram') or '').strip()) or [None, None])[1], schema={'hotel': 'Hotel', 'hebergement': 'LodgingBusiness', 'restaurant': 'Restaurant'}.get(h['type'], 'TouristAttraction'), tel=inf.get('telephone'), offre=h.get('offre'), savoir=[(n, inf[k]) for k, n in NOMS.items() if isinstance(inf.get(k), str) and inf[k]]))
 for a in charge(W + 'activites.json'): lieux.append(dict(a, sorte=SORTE[a['cat']], adresse=None, km=None, credit=None, offre=None, insta=None, schema='TouristAttraction', tel=None, savoir=[]))
@@ -41,7 +41,7 @@ def image(l, i, tailles):
     return f'src="{p}"' + (f' srcset="{l["petite"]} 660w, {p} 1320w" sizes="{tailles}"' if i == 0 and l.get('petite') else '')
 def carte(l, large=False):
     P = l['photos'][:5]; n = len(P)
-    ph = ''.join(f'<img {image(l, i, "(max-width:900px) 80vw, " + ("720px" if large else "360px"))} alt="{e(l["alt"] or l["nom"] + ", " + l["sorte"].lower() + " à " + l["commune"]) if i == 0 else ""}" width="1400" height="934" loading="lazy" decoding="async">' for i, p in enumerate(P))
+    ph = ''.join(f'<img {image(l, i, "(max-width:900px) 80vw, " + ("(max-width:1399px) 720px, " if large else "") + "360px")} alt="{e(l["alt"] or l["nom"] + ", " + l["sorte"].lower() + " à " + l["commune"]) if i == 0 else ""}" width="1400" height="934" loading="lazy" decoding="async">' for i, p in enumerate(P))
     plus = ('<span class="we-pts" aria-hidden="true">' + '<i></i>' * n + '</span>' + f'<button class="we-fl av" type="button" aria-label="Photo précédente">{FL}</button><button class="we-fl ap" type="button" aria-label="Photo suivante">{FL}</button>') if n > 1 else ''
     return f'''<article class="we-carte" data-slug="{l['slug']}"><div class="we-ph{' plus' if n > 1 else ''}"><div class="we-film">{ph}</div>{plus}<span class="we-min"><b>{l['min']} min</b></span></div>
 <h3><a href="/sejour/{l['slug']}/">{T(l['nom'])}</a></h3><p class="we-ou">{ou(l)}</p><p>{e(l['court'])}</p></article>'''
@@ -62,7 +62,8 @@ NAV = src[src.index('<!-- ===================== NAV'):src.index('<header')]; HEA
 FIN = src[src.index('<section class="bande bleu-affiche sur-nuit sj-fin">'):src.index('</main>')]
 FIN = FIN.replace('<a class="lien-main" href="/infos-pratiques/#loger"><span>Trouver un hébergement</span>', '<a class="lien-main" href="/infos-pratiques/"><span>Préparer ma venue</span>')
 PIED = src[src.index('<!-- ===================== FOOTER'):src.index('<script>\n// Filtres')] + f'<script src="{v("/assets/week-end.js")}" defer></script>\n' + src[src.index('<script src="/assets/transitions.js'):]
-don = lambda L: json.dumps([dict(s=l['slug'], n=l['nom'], m=l['min'], a=l['lat'], o=l['lng'], c=l['cat']) for l in L], ensure_ascii=False).replace('</', '<\\/')
+don = lambda L, H=(): json.dumps([dict(s=l['slug'], n=l['nom'], r=l.get('repere') or l['nom'], m=l['min'], a=l['lat'], o=l['lng'], c=l['cat']) for l in L] +
+    [dict(s=h['cle'], n=h['nom'], r=h['repere'], m=h['min'], a=h['lat'], o=h['lng'], c='dormir', u=h['site']) for h in H if h.get('lat')], ensure_ascii=False).replace('</', '<\\/')
 AUTO = '<!-- Page fabriquée par scripts/week_end.py (données : assets/data/sejour.json et scripts/week_end/). Ne pas corriger à la main. -->\n'
 def ecrire(ch, t):
     p = R + ch; os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -72,7 +73,8 @@ def ecrire(ch, t):
 cle = lambda t: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', t.lower()))
 faits = {cle(l['nom']) for l in lieux} | {cle(l['site'].split('?')[0]) for l in lieux if l['site']}
 autres = [h for h in charge(W + 'autres-hotels.json') if cle(h['nom']) not in faits and cle(h['site'].split('?')[0]) not in faits]
-liste = '<div class="we-autres"><h3>Aussi à côté</h3><ul>' + ''.join(f'<li><a href="{e(h["site"])}" target="_blank" rel="noopener"><span>{T(h["nom"])}</span><b>{h["min"]} min</b></a></li>' for h in autres) + '</ul></div>' if autres else ''
+for h in autres: h['cle'] = 'h-' + cle(h['nom'])
+liste = '<div class="we-autres"><h3>Aussi à côté</h3><ul>' + ''.join(f'<li><a data-slug="{h["cle"]}" href="{e(h["site"])}" target="_blank" rel="noopener"><span>{e(re.sub(" Bourg-en-Bresse(?: Sud)?", "", h["nom"]))}</span><b>{h["min"]} min</b></a></li>' for h in autres) + '</ul></div>' if autres else ''
 blocs = onglets = ''
 for k, court, titre in CATS:
     L = sorted([l for l in lieux if l['cat'] == k], key=lambda l: l['min'])
@@ -89,7 +91,7 @@ page += '<body class="fm">\n' + NAV + HEADER + f'''
   <aside class="we-plan" aria-label="Carte des lieux"><button class="we-fermer" type="button" data-carte>Fermer la carte</button><div id="we-map"></div></aside></div>
 </div></section>
 {FIN}</main>
-<script type="application/json" id="we-lieux">{don(lieux)}</script>
+<script type="application/json" id="we-lieux">{don(lieux, autres)}</script>
 {PIED}'''
 ecrire('/sejour/index.html', page)
 
@@ -127,7 +129,7 @@ for l in lieux:
   <a class="lien-main we-retour" href="/sejour/">{FL}<span>Tout le week-end</span></a>
   <h1 class="titre">{T(l['nom'])}</h1>
   <p class="we-sous">{ou(l)}, à {route}.</p>
-  <div class="{'we-solo' if n < 5 else 'we-large'}"><div class="we-vues"><div class="we-galerie n{min(n, 5)}">{ph}</div>{f'<p class="note we-credit">Photos : {e(l["credit"])}</p>' if l['credit'] else ''}</div>
+  <div class="{'we-solo' if n < 5 else 'we-large'}"><div class="we-vues"><div class="we-cadre"><div class="we-galerie n{min(n, 5)}">{ph}</div>{f'<button class="we-tout" type="button">Voir les {n} photos</button>' if n > 1 else ''}</div>{f'<p class="note we-credit">Photos : {e(l["credit"])}</p>' if l['credit'] else ''}</div>
   <div class="we-corps"><div class="we-texte"><p class="we-long">{e(l['long'])}</p>{f'<dl>{dl}</dl>' if dl else ''}{offre}</div>
   <aside class="we-boite" aria-label="Y aller">{bouton}<a class="btn btn-ink we-iti" href="{e(iti)}" target="_blank" rel="noopener">Itinéraire</a>{f'<a class="lien-main we-insta" href="https://www.instagram.com/{l["insta"]}/" target="_blank" rel="noopener"><span>Leur Instagram</span></a>' if l['insta'] else ''}{f'<p>{T(l["adresse"])}</p>' if l['adresse'] else ''}<div id="we-map" class="petite"></div></aside></div></div>
 </div></section>

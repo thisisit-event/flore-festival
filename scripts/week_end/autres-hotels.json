@@ -3,48 +3,72 @@
   "nom": "Cit'Hotel Logis de Brou",
   "min": 3,
   "km": 1.8,
-  "site": "https://www.logishotels.com/fr/hotel/cithotel-logis-de-brou-7162"
+  "site": "https://www.logishotels.com/fr/hotel/cithotel-logis-de-brou-7162",
+  "lat": 46.197885,
+  "lng": 5.237898,
+  "repere": "Logis de Brou"
  },
  {
   "nom": "ibis Bourg-en-Bresse",
   "min": 3,
   "km": 1.9,
-  "site": "https://all.accor.com/hotel/0603/index.fr.shtml"
+  "site": "https://all.accor.com/hotel/0603/index.fr.shtml",
+  "lat": 46.200159,
+  "lng": 5.239502,
+  "repere": "ibis"
  },
  {
   "nom": "Greet Hotel Bourg-en-Bresse Sud Montagnat",
   "min": 4,
   "km": 4.6,
-  "site": "https://all.accor.com/hotel/B9N0/index.fr.shtml"
+  "site": "https://all.accor.com/hotel/B9N0/index.fr.shtml",
+  "lat": 46.155566,
+  "lng": 5.272897,
+  "repere": "Greet Hotel"
  },
  {
   "nom": "Best Western Hôtel de France",
   "min": 5,
   "km": 2.6,
-  "site": "https://www.bestwestern.com/fr-fr/book/hotel/bourg-en-bresse/best-western-hotel-de-france/93477"
+  "site": "https://www.bestwestern.com/fr-fr/book/hotel/bourg-en-bresse/best-western-hotel-de-france/93477",
+  "lat": 46.206629,
+  "lng": 5.227432,
+  "repere": "Best Western"
  },
  {
   "nom": "Hôtel Mercure Bourg-en-Bresse",
   "min": 5,
   "km": 3.3,
-  "site": "https://all.accor.com/hotel/1187/index.fr.shtml"
+  "site": "https://all.accor.com/hotel/1187/index.fr.shtml",
+  "lat": 46.212345,
+  "lng": 5.240967,
+  "repere": "Mercure"
  },
  {
   "nom": "Hôtel ibis Styles Bourg-en-Bresse",
   "min": 6,
   "km": 3.0,
-  "site": "https://all.accor.com/hotel/7975/index.fr.shtml"
+  "site": "https://all.accor.com/hotel/7975/index.fr.shtml",
+  "lat": 46.208681,
+  "lng": 5.22543,
+  "repere": "ibis Styles"
  },
  {
   "nom": "Hôtel Panorama 360",
   "min": 6,
   "km": 3.4,
-  "site": "https://www.bourgenbresse-panorama360.com/"
+  "site": "https://www.bourgenbresse-panorama360.com/",
+  "lat": 46.209016,
+  "lng": 5.231679,
+  "repere": "Panorama 360"
  },
  {
   "nom": "ibis budget Bourg-en-Bresse",
   "min": 7,
   "km": 4.2,
-  "site": "https://all.accor.com/hotel/6765/index.fr.shtml"
+  "site": "https://all.accor.com/hotel/6765/index.fr.shtml",
+  "lat": 46.219002,
+  "lng": 5.249158,
+  "repere": "ibis budget"
  }
 ]
