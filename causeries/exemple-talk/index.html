@@ -9,100 +9,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>[TEST] Titre de la causerie · FLORE Festival</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2D5479">
+<meta name="theme-color" content="#0C5D8E">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
-<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
-<style>
-  .hero2{position:relative;padding:170px 0 60px;overflow:hidden;background:linear-gradient(165deg,var(--sky-deep) 0%,var(--dusk) 55%,var(--navy) 100%)}
-  @media(max-width:640px){.hero2{padding:176px 0 40px}}
-  .hero2 .wrap{max-width:760px}
-  .h2-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:rgba(255,255,255,.75);padding:7px 16px;border-radius:100px;margin-bottom:18px}
-  .h2-title{font-size:clamp(2rem,5.5vw,3.4rem);color:#fff;line-height:1.05;margin:0 0 16px;text-wrap:balance}
-  .h2-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-  .h2-tag{font-size:.78rem;font-weight:700;color:var(--navy);background:rgba(255,255,255,.75);padding:5px 14px;border-radius:100px}
-  .h2-meta{display:flex;flex-wrap:wrap;gap:10px 22px;color:#fff;font-weight:700;font-size:.95rem}
-  .h2-meta span{display:flex;align-items:center;gap:8px}
-  .h2-meta svg{width:18px;height:18px}
-
-  .sec2{background:#fff;padding:56px 0 0}
-  .sec2 .wrap{max-width:760px}
-  .sec2-kicker{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:14px}
-  .sec2 p{font-size:1.05rem;line-height:1.75;color:var(--ink-soft)}
-
-  .speakers{display:flex;flex-direction:column;gap:14px;margin-top:20px}
-  .speaker{display:flex;align-items:center;gap:14px;background:var(--sky-pale);border-radius:16px;padding:14px 18px}
-  .speaker .ph{flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(160deg,var(--sky-soft),var(--sky));display:flex;align-items:center;justify-content:center;color:var(--sky-deep);font-weight:800}
-  .speaker .nom{font-weight:800;color:var(--ink)}
-  .speaker .role{font-size:.85rem;color:var(--ink-soft)}
-
-  .replay-card{background:#121212;border-radius:var(--r-md);aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#7a7a7a;margin-top:16px}
-  .replay-card svg{width:44px;height:44px;opacity:.6}
-  .replay-card span{font-size:.82rem;font-weight:700}
-  .replay-card iframe{width:100%;height:100%;border:0;border-radius:var(--r-md)}
-
-  .close-btn{position:fixed;top:114px;right:18px;z-index:150;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);color:var(--navy)}
-  .close-btn svg{width:20px;height:20px}
-  @media(max-width:640px){.close-btn{top:108px;right:14px;width:40px;height:40px}}
-
-  .back-btn{position:fixed;top:114px;left:18px;z-index:150;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 16px;border-radius:100px;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);box-shadow:var(--shadow);color:var(--navy);font-weight:800;font-size:.88rem}
-  .back-btn svg{width:18px;height:18px}
-  @media(max-width:640px){.back-btn{top:108px;left:14px;height:40px;padding:0 14px 0 12px}.back-btn span{display:none}}
-
-  .cta-row{margin:36px 0 60px}
-  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:var(--navy);font-weight:800;font-size:.95rem;padding:15px 28px;border-radius:100px}
-
-  .test-banner{position:fixed;bottom:0;left:0;right:0;z-index:999;background:var(--navy);color:#fff;text-align:center;padding:10px 16px;font-size:.85rem;font-weight:700}
-  .test-banner span{color:var(--sun)}
-</style>
+<link rel="preconnect" href="https://enjoylife.b-cdn.net">
+<link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
+<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="stylesheet" href="/assets/causeries.css?v=a1bbdc2d4">
+<link rel="stylesheet" href="/assets/causerie.css?v=e5309a7ee">
 </head>
-<body>
+<body class="fm cz">
 
+<!-- ===================== NAV ===================== -->
 <div id="site-nav"></div>
-<script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261225cz"></script>
+<script src="/assets/gate.js?v=44cd37487"></script>
+<script src="/assets/nav-fait-main.js?v=daa85c7d5"></script>
 
-<a href="/programme/" class="back-btn" aria-label="Retour au programme">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-  <span>Retour</span>
-</a>
-<a href="/programme/" class="close-btn" aria-label="Fermer et revenir au programme">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-</a>
-
-<header class="hero2">
+<header class="cz-haut ca-haut" id="accueil">
   <div class="wrap">
-    <span class="h2-kicker">🎤 Causerie</span>
-    <h1 class="h2-title" id="c-titre">Titre de la causerie</h1>
-    <div class="h2-tags" id="c-tags"></div>
-    <div class="h2-meta">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span id="c-heure-lieu">14h00 · Auditorium</span></span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Samedi 17 avril 2027</span>
+    <div class="ca-sorties">
+      <a href="/programme/" class="lien-main ca-retour" aria-label="Retour au programme"><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg><span>Retour</span></a>
+      <a href="/programme/" class="ca-fermer" aria-label="Fermer et revenir au programme"><svg class="d croix" aria-hidden="true"><use href="/assets/fait-main/signes.svg#plus"/></svg></a>
+    </div>
+    <div class="ca-texte">
+      <p class="surtitre garde">Causerie</p>
+      <h1 id="c-titre">Titre de la causerie</h1>
+      <p class="ca-tags" id="c-tags"></p>
+    </div>
+    <div class="ca-infos">
+      <p class="cz-quand"><strong>Samedi 17 avril 2027</strong><br><span id="c-heure-lieu">14h00, Auditorium</span></p>
+      <div class="achat"><a class="btn btn-sun" href="/#billetterie">Réserver ma place<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></div>
     </div>
   </div>
+  <svg class="cz-salle" viewBox="0 160 1600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+      <image id="cz-av" href="/assets/fait-main/fauteuil.webp" width="192" height="272"/><image id="cz-ar" href="/assets/fait-main/fauteuil-fond.webp" width="192" height="272"/>
+    </defs><g><use href="#cz-ar" transform="translate(-117 168) scale(0.8)"/><use href="#cz-ar" transform="translate(51 168) scale(0.8)"/><use href="#cz-ar" transform="translate(219 168) scale(0.8)"/><use href="#cz-ar" transform="translate(387 168) scale(0.8)"/><use href="#cz-ar" transform="translate(555 168) scale(0.8)"/><use href="#cz-ar" transform="translate(723 168) scale(0.8)"/><use href="#cz-ar" transform="translate(891 168) scale(0.8)"/><use href="#cz-ar" transform="translate(1059 168) scale(0.8)"/><use href="#cz-ar" transform="translate(1227 168) scale(0.8)"/><use href="#cz-ar" transform="translate(1395 168) scale(0.8)"/><use href="#cz-ar" transform="translate(1563 168) scale(0.8)"/></g><g><use href="#cz-av" transform="translate(-14 236) scale(1.04)"/><use href="#cz-av" transform="translate(190 236) scale(1.04)"/><use href="#cz-av" transform="translate(394 236) scale(1.04)"/><use href="#cz-av" transform="translate(598 236) scale(1.04)"/><use href="#cz-av" transform="translate(802 236) scale(1.04)"/><use href="#cz-av" transform="translate(1006 236) scale(1.04)"/><use href="#cz-av" transform="translate(1210 236) scale(1.04)"/><use href="#cz-av" transform="translate(1414 236) scale(1.04)"/></g></svg>
 </header>
 
-<section class="sec2">
-  <div class="wrap">
-    <div class="sec2-kicker">✦ À propos</div>
-    <p id="c-description">Description courte de la causerie.</p>
-
-    <div class="speakers" id="c-speakers"></div>
-
-    <div class="sec2-kicker" style="margin-top:36px">▶ Revoir</div>
-    <div class="replay-card" id="c-replay">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-      <span>Replay disponible après le festival</span>
-    </div>
-
-    <div class="cta-row">
-      <a href="/programme/" class="cta">Voir tout le programme &rarr;</a>
+<main>
+<section class="bande">
+  <div class="wrap ca-propos">
+    <h2>À propos</h2>
+    <div>
+      <p id="c-description">Description courte de la causerie.</p>
+      <div class="ca-qui" id="c-speakers"></div>
     </div>
   </div>
 </section>
+<section class="bande ca-revoir">
+  <div class="wrap ca-propos">
+    <h2>Revoir</h2>
+    <div class="ca-cadre" id="c-replay"><p>Replay disponible après le festival</p></div>
+    <a href="/programme/" class="btn btn-papier">Voir tout le programme<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a>
+  </div>
+</section>
+</main>
 
+<!-- ===================== FOOTER (partagé) ===================== -->
+<div id="site-footer"></div>
+<script src="/assets/footer-fait-main.js?v=521539fcc"></script>
 
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 30);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
+</script>
 <script>
 (function(){
   var SLUG = 'exemple-talk';
@@ -114,23 +86,23 @@
 
       document.title = a.titre + ' · FLORE Festival';
       document.getElementById('c-titre').textContent = a.titre;
-      document.getElementById('c-heure-lieu').textContent = a.heure + ' · ' + a.lieu;
+      document.getElementById('c-heure-lieu').textContent = a.heure + ', ' + a.lieu;
       document.getElementById('c-description').textContent = a.description;
 
       var tagsEl = document.getElementById('c-tags');
       (a.tags || []).forEach(function(g){
         var span = document.createElement('span');
-        span.className = 'h2-tag';
+        span.className = 'tenu';
         span.textContent = g;
         tagsEl.appendChild(span);
       });
 
       var spEl = document.getElementById('c-speakers');
       (a.intervenants || []).forEach(function(sp){
-        var initiales = sp.nom.split(' ').map(function(w){ return w[0]; }).join('').slice(0,2);
+        
         var div = document.createElement('div');
         div.className = 'speaker';
-        div.innerHTML = '<div class="ph">'+initiales+'</div><div><div class="nom">'+sp.nom+'</div><div class="role">'+(sp.role||'')+'</div></div>';
+        div.innerHTML = '<div class="nom">'+sp.nom+'</div><div class="role">'+(sp.role||'')+'</div>';
         spEl.appendChild(div);
       });
 
@@ -139,22 +111,15 @@
         if(m){
           // Lecteur YouTube chargé seulement au clic : il dépose ses propres traceurs
           var rp = document.getElementById('c-replay');
-          rp.innerHTML = '<button type="button" style="width:100%;height:100%;border:0;border-radius:12px;cursor:pointer;color:#fff;font:inherit;background:#0B1832 url(https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg) center/cover no-repeat">▶ Lire le replay<br><small>La vidéo YouTube se charge au clic et peut déposer ses propres cookies.</small></button>';
+          rp.innerHTML = '<button type="button" aria-label="Lire le replay"><img src="https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg" alt=""><svg class="lire" viewBox="0 0 60 60" aria-hidden="true"><path d="M17 9C31 15 43 22 53 30 42 37 30 45 17 51 15 38 15 23 17 9Z"/></svg></button><p class="note">Lire le replay. La vidéo YouTube se charge au clic et peut déposer ses propres cookies.</p>';
           rp.querySelector('button').addEventListener('click', function(){ rp.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1" title="Replay" allowfullscreen allow="autoplay"></iframe>'; });
         }
       }
     })
     .catch(function(err){ console.warn('Impossible de charger talks.json', err); });
 })();
-
-var navEl = document.getElementById('nav');
-var onScroll = function(){ navEl && navEl.classList.toggle('scrolled', window.scrollY > 30); };
-onScroll();
-window.addEventListener('scroll', onScroll, { passive:true });
 </script>
-
-<p class="legal-mini">© 2026 FLORE Festival · MG Entertainment · <button type="button" class="lgl-link" data-legal="mentions">Mentions légales</button> · <button type="button" class="lgl-link" data-legal="confidentialite">Confidentialité &amp; cookies</button> · <button type="button" class="lgl-link" data-legal="cgv">CGV</button></p>
-<style>.legal-mini{display:block;width:fit-content;max-width:calc(100% - 32px);margin:28px auto 40px;padding:8px 18px;border-radius:100px;background:rgba(255,255,255,.88);color:#5C7993;font-size:.78rem;line-height:1.6;text-align:center;position:relative;z-index:2}.legal-mini .lgl-link{min-height:0;padding:0;display:inline;font-size:inherit;color:inherit;text-decoration:underline}@media(max-width:759px){.legal-mini{margin-bottom:110px;border-radius:18px}}</style>
-<script src="/legal.js?v=20261219ck2" defer></script>
+<script src="/assets/fait-main.js?v=90a795fd0" defer></script>
+<script src="/legal.js?v=20261229lg4" defer></script>
 </body>
 </html>

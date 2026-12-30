@@ -10,557 +10,223 @@
 <meta name="theme-color" content="#3F93C4">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
+<link rel="preconnect" href="https://enjoylife.b-cdn.net">
 <link rel="preconnect" href="https://widget.weezevent.com">
 <!-- Deux versions du premier écran : /bourgenbresse/estl/ (campagne ESTL), sinon l'affiche (campagne line-up).
      /bourgenbresse/estl/ est une copie générée par scripts/bourgenbresse_estl.py : ne modifier que cette page-ci. -->
 <script>if(/\/bourgenbresse\/estl\/?$/.test(location.pathname)||new URLSearchParams(location.search).get('avec')==='estl'){document.documentElement.classList.add('v-estl');document.title='ESTL en concert à Bourg-en-Bresse · FLORE, le nouveau festival pop de l\'Ain · 17 avril 2027';}</script>
-<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
-<style>
-  /* =====================================================================
-     Direction : affiche de festival imprimée, pas « site généré ».
-     Papier + grain, Telegraf en graisses extrêmes, traits dessinés à la main,
-     peu de cartes, mises en page asymétriques, ombres franches sans flou.
-     ===================================================================== */
-  :root{--papier:#F4F5EC;--encre:#15395B;--ciel:#3F93C4;--lime:#DAEF52}
-  body{background:var(--papier) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .2 0 0 0 0 .32 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");color:var(--encre)}
-  html,body{overflow-x:clip}
-  .grain{opacity:.42}
-
-  /* Traits à la main (SVG) : tracés au défilement */
-  .trait{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .trait path{stroke-dasharray:1;stroke-dashoffset:0}
-  .js-anim .trait.anime path{stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.6,.1,.2,1) .5s}
-  .js-anim .bb-heures .trait.anime path{transition-duration:1.6s;transition-delay:.15s}
-  .js-anim .trait.anime.trace path{stroke-dashoffset:0}
-  .souligne{position:relative;display:inline-block;white-space:nowrap}
-  .nw{white-space:nowrap}
-  body.bb{overflow-x:clip}
-  .souligne .trait{position:absolute;left:-3%;bottom:-.14em;width:106%;height:.34em;stroke:var(--lime);stroke-width:7;z-index:-1}
-  h1 .souligne,h2 .souligne{z-index:0}
-
-  /* Boutons : ombre franche décalée, comme un autocollant */
-  .bb .btn{border-radius:4px}
-  .bb .mobile-cta-float{border-radius:4px;border:2px solid var(--encre);box-shadow:3px 3px 0 var(--encre)}
-  .bb .btn-sun{box-shadow:3px 3px 0 var(--encre);border:2px solid var(--encre);transition:transform .15s,box-shadow .15s}
-  .bb .btn-sun:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--encre)}
-  .bb .btn-sun:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--encre)}
-  .lien-main{background:none;border:0;color:inherit;font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:12px 4px;text-decoration:none}
-  .lien-main .trait{width:44px;height:22px;stroke:currentColor;stroke-width:2.4}
-  .lien-main:hover .trait{transform:translateX(4px);transition:transform .2s}
-  .mobile-cta-float .trait{width:34px;height:18px;stroke:currentColor;stroke-width:3.2}
-
-  /* Autocollants (tampons) */
-  .sticker{display:inline-block;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.02rem;line-height:1.1;padding:9px 16px 8px;background:var(--lime);color:var(--encre);transform:rotate(-3deg);clip-path:polygon(1% 8%,97% 0,100% 90%,3% 100%)}
-  .sticker.bleu{background:var(--ciel);color:#fff}
-  .sticker.blanc{background:#fff}
-
-  /* ===== En-tête ===== */
-  .bb-top{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .35s var(--ease)}
-  .bb-top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
-  .bb-top img{height:30px;width:auto;display:block}
-  .bb-top.scrolled{background:var(--ciel)}
-  .bb-top .btn{padding:11px 20px;font-size:.95rem}
-  .bb-menu{display:flex;align-items:center;gap:4px}
-  .bb-menu button.lien{background:none;border:0;color:#fff;font:inherit;font-weight:700;font-size:.95rem;padding:12px 14px;cursor:pointer;position:relative}
-  .bb-menu button.lien::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:3px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease);border-radius:2px}
-  .bb-menu button.lien:hover::after{transform:scaleX(1)}
-  .bb-menu .btn{margin-left:12px}
-  @media(max-width:960px){.bb-menu button.lien{display:none}}
-
-  /* ===== Premier écran ===== */
-  .bb-hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--ciel);color:#fff;padding:120px 0 110px}
-  .bb-hero-in{position:relative;z-index:2;width:100%}
-  .bb-hero h1{font-family:'Telegraf',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:.92;margin:0}
-  /* Version affiche */
-  .h-affiche{max-width:820px}
-  .h-affiche h1{max-width:760px}
-  .h-affiche h1{font-size:clamp(2.8rem,6.4vw,6rem)}
-  .bb-noms{list-style:none;padding:0;margin:34px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-family:'Telegraf',sans-serif;font-weight:800;font-size:clamp(1.25rem,2.1vw,1.8rem);line-height:1.1}
-  .bb-noms li{display:inline-flex;align-items:baseline;gap:14px}
-  .bb-noms li:not(:last-child)::after{content:"/";color:var(--lime);font-weight:400}
-  .bb-noms li:first-child{font-size:1.35em}
-  .bb-quand{margin:26px 0 30px;font-size:1.08rem;line-height:1.5;color:rgba(255,255,255,.92)}
-  .bb-quand strong{color:#fff;font-weight:800}
-  .bb-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
-  .bb-fleur{position:absolute;right:4%;bottom:0;z-index:1;width:clamp(360px,42vw,680px);pointer-events:none}
-  .bb-fleur img{width:100%;height:auto;display:block;transform-origin:30% 100%}
-  .bb-ruban{position:absolute;right:64px;bottom:0;width:clamp(54px,6vw,76px);z-index:3;pointer-events:none}
-  .bb-ruban img{width:100%;height:auto;display:block}
-  /* Version ESTL */
-  .h-estl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:56px;align-items:center}
-  .h-estl h1{font-size:clamp(5rem,14vw,12.5rem);line-height:.8;margin-top:22px}
-  .h-estl .bb-sous{font-family:'Telegraf',sans-serif;font-weight:800;font-size:clamp(1.5rem,2.8vw,2.4rem);line-height:1.05;margin:18px 0 0;max-width:16ch}
-  .bb-cadre{justify-self:end;width:min(100%,460px);position:relative;background:#fff;padding:12px 12px 16px;transform:rotate(2deg);box-shadow:8px 8px 0 rgba(21,57,91,.28)}
-  .bb-cadre .bb-vid{border-radius:0;aspect-ratio:4/5}
-  .bb-cadre figcaption{color:var(--encre);font-weight:700;font-size:.95rem;padding:12px 4px 0}
-  .bb-cadre .sticker{position:absolute;top:-16px;left:-18px;z-index:6;transform:rotate(-7deg)}
-  .v-estl .h-affiche,html:not(.v-estl) .h-estl{display:none}
-  /* Version ESTL : un billet de concert, ce que la pub promet (19/12/2026) */
-  .h-estl{align-items:start}
-  .es-billet{position:relative;max-width:460px;background:#fff;color:var(--encre);border:2px solid var(--encre);box-shadow:6px 6px 0 var(--encre);transform:rotate(-1deg)}
-  .es-photo{position:relative;aspect-ratio:2/1;overflow:hidden;border-bottom:2px solid var(--encre)}
-  .es-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 27%;display:block}
-  .es-photo .sticker{position:absolute;left:12px;bottom:12px;font-size:.92rem}
-  .es-nom{padding:14px 22px 0}
-  .h-estl .es-nom h1{font-size:clamp(3.4rem,15vw,4.6rem);line-height:.88;margin:0;color:var(--encre)}
-  .es-nom p{margin:6px 0 0;font-weight:700;font-size:.9rem;line-height:1.3;opacity:.8}
-  .es-tete{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .es-radio{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
-  .es-radio small{font-size:.62rem;font-weight:700;line-height:1.15;opacity:.6;max-width:92px}
-  .es-radio img{height:54px;width:auto;display:block}
-  .es-nom .es-fest{margin-top:4px;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.02rem;opacity:1}
-  .es-lignes{margin:0;padding:14px 22px 16px;display:grid;gap:10px}
-  .es-lignes div{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:baseline}
-  .es-lignes dt{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.6}
-  .es-lignes dd{margin:0;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.1rem;line-height:1.12}
-  .es-lignes dd small{display:block;font-family:inherit;font-weight:500;font-size:.9rem;opacity:.8;margin-top:2px}
-  .es-talon{position:relative;border-top:2px dashed var(--encre);padding:16px 22px 18px;display:flex;flex-direction:column;gap:10px}
-  .es-talon::before,.es-talon::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--ciel);border:2px solid var(--encre);top:-14px}
-  .es-talon::before{left:-15px;clip-path:inset(0 0 0 50%)}
-  .es-talon::after{right:-15px;clip-path:inset(0 50% 0 0)}
-  .es-prix{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-  .es-prix b{font-family:'Telegraf',sans-serif;font-weight:800;font-size:2rem;line-height:1}
-  .es-prix span{font-weight:700}
-  .es-talon .btn{width:100%;justify-content:center;font-size:1.12rem;padding:15px 20px}
-  .es-talon p{margin:0;font-size:.84rem;opacity:.78;line-height:1.4}
-  .es-talon p a{color:var(--encre);font-weight:700}
-  .es-talon .es-sur{display:flex;gap:8px;align-items:flex-start;opacity:.9;font-weight:600}
-  .es-talon .es-sur svg{width:16px;height:16px;flex:none;margin-top:1px}
-  .bb-refs{list-style:none;margin:20px 0 0;padding:0;font-weight:700;font-size:1.05rem;line-height:1.3;max-width:30ch}
-  .bb-refs li{position:relative;padding-left:30px;margin:0 0 8px}
-  .bb-refs li::before{content:"";position:absolute;left:0;top:.55em;width:19px;height:5px;background:var(--lime);transform:rotate(-8deg);clip-path:polygon(0 30%,100% 0,96% 100%,3% 80%)}
-  .bb-estl-txt .bb-prix{margin-top:6px;font-weight:700}
-  .v-estl .bb-fleur{display:none}
-
-  /* Bandeau défilant : posé de travers comme un ruban adhésif */
-  .bb-bandeau{position:relative;z-index:4;margin:-34px -2% 0;width:104%;background:var(--lime);color:var(--encre);overflow:hidden;white-space:nowrap;padding:16px 0 14px;transform:rotate(-1.4deg);border-top:2px solid var(--encre);border-bottom:2px solid var(--encre)}
-  .bb-defile{display:inline-flex;align-items:center;gap:30px;padding-right:30px;animation:bbDefile 44s linear infinite;font-family:'Telegraf',sans-serif;font-weight:800;font-size:clamp(1.2rem,2.2vw,1.8rem);line-height:1}
-  .bb-defile i{font-style:normal;font-weight:400;color:var(--ciel)}
-  .bb-defile i::before{content:"/"}
-  @keyframes bbDefile{to{transform:translateX(-50%)}}
-  @media(prefers-reduced-motion:reduce){.bb-defile{animation:none}}
-
-  /* ===== Sections ===== */
-  .bb-sec{padding:100px 0}
-  .bb-titre{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:56px}
-  .bb-titre h2{font-family:'Telegraf',sans-serif;font-weight:800;font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:.95;letter-spacing:-.02em;margin:0;max-width:14ch;color:var(--encre)}
-  .bb-titre p{margin:0;max-width:34ch;color:var(--ink-soft);line-height:1.6;font-size:1.02rem}
-
-  /* Programmation */
-  .bb-estl{position:relative;overflow:hidden;aspect-ratio:21/10;background:var(--sky-soft);border-radius:6px;isolation:isolate}
-  .bb-estl > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-  .bb-estl::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(21,57,91,.6) 0%,rgba(21,57,91,0) 55%);z-index:1}
-  .bb-estl-txt{position:absolute;left:40px;bottom:34px;right:40px;z-index:2;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-  .bb-estl-txt strong{display:block;font-weight:800;line-height:.8;letter-spacing:-.04em;font-size:clamp(4.5rem,13vw,12rem)}
-  .bb-estl-txt span{display:block;margin-top:14px;font-size:1.05rem}
-  .bb-estl-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .bb-estl .sticker{position:absolute;top:26px;left:30px;z-index:3}
-  .bb-grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:40px}
-  .bb-carte{display:block;background:none;border:0;padding:0;text-align:left;font-family:inherit;color:var(--encre);cursor:pointer;width:100%}
-  .bb-carte:nth-child(even){margin-top:60px}
-  .bb-carte .ph{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--sky-soft)}
-  .bb-carte img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
-  .bb-carte:hover img{transform:scale(1.035) rotate(-.6deg)}
-  .bb-carte strong{display:block;margin-top:16px;font-weight:800;font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1;letter-spacing:-.01em}
-  .bb-carte small{display:block;margin-top:6px;font-size:.92rem;color:var(--ink-soft)}
-  .bb-carte .plus{display:inline-block;margin-top:10px;font-weight:700;font-size:.9rem;border-bottom:2px solid var(--lime)}
-  .bb-suite{margin-top:48px;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:12px}
-  .bb-suite .trait{width:60px;height:20px;stroke:var(--ciel);stroke-width:2.4}
-
-  /* Vidéos */
-  #prog{padding-bottom:70px}
-  .bb-videos{padding-top:0;padding-bottom:130px}
-  .bb-jour{padding:120px 0 110px}
-  .bb-lieu{padding:120px 0 80px}
-  .bb-vgrille{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:34px;align-items:start}
-  .bb-vgrille > figure{margin:0}
-  .bb-vgrille > figure:nth-child(2){margin-top:110px}
-  .bb-vgrille figcaption{margin-top:14px;line-height:1.45;color:var(--ink-soft)}
-  .bb-vgrille figcaption strong{display:block;color:var(--encre);font-weight:800;font-size:1.35rem}
-  .bb-vid{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:var(--sky-soft);cursor:pointer;isolation:isolate}
-  .bb-vid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
-  .bb-vid:hover img{transform:scale(1.03)}
-  .bb-play{position:absolute;top:50%;left:50%;z-index:2;width:84px;height:84px;margin:-42px 0 0 -42px;border:0;padding:0;background:none;cursor:pointer;color:var(--encre);transition:transform .25s var(--ease)}
-  .bb-play svg{width:100%;height:100%;display:block;overflow:visible}
-  .bb-vid:hover .bb-play{transform:scale(1.08) rotate(-4deg)}
-  .bb-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5;background:#000}
-  .bb-vid.joue{cursor:default}
-  .bb-vid.joue .bb-play{display:none}
-
-  /* La journée : section ciel, liste éditoriale */
-  .bb-jour{background:var(--ciel);color:#fff}
-  .bb-jour .bb-titre h2{color:#fff}
-  .bb-jour .bb-titre p{color:rgba(255,255,255,.88)}
-  .bb-liste{list-style:none;margin:0;padding:0}
-  .bb-liste li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:baseline;padding:30px 0 34px;position:relative}
-  .bb-liste li .trait{position:absolute;left:0;right:0;top:0;width:100%;height:14px;stroke:rgba(255,255,255,.55);stroke-width:2}
-  .bb-liste h3{margin:0;font-weight:800;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1;letter-spacing:-.02em}
-  .bb-liste p{margin:0;font-size:1.12rem;line-height:1.55;max-width:40ch}
-  .bb-liste p b{color:var(--lime)}
-  .bb-heures{display:flex;align-items:center;gap:18px;margin-top:20px;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.6rem}
-  .bb-heures .h{position:relative;padding:10px 18px}
-  .bb-heures .h .trait{position:absolute;inset:-6px -10px;width:calc(100% + 20px);height:calc(100% + 12px);stroke:var(--lime);stroke-width:3}
-  .bb-heures .ligne{flex:1;height:22px}
-  .bb-heures .ligne .trait{width:100%;height:100%;stroke:#fff;stroke-width:2.4}
-
-  /* Le lieu */
-  .bb-lieu-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:start}
-  .bb-adresse{font-weight:800;font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.15;margin:0 0 20px}
-  .bb-stickers{display:flex;flex-wrap:wrap;gap:16px 14px;margin-top:34px}
-  .bb-stickers .sticker:nth-child(2){transform:rotate(2.5deg)}
-  .bb-stickers .sticker:nth-child(3){transform:rotate(-1.5deg)}
-  .bb-acces{list-style:none;margin:0;padding:0}
-  .bb-acces li{position:relative;padding:22px 0 24px;line-height:1.55;color:var(--ink-soft)}
-  .bb-acces li .trait{position:absolute;left:0;top:0;width:100%;height:12px;stroke:var(--encre);stroke-width:1.6;opacity:.5}
-  .bb-acces li strong{display:block;color:var(--encre);font-weight:800;font-size:1.2rem;margin-bottom:2px}
-
-  /* Noël : un vrai billet, avec ses encoches et sa ligne prédécoupée */
-  .bb-noel{padding:20px 0 120px}
-  .bb-noel.bb-tout{padding:10px 0 70px}
-  .bb-billet{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;background:var(--lime);color:var(--encre);transform:rotate(-1deg);
-    -webkit-mask:radial-gradient(circle 20px at left center,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 20px at right center,#0000 97%,#000) right/51% 100% no-repeat;
-            mask:radial-gradient(circle 20px at left center,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 20px at right center,#0000 97%,#000) right/51% 100% no-repeat}
-  .bb-billet > div{padding:44px 56px}
-  .bb-billet h2{font-weight:800;font-size:clamp(2rem,4vw,3.2rem);line-height:1;margin:0 0 12px;letter-spacing:-.02em}
-  .bb-billet p{margin:0;max-width:50ch;line-height:1.6}
-  .bb-billet .talon{display:flex;align-items:center;justify-content:center;padding:30px 50px;border-left:3px dashed var(--encre)}
-  .bb-billet .btn{background:var(--encre);color:#fff;border:2px solid var(--encre);box-shadow:none}
-  .bb-billet .btn:hover{background:var(--ciel);border-color:var(--ciel)}
-
-  /* Partenaires : sur fond blanc, sans boîtes */
-  .bb-parts{background:#fff;padding:90px 0 80px}
-  .bb-parts h2{font-weight:800;font-size:clamp(1.6rem,2.6vw,2.2rem);margin:0 0 44px;letter-spacing:-.01em}
-  .bb-rang1,.bb-rang2{display:grid;align-items:end;text-align:center}
-  .bb-rang1{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-bottom:40px}
-  .bb-rang2{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;padding-top:40px;position:relative}
-  .bb-rang2 > .trait{position:absolute;left:0;top:0;width:100%;height:12px;stroke:var(--encre);stroke-width:1.6;opacity:.35}
-  .bb-part{display:flex;flex-direction:column;align-items:center;gap:14px;text-decoration:none}
-  .bb-part img{height:var(--h);width:auto;max-width:100%;display:block;transition:transform .25s var(--ease)}
-  .bb-part:hover img{transform:rotate(-2deg) scale(1.03)}
-  .bb-part span{font-size:.95rem;font-weight:700;color:var(--ink-soft)}
-
-  /* Jardin vivant + pied de page de nuit */
-  .bb-jardin{position:relative;height:clamp(220px,30vw,440px);overflow:hidden;background:#fff}
-  .bb-jardin video{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
-  .bb-jardin::before{content:"";position:absolute;inset:0 0 auto 0;height:50%;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 100%);z-index:1}
-  .bb-jardin::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(0deg,var(--encre) 0%,rgba(21,57,91,0) 100%);z-index:1}
-  .bb-pied{background:var(--encre);color:#fff;padding:20px 0 40px}
-  .bb-pied-haut{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:50px;align-items:end;padding-bottom:50px}
-  .bb-pied-logo{width:100%;max-width:640px;height:auto;display:block}
-  .bb-pied-date{margin:18px 0 0;font-weight:800;font-size:1.2rem;line-height:1.4}
-  .bb-pied-date span{color:var(--lime)}
-  .bb-pied-liens{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-  .bb-pied-liens a{color:#fff;text-decoration:none;font-family:'Telegraf',sans-serif;font-weight:800;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.2;position:relative}
-  .bb-pied-liens a small{display:block;font-family:inherit;font-weight:400;font-size:.9rem;color:rgba(255,255,255,.7);letter-spacing:0}
-  .bb-pied-liens a::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:3px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
-  .bb-pied-liens a:hover::after{transform:scaleX(1)}
-  .bb-pied-bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;padding-top:22px;position:relative;font-size:.9rem;color:rgba(255,255,255,.7)}
-  .bb-pied-bas > .trait{position:absolute;left:0;top:0;width:100%;height:12px;stroke:rgba(255,255,255,.4);stroke-width:1.6}
-  .bb-pied .lgl-link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:10px 6px}
-
-  /* ===== Fiche artiste (fenêtre) ===== */
-  .bb-fiche{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;padding:20px;background:rgba(21,57,91,.6);opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
-  .bb-fiche.open{opacity:1;pointer-events:auto}
-  .bb-fiche-in{position:relative;background:var(--papier);border-radius:6px;width:min(860px,100%);max-height:calc(100dvh - 40px);overflow:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);box-shadow:10px 10px 0 rgba(21,57,91,.35)}
-  .bb-fiche-in img{width:100%;height:100%;object-fit:cover;min-height:320px;display:block}
-  .bb-fiche-txt{padding:40px 36px}
-  .bb-fiche-txt h3{font-weight:800;font-size:2.6rem;line-height:1;color:var(--encre);margin:0 0 12px;letter-spacing:-.02em}
-  .bb-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-  .bb-tags span{background:var(--lime);color:var(--encre);font-weight:700;font-size:.8rem;padding:5px 10px}
-  .bb-fiche-txt p{color:var(--ink-soft);line-height:1.65;margin:0 0 22px}
-  .bb-ecouter{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:26px}
-  .bb-ecouter a{font-weight:700;font-size:.95rem;color:var(--encre);text-decoration:none;border-bottom:2px solid var(--lime)}
-  .bb-fermer{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:4px;border:2px solid var(--encre);background:#fff;font-size:1.05rem;cursor:pointer;color:var(--encre);z-index:2}
-
-  @media(max-width:960px){
-    .bb-hero{align-items:flex-start;padding-bottom:0;flex-direction:column}
-    .bb-fleur{position:relative;right:auto;align-self:flex-end;width:min(320px,80%);margin:20px -6% 0 0}
-    .bb-ruban{right:30px;width:58px}
-    .h-estl{grid-template-columns:minmax(0,1fr);gap:40px}
-    .v-estl .bb-hero{padding-bottom:90px}
-    .bb-cadre{max-width:420px}
-    .bb-titre{flex-direction:column;align-items:flex-start;gap:16px}
-    .bb-estl{aspect-ratio:3/4}
-    .bb-estl-txt{left:22px;right:22px;bottom:24px}
-    .bb-estl .sticker{top:18px;left:18px}
-    .bb-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-    .bb-carte:nth-child(even){margin-top:40px}
-    .bb-vgrille{grid-template-columns:minmax(0,1fr)}
-    .bb-vgrille > figure:nth-child(2){margin-top:20px}
-    .bb-liste li{grid-template-columns:minmax(0,1fr);gap:10px}
-    .bb-lieu-grille{grid-template-columns:minmax(0,1fr);gap:30px}
-    .bb-billet{grid-template-columns:minmax(0,1fr)}
-    .bb-billet > div{padding:36px 34px}
-    .bb-billet .talon{border-left:0;border-top:3px dashed var(--encre);padding:24px 34px 34px}
-    .bb-pied-haut{grid-template-columns:minmax(0,1fr);gap:34px}
-    .bb-fiche-in{grid-template-columns:minmax(0,1fr)}
-    .bb-fiche-in img{max-height:300px}
-  }
-  @media(max-width:560px){
-    .bb-sec{padding:84px 0}
-    .bb-cta .btn-sun{width:100%;justify-content:center}
-    .bb-estl-btns .btn{padding:12px 16px;font-size:.88rem}
-    .bb-rang1{grid-template-columns:minmax(0,1fr);gap:34px}
-    .bb-rang2{gap:14px}
-    .bb-rang2 .bb-part span{font-size:.8rem;line-height:1.25}
-    .bb-heures{font-size:1.2rem}
-    .bb-fiche-txt{padding:30px 24px}
-    .bb-noel{padding-bottom:84px}
-  }
-</style>
+<link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
+<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="stylesheet" href="/assets/pieces.css?v=502faa51c">
+<link rel="stylesheet" href="/assets/bourgenbresse.css?v=992ddcf93">
+<link rel="preload" as="image" href="/assets/fait-main/grain-fin.png?v=3">
 </head>
-<body class="bb">
-
-<!-- MAQUETTE LOCALE, NON PUBLIÉE -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <!-- Léger tremblement de la main sur les traits -->
-    <filter id="trembl" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
-  </defs>
-</svg>
-<div class="grain" aria-hidden="true"></div>
+<body class="fm bb">
 
 <header class="bb-top" id="bbTop">
   <div class="wrap">
-    <img src="https://enjoylife.b-cdn.net/Flore/FLORE-FESTIVAL-LOGO.svg" alt="FLORE Festival" width="106" height="30" style="filter:brightness(0) invert(1)">
+    <img src="https://enjoylife.b-cdn.net/Flore/FLORE-FESTIVAL-LOGO.svg" alt="FLORE Festival" width="106" height="30">
     <nav class="bb-menu" aria-label="Sur cette page">
       <button type="button" class="lien" data-aller="prog">Programmation</button>
       <button type="button" class="lien" data-aller="videos">Vidéos</button>
       <button type="button" class="lien" data-aller="journee">La journée</button>
       <button type="button" class="lien" data-aller="lieu">Le lieu</button>
-      <button type="button" class="btn btn-sun" data-open-drawer>Billetterie</button>
+      <button type="button" class="btn bb-billetterie" data-open-drawer>Billetterie</button>
     </nav>
   </div>
 </header>
 
-<section class="bb-hero" id="haut">
-  <div class="wrap bb-hero-in">
+<section class="bb-hero bleu-affiche sur-nuit" id="haut">
+  <div class="wrap">
 
-    <!-- Campagne affiche et line-up -->
+    <!-- Campagne affiche et line-up : les cinq artistes, en photo -->
     <div class="h-affiche">
-      <h1>Le nouveau festival <span class="souligne">pop<svg class="trait anime" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#trembl)" d="M4 15 C 46 8, 96 6, 150 11 S 248 17, 296 7"/></svg></span> de l'Ain</h1>
-      <ul class="bb-noms" aria-label="À l'affiche">
-        <li>ESTL</li><li>Kristina Moe Hals</li><li>Lily</li><li>MARGO</li><li>RAYANN</li>
-      </ul>
-      <p class="bb-quand"><strong>Samedi 17 avril 2027</strong>, de 11h à 22h<br>Ainterexpo, Bourg-en-Bresse</p>
-      <div class="bb-cta">
-        <button type="button" class="btn btn-sun" data-open-drawer>Réserver ma place</button>
-        <button type="button" class="lien-main" data-aller="prog">Voir la programmation <svg class="trait" viewBox="0 0 60 30" aria-hidden="true"><path pathLength="1" d="M3 18 C 18 9, 34 8, 52 15 M42 6 L53 15 L41 24"/></svg></button>
+      <div class="aff-texte">
+        <h1>Le nouveau festival <span class="trait">pop</span> de l’Ain</h1>
+        <ul class="bb-noms info" aria-label="À l'affiche">
+          <li>ESTL</li><li>Kristina Moe Hals</li><li><span class="lily">Lily</span></li><li>MARGO</li><li>RAYANN</li>
+        </ul>
+        <p class="bb-quand"><strong>Samedi 17 avril 2027</strong><br>Ainterexpo, <span class="tenu">Bourg-en-Bresse</span>, <span class="tenu">de 11h à 22h.</span> <span class="tenu">Tout se passe à l'intérieur.</span></p>
+        <div class="achat">
+          <button type="button" class="btn btn-sun" data-open-drawer>Réserver ma place<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></button>
+          <button type="button" class="lien-main" data-aller="prog"><span>Voir la programmation</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></button>
+        </div>
       </div>
+      <div class="cinq"><button type="button" class="b-estl" data-artiste="estl" aria-label="ESTL, voir sa fiche"><img src="/assets/fait-main/photos/estl-720.webp" srcset="/assets/fait-main/photos/estl-400.webp 400w, /assets/fait-main/photos/estl-720.webp 720w" sizes="(max-width:900px) 56vw, 400px" alt="" width="720" height="900"></button><button type="button" class="b-kris" data-artiste="kristina-moe-hals" aria-label="Kristina Moe Hals, voir sa fiche"><img src="/assets/fait-main/photos/kristina-moe-hals-720.webp" srcset="/assets/fait-main/photos/kristina-moe-hals-400.webp 400w, /assets/fait-main/photos/kristina-moe-hals-720.webp 720w" sizes="(max-width:900px) 28vw, 200px" alt="" width="720" height="900"></button><button type="button" class="b-lily" data-artiste="lily" aria-label="Lily, voir sa fiche"><img src="/assets/fait-main/photos/lily-720.webp" srcset="/assets/fait-main/photos/lily-400.webp 400w, /assets/fait-main/photos/lily-720.webp 720w" sizes="(max-width:900px) 28vw, 200px" alt="" width="720" height="900"></button><button type="button" class="b-marg" data-artiste="margo" aria-label="MARGO, voir sa fiche"><img src="/assets/fait-main/photos/margo-720.webp" srcset="/assets/fait-main/photos/margo-400.webp 400w, /assets/fait-main/photos/margo-720.webp 720w" sizes="(max-width:900px) 28vw, 200px" alt="" width="720" height="900"></button><button type="button" class="b-raya" data-artiste="rayann" aria-label="RAYANN, voir sa fiche"><img src="/assets/fait-main/photos/rayann-720.webp" srcset="/assets/fait-main/photos/rayann-400.webp 400w, /assets/fait-main/photos/rayann-720.webp 720w" sizes="(max-width:900px) 28vw, 200px" alt="" width="720" height="900"></button></div>
     </div>
 
-    <!-- Campagne ESTL -->
+    <!-- Campagne ESTL : l'annonce, et le billet que la pub promet -->
     <div class="h-estl">
-      <div>
-        <div class="es-billet">
-          <div class="es-photo">
-            <img src="/assets/artistes/estl-flore-festival-web.jpg" alt="ESTL" width="800" height="1000" fetchpriority="high">
-            <span class="sticker">En concert à Bourg-en-Bresse</span>
-          </div>
-          <div class="es-nom">
-            <div class="es-tete">
-              <h1>ESTL</h1>
-              <div class="es-radio"><img src="https://enjoylife.b-cdn.net/Flore/web/logo-radio-scoop-flore-festival.webp" alt="Radio Scoop" width="200" height="80"></div>
-            </div>
-            <p class="es-fest">au FLORE Festival</p>
-            <p>Sélectionnée parmi les Révélations des Victoires de la Musique 2027</p>
-          </div>
-          <dl class="es-lignes">
-            <div><dt>Date</dt><dd>Samedi 17 avril 2027</dd></div>
-            <div><dt>Horaires</dt><dd>18h → 22h</dd></div>
-            <div><dt>Lieu</dt><dd>Bourg-en-Bresse<small>Ainterexpo, Hall A</small></dd></div>
-          </dl>
-          <div class="es-talon">
-            <div class="es-prix"><span>Billet Soirée</span><b>19,99 €</b></div>
-            <button type="button" class="btn btn-sun" data-open-drawer>Prendre mon billet</button>
-            <p class="es-sur"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Billetterie officielle Weezevent, paiement sécurisé.</p>
-            <p>Enfant 5 €, gratuit avant 6 ans, hors frais de service.</p>
-          </div>
+      <div class="es-annonce">
+        <img class="es-fleur" src="/assets/fait-main/photos/estl-720.webp" alt="Portrait d'ESTL" width="720" height="900" loading="lazy">
+        <h1 class="geant">ESTL</h1>
+        <p class="es-fest info">au FLORE Festival</p>
+      </div>
+      <div class="es-billet billet-debout">
+        <div class="es-tete">
+          <div><p class="es-ou">En concert <span class="tenu">à Bourg-en-Bresse</span></p>
+          <p class="note">Sélectionnée parmi les Révélations des Victoires de la Musique 2027</p></div>
+          <div class="es-radio"><img src="https://enjoylife.b-cdn.net/Flore/web/logo-radio-scoop-flore-festival.webp" alt="Radio Scoop" width="200" height="80"></div>
+        </div>
+        <dl class="es-lignes">
+          <div><dt>Date</dt><dd>Samedi 17 avril 2027</dd></div>
+          <div><dt>Horaires</dt><dd>18h à 22h</dd></div>
+          <div><dt>Lieu</dt><dd>Bourg-en-Bresse<small>Ainterexpo, Hall A. <span class="tenu">Tout se passe à l'intérieur.</span></small></dd></div>
+        </dl>
+        <div class="es-talon">
+          <div class="es-prix"><span>Billet Soirée</span><b class="info">19,99 €</b></div>
+          <button type="button" class="btn btn-sun" data-open-drawer>Prendre mon billet<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></button>
+          <p class="note">Billetterie officielle Weezevent, paiement sécurisé.<br>Enfant 5&nbsp;€, gratuit avant 6 ans <span class="tenu">avec un billet Bambin.</span> <span class="tenu">Prix hors frais de service.</span></p>
         </div>
       </div>
-      <figure class="bb-cadre" style="margin:0">
-        <span class="sticker">Le clip</span>
+      <figure class="bb-cadre es-clip">
         <div class="bb-vid" id="vid-hero" data-clip="43u3XFk1SDo" data-titre="ESTL, Te rencontrer encore (clip)">
-          <img src="/assets/artistes/estl-flore-festival-web.jpg" alt="ESTL" style="object-position:50% 30%">
-          <button type="button" class="bb-play" aria-label="Lire le clip d'ESTL"><svg viewBox="0 0 100 100"><path d="M52 4 C 78 5, 97 24, 95 52 C 93 78, 74 97, 48 95 C 22 93, 4 74, 6 48 C 8 22, 27 3, 52 4 Z" fill="#DAEF52" stroke="#15395B" stroke-width="3"/><path d="M40 32 L70 50 L40 68 Z" fill="#15395B"/></svg></button>
+          <img src="https://i.ytimg.com/vi/43u3XFk1SDo/maxresdefault.jpg" alt="ESTL" width="1280" height="720" loading="lazy">
+          <button type="button" class="bb-play" aria-label="Lire le clip d'ESTL"><svg class="lire" viewBox="0 0 60 60" aria-hidden="true"><path d="M17 9C31 15 43 22 53 30 42 37 30 45 17 51 15 38 15 23 17 9Z"/></svg></button>
         </div>
-        <figcaption>« Te rencontrer encore »</figcaption>
+        <figcaption><strong>Le clip</strong> « Te rencontrer encore »</figcaption>
       </figure>
     </div>
 
   </div>
-  <div class="bb-fleur" aria-hidden="true">
-    <img src="https://enjoylife.b-cdn.net/Flore/web/fleur-flore-festival.webp" alt="" width="1000" height="1000">
-  </div>
-  <div class="bb-ruban"><img src="/assets/schar-ruban-flore.png" alt="Avec le soutien de Schär"></div>
+  <div class="bb-ruban"><img src="/assets/fait-main/schar-ruban.webp" alt="Avec le soutien de Schär" width="240" height="375"></div>
 </section>
 
-<div class="bb-bandeau" aria-hidden="true"><div class="bb-defile">
-  <span>ESTL</span><i></i><span>Kristina Moe Hals</span><i></i><span>Lily</span><i></i><span>MARGO</span><i></i><span>RAYANN</span><i></i><span>Samedi 17 avril 2027</span><i></i><span>Bourg-en-Bresse</span><i></i>
-  <span>ESTL</span><i></i><span>Kristina Moe Hals</span><i></i><span>Lily</span><i></i><span>MARGO</span><i></i><span>RAYANN</span><i></i><span>Samedi 17 avril 2027</span><i></i><span>Bourg-en-Bresse</span><i></i>
-</div></div>
-
-<section class="bb-sec" id="prog">
+<section class="bande bb-sec" id="prog" style="--fond:var(--ciel)">
   <div class="wrap">
     <div class="bb-titre">
-      <h2>Une journée de concerts pop</h2>
+      <h2>Une journée de&nbsp;concerts pop</h2>
     </div>
     <div class="bb-estl">
-      <span class="sticker">À l'affiche</span>
-      <img src="/assets/artistes/estl-flore-festival-web.jpg" alt="ESTL" loading="lazy">
+      <img data-src="/artistes/estl/photo.webp" data-srcset="/assets/fait-main/photos/estl-720.webp 720w, /artistes/estl/photo.webp 1000w" data-sizes="(max-width:900px) 240px, 560px" alt="ESTL" width="800" height="1000">
       <div class="bb-estl-txt">
-        <div>
-          <strong>ESTL</strong>
-          <span>Chanson française au piano-voix, avec « Te rencontrer encore ».</span>
-          <span class="bb-prix">Sélectionnée parmi les Révélations des Victoires de la Musique 2027</span>
-        </div>
+        <span class="etiq">À l’affiche</span>
+        <h3 class="geant">ESTL</h3>
+        <p class="chapo">Chanson française au piano-voix, avec « Te rencontrer encore ».</p>
+        <p class="bb-prix">Sélectionnée parmi les Révélations des Victoires de la Musique 2027</p>
         <div class="bb-estl-btns">
-          <button type="button" class="btn btn-sun" data-jouer="estl">Voir le clip</button>
-          <button type="button" class="lien-main" data-artiste="estl">Sa fiche <svg class="trait" viewBox="0 0 60 30" aria-hidden="true"><path pathLength="1" d="M3 18 C 18 9, 34 8, 52 15 M42 6 L53 15 L41 24"/></svg></button>
+          <button type="button" class="btn btn-papier" data-jouer="estl"><svg class="lire" viewBox="0 0 60 60" aria-hidden="true"><path d="M17 9C31 15 43 22 53 30 42 37 30 45 17 51 15 38 15 23 17 9Z"/></svg>Voir le clip</button>
+          <button type="button" class="lien-main" data-artiste="estl"><span>Sa fiche</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></button>
         </div>
       </div>
     </div>
     <div class="bb-grille" id="bbGrille"></div>
-    <p class="bb-suite"><svg class="trait" viewBox="0 0 60 20" aria-hidden="true"><path pathLength="1" d="M3 12 C 16 4, 30 16, 44 8 S 54 6, 57 9"/></svg>D'autres noms annoncés d'ici le printemps.</p>
+    <p class="bb-suite info">D’autres noms annoncés d’ici le printemps.</p>
   </div>
 </section>
 
-<section class="bb-sec bb-videos" id="videos">
+<section class="bande lisse sur-nuit bb-sec bb-videos" id="videos" style="--fond:var(--nuit)">
   <div class="wrap">
     <div class="bb-titre">
       <h2>Écoute avant de venir</h2>
     </div>
     <div class="bb-vgrille">
-      <figure>
+      <figure class="bb-cadre">
         <div class="bb-vid" id="vid-estl" data-clip="43u3XFk1SDo" data-titre="ESTL, Te rencontrer encore (clip)">
-          <img src="/assets/artistes/estl-flore-festival-web.jpg" alt="" loading="lazy" style="object-position:50% 25%">
-          <button type="button" class="bb-play" aria-label="Lire le clip d'ESTL"><svg viewBox="0 0 100 100"><path d="M52 4 C 78 5, 97 24, 95 52 C 93 78, 74 97, 48 95 C 22 93, 4 74, 6 48 C 8 22, 27 3, 52 4 Z" fill="#DAEF52" stroke="#15395B" stroke-width="3"/><path d="M40 32 L70 50 L40 68 Z" fill="#15395B"/></svg></button>
+          <img data-src="https://i.ytimg.com/vi/43u3XFk1SDo/maxresdefault.jpg" alt="" width="1280" height="720">
+          <button type="button" class="bb-play" aria-label="Lire le clip d'ESTL"><svg class="lire" viewBox="0 0 60 60" aria-hidden="true"><path d="M17 9C31 15 43 22 53 30 42 37 30 45 17 51 15 38 15 23 17 9Z"/></svg></button>
         </div>
-        <figcaption><strong>ESTL</strong>« Te rencontrer encore », le clip</figcaption>
+        <figcaption><strong class="info">ESTL</strong>« Te rencontrer encore », le clip</figcaption>
       </figure>
-      <figure>
+      <figure class="bb-cadre">
         <div class="bb-vid" id="vid-kristina" data-clip="EJ2MqeUv7NI" data-titre="Kristina Moe Hals, Love In The Dark, The Voice">
-          <img src="https://i.ytimg.com/vi/EJ2MqeUv7NI/maxresdefault.jpg" alt="" loading="lazy">
-          <button type="button" class="bb-play" aria-label="Lire l'audition de Kristina Moe Hals"><svg viewBox="0 0 100 100"><path d="M49 5 C 75 3, 96 22, 95 49 C 94 77, 76 96, 50 95 C 24 94, 5 77, 5 50 C 5 24, 24 7, 49 5 Z" fill="#DAEF52" stroke="#15395B" stroke-width="3"/><path d="M40 32 L70 50 L40 68 Z" fill="#15395B"/></svg></button>
+          <img data-src="https://i.ytimg.com/vi/EJ2MqeUv7NI/maxresdefault.jpg" alt="" width="1280" height="720">
+          <button type="button" class="bb-play" aria-label="Lire l'audition de Kristina Moe Hals"><svg class="lire" viewBox="0 0 60 60" aria-hidden="true"><path d="M17 9C31 15 43 22 53 30 42 37 30 45 17 51 15 38 15 23 17 9Z"/></svg></button>
         </div>
-        <figcaption><strong>Kristina Moe Hals</strong>« Love In The Dark » (Adele), son audition à l'aveugle de The Voice</figcaption>
+        <figcaption><strong class="info">Kristina Moe Hals</strong>« Love In The Dark » (Adele), son audition à l'aveugle de The Voice</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section class="bb-sec bb-jour" id="journee">
+<section class="bande lisse bb-sec bb-jour" id="journee" style="--fond:var(--ciel)">
   <div class="wrap">
     <div class="bb-titre">
-      <h2>Concerts, food court et bars, au même <span class="souligne">endroit<svg class="trait" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#trembl)" d="M4 15 C 46 8, 96 6, 150 11 S 248 17, 296 7"/></svg></span></h2>
-      <p>11 heures de festival, un seul billet.</p>
+      <h2>Concerts, food court et&nbsp;bars, au&nbsp;même <span class="trait">endroit</span></h2>
+      <p class="chapo">11 heures de festival, un seul billet.</p>
     </div>
-    <ol class="bb-liste">
-      <li><svg class="trait" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#trembl)" d="M0 7 C 150 2, 300 12, 450 7 S 750 2, 900 7 S 1100 11, 1200 6"/></svg>
-        <h3>Les concerts</h3><p>De la pop et de la chanson toute la journée, sur la Scène Schär.</p></li>
-      <li><svg class="trait" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#trembl)" d="M0 8 C 200 12, 350 2, 600 7 S 950 12, 1200 6"/></svg>
-        <h3>Le food court</h3><p>Des stands de cuisine pour tous les goûts. <b>Tout est sans gluten et sans lactose</b> : tout le monde mange de tout.</p></li>
-      <li><svg class="trait" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#trembl)" d="M0 6 C 180 11, 320 3, 520 8 S 880 3, 1200 8"/></svg>
-        <h3>Les bars</h3><p>De quoi trinquer entre deux concerts, <b>sans gluten et sans lactose</b> là aussi.</p></li>
-    </ol>
-    <div class="bb-heures" aria-label="De 11 h à 22 h">
-      <span class="h">11h<svg class="trait anime" viewBox="0 0 120 70" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M62 6 C 28 4, 6 18, 8 36 C 10 58, 52 66, 84 60 C 110 55, 118 36, 108 22 C 98 8, 70 3, 44 9"/></svg></span>
-      <span class="ligne"><svg class="trait anime" viewBox="0 0 600 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 12 C 100 6, 200 16, 300 11 S 480 6, 584 11 M570 3 L586 11 L571 19"/></svg></span>
-      <span class="h">22h<svg class="trait anime" viewBox="0 0 120 70" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M58 5 C 92 4, 116 20, 112 38 C 108 60, 64 67, 36 60 C 10 53, 3 34, 14 20 C 25 7, 52 4, 76 10"/></svg></span>
+    <p class="bb-heures"><span class="h info">11h</span><span class="sr-only"> à </span><svg class="ligne" viewBox="0 0 600 22" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12C100 6 200 16 300 11S480 6 598 11"/></svg><svg class="pointe" viewBox="0 0 22 26" aria-hidden="true"><path d="M3 3 19 13 4 23"/></svg><span class="h info">22h</span></p>
+  </div>
+  <ol class="bb-liste">
+    <li><h3>Les concerts</h3><p class="lecture">De la pop et de la chanson toute la journée, sur la Scène Schär.</p></li>
+    <li class="midi"><h3>Le food court</h3><p class="lecture">Des stands de cuisine pour tous les goûts. <b>Tout est sans gluten et sans lactose</b> : tout le monde mange de tout.</p></li>
+    <li class="soir"><h3>Les bars</h3><p class="lecture">De quoi trinquer entre deux concerts, <b>sans gluten et sans lactose</b> là aussi.</p></li>
+  </ol>
+</section>
+
+<section class="bande lisse bb-sec bb-lieu" id="lieu">
+  <div class="wrap bb-lieu-grille">
+    <div>
+      <h2>Ainterexpo, <span class="tenu">Bourg-en-Bresse</span></h2>
+      <p class="bb-adresse info">25 avenue du Maréchal Juin<br>01000 Bourg-en-Bresse</p>
+      <a class="lien-main" href="https://www.google.com/maps/search/?api=1&amp;query=Ainterexpo+25+avenue+du+Mar%C3%A9chal+Juin+Bourg-en-Bresse" target="_blank" rel="noopener"><span>Ouvrir l'itinéraire</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a>
+      <img class="bb-facade" data-src="/assets/fait-main/lieu/facade-s.webp" alt="L'entrée d'Ainterexpo" width="900" height="587">
     </div>
+    <ul class="bb-acces lecture">
+      <li><strong>En voiture</strong>A40 ou A39, sortie 7. Parking gratuit sur place, plus de 2 000 places.</li>
+      <li><strong>En train</strong>Gare de Bourg-en-Bresse, à quelques minutes du site.</li>
+      <li><strong>En bus</strong>Réseau Rubis, lignes 2 et 6, depuis la gare ou le centre-ville.</li>
+      <li><strong>Les billets</strong>Pass Journée, de 11h à 22h : 35&nbsp;€, ou 29,99&nbsp;€ la place à deux. Pass Soirée, dès 18h : 19,99&nbsp;€. Prix par personne, hors frais de service.</li>
+      <li class="bb-plus"><span>Parking gratuit</span> <span>Gratuit avant 6 ans, avec un billet Bambin</span> <span>Accessible en fauteuil</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="bb-sec bb-lieu" id="lieu">
-  <div class="wrap">
-    <div class="bb-titre">
-      <h2>Ainterexpo, à <span class="nw">Bourg-en-Bresse</span></h2>
-    </div>
-    <div class="bb-lieu-grille">
-      <div>
-        <p class="bb-adresse">25 avenue du Maréchal Juin<br>01000 Bourg-en-Bresse</p>
-        <a class="lien-main" href="https://www.google.com/maps/search/?api=1&amp;query=Ainterexpo+25+avenue+du+Mar%C3%A9chal+Juin+Bourg-en-Bresse" target="_blank" rel="noopener">Ouvrir l'itinéraire <svg class="trait" viewBox="0 0 60 30" aria-hidden="true"><path pathLength="1" d="M3 18 C 18 9, 34 8, 52 15 M42 6 L53 15 L41 24"/></svg></a>
-        <div class="bb-stickers">
-          <span class="sticker">Parking gratuit</span>
-          <span class="sticker bleu">Gratuit pour les moins de 6 ans</span>
-          <span class="sticker blanc">De plain-pied</span>
-        </div>
-      </div>
-      <ul class="bb-acces">
-        <li><svg class="trait" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 6 C 100 2, 200 10, 300 6 S 500 2, 600 7"/></svg><strong>En voiture</strong>A40 ou A39, sortie 7. Parking gratuit sur place, plus de 2 000 places.</li>
-        <li><svg class="trait" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 7 C 150 10, 260 3, 400 6 S 540 9, 600 5"/></svg><strong>En train</strong>Gare de Bourg-en-Bresse, à quelques minutes du site.</li>
-        <li><svg class="trait" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 5 C 120 9, 240 3, 360 7 S 520 4, 600 6"/></svg><strong>En bus</strong>Réseau Rubis, lignes 2 et 6, depuis la gare ou le centre-ville.</li>
-        <li><svg class="trait" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 6 C 100 2, 200 10, 300 6 S 500 2, 600 7"/></svg><strong>Deux billets</strong>Pass Journée de 11h à 22h, ou Pass Soirée dès 18h.</li>
-      </ul>
-    </div>
+<section class="bande lisse bleu-affiche sur-nuit bb-noel">
+  <div class="wrap bb-porte">
+    <div><h2>Offre une place</h2>
+    <p class="chapo">Le billet arrive tout de suite par e-mail.</p></div>
+    <button type="button" class="btn btn-sun" data-open-drawer>J'offre une place</button>
   </div>
 </section>
 
-<section class="bb-noel">
-  <div class="wrap">
-    <div class="bb-billet">
-      <div>
-        <h2>Offre-le à Noël</h2>
-        <p>Le billet arrive tout de suite par e-mail, même le 24 au soir. Et une carte à imprimer t'attend pour le glisser sous le sapin.</p>
-      </div>
-      <div class="talon"><button type="button" class="btn" data-open-drawer>J'offre une place</button></div>
-    </div>
-  </div>
-</section>
-
-<section class="bb-parts">
+<section class="bande lisse bb-parts" id="partenaires">
   <div class="wrap">
     <h2>Avec le soutien de</h2>
     <div class="bb-rang1">
-      <a class="bb-part" href="https://www.schaer.com/fr-fr" target="_blank" rel="noopener"><img src="https://enjoylife.b-cdn.net/Flore/web/logo-schar-flore-festival.webp" alt="Schär" style="--h:150px"><span>Parrain fondateur</span></a>
-      <a class="bb-part" href="https://www.gut-sense.com/fr-fr" target="_blank" rel="noopener"><img src="https://enjoylife.b-cdn.net/Flore/web/logo-gutsense-flore-festival.webp" alt="Gutsense" style="--h:76px"><span>Partenaire des Causeries</span></a>
+      <a class="bb-part" href="https://www.schaer.com/fr-fr" target="_blank" rel="noopener"><img data-src="https://enjoylife.b-cdn.net/Flore/web/logo-schar-flore-festival.webp" alt="Schär" style="--h:150px"><span>Parrain fondateur</span></a>
+      <a class="bb-part" href="https://www.gut-sense.com/fr-fr" target="_blank" rel="noopener"><img data-src="https://enjoylife.b-cdn.net/Flore/web/logo-gutsense-flore-festival.webp" alt="Gutsense" style="--h:76px"><span>Partenaire des Causeries</span></a>
     </div>
     <div class="bb-rang2">
-      <svg class="trait" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#trembl)" d="M0 6 C 200 2, 400 10, 600 6 S 1000 2, 1200 7"/></svg>
-      <a class="bb-part" href="https://afdiag.fr/" target="_blank" rel="noopener"><img src="https://enjoylife.b-cdn.net/Flore/web/logo-afdiag-flore-festival.webp" alt="AFDIAG" style="--h:52px"><span>Parrain</span></a>
-      <a class="bb-part" href="https://www.rbsansglutenpizza.com/" target="_blank" rel="noopener"><img src="https://enjoylife.b-cdn.net/Flore/web/logo-sans-gluten-pizza-flore-festival.webp" alt="Sans Gluten Pizza" style="--h:104px"><span>Partenaire officiel</span></a>
-      <a class="bb-part" href="https://www.radioscoop.com/" target="_blank" rel="noopener"><img src="https://enjoylife.b-cdn.net/Flore/web/logo-radio-scoop-flore-festival.webp" alt="Radio Scoop" style="--h:72px"><span>Partenaire média</span></a>
+      <a class="bb-part" href="https://afdiag.fr/" target="_blank" rel="noopener"><img data-src="https://enjoylife.b-cdn.net/Flore/web/logo-afdiag-flore-festival.webp" alt="AFDIAG" style="--h:52px"><span>Parrain</span></a>
+      <a class="bb-part" href="https://www.rbsansglutenpizza.com/" target="_blank" rel="noopener"><img data-src="https://enjoylife.b-cdn.net/Flore/web/logo-sans-gluten-pizza-flore-festival.webp" alt="Sans Gluten Pizza" style="--h:104px"><span>Partenaire officiel</span></a>
+      <a class="bb-part" href="https://www.radioscoop.com/" target="_blank" rel="noopener"><img data-src="https://enjoylife.b-cdn.net/Flore/web/logo-radio-scoop-flore-festival.webp" alt="Radio Scoop" style="--h:72px"><span>Partenaire média</span></a>
     </div>
   </div>
 </section>
 
-<div class="bb-jardin" aria-hidden="true">
-  <video autoplay muted loop playsinline preload="metadata" poster="https://enjoylife.b-cdn.net/Flore/videos/jardin-marguerites-affiche-flore-festival.webp"><source src="https://enjoylife.b-cdn.net/Flore/videos/jardin-marguerites-flore-festival.mp4" type="video/mp4"></video>
-</div>
-
-<footer class="bb-pied">
+<footer class="bande sur-nuit bb-pied" style="--fond:#0F2747">
   <div class="wrap">
     <div class="bb-pied-haut">
       <div>
-        <img class="bb-pied-logo" src="/assets/logo-flore-white.png" alt="FLORE Festival" width="1800" height="780" loading="lazy">
-        <p class="bb-pied-date">Samedi 17 avril 2027 <span>/</span> 11h → 22h<br>Ainterexpo, Bourg-en-Bresse</p>
+        <img class="bb-pied-logo" data-src="/assets/logo-flore-white.png" alt="FLORE Festival" width="1800" height="780">
+        <p class="bb-pied-date">Samedi 17 avril 2027, 11h à 22h<br>Ainterexpo, Bourg-en-Bresse</p>
       </div>
       <div class="bb-pied-liens">
-        <a href="mailto:contact@flore-festival.fr?subject=Presse%2C%20FLORE%20Bourg-en-Bresse">Presse<small>Une demande d'interview, d'accréditation ou de visuels</small></a>
-        <a href="mailto:contact@flore-festival.fr?subject=Partenariat%2C%20FLORE%20Bourg-en-Bresse">Devenir partenaire<small>Votre entreprise au festival</small></a>
-        <a href="https://www.instagram.com/flore.festival/" target="_blank" rel="noopener">Instagram<small>@flore.festival</small></a>
+        <a href="mailto:contact@flore-festival.fr?subject=Presse%2C%20FLORE%20Bourg-en-Bresse"><b class="info">Presse</b><small>Une demande d'interview, d'accréditation ou de visuels</small></a>
+        <a href="mailto:contact@flore-festival.fr?subject=Partenariat%2C%20FLORE%20Bourg-en-Bresse"><b class="info">Devenir partenaire</b><small>Votre entreprise au festival</small></a>
+        <a href="https://www.instagram.com/flore.festival/" target="_blank" rel="noopener"><b class="info">Instagram</b><small>@flore.festival</small></a>
       </div>
     </div>
-    <div class="bb-pied-bas">
-      <svg class="trait" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#trembl)" d="M0 6 C 200 2, 400 10, 600 6 S 1000 2, 1200 7"/></svg>
+    <div class="bb-pied-bas note">
       <span>FLORE Festival, une organisation MG Entertainment</span>
       <span><button type="button" class="lgl-link" data-legal="mentions">Mentions légales</button> <button type="button" class="lgl-link" data-legal="cgv">CGV</button></span>
+      <span class="sf-lang" aria-label="Langue du site"><a href="/" lang="fr" title="Français" aria-current="true">FR</a><a href="/en/" lang="en" title="English">EN</a><a href="/italia/" lang="it" title="Italiano">IT</a><a href="/deutschland/" lang="de" title="Deutsch">DE</a><a href="/espana/" lang="es" title="Español">ES</a></span>
     </div>
   </div>
 </footer>
 
-<button type="button" class="mobile-cta-float is-hidden" id="bbCtaFlottant" data-open-drawer>Réserver ma place <svg class="trait" viewBox="0 0 60 30" aria-hidden="true"><path pathLength="1" d="M3 18 C 18 9, 34 8, 52 15 M42 6 L53 15 L41 24"/></svg></button>
+<button type="button" class="mobile-cta-float is-hidden" id="bbCtaFlottant" data-open-drawer>Réserver ma place <svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></button>
 
 <!-- Fiche artiste -->
 <div class="bb-fiche" id="bbFiche" role="dialog" aria-modal="true" aria-label="Fiche artiste">
   <div class="bb-fiche-in">
-    <button type="button" class="bb-fermer" aria-label="Fermer">✕</button>
+    <button type="button" class="bb-fermer" aria-label="Fermer"><svg class="d" aria-hidden="true"><use href="/assets/fait-main/signes.svg#plus"/></svg></button>
     <img id="bbFicheImg" src="" alt="">
     <div class="bb-fiche-txt">
-      <h3 id="bbFicheNom"></h3>
-      <div class="bb-tags" id="bbFicheTags"></div>
-      <p id="bbFicheBio"></p>
+      <h2 id="bbFicheNom"></h2>
+      <p class="bb-tags" id="bbFicheTags"></p>
+      <p class="lecture" id="bbFicheBio"></p>
       <div class="bb-ecouter" id="bbFicheLiens"></div>
       <button type="button" class="btn btn-sun" data-open-drawer>Réserver ma place</button>
     </div>
@@ -571,25 +237,28 @@
 <!-- Billetterie : même widget et même tiroir que l'accueil -->
 <div class="ticket-drawer-backdrop" id="ticketDrawerBackdrop"></div>
 <div class="ticket-drawer" id="ticketDrawer" role="dialog" aria-modal="true" aria-label="Billetterie">
-  <button type="button" class="ticket-drawer-close" id="ticketDrawerClose" aria-label="Fermer la billetterie">✕</button>
+  <div class="drawer-tete">
+    <button type="button" class="ticket-drawer-close" id="ticketDrawerClose" aria-label="Fermer la billetterie">✕</button>
+    <p class="drawer-prix">Samedi 17&nbsp;avril 2027, Bourg-en-Bresse.<br>Prix par personne, hors frais de&nbsp;service.</p>
+  </div>
   <div class="ticket-drawer-inner">
     <div class="weez-widget-block" id="billetterie-widget">
       <a title="Logiciel billetterie en ligne"
-         href="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0032FA&amp;o=bourgenbresse"
+         href="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0C5D8E&amp;o=bourgenbresse"
          class="weezevent-widget-integration"
-         data-src="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0032FA&amp;o=bourgenbresse"
+         data-src="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0C5D8E&amp;o=bourgenbresse"
          data-id="2235763" data-resize="1" data-width_auto="1" data-noscroll="0" data-use-container="yes" data-type="neo"
          target="_blank">Billetterie Weezevent</a>
     </div>
     <div class="drawer-extras">
-      <a class="drawer-noel" href="/noel/carte-noel-flore.pdf" download="Carte-cadeau-FLORE-Noel.pdf">
-        <span><strong>Un cadeau pour Noël ?</strong>La carte à glisser sous le sapin avec le billet</span>
+      <a class="drawer-noel" href="/cadeau/carte-flore.pdf" download="Carte-FLORE.pdf">
+        <span><strong>Envie d'offrir une place ?</strong>La carte à offrir avec le billet</span>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
       </a>
-      <div class="drawer-schar"><span>Avec le soutien de</span><img src="https://enjoylife.b-cdn.net/Flore/web/logo-schar-centre-flore-festival.webp" alt="Schär" width="1000" height="1000" loading="lazy"></div>
+      <div class="drawer-schar"><span>Avec le soutien de</span><img data-src="/assets/fait-main/schar-blanc.webp" alt="Schär" width="640" height="504"></div>
       <p class="drawer-causeries">
         <span>Partenaire des Causeries</span>
-        <img src="/assets/gutsense-logo-blanc.webp" alt="Gutsense" width="468" height="125" loading="lazy">
+        <img data-src="/assets/gutsense-logo-blanc.webp" alt="Gutsense" width="468" height="125">
       </p>
     </div>
   </div>
@@ -628,30 +297,40 @@
     var sc = document.createElement('script'); sc.src = 'https://widget.weezevent.com/weez.js'; sc.async = true; document.body.appendChild(sc);
   }
   ['pointerover','touchstart','focusin'].forEach(function(ev){
-    document.addEventListener(ev, function(e){ if (e.target.closest && e.target.closest('[data-open-drawer]')) loadWeez(); }, { passive: true });
+    document.addEventListener(ev, function(e){ if (window.floreAccord && window.floreAccord() && e.target.closest && e.target.closest('[data-open-drawer]')) loadWeez(); }, { passive: true });
   });
-  function openDrawer(){ fermerFiche(); loadWeez(); if (window.fbq) window.fbq('track', 'InitiateCheckout'); drawer.classList.add('open'); backdrop.classList.add('open'); document.body.style.overflow = 'hidden'; if (window.lenis) lenis.stop(); }
-  function closeDrawer(){ drawer.classList.remove('open'); backdrop.classList.remove('open'); document.body.style.overflow = ''; if (window.lenis) lenis.start(); }
+  function openDrawer(){ fermerFiche(); loadWeez(); if (window.fbq) window.fbq('track', 'InitiateCheckout'); drawer.classList.add('open'); backdrop.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeDrawer(){ drawer.classList.remove('open'); backdrop.classList.remove('open'); document.body.style.overflow = ''; }
   document.addEventListener('click', function(e){ var t = e.target.closest('[data-open-drawer]'); if (t){ e.preventDefault(); openDrawer(); } });
   backdrop.addEventListener('click', closeDrawer);
   document.getElementById('ticketDrawerClose').addEventListener('click', closeDrawer);
 
   /* --- Fiches artistes : lues dans les données du site --- */
-  var fiche = document.getElementById('bbFiche'), ARTISTES = {};
+  var fiche = document.getElementById('bbFiche'), ARTISTES = {}, retour = null;
+  var LEGERES = { estl: '/artistes/estl/photo.webp', lily: '/artistes/lily/photo.webp' };
+  function photo(a){ return LEGERES[a.slug] || a.photo_url; }
+  // cartes : la même photo en 400 et 720 px ; un nouvel artiste sans ces fichiers garde sa photo d'origine
+  function petite(a){ var p = '/assets/fait-main/photos/' + a.slug; return /^(estl|kristina-moe-hals|rayann|margo|lily)$/.test(a.slug) ? 'data-src="' + p + '-720.webp" data-srcset="' + p + '-400.webp 400w, ' + p + '-720.webp 720w" data-sizes="(max-width:900px) 130px, 22vw"' : 'data-src="' + photo(a) + '"'; }
+  // sous le premier écran, une image n'est demandée qu'à l'approche (le tiroir : à son ouverture)
+  function poser(i){ ['sizes', 'srcset', 'src'].forEach(function(k){ var v = i.getAttribute('data-' + k); if (v){ i.setAttribute(k, v); i.removeAttribute('data-' + k); } }); }
+  var pres = 'IntersectionObserver' in window && new IntersectionObserver(function(l){ l.forEach(function(x){ if (x.isIntersecting){ pres.unobserve(x.target); poser(x.target); } }); }, { rootMargin: innerWidth > 900 ? '1600px -2px' : '600px -2px' });
+  function guetter(){ [].forEach.call(document.querySelectorAll('img[data-src]'), function(i){ if (pres) pres.observe(i); else poser(i); }); }
+  guetter();
   function ouvrirFiche(slug){
     var a = ARTISTES[slug]; if (!a) return;
-    document.getElementById('bbFicheImg').src = a.photo_url; document.getElementById('bbFicheImg').alt = a.nom;
-    document.getElementById('bbFicheNom').textContent = a.nom;
-    document.getElementById('bbFicheTags').innerHTML = (a.genres || []).map(function(g){ return '<span>' + g + '</span>'; }).join('');
+    fiche.setAttribute('data-teinte', a.slug);
+    document.getElementById('bbFicheImg').src = photo(a); document.getElementById('bbFicheImg').alt = a.nom;
+    document.getElementById('bbFicheNom').textContent = a.nom; document.getElementById('bbFicheNom').classList.toggle('lily', a.slug === 'lily');
+    document.getElementById('bbFicheTags').textContent = (a.genres || []).join(', ');
     var bio = (a.bio && a.bio[0]) || '';
     var phrases = bio.split(/(?<=[.!?])\s+/).slice(0, 3).join(' ');
     document.getElementById('bbFicheBio').textContent = phrases;
     var liens = [['Spotify', a.spotify_url], ['Deezer', a.deezer_url], ['Instagram', a.instagram_url], ['Le clip', a.youtube_url]].filter(function(l){ return l[1]; });
     document.getElementById('bbFicheLiens').innerHTML = liens.map(function(l){ return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>'; }).join('');
-    fiche.classList.add('open'); document.body.style.overflow = 'hidden'; if (window.lenis) lenis.stop();
-    fiche.querySelector('.bb-fermer').focus();
+    fiche.classList.add('open'); document.body.style.overflow = 'hidden';
+    retour = document.activeElement; fiche.querySelector('.bb-fermer').focus();
   }
-  function fermerFiche(){ if (!fiche.classList.contains('open')) return; fiche.classList.remove('open'); document.body.style.overflow = ''; if (window.lenis) lenis.start(); }
+  function fermerFiche(){ if (!fiche.classList.contains('open')) return; fiche.classList.remove('open'); document.body.style.overflow = ''; if (retour) retour.focus({ preventScroll: true }); }
   fiche.addEventListener('click', function(e){ if (e.target === fiche || e.target.closest('.bb-fermer')) fermerFiche(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ fermerFiche(); closeDrawer(); } });
   document.addEventListener('click', function(e){ var c = e.target.closest('[data-artiste]'); if (c) ouvrirFiche(c.getAttribute('data-artiste')); });
@@ -662,30 +341,21 @@
     var grille = document.getElementById('bbGrille');
     grille.innerHTML = L.filter(function(a){ return a.slug !== 'estl'; }).map(function(a){
       var sous = a.a_la_une && a.a_la_une.fr ? a.a_la_une.fr : (a.genres || []).join(', ');
-      return '<button type="button" class="bb-carte" data-artiste="' + a.slug + '"><span class="ph"><img src="' + a.photo_url + '" alt="' + a.nom + '" loading="lazy"></span><strong>' + a.nom + '</strong><small>' + sous + '</small><span class="plus">Sa fiche</span></button>';
+      return '<button type="button" class="bb-carte" data-artiste="' + a.slug + '"><span class="ph"><img ' + petite(a) + ' alt="" width="400" height="500"></span><strong class="info' + (a.slug === 'lily' ? ' lily' : '') + '">' + a.nom + '</strong><small>' + sous + '</small><span class="plus">Sa fiche</span></button>';
     }).join('');
+    guetter();
   }).catch(function(){});
 
   /* --- Bouton billet flottant : caché tant que le haut de page est visible --- */
   var cta = document.getElementById('bbCtaFlottant'), hero = document.querySelector('.bb-hero');
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ cta.classList.toggle('is-hidden', es[0].isIntersecting); }).observe(hero);
   else cta.classList.remove('is-hidden');
-  /* --- Traits à la main : ils se dessinent quand ils arrivent à l'écran --- */
-  var traits = document.querySelectorAll('.trait.anime');
-  if ('IntersectionObserver' in window){
-    var ioT = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('trace'); ioT.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
-    traits.forEach(function(s){ ioT.observe(s); });
-  } else traits.forEach(function(s){ s.classList.add('trace'); });
-  /* --- Jardin vivant : lecture muette relancée au besoin, en pause hors écran --- */
-  var jv = document.querySelector('.bb-jardin video');
-  if (jv && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ var pr = jv.play(); if (pr && pr.catch) pr.catch(function(){}); } else jv.pause(); }); }).observe(jv);
-  }
+  var doux = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   /* --- Défilement vers une section, sans « # » dans l'adresse --- */
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-aller]'); if (!b) return;
     var cible = document.getElementById(b.getAttribute('data-aller'));
-    if (window.lenis) lenis.scrollTo(cible, { offset: -70 }); else cible.scrollIntoView({ behavior: 'smooth' });
+    cible.scrollIntoView({ behavior: doux });
   });
 
   /* --- En-tête qui se colore au défilement --- */
@@ -706,35 +376,12 @@
     var b = e.target.closest('.bb-vid[data-clip]'); if (b){ jouer(b); return; }
     var j = e.target.closest('[data-jouer]'); if (!j) return;
     var v = document.getElementById('vid-' + j.getAttribute('data-jouer'));
-    if (window.lenis) lenis.scrollTo(v, { offset: -120, onComplete: function(){ jouer(v); } }); else { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); jouer(v); }
+    v.scrollIntoView({ behavior: doux, block: 'center' }); jouer(v);
   });
 })();
 </script>
 
-<!-- Bibliothèques d'animation : GSAP + ScrollTrigger, défilement fluide Lenis -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-<script>
-(function(){
-  if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  gsap.registerPlugin(ScrollTrigger);
-  document.documentElement.classList.add('js-anim');
-  if (window.Lenis){
-    window.lenis = new Lenis({ lerp: .1 });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(function(t){ lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0);
-  }
-  // Entrée du premier écran
-  gsap.from('.h-affiche > *, .h-estl > div > *', { y: 30, opacity: 0, duration: .9, ease: 'power3.out', stagger: .09, delay: .1 });
-  gsap.from('.bb-cadre', { y: 60, rotate: 8, opacity: 0, duration: 1.1, ease: 'power3.out', delay: .35 });
-  // La marguerite pousse depuis le sol, puis se balance doucement au vent depuis sa racine
-  gsap.from('.bb-fleur img', { scaleY: .6, opacity: 0, duration: 1.6, ease: 'power3.out', delay: .2 });
-  gsap.fromTo('.bb-fleur img', { rotate: -1.6 }, { rotate: 1.8, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.8 });
-  // La photo d'ESTL glisse légèrement dans son cadre
-  gsap.fromTo('.bb-estl > img', { yPercent: -6, scale: 1.1 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.bb-estl', scrub: true } });
-})();
-</script>
-<script src="/legal.js?v=20261219ck2" defer></script>
+<script src="/assets/fait-main.js?v=90a795fd0" defer></script>
+<script src="/legal.js?v=20261229lg4" defer></script>
 </body>
 </html>

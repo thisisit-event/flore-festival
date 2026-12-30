@@ -1,0 +1,169 @@
+/* /hebergement/ : la réception, puis le petit-déjeuner, puis la fiche d'arrivée. Tailles et écarts viennent de fait-main.css. */
+/* le bouton flottant du téléphone attend la fin de la tête de page */
+.fm.tete-visible .mobile-cta-float{transform:translateX(-50%) translateY(140%);opacity:0;pointer-events:none;visibility:hidden}
+.fm .hb-tete{padding-bottom:0;z-index:0}
+.fm .hb-tete .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:calc(var(--moyen)*1.4);align-items:end}
+.fm .hb-tete .wrap>div:first-child{padding-bottom:var(--grand)}
+.fm .hb-tete .surtitre{margin-bottom:.5rem}
+.fm .hb-tete .chapo{margin-top:var(--serre);max-width:33em}
+.fm .hb-action{margin:var(--moyen) 0 0}
+.fm .hb-note{margin:var(--serre) 0 0;max-width:36em;font-size:var(--note);line-height:var(--i-lecture)}
+.fm .hb-scene{position:relative;justify-self:end;margin:0 -20px -6px 0}
+.fm .hb-scene .etiq{position:absolute;left:2%;top:4%}
+.fm main strong{font-weight:var(--gras-titre);--p:var(--police-titre)}
+/* listes : un trait devant ce qui se fait, une croix devant ce qui ne se fait jamais */
+.fm .coche,.fm .barre{list-style:none;margin:0;padding:0}
+.fm .coche li,.fm .barre li{position:relative;padding:0 0 0 36px;margin:0 0 12px;font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .coche li::before,.fm .barre li::before{content:"";position:absolute;left:0;top:.18em;width:22px;height:22px;background:currentColor;-webkit-mask:var(--pic) center/contain no-repeat;mask:var(--pic) center/contain no-repeat}
+.fm .coche{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M2.6 11.6C5 13.4 6.9 15.6 8.3 18.1 11 12 14.700 7.300 19.700 3.700' fill='none' stroke='%23000' stroke-width='3.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.fm .barre{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M4 3.600C8.200 8.700 13 13.800 18.300 18.200M18 3.900C13.200 8.200 8.400 13 4 18.400' fill='none' stroke='%23000' stroke-width='3.1' stroke-linecap='round'/%3E%3C/svg%3E")}
+.fm .retenir{font-size:var(--texte);line-height:var(--i-lecture);margin:var(--moyen) 0 0;padding:var(--serre) 0 0;border-top:3px solid currentColor;max-width:46em}
+/* objectif */
+.fm .hb-but .wrap,.fm .hb-fourn .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:calc(var(--moyen)*2);align-items:start}
+.fm .hb-but .info{margin:0;font-weight:var(--gras-titre);--p:var(--police-titre);max-width:25.08em}
+.fm .hb-but .chapo{margin-top:var(--serre)}
+/* deux exigences : deux colonnes, un filet entre elles */
+.fm .hb-deux{--fond:var(--ciel)}
+.fm .deux{display:grid;grid-template-columns:1fr 1fr;margin-top:var(--moyen)}
+.fm .deux article{padding:0 calc(var(--moyen)*1.1) 0 0}
+.fm .deux article+article{padding:0 0 0 calc(var(--moyen)*1.1);border-left:3px solid var(--encre)}
+.fm .deux h3{margin:0 0 var(--serre);max-width:11.49em}
+.fm .deux p,.fm .suite p,.fm .gains p{font-size:var(--texte);line-height:var(--i-lecture);margin:0}
+/* accueil */
+.fm .hb-accueil .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:calc(var(--moyen)*2)}
+.fm .hb-accueil h2{max-width:9em}
+.fm .suite h3{margin:0 0 .4em}.fm .suite p+h3{margin-top:var(--moyen)}
+/* petit-déjeuner : la table est dressée, la nappe porte le menu */
+.fm .hb-matin{--fond:var(--papier);padding-bottom:0}
+.fm .hb-matin h2{max-width:11.49em}
+.fm .hb-table{margin-top:-52px;position:relative;z-index:1}
+/* le dessin a du vide en bas : on le compense, les objets sont posés sur la nappe */
+.fm .hb-table .dessin{display:block;margin:0 auto -2.6%}
+.fm .hb-nappe{padding:calc(var(--moyen)*1.4) 0 var(--grand);background:repeating-linear-gradient(0deg,rgba(12,93,142,.5) 0 24px,transparent 24px 48px),repeating-linear-gradient(90deg,rgba(12,93,142,.5) 0 24px,transparent 24px 48px),#F8F8F3}
+.fm .menu{background:#FFFFFB;color:var(--encre);max-width:900px;margin:0 auto;padding:var(--moyen) calc(var(--moyen)*1.3);display:grid;grid-template-columns:1fr 1fr;gap:var(--moyen) calc(var(--moyen)*1.4)}
+.fm .menu h3{margin:0 0 .5em;padding-bottom:.4em;border-bottom:3px solid var(--encre)}
+.fm .menu ul{list-style:none;margin:0;padding:0;font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .menu li{padding:3px 0}
+.fm .m-large{grid-column:1/-1}.fm .m-large ul{columns:3;column-gap:var(--moyen)}.fm .m-large li{break-inside:avoid}
+.fm .m-pied{grid-column:1/-1;font-size:var(--texte);line-height:var(--i-lecture);margin:0}
+/* contamination croisée et règles du pain */
+.fm .hb-liste{--fond:var(--ciel)}
+.fm .hb-miettes .wrap:first-child{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:calc(var(--moyen)*2);align-items:start}
+.fm .croisee .info{margin:0;font-weight:400;--p:var(--police-texte)}.fm .croisee .info strong{display:block}
+.fm .sources{list-style:none;margin:calc(var(--serre)*2) 0 0;padding:0;font-size:var(--texte);line-height:var(--i-lecture);font-weight:var(--gras-titre);--p:var(--police-titre);columns:2;column-gap:24px}
+.fm .sources li{break-inside:avoid;padding:2px 0}
+.fm .pain{margin-top:var(--grand);display:grid;grid-template-columns:330px 1fr 1fr;gap:var(--serre) var(--moyen);align-items:start}
+.fm .pain h3{grid-column:1/-1;margin:0 0 var(--serre);font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre);max-width:9.4em}
+.fm .bande .pain h3{font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre)}
+.fm .pain h4,.fm .pancarte h4{font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info);font-weight:var(--gras-titre);--p:var(--police-titre);margin:0 0 .6em;color:inherit}
+.fm .pain>div{padding-top:var(--serre)}
+.fm .pain-pic{align-self:end}
+/* équipe : deux pancartes de porte */
+.fm .hb-equipe{--fond:var(--nuit)}
+.fm .hb-equipe h2{max-width:8.36em}
+.fm .hb-equipe h3{margin:var(--grand) 0 var(--moyen)}
+.fm .eq-tete{display:grid;grid-template-columns:1fr 1fr;gap:var(--serre) calc(var(--moyen)*2)}
+.fm .eq-tete h2{grid-row:1/3}
+.fm .eq-tete .chapo{margin:0!important}
+.fm .pancartes{display:grid;grid-template-columns:repeat(2,minmax(0,430px));gap:calc(var(--moyen)*1.6);justify-content:center}
+.fm .pancarte{position:relative;padding:218px 34px 40px;background:#FFFFFB;color:var(--encre);-webkit-mask:var(--porte) 50% 0/430px 200px no-repeat,linear-gradient(#000,#000) 0 199px/100% 100% no-repeat;mask:var(--porte) 50% 0/430px 200px no-repeat,linear-gradient(#000,#000) 0 199px/100% 100% no-repeat;
+  --porte:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 200'%3E%3Cpath fill-rule='evenodd' d='M0 200V26C1 8 9 1 27 0H214L243 52C188 45 146 74 143 116 141 160 174 187 216 186 260 185 288 156 287 114 286 86 274 67 254 56L224 0H403C421 1 429 8 430 26V200Z'/%3E%3C/svg%3E")}
+.fm .pancarte.non{background:#2674A6;color:#fff}
+.fm .pancarte ul{list-style:none;margin:0;padding:0;font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .pancarte li{padding:10px 0;border-top:2px solid currentColor;font-weight:var(--gras-petit);--p:var(--police-titre)}
+/* check-list : le service, dans l'ordre */
+.fm .hb-liste dl{margin:var(--moyen) 0 0}
+.fm .hb-liste dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:var(--moyen);padding:var(--serre) 0 calc(var(--serre) - 8px);border-top:3px solid var(--encre)}
+.fm .hb-liste dt{font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info);font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .hb-liste dd{margin:0}
+/* pourquoi : deux nombres, puis trois raisons */
+.fm .chiffres{display:grid;grid-template-columns:auto 1fr;gap:0 calc(var(--moyen)*2);margin:var(--moyen) 0;align-items:end}
+.fm .chiffres p{margin:0;font-size:var(--texte);line-height:var(--i-lecture);max-width:24em}
+.fm .chiffres .geant{display:block;color:var(--soleil);margin-bottom:.12em}
+.fm .chiffres .geant span{color:#fff}
+.fm .gains{margin-top:var(--grand)}
+.fm .gains>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--moyen);padding:var(--serre) 0;border-top:3px solid #fff}
+.fm .gains h3{margin:0}
+/* fournisseurs */
+.fm .noms{list-style:none;margin:0;padding:0}
+.fm .noms li{font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info);font-weight:var(--gras-titre);--p:var(--police-titre);padding:14px 0;border-top:2px solid var(--encre)}
+/* la fiche d'arrivée */
+.fm .hb-fiche{--fond:var(--ciel)}
+.fm .fi-cap{display:grid;grid-template-columns:1.3fr 1fr;gap:calc(var(--moyen)*2);align-items:end;margin-bottom:var(--grand)}
+.fm .fi-cap .chapo{margin:0!important}
+.fm .form-card{max-width:none;border-radius:0;box-shadow:none;border:0;background:#FFFFFB;padding:calc(var(--moyen)*1.4);scroll-margin-top:100px}
+.fm .form-card h2{max-width:10.45em}
+.fm .reg{display:grid;grid-template-columns:270px minmax(0,1fr);gap:var(--serre) var(--moyen);border-top:3px solid var(--encre);margin-top:var(--moyen);padding-top:var(--serre)}
+.fm .bande .reg h3{margin:0}
+.fm .f-row{display:grid;gap:20px;margin-bottom:20px}
+.fm .f-row.two{grid-template-columns:1fr 1fr}.fm .f-row.three{grid-template-columns:1fr 1fr 1fr}
+.fm .f-field{display:flex;flex-direction:column;gap:6px;position:relative}
+.fm .f-field label,.fm .yn-row .q{font-size:var(--texte);line-height:var(--i-texte);font-weight:var(--gras-titre);--p:var(--police-titre);color:var(--encre)}
+.fm .f-field input,.fm .f-field textarea{width:100%;font-weight:400;--p:var(--police-texte);font-size:var(--texte);line-height:var(--i-lecture);color:var(--encre);background:#EDF4F8;border:0;border-bottom:3px solid var(--encre);border-radius:0;padding:12px 13px;min-height:52px;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
+.fm .f-field input::placeholder,.fm .f-field textarea::placeholder{color:#50677F;opacity:1}
+.fm .f-field input:focus,.fm .f-field textarea:focus{outline:3px solid var(--bleu);outline-offset:2px}
+.fm .f-field textarea{min-height:104px;resize:vertical;display:block}
+.fm .f-required{color:inherit}
+.fm .addr-suggest{position:absolute;top:100%;left:0;right:0;z-index:30;background:#FFFFFB;border:3px solid var(--encre);border-top:0}
+.fm .addr-suggest[hidden]{display:none}
+.fm .as-item{padding:12px 14px;min-height:44px;font-size:var(--texte);line-height:var(--i-info);cursor:pointer}
+.fm .as-item:hover,.fm .as-item.is-active{background:var(--ciel)}
+.fm .ck-list{display:grid;gap:0;margin:0 0 20px}
+.fm .ck-item,.fm .consent-row{display:flex;align-items:flex-start;gap:14px;cursor:pointer;padding:12px 0;min-height:48px;font-size:var(--texte);line-height:var(--i-texte)}
+.fm .ck-item+.ck-item{border-top:1.5px solid rgba(21,57,91,.35)}
+.fm .ck-item input,.fm .consent-row input{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:26px;height:26px;flex:none;margin:0;border:2px solid var(--encre);border-radius:2px 4px 3px 5px/4px 2px 5px 2px;background:#FFFFFB;cursor:pointer}
+.fm .ck-item input:checked,.fm .consent-row input:checked{background:var(--encre) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.6C6.4 14.6 8 16.6 9.4 19 12 13.4 15.4 8.6 20.4 4.8' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/19px no-repeat}
+/* page des hébergeurs : pas de bouton d'achat flottant par-dessus leur formulaire */
+.fm .mobile-cta-float{display:none!important}
+.fm .ck-item span,.fm .consent-row span{padding-top:1px;line-height:var(--i-lecture)}
+.fm .yn-row{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px}
+.fm .yn-row small{font-size:var(--note);font-weight:400;--p:var(--police-texte);line-height:var(--i-lecture)}
+.fm .yn-toggle{display:flex;gap:10px;flex:none}
+.fm .yn-toggle button{min-width:76px;min-height:48px;font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--texte);line-height:1;color:var(--encre);background:#FFFFFB;border:2px solid var(--encre);border-radius:var(--bord);cursor:pointer}
+.fm .yn-toggle button.on{background:var(--encre);color:#fff}
+.fm .offer-detail{display:none}.fm .offer-detail.open{display:block}
+.fm .reg .info-box{font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .reg .info-box p{margin:0 0 .6em}.fm .reg .info-box ul{margin:0 0 .8em;padding-left:1.2em}
+.fm .reg .info-box a,.fm .consent-row .lgl-link{color:inherit;font:inherit;font-weight:var(--gras-titre);--p:var(--police-titre);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.fm .consent-row{border-top:3px solid var(--encre);margin-top:var(--serre);padding:var(--serre) 0}
+.fm .consent-row .lgl-link{--p:var(--police-texte);font-weight:700;display:inline;min-height:0;padding:0;background:none;border:0;cursor:pointer}
+.fm .btn-submit{min-height:56px}
+.fm .form-msg{display:none;font-size:var(--texte);line-height:var(--i-lecture);font-weight:var(--gras-titre);--p:var(--police-titre);margin-top:var(--serre);padding:14px 16px;border:3px solid var(--encre)}
+.fm .form-msg.ok,.fm .form-msg.err{display:block}
+.fm .form-msg.err{border-color:#A8321F;color:#A8321F}
+@media(max-width:900px){
+  .fm .hb-tete .wrap,.fm .hb-but .wrap,.fm .hb-fourn .wrap,.fm .hb-accueil .wrap,.fm .hb-miettes .wrap:first-child,.fm .eq-tete,.fm .fi-cap{display:block}
+  .fm .hb-tete .wrap>div:first-child{padding-bottom:var(--moyen)}
+  .fm .hb-scene{margin:0 -10px -2px;max-width:430px}
+  .fm .hb-but .wrap>div,.fm .suite,.fm .noms,.fm .eq-tete .chapo,.fm .fi-cap .chapo{margin-top:var(--moyen)!important}
+  .fm .eq-tete .chapo+.chapo{margin-top:var(--serre)!important}
+  .fm .deux{grid-template-columns:1fr}
+  .fm .deux article,.fm .deux article+article{padding:0;border:0}
+  .fm .deux article+article{border-top:3px solid var(--encre);margin-top:var(--moyen);padding-top:var(--moyen)}
+  .fm .hb-table{margin-top:-34px}.fm .hb-table .wrap{padding:0;overflow:hidden}.fm .hb-table .dessin{width:100%;height:auto;margin-bottom:-2.7%}
+  .fm .hb-nappe{padding:26px 0 38px;background-size:auto}
+  .fm .hb-nappe .wrap{padding:0 14px}
+  .fm .menu{grid-template-columns:1fr;padding:26px 20px;gap:26px}.fm .m-large ul{columns:2}
+  .fm .gestes{margin-top:var(--moyen)}
+  .fm .pain{grid-template-columns:1fr;margin-top:var(--grand)}.fm .pain-pic{width:230px;margin:0 auto}
+  .fm .pancartes{grid-template-columns:minmax(0,430px);gap:26px}
+  .fm .pancarte{padding:214px 24px 26px}
+  .fm .hb-liste dl>div,.fm .gains>div{grid-template-columns:1fr;gap:10px;padding:18px 0 20px}.fm .hb-liste dl>div{padding-bottom:10px}
+  .fm .chiffres{grid-template-columns:1fr;gap:26px}
+  .fm .form-card{margin:0 calc(var(--marge)*-1 + 8px);padding:28px 16px}
+  .fm .reg{grid-template-columns:1fr;row-gap:calc(var(--serre)*2)}
+  .fm .f-row.two,.fm .f-row.three{grid-template-columns:1fr}
+  .fm .yn-row{display:block}.fm .yn-toggle{margin-top:14px}
+  .fm .btn-submit{width:100%}
+}
+@media(min-width:901px){.fm .hb-fourn h2{font-size:calc(var(--titre)*.94)}.fm .hb-fourn .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+/* jamais un mot seul en dernière ligne, jamais une adresse coupée */
+.fm main .bande p,.fm main .bande li,.fm .hb-tete p,.fm .ck-item span{text-wrap:pretty}.fm main a[href^="mailto:"]{white-space:nowrap}
+/* « Accueillez nos festivaliers, en toute confiance » tient en trois lignes, comme sur un écran plus petit */
+@media(min-width:1281px){.fm .hb-tete .wrap{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}}
+/* téléphone : cinq objets entiers, du bol au verre, au lieu d'une rangée coupée aux deux bouts */
+@media(max-width:600px){.fm .hb-table .dessin{width:158.6vw;max-width:none;margin-left:-27.3vw;margin-bottom:-4.2vw;clip-path:inset(0 22.7% 0 20%)}}
+.fm .hb-accueil .chapo{text-wrap:balance}
+.fm .form-card{text-wrap:pretty}
+/* une phrase longue se lit en Inter, à la même taille */
+.fm main .bande p.info{--p:var(--police-texte);font-weight:400;line-height:var(--i-texte)}

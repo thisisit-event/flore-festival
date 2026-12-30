@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<!-- Page écrite par scripts/artistes_statique.py : modifier scripts/artiste_gabarit.html ou assets/data/artistes.json, jamais cette page. -->
+<!-- Suivi des erreurs (Sentry, UE) : réglages puis Loader Script, en premier -->
+<script src="/assets/sentry-init.js?v=20261215b"></script>
+<script src="https://js-de.sentry-cdn.com/0b144e0ba9fae2bce688acb0d4967d56.min.js" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{titre}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="FLORE Festival">
+<meta property="og:url" content="{{url}}">
+<meta property="og:title" content="{{nom}} · FLORE Festival">
+<meta property="og:description" content="{{partage_texte}}">
+<meta property="og:image" content="{{partage_image}}">
+<meta property="og:image:width" content="{{partage_l}}">
+<meta property="og:image:height" content="{{partage_h}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{nom}} · FLORE Festival">
+<meta name="twitter:image" content="{{partage_image}}">
+<meta name="theme-color" content="{{theme}}">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://enjoylife.b-cdn.net">
+<link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
+<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="stylesheet" href="/assets/artiste.css?v=a9c06ccde">
+<link rel="preload" as="image" href="/assets/fait-main/grain-fin.png?v=3">
+<!-- donnees:debut -->
+<script type="application/ld+json">
+{{donnees}}
+</script>
+<!-- donnees:fin -->
+</head>
+<body class="fm{{clair}}">
+
+<div id="site-nav"></div>
+<script src="/assets/gate.js?v=44cd37487"></script>
+<script src="/assets/nav-fait-main.js?v=daa85c7d5"></script>
+
+<header class="{{classes}}" id="accueil">
+  <figure class="art-photo" id="art-photo-frame"><img {{photo_jeu}} alt="{{photo_alt}}" fetchpriority="high">{{credit}}</figure>
+  <div class="art-texte">
+    <a href="/programme/" class="lien-main art-retour" aria-label="Retour au programme">{{fleche}}<span>Retour</span></a>
+    <div class="art-mots">{{une}}
+      <h1 class="geant" id="art-nom">{{nom_lignes}}</h1>
+      <div class="art-sous"><p class="surtitre garde">{{scene}}</p><p class="art-genres" id="art-tags">{{genres}}</p></div>
+      <p class="tete-quand"><b>Samedi 17 avril 2027</b></p>
+      <div class="achat"><a class="btn btn-sun" href="/#billetterie">Réserver ma place{{fleche}}</a>{{entendre}}</div>
+      <p class="art-ou"><span id="art-heure-scene">{{heure}}, {{scene}}</span><br>Ainterexpo, <span class="tenu">Bourg-en-Bresse</span>. <span class="tenu">Tout se passe à l'intérieur.</span></p>
+    </div>
+    <nav class="art-voisins" aria-label="Artiste précédent, artiste suivant">{{voisins}}</nav>
+  </div>
+</header>
+<script>/* au doigt, sur la photo : vers la gauche l'artiste suivant, vers la droite le précédent. Les deux onglets font la même chose */(function(p){var x,y,t,l=document.querySelectorAll('.art-voisins a');p.addEventListener('touchstart',function(e){var a=e.touches[0];t=e.touches.length>1||a.clientX<28||a.clientX>innerWidth-28?0:Date.now();x=a.clientX;y=a.clientY},{passive:true});p.addEventListener('touchend',function(e){var a=e.changedTouches[0],h=a.clientX-x,v=Math.abs(a.clientY-y);if(t&&Date.now()-t<700&&Math.abs(h)>70&&Math.abs(h)>v*2.5)l[h<0?1:0].click()},{passive:true})})(document.getElementById('art-photo-frame'))</script>
+
+<section class="bande" id="portrait">
+  <div class="wrap art-portrait">
+    <div><p class="surtitre">Portrait</p><h2 id="art-titre-bio">{{nom_tenu}} <span class="tenu">à FLORE</span></h2></div>
+    <div class="art-bio lecture" id="art-bio">{{bio}}</div>
+  </div>
+</section>
+{{coup_de_coeur}}{{ecouter}}
+<section class="bande lisse" id="suivre">
+  <div class="wrap">{{videos}}
+    <p class="art-liens" id="art-links">{{liens}}<button class="lien-main art-partager" type="button"><span>Partager</span></button></p>
+  </div>
+</section>
+
+<section class="bande lisse bleu-affiche sur-nuit" id="autres">
+  <div class="wrap"><h2>D’autres artistes à découvrir</h2></div>
+  <div class="art-mur">{{mur}}</div>
+  <div class="wrap"><div class="achat"><a class="btn btn-sun" href="/#billetterie">Réserver ma place{{fleche}}</a><a class="lien-main" href="/programme/"><span>Voir le programme</span>{{fleche}}</a></div></div>
+</section>
+
+<div id="site-footer"></div>
+<script src="/assets/footer-fait-main.js?v=521539fcc"></script>
+<script src="/assets/fait-main.js?v=90a795fd0" defer></script>
+<script src="/assets/artiste.js?v=b1aa70629" defer></script>
+<script src="/legal.js?v=20261229lg4" defer></script>
+</body>
+</html>

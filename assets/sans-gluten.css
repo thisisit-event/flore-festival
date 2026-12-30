@@ -1,0 +1,70 @@
+/* /sans-gluten-sans-lactose/ : le burger, celui qu'on croit interdit. Tailles et écarts viennent de fait-main.css. */
+.fm .sg-tete h1{max-width:7.52em}
+.fm main strong{font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .sg-intro .info{font-weight:400;--p:var(--police-texte);margin:0;max-width:33em;line-height:var(--i-texte)}
+/* la promesse : la page se coupe en deux, un seul plan de table */
+.fm .sg-promesse{--fond:var(--papier);padding:0}
+.fm .moities{position:relative;display:grid;grid-template-columns:1fr 1fr}
+.fm .moities>div:not(.sg-objets){padding:var(--grand) calc(var(--moyen)*1.2) calc(27vw + 30px)}
+.fm .m-gluten{background:var(--ciel) var(--grain);padding-left:max(var(--marge),calc((100vw - 1200px)/2))!important}
+.fm .m-lactose{background:var(--bleu) var(--grain);color:#fff;padding-right:max(var(--marge),calc((100vw - 1200px)/2))!important}
+.fm .bande .moities h2{font-size:calc(var(--titre)*.94);line-height:var(--i-titre);letter-spacing:var(--l-titre);margin:0 0 var(--serre);max-width:6.9em}
+.fm .moities p{font-size:var(--texte);line-height:var(--i-lecture);margin:0;max-width:30em}
+.fm .sg-objets{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center}
+.fm .sg-objets::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:var(--nuit)}
+.fm .sg-objets .dessin{width:min(1180px,88vw);height:auto;display:block;margin-bottom:12px;position:relative;z-index:1}
+/* le contrôle */
+.fm .sg-controle{--fond:var(--papier)}
+.fm .sg-controle .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:calc(var(--moyen)*2)}
+.fm .co-tete .dessin{margin-top:var(--moyen)}
+.fm .sg-controle ul{list-style:none;margin:0;padding:0}
+.fm .sg-controle li{padding:var(--serre) 0 calc(var(--serre)*1.3);border-top:3px solid var(--encre)}
+.fm .sg-controle li h3{margin:0 0 .45em}
+.fm .sg-controle li p{font-size:var(--texte);line-height:var(--i-lecture);margin:0}
+/* l'esprit : la phrase, sur le lime de l'affiche */
+.fm .sg-esprit{--fond:var(--bleu)}
+.fm .sg-esprit blockquote{margin:0;padding:0;border:0;color:#fff;background:none;quotes:none}
+.fm .sg-esprit .titre{display:block;font-weight:var(--gras-titre);--p:var(--police-titre);max-width:12.02em;text-wrap:balance}
+.fm .sg-esprit .info{display:block;margin:var(--moyen) 0 0 auto;max-width:21.95em;font-weight:var(--gras-titre);--p:var(--police-titre)}
+/* questions */
+.fm .sg-faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:calc(var(--moyen)*2);align-items:start}
+.fm .fq-tete{position:sticky;top:104px}.fm .fq-tete .achat{margin-top:var(--moyen)}
+.fm .bande.sg-faq .questions{margin-top:0}
+/* don */
+.fm .sg-don{overflow:clip}
+.fm .sg-don .wrap{display:flex;gap:calc(var(--moyen)*1.6);align-items:center}
+.fm .sg-don .chapo{margin-top:var(--serre)}
+.fm .bande p.don-act{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:var(--moyen) 0 0}
+@media(max-width:900px){
+  .fm .moities{grid-template-columns:1fr}
+  .fm .moities>div:not(.sg-objets){position:relative;padding:var(--moyen) var(--marge) 196px!important}
+  /* au téléphone : le pain sous le gluten, la bouteille sous le lactose, depuis la même image */
+  .fm .sg-objets{display:none}
+  .fm .m-gluten::after,.fm .m-lactose::after{content:"";position:absolute;bottom:0;height:164px;background:url(/assets/fait-main/objets/pain-et-bouteille.webp) 0 100%/auto 164px no-repeat}
+  .fm .m-gluten::after{left:calc(var(--marge) - 22px);width:222px}
+  .fm .m-lactose::after{right:var(--marge);width:216px;background-position:100% 100%}
+  .fm .sg-controle .wrap,.fm .sg-faq .wrap{display:block}
+  .fm .sg-controle ul,.fm .bande.sg-faq .questions{margin-top:var(--moyen)}
+  .fm .co-tete{display:grid;grid-template-columns:minmax(0,1fr) 68px;gap:0 8px;align-items:start}.fm .co-tete .surtitre{grid-column:1/-1}.fm .co-tete .dessin{width:68px;height:auto;margin:0}
+  .fm .fq-tete{position:static}
+  .fm .sg-don .wrap{display:block}.fm .sg-don .dessin{width:112px;height:auto;margin-bottom:var(--serre)}
+}
+@media(min-width:901px){.fm .sg-controle .co-tete h2{font-size:calc(var(--titre)*.95)}}
+/* jamais un mot seul en dernière ligne, jamais une adresse coupée */
+.fm main .bande p{text-wrap:pretty}
+
+/* deux mots, un seul plan de table : la note pour l'allergie au lait se voit, elle n'est pas cachée dans les questions */
+.fm .moities p+p{margin-top:var(--serre)}
+/* ce qui n'entre pas : le mot est grand, puis un trait de lime le barre */
+.fm .sg-refus{--fond:var(--nuit)}
+.fm .sg-refus ul{list-style:none;margin:calc(var(--moyen)*1.25) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--moyen)*1.15) calc(var(--moyen)*1.6)}
+.fm .bande.sg-refus li h3{margin:0 0 .32em;font-size:calc(var(--titre)*.6);line-height:1.04;letter-spacing:var(--l-titre)}
+.fm .sg-refus .mot{position:relative;display:inline-block;color:#fff;white-space:nowrap}
+.fm .sg-refus .barre{position:absolute;left:-3%;top:50%;width:106%;height:.36em;transform:translateY(-46%) rotate(-1.2deg);overflow:visible;fill:var(--soleil);clip-path:inset(-40% 0 -40% 0);transition:clip-path .7s cubic-bezier(.6,.05,.2,1)}
+.fm .sg-refus li p{margin:0;font-size:var(--texte);line-height:var(--i-lecture);max-width:29em}
+.fm .sg-boutique{grid-column:1/-1;margin:0;padding-top:var(--serre);border-top:3px solid var(--encre);font-size:var(--texte);line-height:var(--i-lecture);max-width:none}
+@media(max-width:900px){.fm .sg-refus ul{grid-template-columns:1fr;gap:var(--moyen)}.fm .bande.sg-refus li h3{font-size:calc(var(--titre)*.78)}.fm .sg-boutique{margin-top:0}}
+@media(min-width:700px) and (max-width:900px){.fm .sg-refus ul{grid-template-columns:repeat(2,minmax(0,1fr))}.fm .bande.sg-refus li h3{font-size:calc(var(--titre)*.56)}}/* deux colonnes seulement quand le mot le plus long y tient */
+
+.fm .sg-tete h1{font-size:calc(var(--titre)*.97)}
+@media(max-width:900px){.fm .sg-faq .wrap{display:flex;flex-direction:column;gap:0}.fm .sg-faq .fq-tete{display:contents}.fm .sg-faq .achat{order:2}}

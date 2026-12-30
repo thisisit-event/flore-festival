@@ -1,0 +1,54 @@
+/* /partenaires/schar/ : habillage seulement. Logos : mêmes fichiers, mêmes tailles que la page validée (300 et 220 px, 150 et 140 px au téléphone). */
+.fm .sc-tete{padding-bottom:var(--grand)}
+.fm .sc-tete .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center}
+.fm .sc-tete h1{max-width:none}
+.fm .sc-tete h1 em{font-style:normal;color:var(--soleil)}
+.fm .sc-tete .chapo{margin-top:var(--moyen)}
+.fm .sc-chips{list-style:none;margin:var(--moyen) 0 0;padding:0;font-size:var(--texte);line-height:var(--i-lecture);font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .sc-logo{display:flex;justify-content:center}
+.fm .sc-logo img{width:min(300px,100%);height:auto;display:block}
+.fm .sc-mot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2)}
+.fm .sc-mot-texte p{font-size:var(--texte);line-height:var(--i-lecture);margin:0 0 1em}
+.fm .sc-mot-texte .sc-sign{font-weight:var(--gras-titre);--p:var(--police-titre);margin:var(--moyen) 0 0}
+.fm .sc-jour .chapo{margin-top:var(--serre)}
+.fm .sc-tag{font-size:var(--texte);line-height:var(--i-texte);margin:0 0 4px}
+.fm .sc-scene{margin-top:calc(var(--moyen)*1.6);border-top:3px solid var(--encre);padding:18px 0 calc(var(--moyen)*1.6);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 calc(var(--moyen)*2);align-items:start}
+.fm .sc-scene .sc-tag{grid-column:1/-1}
+.fm .sc-scene h3.titre{margin:0;font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre)}
+.fm .sc-jour article div p,.fm .sc-deux article>p:not(.sc-tag){font-size:var(--texte);line-height:var(--i-lecture);margin:var(--serre) 0 0}
+.fm .sc-scene div p{margin-top:0!important}
+.fm .sc-deux{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 calc(var(--moyen)*2)}
+.fm .sc-deux article{border-top:3px solid var(--encre);padding-top:18px}
+.fm .sc-deux h3{margin:0}
+.fm .sc-deux .sc-soon{font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .sc-qui .wrap{display:grid;grid-template-columns:178px minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2.4);align-items:center}
+.fm .sc-about-logo img{width:220px;max-width:none;   /* jamais plus petit que sur la page validée */height:auto;display:block;margin-left:-42px}
+.fm .sc-back{grid-column:2;margin:0;border-top:1.5px solid rgba(21,57,91,.35);padding-top:14px}
+@media(min-width:901px) and (max-width:1340px){.fm .sc-logo{align-self:start;margin-top:12px}}
+@media(max-width:900px){
+  .fm .sc-tete .wrap{display:flex;flex-direction:column;align-items:stretch;gap:var(--moyen)}
+  .fm .sc-tete{padding-bottom:calc(var(--grand)*.8)}
+  .fm .sc-logo{order:-1;justify-content:flex-start}
+  .fm .sc-logo img{width:150px;margin-left:-27px}   /* le fichier a 27 px de vide à gauche : le jaune tombe sur la marge des textes */
+  .fm .sc-mot .wrap,.fm .sc-scene,.fm .sc-deux,.fm .sc-qui .wrap{display:block}
+  .fm .sc-mot-texte{margin-top:var(--moyen)}
+  .fm .sc-scene div{margin-top:var(--serre)}
+  .fm .sc-scene{padding-bottom:var(--moyen)}
+  .fm .sc-deux article+article{margin-top:var(--moyen)}
+  .fm .sc-about-logo{margin-bottom:var(--moyen)}.fm .sc-about-logo img{width:140px;margin-left:-27px}
+  .fm .sc-back{margin-top:var(--moyen)}
+}
+
+/* action de la page : papier, grande ; le lime est réservé à l'achat du billet */
+.fm .btn.agir{min-height:58px;padding:19px 30px 18px}
+/* téléphone, aux vraies hauteurs d'écran : le bouton est entier dans le premier écran. Le logo garde sa taille, seuls les écarts se resserrent */
+@media(max-width:599px) and (min-aspect-ratio:1/2){
+  .fm .sc-tete{padding-top:76px}
+  .fm .sc-tete .wrap{gap:calc(var(--moyen)*.6)}
+  .fm .sc-tete .chapo,.fm .sc-chips,.fm .sc-tete .achat{margin-top:calc(var(--moyen)*.6)}
+}
+@media(max-width:599px) and (min-height:600px) and (max-height:655px){
+  .fm .sc-tete{padding-top:72px}
+  .fm .sc-tete .wrap{gap:10px}
+  .fm .sc-tete .chapo,.fm .sc-chips,.fm .sc-tete .achat{margin-top:10px}
+}

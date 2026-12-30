@@ -1,6 +1,6 @@
 /* Le Guide FLORE (13/12/2026) : pages générées par scripts/guide/publier_guide.py. Indépendant du festival :
    sa propre barre, son propre pied de page ; mêmes couleurs et même typo que FLORE. */
-body.gd { background: #F4F8FB; color: var(--ink); font-family: 'Telegraf', system-ui, sans-serif; }
+body.gd { background: #F4F8FB; color: var(--ink); font-family: 'Inter FLORE', system-ui, sans-serif; }
 .gd a { color: inherit; }
 .gd-visuel-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
@@ -61,9 +61,9 @@ body.gd { background: #F4F8FB; color: var(--ink); font-family: 'Telegraf', syste
 .gd-bascule { display: none; }
 
 /* Repères de la carte : le logo de chaque adresse */
-.gd-pin { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fff; background: var(--ink) center/cover no-repeat; box-shadow: 0 4px 14px rgba(21,57,91,.4); display: grid; place-items: center; color: #fff; font: 800 18px/1 'Telegraf', sans-serif; transition: transform .15s; }
+.gd-pin { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fff; background: var(--ink) center/cover no-repeat; box-shadow: 0 4px 14px rgba(21,57,91,.4); display: grid; place-items: center; color: #fff; font: 800 18px/1 'Inter FLORE', sans-serif; transition: transform .15s; }
 .gd-pin.actif { transform: scale(1.18); border-color: var(--sun); }
-.gd-pop { font-family: 'Telegraf', sans-serif; min-width: 200px; }
+.gd-pop { font-family: 'Inter FLORE', sans-serif; min-width: 200px; }
 .gd-pop b { display: block; font-size: 1rem; color: var(--ink); }
 .gd-pop span { display: block; font-size: .82rem; color: var(--ink-soft); margin: 2px 0 8px; }
 .gd-pop a { font-weight: 800; color: var(--sky-deep); text-decoration: none; }

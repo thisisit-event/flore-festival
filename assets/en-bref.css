@@ -1,0 +1,49 @@
+/* /en-bref/ : une affiche en blocs. Tailles et écarts viennent de fait-main.css. */
+.fm .br-tete{z-index:0;padding-bottom:calc(var(--grand)*.7)}
+/* la page se plie et s'envoie */
+.fm .br-avion{display:flex;justify-content:flex-end;margin-top:14px;position:relative;z-index:1;pointer-events:none}
+.fm .br-avion .dessin{flex:none;max-width:none;width:max(1100px,92vw);height:auto}
+.fm .br-tete .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--moyen);align-items:start}
+.fm .br-tete h1{max-width:3.76em}
+.fm .br-tete .chapo{max-width:26em}
+.fm main b{font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .br-faits{padding:0}
+.fm .br-faits dl{margin:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.fm .br-faits dl>div{--fond:var(--papier);background:var(--fond) var(--g);padding:var(--moyen) calc(var(--moyen)*1.1) calc(var(--moyen)*1.4);grid-column:span 7;display:flex;flex-direction:column;justify-content:space-between;gap:var(--moyen)}
+.fm .br-faits dt{font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info);font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .br-faits dd{margin:0}
+.fm .br-faits dd p{font-size:var(--texte);line-height:var(--i-lecture);margin:0;max-width:40em}
+.fm .br-faits dd p+p{margin-top:.8em}
+.fm .br-faits a{color:inherit;font-weight:var(--gras-titre);--p:var(--police-titre);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* gauche et droite suivent la largeur du texte des autres pages */
+.fm .b-quoi,.fm .b-ou,.fm .b-mange,.fm .b-venir,.fm .b-qui{padding-left:max(var(--marge),calc((100vw - 1200px)/2))!important}
+.fm .b-quand,.fm .b-joue,.fm .b-combien,.fm .b-orga,.fm .b-ecrire{padding-right:max(var(--marge),calc((100vw - 1200px)/2))!important}
+.fm .b-quoi p{font-size:var(--info)!important;line-height:var(--i-texte)!important}
+.fm .br-faits .b-quand{--fond:var(--bleu);color:#fff;grid-column:span 5}
+.fm .br-faits .b-quand p+p{margin-top:var(--serre)}
+.fm .b-quand b{color:var(--soleil);font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre)}
+.fm .br-faits .b-ou{--fond:var(--ciel);grid-column:span 5}
+.fm .br-faits .b-joue{--fond:var(--bleu);color:#fff}
+.fm .b-joue a{font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info)}
+.fm .b-joue .v{margin-right:.16em;font-size:var(--info);line-height:0;font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .br-faits .b-mange{--fond:#B4D3E4}
+@media(min-width:901px){.fm .br-faits .b-mange p:first-child{font-size:var(--info);line-height:var(--i-texte)}}
+.fm .br-faits .b-combien{--fond:var(--nuit);color:#fff;grid-column:span 5}
+.fm .b-combien .prix span{display:block;padding:7px 0}
+.fm .b-combien .prix span+span{border-top:1.5px solid rgba(255,255,255,.35)}
+.fm .b-combien .prix b{color:var(--soleil);font-size:var(--info);letter-spacing:var(--l-info);line-height:1;white-space:nowrap}
+.fm .br-faits .b-orga{--fond:var(--ciel);grid-column:span 5}
+.fm .br-faits .b-qui{--fond:#8FBFDA}
+.fm .br-faits .b-ecrire{--fond:var(--bleu);color:#fff;grid-column:span 5}
+.fm .br-maj{margin:0;padding:26px max(var(--marge),calc((100vw - 1200px)/2)) 60px}
+@media(max-width:900px){
+  .fm .br-tete .wrap{display:block}.fm .br-tete .chapo{margin-top:var(--moyen)}
+  .fm .br-tete{padding-bottom:var(--serre)}
+  .fm .br-avion{margin-top:6px}.fm .br-avion .dessin{width:860px;margin-right:-6px}
+  .fm .br-faits dl{display:block}
+  .fm .br-faits dl>div{padding:28px var(--marge) 32px!important;gap:12px}
+}
+/* jamais un mot seul en dernière ligne, jamais une adresse coupée */
+.fm .br-faits dd p,.fm .br-tete .chapo{text-wrap:pretty}.fm .br-faits a{white-space:nowrap}.fm .br-faits .b-quand p:first-child{text-wrap:balance}
+/* la date, les prix et les noms des artistes sont des titres, même au milieu de la phrase */
+.fm .b-quand p b,.fm .b-combien p.prix b,.fm .b-joue p a,.fm .b-joue p a *{font-family:var(--police-titre)!important;font-weight:var(--gras-titre)!important}

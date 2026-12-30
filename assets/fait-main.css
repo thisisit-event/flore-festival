@@ -1,0 +1,432 @@
+@font-face{font-family:'FLORE Titre';src:url('/assets/fonts/flore-titre.woff2') format('woff2');font-weight:100 900;font-display:swap}
+/* FLORE, système « fait main ». Se charge après flore.css. Tout est sous body.fm : une page non passée au fait main ne bouge pas.
+   Référence : l'affiche officielle (même bleu, même lime, même grain). Une seule police, réglée par --police. Lime plein = acheter, rien d'autre. */
+.fm{--papier:#F8F8F3;--papier-2:#D7E8F1;--encre:#15395B;--encre-2:#3E5670;--bleu:#0C5D8E;--bleu-2:#2A7FB8;--soleil:#DAEF52;--soleil-2:#CBE23C;--herbe:#4F8038;--nuit:#0E1E3D;--causeries:#5C4E92;--corail:#E2704E;--rose:#EEB1B5;--jaune:#F0C046;--ciel:#D7E8F1;
+  --grain:url(/assets/fait-main/grain-fin.png?v=3) 0 0/256px;--grain-doux:url(/assets/fait-main/grain-fin-doux.png?v=3) 0 0/256px;--g:var(--grain-doux);--fond:var(--papier);
+  --dent:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 15' preserveAspectRatio='none'%3E%3Cpath d='M0 0.0L0 8.0L8 8.2L16 9.3L24 8.6L32 7.2L40 8.6L48 10.0L56 9.1L64 8.1L72 8.5L80 8.9L88 10.4L96 11.9L104 10.4L112 8.8L120 9.7L128 10.7L136 10.4L144 10.0L152 10.1L160 10.1L168 10.2L176 10.3L184 9.7L192 9.2L200 10.6L208 12.0L216 10.6L224 9.3L232 9.7L240 10.2L248 9.9L256 9.5L264 10.1L272 10.6L280 10.8L288 11.0L296 11.8L304 12.6L312 11.4L320 10.1L328 9.4L336 8.7L344 8.8L352 9.0L360 10.4L368 11.9L376 10.2L384 8.4L392 9.7L400 11.0L408 10.7L416 10.4L424 11.2L432 11.9L440 11.3L448 10.7L456 11.3L464 11.7L472 10.7L480 9.5L488 8.9L496 8.3L504 7.8L512 7.5L520 6.1L528 4.9L536 3.7L544 2.8L552 2.8L560 2.9L568 5.1L576 7.2L584 6.8L592 6.3L600 6.2L608 6.0L616 7.8L624 9.5L632 8.8L640 8.2L648 8.7L656 9.4L664 10.1L672 10.7L680 9.6L688 8.4L696 8.6L704 8.6L712 8.6L720 8.0L720 0.0Z'/%3E%3C/svg%3E");
+  --pinceau:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cpath d='M3 17C46 8 96 6 150 11C200 15 248 16 297 5L296 11C250 20 200 19 150 16C98 12 48 13 5 21Z'/%3E%3C/svg%3E");
+  --ligne:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 8' preserveAspectRatio='none'%3E%3Cpath d='M0 3.4C60 2 130 5 210 3.2C300 1.4 380 4.6 460 3C520 2 560 3.4 600 2.6L600 5C540 6 500 4.6 440 5.4C360 6.6 290 3.8 210 5.6C130 7 60 4.4 0 5.6Z'/%3E%3C/svg%3E");
+  --bord:5px 3px 6px 3px/3px 6px 3px 5px;background:var(--papier);color:var(--encre);line-height:1.5}
+/* LES DEUX POLICES : réglées ici et nulle part ailleurs. --police-titre : tout ce qui est gras (titres, boutons, menu, étiquettes, dates, prix). --police-texte : les paragraphes et les petites lignes.
+   --p est la police en cours, elle s'hérite : une règle qui met du gras pose aussi --p:var(--police-titre). Aucune page n'écrit un nom de police. */
+.fm{--police-titre:'FLORE Titre','Inter FLORE',system-ui,sans-serif;--police-texte:'Inter FLORE',system-ui,sans-serif;--largeur-titre:100%;--largeur-texte:100%;--gras-titre:400;--gras-petit:400;--l-geant:0;--p:var(--police-texte)}
+/* sans espacement négatif, le navigateur soude « fi », « fl », « ff » en une seule lettre : on garde les lettres séparées */
+.fm,.fm *,.fm *::before,.fm *::after{font-family:var(--p)!important;font-variant-ligatures:no-common-ligatures}
+.fm h1,.fm h2,.fm h3,.fm h4,.fm h5,.fm b,.fm strong,.fm summary,.fm .btn,.fm .mobile-cta-float,.fm .nav-links a,.fm .nav-trigger,.fm .mobile-menu a,.fm .surtitre,.fm .etiq,.fm .geant,.fm .titre,.fm .info,.fm .lien-main,.fm .sf-col h4,.fm .weez-progress-label,.fm .m-titre,.fm .sf-event li,.fm .sf-billet,.fm .sf-don,.fm .sf-lang a[aria-current],.fm .drawer-schar span{--p:var(--police-titre);font-stretch:var(--largeur-titre)}
+.fm .dd-tt em{--p:var(--police-texte)}
+/* L'ÉCHELLE : cinq tailles, trois écarts, une marge. Aucune taille en dur ailleurs, on ne change qu'ici. */
+.fm{--geant:clamp(min(80px,20.5vw),11.4vw,168px);--titre:clamp(min(46px,10.7vw),6.2vw,92px);--info:clamp(26px,2.7vw,41px);--texte:clamp(17px,1.3vw,20px);--note:clamp(13px,1vw,15px);
+  --i-geant:.86;--i-titre:.94;--i-info:.96;--i-texte:1.15;--i-lecture:1.35;--l-titre:0;--l-info:0;
+  --serre:clamp(8px,.83vw,12px);--moyen:clamp(24px,2.5vw,36px);--grand:clamp(72px,7.5vw,108px);--marge:clamp(24px,calc(9.14vw - 11.7px),120px)}
+.fm .wrap{max-width:calc(1200px + 2*var(--marge));padding-left:var(--marge);padding-right:var(--marge)}
+/* serré par l'interligne, jamais par les lettres : Inter FLORE ne laisse que .015em entre r et t. Remplace les -.02em de flore.css (lignes 28 et 416) */
+:where(.fm) :is(h1,h2,h3,h4){letter-spacing:0}:where(.fm) :is(h2,h3,summary,.info){text-wrap:balance}.fm .espace-card .num{letter-spacing:0}
+.fm .geant{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--geant);line-height:var(--i-geant);letter-spacing:var(--l-geant)}
+.fm .titre{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre)}
+.fm .info{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info)}
+.fm .texte{font-size:var(--texte);line-height:var(--i-texte)}.fm .lecture{font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .note{font-size:var(--note);line-height:var(--i-texte)}
+.fm .sky-bg,.fm>.grain,.fm .clouds{display:none}
+.fm svg.d{display:block;overflow:visible;fill:none}
+.fm :focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+.fm .sur-nuit :focus-visible,.fm .hero :focus-visible,.fm .sf :focus-visible{outline-color:#fff}
+
+/* ---------- papier et bandes de papier ---------- */
+.fm .bande{position:relative;background:var(--fond) var(--g);padding:var(--grand) 0}
+/* au téléphone, un seul « grand » entre deux sections, partagé de part et d'autre du bord déchiré */
+@media(max-width:900px){.fm .bande{padding:calc(var(--grand)*.62) 0 calc(var(--grand)*.5)}}
+.fm .bande::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:15px;margin-bottom:-1px;background:var(--fond) var(--g);-webkit-mask:var(--dent) 0 100%/720px 15px repeat-x;mask:var(--dent) 0 100%/720px 15px repeat-x;transform:scaleY(-1);z-index:1}
+/* deux déchirures par page, pas plus : sous la tête de page et au-dessus du pied. Entre les autres sections, un bord net */
+.fm .bande:not(.dechire)::before{content:none}
+.fm .tete+.bande::before,.fm .tete+main>.bande:first-child::before{content:""!important}
+.fm .sur-nuit{color:#fff}
+.fm .sur-nuit,.fm .bleu-affiche,.fm .sf{--g:var(--grain)}
+.fm .bande h2{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre);color:inherit;margin:0;text-wrap:balance}
+.fm .bande h2 .hl{color:inherit}
+.fm .tenu{white-space:nowrap}
+.fm .bande h3{font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info)}
+.fm .chapo{font-size:var(--texte);line-height:var(--i-lecture);margin:0;max-width:36em;color:inherit;text-wrap:pretty}
+.fm .surtitre{display:block;font-weight:var(--gras-petit);--p:var(--police-titre);font-size:var(--texte);line-height:var(--i-texte);color:inherit;margin:0 0 var(--serre)}
+/* les petites étiquettes au-dessus des titres : retirées partout, le titre se suffit. Restent celles qui donnent un fait (classe .garde) et la page Schär. Pour tout remettre : effacer la ligne qui suit */
+.fm:not(.schar) .surtitre:not(.garde){display:none}
+/* un mot souligné au pinceau */
+.fm .trait{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cpath d='M3 17C46 8 96 6 150 11C200 15 248 16 297 5L296 13C250 23 200 22 150 18C98 14 48 15 5 23Z' fill='%23DAEF52'/%3E%3C/svg%3E") 0 100%/100% .3em no-repeat;padding-bottom:.1em}
+
+/* ---------- boutons ---------- */
+.fm .btn{font-size:var(--texte);line-height:var(--i-info);border:0;border-radius:0;box-shadow:none;font-weight:var(--gras-titre);--p:var(--police-titre);min-height:48px;animation:none;overflow:visible;isolation:isolate;transition:none}
+.fm .btn::after,.fm .btn::before{content:none!important}
+/* Acheter : un vrai fond lime et un vrai contour sur le bouton lui-même. Aucune image, aucun ::before, aucun ::after : il se lit dans tous les réglages. Seule la découpe est décorative */
+.fm .btn-sun,.fm .btn-sun:hover,.fm .btn-sun:active{background:var(--soleil);color:var(--encre);border:2px solid var(--encre);border-radius:0;transform:none;clip-path:polygon(.8px 1.6px,17% 0,43% 1.2px,71% 0,calc(100% - .6px) 1.4px,100% 41%,calc(100% - .8px) calc(100% - 1px),78% calc(100% - .4px),52% calc(100% - 1.4px),24% 100%,.6px calc(100% - 1.3px),0 52%)}
+.fm .hero .btn-sun,.fm .sur-nuit .btn-sun,.fm .bleu-affiche .btn-sun{border-color:var(--soleil)}
+.fm .btn-sun:hover{background:var(--soleil-2)}.fm .hero .btn-sun:hover,.fm .sur-nuit .btn-sun:hover,.fm .bleu-affiche .btn-sun:hover{border-color:var(--soleil-2)}
+.fm .btn-sun:focus-visible{clip-path:none}
+.fm .btn-papier,.fm .btn-papier:hover,.fm .btn-ink,.fm .btn-ink:hover,.fm .btn-ghost,.fm .btn-ghost-w,.fm .btn-ghost-w:hover{background:#FFFFFB;color:var(--encre);border:2px solid var(--encre);border-radius:var(--bord)}
+.fm .btn:hover{transform:none;box-shadow:none}
+.fm .btn-papier:hover{background-color:#fff}
+/* sur le bleu, le bouton blanc a la même découpe que PROGRAMME et BILLETTERIE ; sur le papier il garde son filet */
+.fm:not(.schar) :is(.tete,.sur-nuit,.bleu-affiche) .btn-papier{border-color:#FFFFFB;border-radius:0;clip-path:polygon(.8px 1.6px,17% 0,43% 1.2px,71% 0,calc(100% - .6px) 1.4px,100% 41%,calc(100% - .8px) calc(100% - 1px),78% calc(100% - .4px),52% calc(100% - 1.4px),24% 100%,.6px calc(100% - 1.3px),0 52%)}
+.fm:not(.schar) :is(.tete,.sur-nuit,.bleu-affiche) .btn-papier:focus-visible{clip-path:none}
+.fm .btn:active{transform:translateY(2px)}
+.fm .btn:focus-visible{outline:3px solid var(--encre);outline-offset:3px;box-shadow:none}.fm .sur-nuit .btn:focus-visible,.fm .hero .btn:focus-visible,.fm .tete .btn:focus-visible{outline-color:#fff}
+.fm .btn svg.fleche,.fm .lien-main svg{width:30px;height:16px;flex:none}
+/* lien écrit : jamais un deuxième bouton à côté du premier */
+.fm .lien-main{font-size:var(--texte);line-height:var(--i-texte);display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:var(--gras-titre);--p:var(--police-titre);color:inherit;text-decoration:none;border-bottom:0}
+.fm .lien-main span{border-bottom:2.5px solid currentColor;padding-bottom:1px;line-height:1.2}
+.fm .lien-main svg{transition:transform .18s}.fm .lien-main:hover svg{transform:translateX(5px)}
+.fm .achat{display:flex;flex-wrap:wrap;align-items:center;gap:var(--serre) var(--moyen);margin-top:var(--moyen)}
+.fm .achat .btn{font-size:var(--texte);padding:16px 26px 15px}
+/* étiquette en papier : jamais lime, pour ne pas ressembler au bouton d'achat */
+.fm .etiq{font-size:var(--texte);display:inline-block;background:#FFFFFB var(--grain-doux);color:var(--encre);border-radius:2px 4px 3px 5px/4px 2px 5px 2px;font-weight:var(--gras-titre);--p:var(--police-titre);line-height:1.15;padding:8px 13px 7px;transform:rotate(-1.5deg)}
+.fm .scotch{display:none}
+/* dessin peint */
+.fm .dessin{display:block;height:auto;max-width:100%}
+
+/* ---------- premier écran ---------- */
+/* tout est en em : le texte et la foule grandissent avec la hauteur de l'écran */
+.fm .bleu-affiche{background:var(--grain),radial-gradient(90% 80% at 46% 62%,#0B699F 0%,#0A5F92 42%,#085485 72%,#054672 100%)}
+.fm .hero{--promesse:clamp(28px,min(3.2vw,5.2svh),44px);--info:clamp(23px,min(2.4vw,3.85svh),36px);display:block;min-height:0;height:max(100svh,680px);max-height:1180px;padding:0;color:#fff;overflow:hidden;border-radius:0;font-size:clamp(12px,min(1.78svh,1.14vw),21px)}
+.fm .hero::before,.fm .hero::after{content:none;background:none}
+.fm .poussiere{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;z-index:1;pointer-events:none}
+.fm .hero .wrap{position:relative;z-index:4;padding-top:6em;font-size:1em}
+.fm .hero-texte{max-width:43em}
+.fm .hero .etiq{margin:0 0 .9rem -4px}
+.fm .hero h1{margin:0 0 .9em;font-size:1em}
+.fm .hero h1 img{width:23.5em;filter:none}
+.fm .hero-tagline{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--promesse);line-height:var(--i-info);letter-spacing:var(--l-titre);color:var(--soleil);margin:0 0 .3em}
+.fm .hero p.lede{font-size:var(--texte);line-height:var(--i-lecture);color:#fff;max-width:31em;margin:0 0 .7em}
+/* le billet : vrai papier, souche arrachée, ligne percée, encre de tampon */
+.fm .hero-billet{display:grid;grid-template-columns:51% 49%;width:45em;margin:0 0 1.35em -.7em;transform:rotate(-1deg);background:url(/assets/fait-main/billet-large.webp) center/100% 100% no-repeat;transition:transform .25s}
+.fm .hero-billet:hover{transform:rotate(.3deg) translateY(-3px)}
+.fm .hero-billet a{position:relative;display:block;color:#15395B;text-decoration:none;padding:1.35em 1.2em 1.4em 2em}
+.fm .hero-billet .hb-lieu{padding-left:1.7em}
+.fm .hero-billet small{display:block;font-size:var(--note);font-weight:400;--p:var(--police-texte);line-height:1.1;color:#3E5670}
+.fm .hero-billet strong{display:block;font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info);margin:.18em 0 .2em}
+.fm .hero-billet .hb-date strong{display:grid;grid-template-columns:auto 1fr;column-gap:.32em;align-items:center}
+.fm .hero-billet .hb-date strong b{grid-row:1/3;grid-column:1;font-size:var(--titre);line-height:.8;letter-spacing:-.06em;padding:.04em .06em .06em 0}
+.fm .hero-billet .hb-date strong span{grid-column:2}
+.fm .hero-billet .hb-date strong span:first-child{grid-row:1;align-self:end}.fm .hero-billet .hb-date strong span:last-child{grid-row:2;align-self:start}
+.fm .hero-billet .tenu{white-space:nowrap}
+.fm .hero-billet .hb-sous{display:block;font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);line-height:1.2;color:var(--bleu)}
+.fm .hero-billet em{display:block;font-style:normal;font-size:var(--note);font-weight:var(--gras-petit);--p:var(--police-titre);margin-top:.4em;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.fm .hero-billet .hb-dedans{grid-column:1/-1;justify-self:center;font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);line-height:1;color:var(--bleu);background:#FAFAF6;border:2px solid var(--bleu);border-radius:4px 7px 5px 8px/7px 4px 8px 5px;padding:.5em .8em .42em;margin:-.5em 0 1em;transform:rotate(-1.6deg)}
+.fm .hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:.4em 2em}
+.fm .hero-cta .btn{font-size:var(--info);letter-spacing:var(--l-info);padding:.62em 1em .56em}
+.fm .hero-cta .lien-main{font-size:var(--texte)}
+.fm .hero-dessous{display:none}
+/* la foule : chaque marguerite est articulée (tige en quatre segments, feuilles, bras, tête). 1em = 100 unités du dessin. Remplie par fait-main.js */
+.fm .foule{position:absolute;inset:0;z-index:2;pointer-events:none}
+/* sa hauteur est écrite ici : sans elle, tant que le script n'est pas passé (ou animations réduites), la fleur montait derrière le titre au téléphone */
+.fm .dan{position:absolute;left:var(--x);bottom:var(--y,0);width:3.4em;height:4.4em;margin-left:-1.7em;font-size:var(--t);z-index:var(--z,1)}
+/* la fleur entière est une image fixe, toujours là (sans script, animations réduites, ou réseau lent) ; l'articulée prend sa place quand toutes ses pièces sont arrivées */
+.fm .dan .fixe{position:absolute;left:-.3em;bottom:0;width:4.4em;height:auto;transition:opacity .3s .12s}
+.fm .dan>.s0{opacity:0;transition:opacity .3s}.fm .dan.la>.s0{opacity:1}.fm .dan.la .fixe{opacity:0}
+.fm .dan .sg{position:absolute;inset:0;animation:plie var(--d,3s) ease-in-out var(--r,0s) 6 alternate both}
+.fm .dan img{position:absolute;max-width:none;height:auto}
+.fm .dan .s0{--a:1.9deg}.fm .dan .s1{--a:2.8deg;animation-delay:calc(var(--r,0s) + var(--d,3s)*.16)}.fm .dan .s2{--a:3.4deg;animation-delay:calc(var(--r,0s) + var(--d,3s)*.32)}.fm .dan .s3{--a:4deg;animation-delay:calc(var(--r,0s) + var(--d,3s)*.48)}
+.fm .dan .te{--a:8deg;animation:plie calc(var(--d,3s)*.5) ease-in-out calc(var(--r,0s) + var(--d,3s)*.2) 12 alternate both}
+.fm .dan .br{--a:-10deg;animation:plie calc(var(--d,3s)*.62) ease-in-out calc(var(--r,0s) + var(--d,3s)*.1) 10 alternate both}
+.fm .dan .tient{--a:7.5deg;animation-duration:calc(var(--d,3s)*.5)}
+.fm .dort *{animation-play-state:paused!important}
+@keyframes plie{0%{transform:rotate(0)}25%{transform:rotate(calc(var(--a)*-1*var(--f,1)))}75%{transform:rotate(calc(var(--a)*var(--f,1)))}100%{transform:rotate(0)}}
+@keyframes replie{0%{transform:rotate(0)}25%{transform:rotate(calc(var(--a)*-1*var(--f,1)))}75%{transform:rotate(calc(var(--a)*var(--f,1)))}100%{transform:rotate(0)}}
+.fm .hero:has(.btn-sun:hover) .dan :is(.sg,.te,.br){animation-name:replie}
+/* l'herbe s'abaisse en pelouse rase jusqu'au bord ; le ruban Schär est devant, dégagé */
+.fm .hero .herbe{position:absolute;left:0;bottom:-3px;z-index:3;width:100%;height:7.6em;max-width:none;object-fit:cover;object-position:100% 100%}
+.fm .hero .herbe-t{display:none}
+.fm .hero-schar-badge{position:absolute;right:64px;bottom:0;width:clamp(54px,6vw,76px);pointer-events:none;z-index:5}
+.fm .hero-schar-badge img{width:100%;height:auto;display:block}
+.fm .hero-schar-badge--mobile{display:none}
+@media(max-width:900px){
+  .fm .achat .btn{width:100%;justify-content:center}
+  .fm .hero{height:auto;min-height:min(100svh,54em);max-height:none;padding:0;font-size:clamp(14px,4.1vw,24px)}
+  .fm .hero .wrap{padding-top:5.4em}
+  .fm .hero .etiq{margin:0 0 .9em -2px;width:min-content}
+  .fm .hero h1{margin:0 0 1em}
+  .fm .hero h1 img{width:14em}
+  .fm .hero-tagline{margin:0 0 .55em}
+  .fm .hero p.lede,.fm .hero-billet em,.fm .hero-cta .lien-main{display:none}
+  .fm .hero-billet{margin:0 -.5em 1.25em;width:auto;grid-template-columns:47.5% 52.5%;background-image:url(/assets/fait-main/billet-telephone.webp);pointer-events:none}
+  .fm .hero-billet a{padding:1.15em 0 1.2em 1.15em}.fm .hero-billet .hb-lieu{padding:1.15em 0 1.2em .95em}
+  .fm .hero-billet strong{font-size:var(--texte);margin:.25em 0}
+  .fm .hero-billet .hb-sous{font-size:var(--note);white-space:nowrap}
+  .fm .hero-cta .btn{width:100%;justify-content:center;font-size:var(--info);padding:16px 18px 15px}
+  .fm .dan{left:var(--mx,var(--x));font-size:var(--mt,var(--t));bottom:var(--my,0)}
+  .fm .hero .herbe-l{display:none}.fm .hero .herbe-t{display:block;height:4.4em}
+  .fm .hero-schar-badge:not(.hero-schar-badge--mobile){display:none}.fm .hero-schar-badge--mobile{display:block;right:20px;width:58px}
+  .fm .hero-dessous{display:block;background:var(--papier) var(--grain-doux);padding:34px 0 0}
+  .fm .hero-dessous .lede{font-size:var(--texte);line-height:var(--i-lecture);margin:0 0 10px}
+  .fm .hd-liens{display:flex;flex-wrap:wrap;gap:0 24px;margin:0}
+}
+
+/* ---------- menu ---------- */
+.fm .nav{padding:0;transition:none}
+.fm .nav .wrap{padding-top:0}
+.fm .nav-inner{border-radius:0;padding:14px 0;background:none!important;box-shadow:none!important}
+.fm .nav.scrolled{background:var(--papier) var(--grain-doux);padding:0;border-bottom:1.5px solid rgba(21,57,91,.24)}
+.fm .nav.scrolled::after,.fm .nav.scrolled::before{content:none}
+.fm .nav.scrolled .nav-inner{padding:7px 0 4px}
+.fm .nav.scrolled .logo-dark{filter:none}
+/* un seul logo, marine dans le fichier (logo-marine.svg) : blanc sur le bleu, tel quel sur le papier et menu ouvert */
+.fm .logo-img{filter:none}.fm .nav .logo-un{filter:brightness(0) invert(1)}
+.fm .nav.scrolled .logo-un,.fm .nav:has([aria-controls][aria-expanded="true"]) .logo-un{filter:none}
+.fm .nav-links{gap:26px}
+.fm .nav-links>a:not(.btn),.fm .nav-links .nav-trigger,.fm .nav-links a.nav-trigger{min-height:44px;display:inline-flex;align-items:center;font-weight:var(--gras-petit);--p:var(--police-titre);font-size:var(--texte);position:relative}
+/* trait d'encre sous l'entrée : au survol, au clavier, et sur la page où l'on est */
+.fm .nav-links>a:not(.btn)::after,.fm .nav-trigger::after{content:""!important;display:block!important;position:absolute;left:-3px;right:-3px;bottom:3px;width:auto;height:9px;border-radius:0;background:currentColor;-webkit-mask:var(--pinceau) 0 0/100% 100% no-repeat;mask:var(--pinceau) 0 0/100% 100% no-repeat;transform:scaleX(0);transform-origin:0 50%;transition:transform .22s}
+.fm .nav-links>a:hover::after,.fm .nav-links>a:focus-visible::after,.fm .nav-links>a[aria-current]::after,.fm .nav-trigger[aria-current]::after,.fm .nav-item:hover .nav-trigger::after,.fm .nav-item:focus-within .nav-trigger::after{transform:none}
+.fm .nav-links>a:active,.fm .nav-trigger:active{translate:0 1px}
+.fm .nav-trigger svg{width:13px;height:13px;stroke-width:3.4}
+/* Programme et Billetterie : deux boutons de la même famille, même hauteur, même découpe, même écriture. Programme en papier, Billetterie en lime avec la souche du billet : c'est lui qui vend.
+   Les trois états (haut de page, page défilée, menu ouvert) gardent les mêmes boutons : on ne cherche jamais. */
+.fm .nav :is(.btn-sun,.nav-highlight),.fm .m-achat>*{--t:44px;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;height:46px;min-height:46px;margin:0;padding:1px 20px 0;border-radius:0;font-size:var(--texte);line-height:1;font-weight:var(--gras-titre);--p:var(--police-titre);white-space:nowrap;text-decoration:none;transform:none;transition:none;cursor:pointer;backdrop-filter:none;-webkit-backdrop-filter:none}
+.fm .nav :is(.nav-highlight,.nav-highlight:hover),.fm .nav.scrolled .nav-highlight,.fm .nav.scrolled .nav-highlight:hover,.fm .m-achat .m-programme{background:#FFFFFB;color:var(--encre)!important;border:2px solid var(--encre);clip-path:polygon(.8px 1.6px,17% 0,43% 1.2px,71% 0,calc(100% - .6px) 1.4px,100% 41%,calc(100% - .8px) calc(100% - 1px),78% calc(100% - .4px),52% calc(100% - 1.4px),24% 100%,.6px calc(100% - 1.3px),0 52%)}
+.fm .nav:not(.scrolled) .nav-highlight{border-color:#FFFFFB}
+.fm .nav .nav-highlight::after,.fm .nav .nav-highlight::before{content:none!important}
+.fm .nav .nav-highlight:hover,.fm .nav.scrolled .nav-highlight:hover,.fm .nav .nav-highlight[aria-current],.fm .nav.scrolled .nav-highlight[aria-current],.fm .m-achat .m-programme[aria-current]{background:var(--encre);color:#fff!important;border-color:var(--encre)}
+.fm .nav:not(.scrolled) .nav-highlight[aria-current]{border-color:#fff}
+.fm .nav .btn-sun,.fm .nav .btn-sun:hover,.fm .nav .btn-sun:active,.fm .m-achat .btn-sun,.fm .m-achat .btn-sun:hover,.fm .m-achat .btn-sun:active{border:0;background:radial-gradient(circle,var(--encre) 1.3px,transparent 1.7px) calc(100% - var(--t) + 2.5px) 50%/5px 8px repeat-y,var(--soleil);color:var(--encre);transform:none;clip-path:polygon(0 1.6px,40% 0,calc(100% - var(--t) - 6px) 1px,calc(100% - var(--t)) 8px,calc(100% - var(--t) + 6px) .6px,100% 1.4px,calc(100% - .8px) calc(100% - .6px),calc(100% - var(--t) + 6px) 100%,calc(100% - var(--t)) calc(100% - 7px),calc(100% - var(--t) - 6px) calc(100% - .4px),30% calc(100% - 1px),.8px 100%)}
+.fm .nav .btn-sun:hover,.fm .m-achat .btn-sun:hover{background-color:#EAFB6E}
+.fm .nav .btn-sun{display:inline-grid;grid-template-columns:auto 22px;gap:31px;padding:1px 11px 0 20px}
+.fm .nav .btn-sun svg.fleche{width:22px;height:13px;margin:0}
+.fm .nav :is(.btn-sun,.nav-highlight):active,.fm .m-achat>*:active{translate:0 2px}
+.fm .nav :is(.btn-sun,.nav-highlight):focus-visible,.fm .m-achat>*:focus-visible{clip-path:none;outline:3px solid var(--encre);outline-offset:3px}.fm .nav:not(.scrolled) :is(.btn-sun,.nav-highlight):focus-visible{outline-color:#fff}
+.fm .nav-links{--entre:12px}.fm .nav-links .nav-highlight{margin-left:4px}.fm .nav-links .nav-highlight+.btn-sun{margin-left:calc(10px - 26px)}
+/* téléphone : les deux mêmes boutons, côte à côte, à côté du menu */
+.fm .nav-mobile-actions{gap:8px}
+.fm .nav .nav-ticket-mobile,.fm .nav .nav-highlight-mobile{height:44px;min-height:44px;min-width:0;padding:1px 12px 0;font-size:15px;color:var(--encre)!important}
+.fm .nav .nav-ticket-mobile{display:inline-flex;align-items:center;border:2px solid var(--soleil);background:var(--soleil);--p:var(--police-titre);font-weight:var(--gras-titre);line-height:1;clip-path:polygon(.8px 1.6px,17% 0,43% 1.2px,71% 0,calc(100% - .6px) 1.4px,100% 41%,calc(100% - .8px) calc(100% - 1px),78% calc(100% - .4px),52% calc(100% - 1.4px),24% 100%,.6px calc(100% - 1.3px),0 52%)}
+.fm .nav.scrolled .nav-ticket-mobile{border-color:var(--encre)}
+.fm .nav .nav-ticket-mobile:hover{transform:none}
+/* sous-menus : une feuille de papier posée là */
+.fm .dropdown{background:var(--papier) var(--grain-doux);border:0;border-radius:3px 5px 4px 6px/5px 3px 6px 3px;border:1.5px solid rgba(21,57,91,.3);box-shadow:none;padding:12px 14px;margin-top:4px}
+.fm .dropdown.mega{gap:0 30px;padding:12px 22px 16px;min-width:560px}
+.fm .nav-links .dropdown a{border-radius:0;font-size:var(--texte);font-weight:var(--gras-petit);--p:var(--police-titre);min-height:44px;display:flex;align-items:center;gap:12px;padding:9px 8px;border-bottom:1.5px solid rgba(21,57,91,.2)}
+.fm .nav-links .dropdown a:last-child{border-bottom:0}
+.fm .nav-links .dropdown.mega a{align-items:center;padding:9px 6px;gap:14px}
+.fm .nav-links .dropdown a:hover,.fm .nav-links .dropdown a:focus-visible{background:none;color:var(--encre)!important}
+.fm .dropdown.mega .dd-tt b{font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);line-height:var(--i-info);align-self:flex-start}
+.fm .dropdown.mega .dd-tt em{font-size:var(--note);color:var(--encre-2);line-height:var(--i-info)}
+.fm .nav-links .dropdown.mega a:hover .dd-tt b{color:var(--encre)}
+/* surligneur */
+.fm .dropdown .dd-tt b,.fm .dropdown .dd-mot{background:linear-gradient(98deg,transparent 1%,rgba(218,239,82,.95) 3%,rgba(218,239,82,.85) 96%,transparent 99%) 0 78%/0 62% no-repeat;transition:background-size .2s}
+.fm .dropdown a:hover .dd-tt b,.fm .dropdown a:focus-visible .dd-tt b,.fm .dropdown a:hover .dd-mot,.fm .dropdown a:focus-visible .dd-mot,.fm .dropdown a[aria-current] .dd-tt b{background-size:100% 62%}
+.fm .nav-links .dropdown a.dd-connexion{border-top:0;border-radius:0;margin-top:0;color:var(--encre)!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.fm .nav-langue{font-weight:var(--gras-titre);--p:var(--police-titre)}
+/* téléphone */
+.fm .nav-toggle{min-width:48px;min-height:48px;padding:12px 10px}
+.fm .nav-toggle span{height:3.6px;width:28px;border-radius:5px 2px 6px 2px/3px 5px 2px 4px}
+.fm .nav-toggle span:nth-child(1){transform:rotate(-1.6deg)}.fm .nav-toggle span:nth-child(2){width:23px;transform:rotate(1.4deg);margin-left:3px}.fm .nav-toggle span:nth-child(3){transform:rotate(-.6deg)}
+.fm .nav-toggle[aria-expanded="true"] span{background:var(--encre);width:28px;margin-left:0}
+.fm .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(9.6px) rotate(43deg)}.fm .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}.fm .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-9.6px) rotate(-46deg)}
+.fm .mobile-menu{background:var(--papier) var(--grain-doux);color:var(--encre);padding:92px 24px 24px}
+.fm .nav:has([aria-controls][aria-expanded="true"]){background:none;border-color:transparent}
+.fm .nav:has([aria-controls][aria-expanded="true"])::before,.fm .nav:has([aria-controls][aria-expanded="true"])::after{content:none}
+.fm .nav:has([aria-controls][aria-expanded="true"]) .logo-light{display:none}.fm .nav:has([aria-controls][aria-expanded="true"]) .logo-dark{display:block;filter:none}
+.fm .nav:has([aria-controls][aria-expanded="true"]) .nav-toggle span{background:var(--encre)}
+.fm .nav:has([aria-controls][aria-expanded="true"]) :is(.nav-ticket-mobile,.nav-highlight-mobile){visibility:hidden}
+.fm .mobile-menu a:not(.btn){color:var(--encre)}
+/* l'achat et le programme d'abord, l'un à côté de l'autre, à la même taille */
+.fm .m-achat{display:grid;grid-template-columns:1.12fr 1fr;gap:10px;margin:0 0 10px}
+.fm .mobile-menu .m-achat>*{height:58px;width:100%;margin:0;font-size:min(20px,5.1vw);padding:1px 10px 0}
+.fm .mobile-menu .m-achat .btn-sun{--t:44px;justify-content:start;padding-left:18px}.fm .mobile-menu .m-achat .btn-sun svg.fleche{position:absolute;right:10px;width:24px;height:14px}
+.fm .mobile-menu>.btn-sun{width:100%;height:58px;border:2px solid var(--encre)}
+.fm .mobile-menu .m-main a{position:relative;font-size:var(--info);font-weight:var(--gras-titre);--p:var(--police-titre);line-height:var(--i-info);padding:11px 2px;border:0;min-height:48px;display:flex;align-items:center}
+.fm .mobile-menu .m-main a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(21,57,91,.55);-webkit-mask:var(--ligne) 0 0/100% 100% no-repeat;mask:var(--ligne) 0 0/100% 100% no-repeat}
+.fm .mobile-menu .m-main a[aria-current]{background:linear-gradient(var(--soleil),var(--soleil)) 0 58%/100% .72em no-repeat}
+.fm .mobile-menu .m-main a:active{background:rgba(207,229,240,.7)}
+.fm .mobile-menu .m-pro{margin-top:18px}
+.fm .mobile-menu .m-titre{color:var(--encre-2);font-size:var(--note)}
+.fm .mobile-menu .m-pro-liens a,.fm .mobile-menu .m-pro a.m-connexion{font-size:var(--texte);min-height:44px;display:inline-flex;align-items:center;padding:6px 0;color:var(--encre)}
+.fm .mobile-menu .m-pro a.m-connexion{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.fm .mobile-menu .m-langues{padding-top:12px;gap:4px}
+.fm .mobile-menu .m-langues a{border:0;border-radius:0;font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);min-width:50px}
+.fm .mobile-menu .m-langues a[aria-current]{background:none;color:var(--encre);border:2.5px solid var(--encre);border-radius:52% 48% 55% 45%/48% 55% 45% 52%;transform:rotate(-4deg)}
+@media(max-width:640px){.fm .nav-inner{padding:9px 0}}
+/* bouton d'achat qui suit, au téléphone : il s'efface dès que le vrai bouton est à l'écran */
+.fm .mobile-cta-float{border-radius:var(--bord);background:var(--soleil);color:var(--encre);border:2px solid var(--encre);box-shadow:none;font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);padding:14px 24px 13px;white-space:nowrap;animation:none}
+.fm .mobile-cta-float svg.fleche{width:28px;height:15px}
+/* caché sans sortir de l'écran : poussé plus bas, il allongeait la page de 60 px sous le pied */
+.fm.achat-visible .mobile-cta-float,.fm.pied-visible .mobile-cta-float,.fm .mobile-cta-float.is-hidden{transform:translateX(-50%) translateY(12px);opacity:0;pointer-events:none;visibility:hidden}
+
+/* ---------- tiroir de billetterie : l'habillage seulement ---------- */
+.fm #ticketDrawer{background:var(--grain),linear-gradient(172deg,#085485 0%,#0A5F92 48%,#0B699F 100%)}
+.fm .ticket-drawer.open{box-shadow:none}
+.fm .ticket-drawer-close{background:#FFFFFB var(--grain-doux);border:2.5px solid var(--encre);border-radius:52% 48% 55% 45%/48% 55% 45% 52%;box-shadow:none;width:46px;height:46px;font-weight:var(--gras-titre);--p:var(--police-titre);color:var(--encre)}
+/* la tête du tiroir reste en vue quand la liste défile : la date, la règle de prix et la croix */
+.fm .ticket-drawer{padding-top:0}
+.fm .drawer-tete{position:sticky;top:0;z-index:3;height:76px;margin:0 -28px;padding:0 84px 0 28px;display:flex;align-items:center;background:var(--grain),#085485}
+.fm .drawer-tete .ticket-drawer-close{position:absolute;top:15px;right:18px}
+.fm .drawer-prix{margin:0;color:#fff;font-size:var(--note);line-height:var(--i-lecture);font-weight:700}
+@media(max-width:640px){.fm .drawer-tete{height:70px;margin:0 -18px;padding-left:18px}.fm .drawer-tete .ticket-drawer-close{top:12px;right:16px}}
+/* le choix des cookies attend la fermeture du tiroir : il couvrait la liste des billets */
+body.fm:has(.ticket-drawer.open) .lgl-cookie{visibility:hidden}
+.fm .weez-progress-track{background:rgba(21,57,91,.14);border-radius:3px 5px 4px 6px;height:11px}
+.fm .weez-progress-fill{background:var(--bleu-2)}
+.fm .weez-skeleton-bar,.fm .weez-skeleton-card{border-radius:3px 5px 4px 6px;opacity:.7}
+.fm .drawer-noel{background:#FFFFFB;border-radius:var(--bord);border:2px solid var(--encre)}
+
+/* tiroir de billetterie, suite */
+.fm .ticket-drawer .weez-progress-label,.fm .drawer-extras span,.fm .drawer-extras strong{font-size:var(--note)}
+
+.fm .ticket-drawer .weez-widget-block,.fm .ticket-drawer .weez-skeleton{border-radius:4px}
+/* Schär d'abord : son logo blanc quand il flotte sur le bleu, le drapeau jaune seulement accroché à un bord */
+.fm .drawer-schar{text-transform:none;letter-spacing:0;gap:20px;color:#fff}.fm .drawer-schar span{font-size:var(--texte)}.fm .drawer-schar img{width:118px}
+.fm .drawer-causeries{margin:14px 0 0;opacity:.82}.fm .drawer-causeries img{width:156px}   /* jamais moins : en dessous, sa phrase ne se lit plus */
+
+/* ---------- fenêtres : mentions, confidentialité, conditions de vente ---------- */
+.fm .lgl-overlay{background:rgba(14,30,61,.72);-webkit-backdrop-filter:none;backdrop-filter:none}
+.fm .lgl-card{background:var(--papier) var(--grain-doux);border-radius:4px;box-shadow:none}
+.fm .lgl-card .lgl-close{background:#FFFFFB var(--grain-doux);border:2.5px solid var(--encre);border-radius:52% 48% 55% 45%/48% 55% 45% 52%;box-shadow:none;color:var(--encre)}
+.fm .lgl-card .lgl-kicker{text-transform:none;letter-spacing:0;color:var(--encre);font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .lgl-card h2{color:var(--encre);line-height:var(--i-info);letter-spacing:var(--l-info)}.fm .lgl-card h3,.fm .lgl-card h4{color:var(--encre)}
+.fm .lgl-card p,.fm .lgl-card li{color:#3A5169}.fm .lgl-card a,.fm .lgl-card strong,.fm .lgl-card b{color:var(--encre)}
+.fm .lgl-manage-cookies{border-radius:var(--bord);border:2.5px solid var(--encre);background:#FFFFFB;color:var(--encre);padding:9px 18px 8px}.fm .lgl-manage-cookies:hover{background:var(--papier-2);transform:none}
+
+/* ---------- bandeau cookies ---------- */
+.fm .lgl-cookie{background:var(--papier) var(--grain-doux);border:1.5px solid rgba(21,57,91,.4);border-radius:3px 6px 4px 5px/6px 3px 5px 4px;box-shadow:none}
+.fm .lgl-cookie .ck-emoji{font-size:0;width:44px;height:42px;background:url(/assets/fait-main/dessins/biscuit.webp) center/contain no-repeat;flex:none}
+.fm .lgl-cookie h4{color:var(--encre);font-size:var(--texte);line-height:var(--i-info)}.fm .lgl-cookie p,.fm .lgl-cookie button,.fm .lgl-cookie small,.fm .lgl-cookie strong{font-size:var(--note)!important;line-height:var(--i-lecture)}.fm .lgl-cookie p,.fm .lgl-cookie .ck-more,.fm .lgl-cookie .ck-toggle-text small{color:#3A5169}
+.fm .lgl-cookie .ck-ok,.fm .lgl-cookie .ck-decline,.fm .lgl-cookie .ck-save{border-radius:var(--bord);border:2.5px solid var(--encre);background:#FFFFFB;color:var(--encre);font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .lgl-cookie .ck-learn{color:var(--encre)}
+.fm .lgl-cookie .ck-ok:hover,.fm .lgl-cookie .ck-decline:hover,.fm .lgl-cookie .ck-save:hover{background:var(--papier-2);color:var(--encre);transform:none}
+.fm .lgl-cookie .ck-switch .ck-track,.fm .lgl-cookie .ck-switch .ck-thumb{border-radius:4px;box-shadow:none}.fm .lgl-cookie .ck-switch input:checked~.ck-track{background:var(--bleu)}
+/* à l'ordinateur : en bas à droite, à gauche du ruban Schär ; jamais sur le billet ni sur le bouton d'achat, quelle que soit la hauteur */
+@media(min-width:481px){
+  .fm .lgl-cookie{left:auto;right:164px;bottom:10px;width:max-content;max-width:336px;padding:10px 14px 11px;transform:translateY(160%)}.fm .lgl-cookie.show{transform:none}
+  .fm .lgl-cookie .ck-top,.fm .lgl-cookie .ck-long{display:none}.fm .lgl-cookie .ck-court{display:inline}
+  .fm .lgl-cookie p{margin:0 0 7px}.fm .lgl-cookie .ck-row{flex-wrap:nowrap;gap:10px}
+  .fm .lgl-cookie .ck-ok,.fm .lgl-cookie .ck-decline{padding:5px 12px 4px;min-height:36px;border-width:2px;white-space:nowrap}.fm .lgl-cookie .ck-more{width:auto;margin:0}
+}
+@media(min-width:1200px){.fm .lgl-cookie{max-width:400px}}
+@media(min-width:481px) and (max-width:900px){.fm .lgl-cookie{left:0;right:0;margin-inline:auto}body.fm:has(.lgl-cookie.show) .mobile-cta-float{display:none}}
+
+@media(max-width:480px){
+  .fm .lgl-cookie{top:auto;bottom:8px;transform:translateY(140%)}
+  body.fm:has(.lgl-cookie.show) .ticket-drawer{padding-top:0}body.fm:has(.lgl-cookie.show) .ticket-drawer-close{top:12px}
+  body.fm:has(.lgl-cookie.show) .mobile-cta-float{display:none}
+}
+
+/* position:sticky ne marche que si ni html ni body ne cachent le débordement */
+html:has(body.fm){overflow-x:clip}body.fm{overflow-x:clip}
+@media(prefers-reduced-motion:reduce){html:has(body.fm){scroll-behavior:auto}}
+/* menu serré : petits ordinateurs et tablettes couchées */
+@media(min-width:901px) and (max-width:1180px){.fm .nav .wrap{padding-left:28px;padding-right:28px}}
+@media(min-width:901px) and (max-width:1280px){.fm .nav-links{gap:14px}.fm .nav-links .nav-highlight+.btn-sun{margin-left:-4px}.fm .nav-links>a,.fm .nav-links .nav-trigger{white-space:nowrap}}
+@media(min-width:901px) and (max-width:1080px){.fm .nav-links{gap:6px}.fm .nav .btn-sun{gap:26px;padding-left:13px;padding-right:8px;--t:38px}.fm .nav-links .nav-highlight{padding-left:13px;padding-right:13px}.fm .nav-links .nav-highlight+.btn-sun{margin-left:2px}.fm .nav-links .nav-trigger svg{margin-left:2px}}
+
+
+/* ---------- pied de page : le même partout ----------
+   Trois étages : la lettre, les liens (tout part de la même ligne), les mentions. Une taille de texte, une taille de note, aucun pictogramme. */
+.fm .sf{border-top:0;background:#0F2747 var(--grain);overflow:visible;border-radius:0;margin-top:0;padding:0;color:#D9E3EC;font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .sf::after,.fm .sf::before{content:none}
+.fm .sf a,.fm .sf .lgl-link{color:inherit;text-decoration:none}
+.fm .sf a:hover,.fm .sf .lgl-link:hover{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.fm .sf-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:var(--moyen);padding:calc(var(--grand)*.7) 0 var(--moyen)}
+.fm .sf-nl-text h3{font-size:var(--info);line-height:var(--i-info);margin:0 0 6px;color:#fff}.fm .sf-nl-text p{margin:0;font-size:var(--texte);color:inherit}
+.fm .sf-nl{min-width:0}.fm .sf-nl form{display:flex;gap:10px;max-width:none;margin:18px 0 0}
+.fm .sf-nl input[type=email]{flex:1 1 0;width:0;min-width:0;height:50px;padding:0 16px;background:#FFFFFB;color:var(--encre);border:2px solid #FFFFFB;border-radius:0;font-size:var(--texte)}
+.fm .sf-nl input[type=email]::placeholder{color:#5A6F86;opacity:1}
+.fm .sf-nl input[type=email]:focus-visible{outline:3px solid var(--soleil);outline-offset:3px}
+.fm .sf-nl form button{flex:none;height:50px;padding:1px 20px 0;background:none;color:#fff;border:2px solid #fff;border-radius:0;font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--texte)}
+.fm .sf-nl form button:hover{background:#fff;color:#0F2747}
+.fm .sf-nl-legal{margin:9px 0 0;font-size:var(--note);line-height:1.4;color:inherit}.fm .sf-nl-legal .lgl-link{text-decoration:underline;text-underline-offset:3px}
+.fm .sf-nl-ok{color:var(--soleil);font-weight:700}
+.fm .sf-main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--moyen);padding:var(--moyen) 0 calc(var(--moyen)*1.2);border-top:2px solid rgba(255,255,255,.22)}
+.fm .sf-brand{max-width:none;display:block;grid-column:auto}
+.fm .sf-logo{display:block;width:max-content}.fm .sf-logo img{height:auto;width:clamp(132px,13.5vw,196px);margin:-6px 0 0 -4px}
+.fm .sf-brand p{margin:16px 0 0;max-width:none;font-size:var(--texte);line-height:var(--i-lecture)}.fm .sf-brand p+p{margin-top:10px;color:#fff;font-weight:700}
+.fm .sf-col h4{font-size:var(--texte);line-height:1.2;margin:0 0 12px;color:#fff}
+.fm .sf-col ul{list-style:none;margin:0;padding:0;display:block}
+.fm .sf-col a,.fm .sf-col .sf-don{display:inline-block;min-width:0;min-height:0;margin:0;padding:6px 0;background:none!important;border:0;border-radius:0;color:inherit!important;font-size:var(--texte);line-height:1.3;font-weight:700;--p:var(--police-texte);white-space:nowrap;text-align:left;cursor:pointer;box-shadow:none}
+.fm .sf-col a:hover,.fm .sf-col .sf-don:hover{color:#fff!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.fm .sf-col a.sf-billet{color:var(--soleil)!important}
+.fm .sf-bottom{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 30px;padding:20px 0 26px;border-top:2px solid rgba(255,255,255,.22);font-size:var(--note);line-height:1.4;color:inherit}
+.fm .sf-legal,.fm .sf-lang{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.fm .sf-legal .lgl-link,.fm .sf-lang a{font-size:var(--note);line-height:1.4;padding:4px 0;min-height:0;background:none;color:inherit;font-weight:400}
+.fm .sf-lang a[aria-current]{color:#fff;font-weight:700!important;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+@media(max-width:1000px){.fm .sf-mail-full{display:none}.fm .sf-mail-short{display:inline}.fm .sf-col a,.fm .sf-col .sf-don{white-space:normal;text-wrap:balance}}
+@media(max-width:760px){
+  .fm .sf-top{grid-template-columns:minmax(0,1fr);gap:28px;padding:38px 0 30px}
+  .fm .sf-main{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);justify-content:stretch;gap:26px 18px;padding:28px 0 26px}
+  .fm .sf-logo img{width:138px}
+  .fm .sf-col,.fm .sf-col-pro,.fm .sf-col-contact{grid-column:auto;display:block}.fm .sf-col-pro ul{display:block}
+  .fm .sf-col h4{margin-bottom:6px}
+  .fm .sf-col a,.fm .sf-col .sf-don{padding:9px 0;white-space:normal;text-wrap:balance;font-size:16px}
+  .fm .sf-mail-full{display:none}.fm .sf-mail-short{display:inline}
+  .fm .sf-bottom{display:grid;gap:8px;padding:20px 0 26px}.fm .sf-lang{order:-1;gap:4px 26px}.fm .sf-lang a{font-size:16px;padding:8px 0;font-weight:700}.fm .sf-legal .lgl-link{padding:9px 0}
+}
+@media(prefers-reduced-motion:reduce){.fm *,.fm *::before,.fm *::after{animation:none!important;transition:none!important}}
+
+/* ---------- liste de questions, ou toute liste qui s'ouvre : traits d'encre et « + » tracé ---------- */
+.fm .questions details{position:relative;padding:0 0 3px}
+.fm .questions details::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--encre);-webkit-mask:var(--ligne) 0 0/100% 100% no-repeat;mask:var(--ligne) 0 0/100% 100% no-repeat}
+.fm .questions summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px;padding:12px 0;font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--texte);line-height:var(--i-info)}
+.fm .questions summary::-webkit-details-marker{display:none}
+.fm .questions summary svg{flex:none;width:23px;height:23px;transition:transform .2s}
+.fm .questions details[open] summary svg{transform:rotate(45deg)}
+.fm .questions summary:hover{text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:4px}
+.fm .questions .faq-a{padding:0 40px 18px 0;font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .questions .faq-a p{margin:0 0 .6em}
+.fm .questions .faq-a a{color:inherit;font-weight:var(--gras-petit);--p:var(--police-titre)}
+@media(max-width:900px){.fm .questions .faq-a{padding-right:0}}
+
+/* ---------- tête des pages intérieures : bleu de l'affiche, date et lieu, achat, une marguerite propre à la page ---------- */
+.fm .tete{position:relative;isolation:isolate;overflow:hidden;color:#fff;padding:calc(84px + var(--moyen)) 0 calc(var(--grand)*.9);font-size:16px}
+.fm .tete .wrap{position:relative;z-index:4}
+.fm .tete h1{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre);color:#fff;margin:0;max-width:9.93em;text-wrap:balance}
+/* ordinateur : le titre et les écarts d'une tête de page suivent aussi la hauteur de l'écran, pour que la date, le bouton et les onglets de l'Espace Pro restent dans le premier écran */
+@media(min-width:901px){.fm .tete:not(.artiste){--titre:clamp(46px,min(6.2vw,10.6svh),92px);--geant:clamp(80px,min(11.4vw,19.8svh),168px);--moyen:clamp(16px,min(2.5vw,2.6svh),36px)}.fm .tete.pro .pro-texte{padding-bottom:min(calc(var(--moyen)*1.6),3.2svh)}}
+/* titre, phrase, date, bouton : le même écart entre les quatre, sur toutes les pages */
+.fm .tete h1+.chapo,.fm .tete h1+.tete-quand,.fm .tete .chapo+.tete-quand,.fm .tete .tete-quand+.chapo{margin-top:var(--moyen)}
+.fm .tete .tete-quand{font-size:var(--texte);line-height:var(--i-lecture);margin:var(--moyen) 0 0;color:#fff}
+.fm .tete .tete-quand b{font-size:var(--info);letter-spacing:var(--l-info);line-height:var(--i-info);color:var(--soleil)}
+.fm .tete .tete-quand b{display:inline-block;padding-bottom:.3em}
+.fm .tete .achat{margin-top:var(--moyen)}
+.fm .tete :focus-visible{outline-color:#fff}
+@media(max-width:900px){.fm .tete{padding:104px 0 calc(var(--grand)*.9)}.fm .tete .foule{font-size:16px}}
+/* Espace Pro : sur une tablette, les cinq onglets tiennent sur la ligne, aucun n'est coupé */
+@media(min-width:640px) and (max-width:900px){.fm .pro-onglets .wrap .pro-onglets-liste{-webkit-mask:none;mask:none;margin-left:-10px;padding-left:0;overflow:visible}.fm .pro-onglets .wrap .pro-onglets-liste::after{content:none}.fm .pro-onglets .wrap .pro-onglets-liste a{padding:0 clamp(8px,1.75vw,16px)}.fm .pro-onglets .wrap .pro-onglets-liste a[aria-current]{padding:0 clamp(14px,2.3vw,20px) 0 clamp(16px,2.6vw,22px)}}
+/* écarts communs dans une bande */
+.fm .bande h2+.chapo,.fm .bande .chapo+p{margin-top:var(--serre)}
+.fm .bande .questions{margin-top:var(--moyen)}
+
+/* la mention posée sur une image dessinée (« Vue d'artiste du hall »), la même que sur l'accueil */
+.fm .vue{position:absolute;right:var(--moyen);bottom:var(--moyen);margin:0;padding:5px 9px;background:#F8F8F3;color:#15395B;z-index:1}.fm .avec-vue{position:relative;margin:0}
+
+/* ---------- le passage d'une page à l'autre : une porte qui s'ouvre ----------
+   La page suivante apparaît depuis le milieu, comme derrière deux battants (un quart de seconde, en cinq images). Rien n'attend, rien ne se charge en plus. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-group(root){animation:none}
+::view-transition-image-pair(root){isolation:auto}
+::view-transition-old(root){animation:none;mix-blend-mode:normal;z-index:1}
+::view-transition-new(root){animation:porte .26s steps(6) both;mix-blend-mode:normal;z-index:2}
+@keyframes porte{from{clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}
+/* petit téléphone : la date passe à la ligne sans laisser sa virgule seule */
+@media(max-width:409px){.fm .tete-quand .vg{display:none}}
+/* petits téléphones : les deux boutons et le menu tiennent, jusqu'à 320 px */
+@media(max-width:374px){.fm .nav-mobile-actions{gap:6px}.fm .nav .nav-ticket-mobile,.fm .nav .nav-highlight-mobile{padding-left:9px;padding-right:9px;font-size:14px}.fm .nav .logo img{height:28px}}
+@media(max-width:345px){.fm .nav .logo{flex:none}.fm .nav .logo img{width:58px;height:auto}.fm .nav-mobile-actions{gap:4px}.fm .nav .nav-ticket-mobile,.fm .nav .nav-highlight-mobile{padding-left:7px;padding-right:7px;font-size:13px}}
+@media(max-width:345px){.fm .lgl-cookie{padding-left:10px;padding-right:10px}.fm .lgl-cookie .ck-row{gap:7px}.fm .lgl-cookie .ck-ok,.fm .lgl-cookie .ck-decline{padding-left:8px;padding-right:8px}}
+
+.fm input,.fm select,.fm textarea,.fm input::placeholder{font-family:var(--police-texte)!important}
+.lily{font-feature-settings:'calt' 1,'ss01' 1}
+/* équilibre : la typo FLORE pour les titres, la date, les noms et les boutons ; le menu, les petits liens et les mots en gras restent simples */
+.fm .nav-links a:not(.btn,.nav-highlight),.fm .nav-trigger,.fm .mobile-menu a:not(.btn),.fm .lien-main,.fm .surtitre,.fm p b,.fm p strong,.fm li b,.fm li strong,.fm .hero-billet em,.fm .hero-billet .hb-sous,.fm .lien-main span,.fm .nav-programme,.fm footer a,.fm .cookie-banner button,.fm summary{font-family:'Inter FLORE',system-ui,sans-serif!important;font-weight:700!important}
+/* mots en gras et liens dans une phrase, questions d'une liste : ce sont des phrases, donc Inter gras, jamais la typo des titres au milieu d'une ligne */
+.fm dd :is(b,strong),.fm dd :is(b,strong) *,.fm p :is(b,strong) *,.fm li :is(b,strong) *,.fm p a:not(.btn,.lien-main,.gb-souche),.fm p a:not(.btn,.lien-main,.gb-souche) *,.fm dd a:not(.btn,.lien-main),.fm .questions summary>span,.fm .questions summary>span *{font-family:var(--police-texte)!important;font-weight:700!important}
+/* la date de FLORE, partout pareille : la typo des titres, en lime */
+.fm .tete .tete-quand b,.fm .tete .tete-quand b *,.fm .cz-quand strong,.fm .bb-quand strong{font-family:var(--police-titre)!important;font-weight:var(--gras-titre)!important}
+.fm p :is(b,strong):is(.titre,.geant,.info),.fm p :is(b,strong):is(.titre,.geant,.info) *,.fm p:is(.titre,.geant) :is(b,strong),.fm p:is(.titre,.geant) :is(b,strong) *{font-family:var(--police-titre)!important;font-weight:var(--gras-titre)!important}
+
+/* une question ou un lien de menu qui passe à la ligne : l'interligne d'un texte, pas celui d'un titre */
+.fm .questions summary,.fm .mobile-menu a:not(.btn){line-height:1.25!important}
+
+/* toutes les cartes du site : le bleu de FLORE sur le fond seulement ; l'épingle et la bulle gardent leurs couleurs */
+body .leaflet-container{background:#C2DBEB}
+body .leaflet-container .leaflet-tile-pane{filter:grayscale(1) contrast(1.15) brightness(.78) sepia(.5) hue-rotate(160deg) saturate(1)}
+
+/* ---------- carte : on part de la France entière, l'étiquette dit où est FLORE ---------- */
+.fm .leaflet-tooltip.carte-flore{background:var(--encre);color:#fff;border:0;border-radius:2px;box-shadow:none;padding:6px 10px;font:700 14px/1.2 Inter,sans-serif;font-family:var(--police-texte,inherit)}.fm .leaflet-tooltip.carte-flore b{color:var(--soleil)}.fm .leaflet-tooltip-top.carte-flore::before{border-top-color:var(--encre)}
+
+/* carte à offrir : lien masqué pour le moment */
+.fm .drawer-noel{display:none!important}

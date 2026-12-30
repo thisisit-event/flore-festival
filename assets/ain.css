@@ -1,0 +1,51 @@
+/* /ain/ : l'arrivée depuis les affiches de rue de l'Ain (QR code). Le sans gluten n'est révélé que plus bas, à dessein. Tailles et écarts viennent de fait-main.css. */
+.fm.ain{overflow-x:clip}
+/* en-tête court, sans menu, à dessein */
+.lite-nav .wrap{padding:0}
+/* l'achat du premier écran suffit : ce bouton suit la lecture, dès que l'autre n'est plus à l'écran */
+.lite-nav .btn-sun{position:fixed;z-index:60;right:var(--marge);top:16px;padding:13px 20px 12px;transition:opacity .15s}
+html:not(.fm-pret) .fm.ain .lite-nav .btn-sun,.fm.ain.achat-visible .lite-nav .btn-sun,.fm.ain.pied-visible .lite-nav .btn-sun{opacity:0;pointer-events:none;visibility:hidden}
+/* ---------- premier écran : la vraie salle, celle où ça se passe ---------- */
+.ain-tete{position:relative;overflow:hidden;min-height:min(100svh,900px);display:flex;align-items:center;background:#0B1A33;padding:var(--moyen) 0;font-size:clamp(12px,min(max(14px,1.28vw),2.25svh),20px)}
+/* à l'ordinateur, le bouton d'achat et l'herbe tiennent dans la hauteur de l'écran (680 px et plus) */
+@media(min-width:901px){.ain-tete{--titre:min(clamp(37px,5.3vw,77px),8.1svh);--info:min(clamp(23px,2.4vw,36px),3.9svh);--moyen:min(clamp(24px,2.5vw,36px),calc(3.3svh - 5px))}.ain-tete h1 img{max-width:26svh}}
+.ain-tete .wrap{position:relative;z-index:6;width:100%}
+.ain-tete .wrap>*{max-width:calc(50% - var(--moyen)/2)}
+.fm .ain-tete h1{margin:0}
+.ain-tete h1 img{display:block;width:clamp(150px,17vw,250px);height:auto}
+.fm .ain-promesse{margin:var(--moyen) 0 0;color:var(--soleil);max-width:9.4em;text-wrap:balance}
+.fm .ain-tete .surtitre{font-weight:var(--gras-titre);--p:var(--police-titre);margin-bottom:var(--moyen)}
+.ain-bas{display:grid;gap:var(--moyen);margin-top:var(--moyen)}
+.ain-quand{display:grid;gap:var(--serre);order:-1;font-size:var(--texte);line-height:var(--i-texte)}
+.fm .ain-quand p{margin:0}.ain-quand b{display:block;margin-bottom:6px}
+.ain-photo{position:absolute;inset:0;z-index:1}.ain-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.ain-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.78),rgba(6,16,34,.5) 46%,rgba(6,16,34,0) 78%)}
+/* ---------- suite ---------- */
+.ain-deux{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:center}
+.ain-objets{position:relative;min-height:clamp(220px,25vw,350px)}.ain-objets img{position:absolute;height:auto;width:62%}.ain-objets img:first-child{right:34%;bottom:-6%;width:52%}.ain-objets img:last-child{right:-4%;bottom:-16%}
+.fm .ain-final{color:#fff}.fm .ain-final h2{margin:0}.fm .ain-final .chapo{margin:var(--serre) 0 calc(var(--moyen)*1.3)}
+.fm .ain-fait h2{max-width:13.58em;margin:0;color:var(--soleil)}
+.fm .ain-fait .chapo{margin-top:var(--moyen)}
+@media(max-width:900px){
+  /* centré par ses marges : centré par transform, il sautait de côté au toucher */
+  .lite-nav .btn-sun{top:auto;bottom:16px;left:0;right:0;width:max-content;margin:0 auto;white-space:nowrap}
+  .fm.ain:has(.lgl-cookie.show) .lite-nav .btn-sun{display:none}
+  .ain-tete{display:block;padding:24px 0 74vw;min-height:0;font-size:14px}
+  .ain-tete .wrap>*{max-width:none}
+  .fm .ain-tete .surtitre{position:absolute;right:var(--marge);top:.9em;width:10.4em;margin:0;text-align:right}
+  .ain-deux{grid-template-columns:minmax(0,1fr)}
+  .ain-bas{gap:16px;margin-top:18px}.ain-quand{gap:12px}.fm .ain-promesse{margin-top:20px}
+  .ain-photo{top:auto;height:104vw;-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}.ain-photo::after{content:none}
+  .ain-objets{min-height:52vw;margin-top:var(--serre)}
+}
+/* téléphone peu haut : l'achat passe avant le texte, au-dessus du bandeau de cookies */
+@media(max-width:600px) and (max-height:690px){
+  .ain-tete .wrap{display:flex;flex-direction:column}.ain-bas{display:contents}
+  .ain-quand{order:0;margin-top:18px}.ain-tete .achat{order:1;margin-top:18px}.fm .ain-tete .chapo{order:2;margin-top:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* « g » au-dessus de « l » : un souffle de plus, sinon les lettres se touchent */
+.fm.ain h2{line-height:calc(var(--i-titre) + .01)}
+
+.fm .ain-promesse{color:#fff}.fm .ain-quand b{color:var(--soleil)}   /* la date de FLORE, partout pareille */
+.fm .ain-final h2{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre)}

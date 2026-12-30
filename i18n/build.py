@@ -19,6 +19,7 @@ ajouter son entrée dans LANGUAGES ci-dessous.
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 I18N = Path(__file__).resolve().parent
@@ -63,7 +64,7 @@ def esc(s):
 
 
 def flag_img(country):
-    return f'<img class="lang-flag" src="https://enjoylife.b-cdn.net/Flore/web/drapeau-{country}-flore-festival.webp" alt="" loading="lazy">'
+    return ''  # aucun drapeau, comme sur la page française
 
 
 def build_lang_dropdown_html(current_code):
@@ -72,7 +73,7 @@ def build_lang_dropdown_html(current_code):
         if code == current_code:
             continue
         country, name, path = LANGUAGE_LABELS[code]
-        items.append(f'            <a href="{path}">{flag_img(country)} {name}</a>')
+        items.append(f'            <a href="{path}">{name}</a>')
     return "\n".join(items)
 
 
@@ -82,7 +83,7 @@ def build_mobile_lang_links_html(current_code):
         if code == current_code:
             continue
         country, name, path = LANGUAGE_LABELS[code]
-        items.append(f'  <a class="m-sub" href="{path}">{flag_img(country)} {name}</a>')
+        items.append(f'  <a class="m-sub" href="{path}">{name}</a>')
     return "\n".join(items)
 
 
@@ -110,11 +111,27 @@ def build_cards_html(cards):
 
 
 def build_geo_chips_html(chips):
-    items = "\n".join(
-        f'      <span class="geo-chip"><span class="gc-ic">{c["icon"]}</span>{esc(c["label"])}</span>'
-        for c in chips
-    )
-    return f'    <div class="geo-chips" data-aos="fade-up">\n{items}\n    </div>'
+    return '      <ul class="lg-chips">' + "".join(f'<li>{esc(c["label"])}</li>' for c in chips) + "</ul>"
+
+
+def build_date_billet(date):
+    """« Saturday 17 April 2027 » : le jour en grand au milieu, comme sur le billet de l'accueil."""
+    avant, apres = re.match(r"(.*?)\s*17\.?\s*(.*)", date).groups()
+    apres = re.sub(r"\bde ", "", apres)  # espagnol : « 17 de abril de 2027 » devient « 17 / abril 2027 » sur le billet
+    return f'<span>{esc(avant.rstrip(","))}</span> <b>17</b> <span>{esc(apres)}</span>'
+
+
+def build_tag(phrase):
+    """L'étiquette du premier écran : deux lignes au téléphone, coupées au plus égal."""
+    mots = phrase.split(" ")
+    k = min(range(1, len(mots)), key=lambda i: max(len(" ".join(mots[:i])), len(" ".join(mots[i:]))))
+    return f'<span class="tenu">{esc(" ".join(mots[:k]))}</span> <br><span class="tenu">{esc(" ".join(mots[k:]))}</span>'
+
+
+def build_tagline(phrase):
+    """Deux temps, deux lignes : on coupe après la virgule."""
+    a, _, z = phrase.partition(", ")
+    return f'<span class="tenu">{esc(a)},</span> <span class="tenu">{esc(z)}</span>'
 
 
 def build_faq_items_html(items):
@@ -122,9 +139,10 @@ def build_faq_items_html(items):
     # 14 réponses ouvertes d'un coup faisaient une page sans fin sur téléphone.
     blocks = []
     for item in items:
+        ouverte = "" if blocks else " open"
         blocks.append(
-            '      <details class="faq-item">\n'
-            f'        <summary><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>{esc(item["q"])}</summary>\n'
+            f'      <details{ouverte}>\n'
+            f'        <summary>{esc(item["q"])}<svg class="d plus" aria-hidden="true"><use href="/assets/fait-main/signes.svg#plus"/></svg></summary>\n'
             f'        <div class="faq-a">{esc(item["a"])}</div>\n'
             '      </details>'
         )
@@ -179,9 +197,16 @@ def render(content, hreflang_block):
         "{{MOBILE_LANG_LINKS_HTML}}": build_mobile_lang_links_html(content["lang_code"]),
         "{{CURRENT_LANG_FLAG_HTML}}": flag_img(LANGUAGE_LABELS[content["lang_code"]][0]),
         "{{WEEZEVENT_LOCALE}}": WEEZEVENT_LOCALES[content["lang_code"]],
-        "{{HERO_TAG}}": esc(content["hero"]["tag"]),
+        "{{HERO_TAG}}": build_tag(content["hero"]["tag"]),
+        "{{SCENE_SCHAR}}": {"en":"Every concert takes place<br>on the Scène Schär","it":"Tutti i concerti si tengono<br>sulla Scène Schär","es":"Todos los conciertos son<br>en la Scène Schär","de":"Alle Konzerte finden<br>auf der Scène Schär statt"}[content["lang_code"]],
+        # Le mot du calendrier et les sites des partenaires, dans la langue de la page quand elle existe
+        "{{CAL_DESC}}": quote(content["home"]["footer"]["brand_text"]),
+        "{{SCHAR_URL}}": "https://www.schaer.com/" + {"en": "en-int", "it": "it-it", "de": "de-de", "es": "es-es"}[content["lang_code"]],
+        "{{GUTSENSE_URL}}": "https://www.gut-sense.com/" + ("de-de" if content["lang_code"] == "de" else "fr-fr"),
         "{{HERO_SR_TITLE}}": esc(content["hero"]["sr_title"]),
         "{{HERO_TAGLINE}}": esc(content["hero"]["tagline"]),
+        "{{HERO_TAGLINE_HTML}}": build_tagline(content["hero"]["tagline"]),
+        "{{DATE_BILLET_HTML}}": build_date_billet(content["home"]["hero"]["date_value"]),
         "{{HERO_LEDE}}": esc(content["hero"]["lede"]),
         "{{HERO_COUNTDOWN_INTRO}}": esc(content["hero"]["countdown_intro"]),
         "{{HERO_CTA_PRIMARY}}": esc(content["hero"]["cta_primary"]),
@@ -225,6 +250,8 @@ def render(content, hreflang_block):
         "{{PASS_KIDS_TAG}}": esc(content["tickets"]["pass_kids_tag"]),
         "{{PASS_INFANT_TAG}}": esc(content["tickets"]["pass_infant_tag"]),
         "{{DRAWER_CLOSE_LABEL}}": esc(content["tickets"]["drawer_close"]),
+        "{{DRAWER_NOTE}}": esc(content["tickets"]["drawer_note"]),
+        "{{DRAWER_DATE}}": esc(content["home"]["hero"]["date_value"]),
         "{{TICKETS_SOLDOUT}}": esc(content["tickets"]["soldout_ribbon"]),
         "{{TICKETS_SOLDOUT_TAG}}": esc(content["tickets"]["soldout_tag"]),
         "{{WL_TITLE}}": esc(content["tickets"]["wl_title"]),

@@ -12,7 +12,7 @@
 <meta name="keywords" content="FLORE festival accès, festival transport, bus Rubis Bourg-en-Bresse, hébergement festival, accessibilité festival, parking festival">
 <meta name="author" content="MG Entertainment">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#2D5479">
+<meta name="theme-color" content="#0C5D8E">
 <link rel="canonical" href="https://flore-festival.fr/infos-pratiques/">
 <link rel="alternate" hreflang="fr" href="https://flore-festival.fr/infos-pratiques/">
 
@@ -38,13 +38,14 @@
 <meta name="twitter:image" content="https://enjoylife.b-cdn.net/Flore/mail-flore-festival.png">
 <meta name="twitter:image:alt" content="FLORE Festival - logo">
 
-<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
+<link rel="preconnect" href="https://enjoylife.b-cdn.net">
 <link rel="preconnect" href="https://widget.weezevent.com">
 <link rel="preconnect" href="https://www.weezevent.com">
 <link rel="preconnect" href="https://api.weezevent.com">
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
+<link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
+<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="stylesheet" href="/assets/pieces.css?v=502faa51c">
+<link rel="stylesheet" href="/assets/infos.css?v=aae30c772">
 
 <script type="application/ld+json">
 {
@@ -57,7 +58,7 @@
 }
 </script>
 </head>
-<body>
+<body class="fm">
 
 <div class="sky-bg"></div>
 <div class="grain" aria-hidden="true"></div>
@@ -94,318 +95,81 @@
 
 <!-- ===================== NAV ===================== -->
 <div id="site-nav"></div>
-<script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261225cz"></script>
+<script src="/assets/gate.js?v=44cd37487"></script>
+<script src="/assets/nav-fait-main.js?v=daa85c7d5"></script>
 
 <!-- ===================== INTRO ===================== -->
-<header class="page-hero" id="top" style="--hero-img:url('https://enjoylife.b-cdn.net/Flore/web/bourg-en-bresse-avenue-alsace-lorraine-flore-festival.webp');--hero-pos:62%">
+<header class="tete deux bleu-affiche" id="top">
   <div class="wrap">
-    <div class="sec-head" data-aos="fade-up">
-      <span class="kicker"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Préparer sa venue</span>
-      <h1 style="font-size:clamp(2.4rem,5.4vw,4rem);color:var(--white);margin:14px 0">Tout pour venir <span class="hl">sereinement</span></h1>
-      <p style="font-size:1.12rem;color:rgba(255,255,255,.92);max-width:44em">Voiture, train, avion ou bus, hébergement, accessibilité, sécurité : on a pensé à tout pour que la seule chose qui te reste à faire, ce soit de profiter.</p>
-      <div class="ip-datelieu" data-aos="fade-up">
-        <div class="ip-dl-item">
-          <img class="ip-dl-ic" src="https://enjoylife.b-cdn.net/Flore/web/picto-programmation-flore-festival.webp" alt="">
-          <div><span class="ip-dl-label">Date</span><strong>Samedi 17 avril 2027</strong></div>
-        </div>
-        <div class="ip-dl-item">
-          <img class="ip-dl-ic" src="https://enjoylife.b-cdn.net/Flore/web/picto-lieu-flore-festival.webp" alt="">
-          <div><span class="ip-dl-label">Lieu</span><strong>Ainterexpo, Bourg-en-Bresse</strong></div>
-        </div>
-      </div>
-    </div>
+    <h1>Tout pour venir sereinement</h1>
+    <p class="tete-quand"><b>Samedi 17 avril 2027</b><br>Ainterexpo, <span class="tenu">Bourg-en-Bresse</span>, <span class="tenu">de 11h à 22h.</span> <span class="tenu">Tout se passe à l'intérieur.</span></p>
+    <div class="achat"><button type="button" class="btn btn-sun" data-open-drawer>Réserver ma place<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></button></div>
   </div>
+  <figure class="deux-img"><picture><source media="(max-width:900px)" srcset="/assets/fait-main/lieu/facade-tel-s.webp 700w, /assets/fait-main/lieu/facade-tel.webp 1000w" sizes="100vw"><img src="/assets/fait-main/lieu/facade-tel.webp" alt="L'entrée d'Ainterexpo, à Bourg-en-Bresse : une façade blanche et une enseigne noire" width="1000" height="1126" decoding="async"></picture></figure>
 </header>
-<style>
-  .ip-datelieu{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px}
-  .ip-dl-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:14px 22px}
-  .ip-dl-ic{font-size:1.6rem;line-height:1}
-  img.ip-dl-ic{width:44px;height:44px;object-fit:contain;flex-shrink:0}
-  .ip-dl-label{display:block;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:2px}
-  .ip-dl-item strong{color:#fff;font-size:1.05rem;font-family:'Telegraf',sans-serif}
-  @media(max-width:640px){.ip-datelieu{flex-direction:column}.ip-dl-item{padding:12px 18px}}
-  .v-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-  .v-link{display:inline-flex;align-items:center;gap:6px;font-family:'Telegraf',sans-serif;font-weight:700;font-size:.84rem;padding:9px 16px;border-radius:100px;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
-  .v-link:hover{transform:translateY(-2px)}
-  .v-link-primary{background:var(--sky-deep);color:#fff;box-shadow:0 8px 18px rgba(21,57,91,.22)}
-  .v-link-primary:hover{background:var(--navy)}
-  .v-link-ghost{background:var(--white);color:var(--ink);border:2px solid var(--line)}
-  .v-link-ghost:hover{border-color:var(--sky)}
-  .horaires-card{grid-column:span 2}
-  @media(max-width:680px){.horaires-card{grid-column:span 1}}
-  #acces .value-card,#loger .value-card{display:flex;flex-direction:column}
-  #acces .value-card .v-links,#loger .value-card .v-links,#loger .value-card>.btn{margin-top:auto;padding-top:14px}
-
-  .acces-map-wrap{margin-top:26px;position:relative}
-  #acces-map{height:380px;border-radius:24px;box-shadow:0 20px 56px rgba(21,57,91,.18);z-index:1}
-  .acces-map-cta{position:absolute;top:14px;right:14px;z-index:500;background:#fff;border:none;border-radius:100px;padding:9px 16px;font:inherit;font-size:.82rem;font-weight:700;color:#15395B;box-shadow:0 6px 18px rgba(21,57,91,.22);cursor:pointer;text-decoration:none;transition:transform .15s}
-  .acces-map-cta:hover{transform:translateY(-2px)}
-  .leaflet-control-zoom{border:none!important;border-radius:14px!important;overflow:hidden;box-shadow:0 6px 18px rgba(21,57,91,.22)!important}
-  .leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important;color:#15395B!important;font-size:1.1rem!important}
-  .leaflet-control-zoom a:hover{background:var(--sun-pale)!important}
-  .leaflet-popup-content-wrapper{border-radius:16px!important;box-shadow:0 16px 36px rgba(21,57,91,.22)!important}
-  .leaflet-popup-content{margin:14px 16px!important;font-family:'Telegraf',sans-serif}
-  .leaflet-popup-tip{box-shadow:0 4px 10px rgba(21,57,91,.1)!important}
-
-  .dog-card{padding:0 !important}
-  .dog-photo{position:relative}
-  .dog-photo-crop{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-md) var(--r-md) 0 0}
-  .dog-photo-crop img{width:100%;height:100%;object-fit:cover;object-position:57% 42%}
-  .dog-badge{position:absolute;left:20px;bottom:-22px;width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:var(--shadow-sm);background:#0B1832;z-index:2}
-  .dog-badge img{position:absolute;left:-230%;top:-33.33%;width:350.33%;max-width:none}
-  .dog-price{position:absolute;top:14px;right:14px;background:var(--sun);color:var(--navy);font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.05rem;line-height:1;border-radius:100px;padding:10px 16px;box-shadow:var(--shadow-sm);z-index:2;text-align:center}
-  .dog-price span{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--navy);opacity:.72;margin-top:3px}
-  .dog-content{padding:34px 26px 32px}
-  .dog-card h3{margin-top:6px}
-
-  @media(min-width:641px){
-    #loger .dog-card{flex-direction:row;align-items:stretch;flex-basis:100%;max-width:100%}
-    .dog-photo{flex:0 0 44%;max-width:44%}
-    .dog-photo-crop{aspect-ratio:auto;height:360px;border-radius:var(--r-md) 0 0 var(--r-md)}
-    .dog-content{flex:1;display:flex;flex-direction:column;padding:30px 30px 30px 34px}
-    .dog-content .v-links{margin-top:auto;padding-top:16px}
-  }
-</style>
 
 <!-- ===================== ACCÈS & TRANSPORT ===================== -->
-<section class="sec" id="acces" style="padding-top:76px">
-  <div class="wrap">
-    <div class="sec-head center" data-aos="fade-up">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Accès &amp; transport</span>
-      <h2>Tous les chemins mènent à <span class="hl">FLORE</span></h2>
-      <p>Rendez-vous à Ainterexpo, 25 avenue du Maréchal Juin, 01000 Bourg-en-Bresse : dans l'Ain, à la croisée de Lyon et Genève, un site facile d'accès quel que soit ton mode de transport.</p>
-    </div>
-    <div class="public-grid">
-      <div class="value-card" data-aos="fade-up">
-        <div class="v-ic" style="background:#E7F4FB"><img src="https://enjoylife.b-cdn.net/Flore/web/picto-voiture-flore-festival.webp" alt="" loading="lazy"></div>
-        <h3>En voiture</h3>
-        <p>Par l'A40/A39 (sortie 7) : 50 min depuis Lyon, 1h15 depuis Genève. Parking gratuit sur place, plus de 2 000 places.</p>
-        <div class="v-links">
-          <a class="v-link v-link-primary" href="https://www.google.com/maps/dir/?api=1&destination=Ainterexpo+25+avenue+du+Mar%C3%A9chal+Juin+01000+Bourg-en-Bresse" target="_blank" rel="noopener">Google Maps</a>
-          <a class="v-link v-link-ghost" href="https://waze.com/ul?q=Ainterexpo%2025%20avenue%20du%20Mar%C3%A9chal%20Juin%2001000%20Bourg-en-Bresse&navigate=yes" target="_blank" rel="noopener">Waze</a>
-        </div>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="60">
-        <div class="v-ic" style="background:#E7F4FB"><img src="https://enjoylife.b-cdn.net/Flore/web/picto-train-flore-festival.webp" alt="" loading="lazy"></div>
-        <h3>En train</h3>
-        <p>Gare de Bourg-en-Bresse, à quelques minutes du site : Lyon en TER (de 40 min à 1h), Genève et Paris en TGV direct (1h20 et 1h50).</p>
-        <div class="v-links">
-          <a class="v-link v-link-primary" href="https://www.sncf-connect.com/" target="_blank" rel="noopener">SNCF Connect</a>
-        </div>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="120">
-        <div class="v-ic" style="background:#E7F4FB"><img src="https://enjoylife.b-cdn.net/Flore/web/picto-avion-flore-festival.webp" alt="" loading="lazy"></div>
-        <h3>En avion</h3>
-        <p>Lyon-Saint Exupéry à environ 50 minutes du site, Genève à environ 1h15. Aérodrome de Bourg-Ceyzériat (20 min) pour l'aviation légère.</p>
-        <div class="v-links">
-          <a class="v-link v-link-primary" href="https://www.lyonaeroports.com/" target="_blank" rel="noopener">Lyon-Saint Exupéry</a>
-          <a class="v-link v-link-ghost" href="https://www.gva.ch/" target="_blank" rel="noopener">Genève Aéroport</a>
-        </div>
-      </div>
-      <div class="value-card" data-aos="fade-up">
-        <div class="v-ic" style="background:#FFF1CC"><img src="https://enjoylife.b-cdn.net/Flore/web/picto-bus-flore-festival.webp" alt="" loading="lazy"></div>
-        <h3>En bus</h3>
-        <p>Réseau Rubis, lignes 2 et 6, pour rejoindre le site depuis la gare ou le centre-ville.</p>
-        <div class="v-links">
-          <a class="v-link v-link-primary" href="https://www.rubis.grandbourg.fr/" target="_blank" rel="noopener">Réseau Rubis</a>
-        </div>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="60">
-        <div class="v-ic" style="background:#E4F2DA"><img src="https://enjoylife.b-cdn.net/Flore/web/picto-covoiturage-flore-festival.webp" alt="" loading="lazy"></div>
-        <h3>En covoiturage</h3>
-        <p>Une aire de covoiturage sur place pour partager le trajet et alléger le budget.</p>
-        <div class="v-links">
-          <a class="v-link v-link-primary" href="https://www.blablacar.fr/" target="_blank" rel="noopener">BlaBlaCar</a>
-        </div>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="120">
-        <div class="v-ic" style="background:#E4F2DA"><img src="https://enjoylife.b-cdn.net/Flore/web/picto-velo-flore-festival.webp" alt="" loading="lazy"></div>
-        <h3>À vélo</h3>
-        <p>Rubis'Vélo (41 stations, 1<sup>re</sup> demi-heure gratuite) dessert toute la ville. Parking vélo prévu à l'entrée du site.</p>
-        <div class="v-links">
-          <a class="v-link v-link-primary" href="https://www.rubis.grandbourg.fr/velo/" target="_blank" rel="noopener">Rubis'Vélo</a>
-        </div>
-      </div>
-    </div>
-    <div class="acces-map-wrap" data-aos="fade-up">
-      <a class="acces-map-cta" href="https://www.google.com/maps/dir/?api=1&destination=Ainterexpo+25+avenue+du+Mar%C3%A9chal+Juin+01000+Bourg-en-Bresse" target="_blank" rel="noopener">🔍 Itinéraire</a>
-      <div id="acces-map"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SE LOGER ===================== -->
-<section class="sec" id="loger" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head center" data-aos="fade-up">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Se loger</span>
-      <h2>Reste <span class="hl">tout le week&#8209;end</span></h2>
-      <p>FLORE, c'est une journée, mais la région se savoure plus longtemps. De quoi prolonger la fête.</p>
-    </div>
-    <div class="public-grid">
-      <div class="value-card" data-aos="fade-up">
-        <div class="v-ic" style="background:#E7F4FB"><img src="https://enjoylife.b-cdn.net/Flore/web/picto-hotel-flore-festival.webp" alt="" loading="lazy"></div>
-        <h3>Hôtels</h3>
-        <p>Dans les environs, selon ton budget.</p>
-        <div class="v-links">
-          <a class="v-link v-link-primary" href="https://www.booking.com/searchresults.html?ss=Bourg-en-Bresse" target="_blank" rel="noopener">Booking.com</a>
-        </div>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="60">
-        <div class="v-ic" style="background:#E4F2DA"><img src="https://enjoylife.b-cdn.net/Flore/web/picto-gite-flore-festival.webp" alt="" loading="lazy"></div>
-        <h3>Gîtes &amp; chambres d'hôtes</h3>
-        <p>La région regorge de gîtes au calme, parfaits entre copines ou en famille pour faire du festival un vrai week-end.</p>
-        <div class="v-links">
-          <a class="v-link v-link-primary" href="https://www.airbnb.fr/s/Bourg-en-Bresse--France/homes" target="_blank" rel="noopener">Airbnb</a>
-          <a class="v-link v-link-ghost" href="https://www.gites-de-france-ain.com/" target="_blank" rel="noopener">Gîtes de France</a>
-        </div>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="120">
-        <div class="v-ic" style="background:#FFF1CC"><img src="https://enjoylife.b-cdn.net/Flore/web/picto-weekend-flore-festival.webp" alt="" loading="lazy"></div>
-        <h3>Le week&#8209;end FLORE</h3>
-        <p>On t'a préparé un guide pour transformer ta venue en escapade : que voir, où dormir, quoi faire autour du festival.</p>
-        <a href="/sejour/" class="btn btn-sun">Découvrir le week-end</a>
-      </div>
-      <div class="value-card dog-card" data-aos="fade-up" data-aos-delay="180">
-        <div class="dog-photo">
-          <div class="dog-photo-crop">
-            <img src="https://enjoylife.b-cdn.net/Flore/web/pension-canine-bonnes-pattes-flore-festival.webp" alt="Gwenaëlle et son chien, Bonnes Pattes de l'Ain" loading="lazy">
-          </div>
-          <div class="dog-badge">
-            <img src="https://enjoylife.b-cdn.net/Flore/web/flyer-bonnes-pattes-flore-festival.webp" alt="" loading="lazy">
-          </div>
-          <div class="dog-price">15 euros<span>la journée</span></div>
-        </div>
-        <div class="dog-content">
-        <h3>Une pension pour votre chien, le temps de la fête</h3>
-        <p>Vous venez de loin en famille et votre chien fait partie du voyage&nbsp;? Chez <strong>Bonnes Pattes de l'Ain</strong>, à Monthieux, à environ 40 minutes d'Ainterexpo, Gwenaëlle l'accueille pour la journée dans sa maison familiale&nbsp;: un hectare pour courir, des copains à quatre pattes, une baignade s'il fait chaud. Vous profitez de FLORE l'esprit tranquille, il vous raconte sa journée le soir, sur simple réservation par SMS.</p>
-        <div class="v-links">
-          <a class="v-link v-link-primary" href="https://www.bonnespattesdelain.fr" target="_blank" rel="noopener">bonnespattesdelain.fr</a>
-          <a class="v-link v-link-ghost" href="sms:0695051722">SMS 06 95 05 17 22</a>
-        </div>
-        </div>
-      </div>
-    </div>
+<section class="bande" id="acces">
+  <div class="wrap acces-fm">
+    <div class="acces-tete"><h2>Accès et&nbsp;transport</h2><p class="chapo">Ainterexpo, le parc des expositions (et non la salle Ekinox voisine)&nbsp;: <span class="tenu">25 avenue du Maréchal Juin</span>, 01000&nbsp;<span class="tenu">Bourg-en-Bresse</span>.</p></div>
+    <div class="acces-carte"><div id="acces-map" role="region" aria-label="Carte : Ainterexpo, Bourg-en-Bresse"></div><p class="liens"><a class="lien-main" href="https://www.google.com/maps/dir/?api=1&destination=Ainterexpo+25+avenue+du+Mar%C3%A9chal+Juin+01000+Bourg-en-Bresse" target="_blank" rel="noopener"><span>Itinéraire</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p></div>
+    <ul class="facons"><li><h3>En voiture</h3><div><p>Par l'A40/A39 (sortie 7) : 50 min depuis Lyon, 1h15 depuis Genève. Parking gratuit sur place, plus de 2&nbsp;000 places. <a href="/venir-de-suisse/">Venir de Suisse</a></p><p class="liens"><a class="lien-main" href="https://www.google.com/maps/dir/?api=1&destination=Ainterexpo+25+avenue+du+Mar%C3%A9chal+Juin+01000+Bourg-en-Bresse" target="_blank" rel="noopener"><span>Google Maps</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a><a class="lien-main" href="https://waze.com/ul?q=Ainterexpo%2025%20avenue%20du%20Mar%C3%A9chal%20Juin%2001000%20Bourg-en-Bresse&navigate=yes" target="_blank" rel="noopener"><span>Waze</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p></div></li><li><h3>En train</h3><div><p>Gare de <span class="tenu">Bourg-en-Bresse</span>, à 10 minutes du site en bus. Lyon en TER (de 40 min à 1h), Genève et Paris en TGV direct (1h20 à 1h30, et 1h50). Pour rentrer, regarde l'heure du dernier train avant de réserver.</p><p class="liens"><a class="lien-main" href="https://www.sncf-connect.com/" target="_blank" rel="noopener"><span>SNCF Connect</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p></div></li><li><h3>En avion</h3><div><p>Lyon-Saint Exupéry à environ 50 minutes du site, Genève à environ 1h15.</p><p class="liens"><a class="lien-main" href="https://www.lyonaeroports.com/" target="_blank" rel="noopener"><span>Lyon-Saint Exupéry</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a><a class="lien-main" href="https://www.gva.ch/" target="_blank" rel="noopener"><span>Genève Aéroport</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p></div></li><li><h3>En bus</h3><div><p>Réseau Rubis, lignes 2 et 6, depuis la gare ou le <span class="tenu">centre-ville</span>. Le soir, Rubis'Plus Time se réserve à l'avance dans l'application Rubis'Plus.</p><p class="liens"><a class="lien-main" href="https://www.rubis.grandbourg.fr/" target="_blank" rel="noopener"><span>Réseau Rubis</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p></div></li><li><h3>En covoiturage</h3><div><p>Une aire de covoiturage sur place pour partager le trajet et alléger le budget.</p><p class="liens"><a class="lien-main" href="https://www.blablacar.fr/" target="_blank" rel="noopener"><span>BlaBlaCar</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p></div></li><li><h3>À vélo</h3><div><p>Une station Rubis'Vélo et un parking vélo à l'entrée du site. 41 stations en ville, première <span class="tenu">demi-heure</span> gratuite.</p><p class="liens"><a class="lien-main" href="https://www.rubis.grandbourg.fr/velo/" target="_blank" rel="noopener"><span>Rubis'Vélo</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p></div></li></ul>
   </div>
 </section>
 
 <!-- ===================== SUR PLACE ===================== -->
-<section class="sec" id="sur-place" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head center" data-aos="fade-up">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Sur place</span>
-      <h2>Une journée <span class="hl">sans accroc</span></h2>
+<section class="bande bleu-affiche sur-nuit" id="sur-place">
+  <div class="wrap place-fm">
+    <div><h2>Sur place</h2></div>
+    <div class="horaires"><p class="geant">11h à 22h</p>
+      <div class="barres"><p><span>Pass Journée, 11h à&nbsp;22h&nbsp;: 35&nbsp;€,&nbsp;ou&nbsp;29,99&nbsp;€&nbsp;à&nbsp;deux</span><i style="--a:0%;--b:100%;--c:var(--soleil)"></i></p><p><span>Pass Soirée, 18h à 22h : 19,99 €</span><i style="--a:63.6%;--b:36.4%;--c:#fff"></i></p><p class="barres-h" aria-hidden="true"><b>11h</b><b style="left:63.6%">18h</b><b style="right:0">22h</b></p></div>
+      <div class="achat"><button type="button" class="btn btn-sun" data-open-drawer>Réserver ma place<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></button></div>
     </div>
-    <div class="infos-grid">
-      <div class="info-card horaires-card" data-aos="fade-up">
-        <div class="i-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-        <h4>Horaires</h4>
-        <div class="big">11 h-22 h</div>
-        <p>Deux façons de vivre FLORE : la journée complète, ou juste la soirée.</p>
-        <div class="horaires-timeline">
-          <div class="ht-row">
-            <span class="ht-row-label"><span class="ht-dot ht-dot-day"></span>Pass Journée · 11h→22h</span>
-            <div class="ht-track"><div class="ht-bar ht-bar-day"></div></div>
-          </div>
-          <div class="ht-row">
-            <span class="ht-row-label"><span class="ht-dot ht-dot-eve"></span>Pass Soirée · 18h→22h</span>
-            <div class="ht-track"><div class="ht-bar ht-bar-eve"></div></div>
-          </div>
-          <div class="ht-marks"><span>11h</span><span>18h</span><span>22h</span></div>
-        </div>
-      </div>
-      <div class="info-card" data-aos="fade-up" data-aos-delay="180">
-        <div class="i-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
-        <h4>Restauration</h4>
-        <div class="big">Sans gluten et sans lactose</div>
-        <p>Tout le food court et le bar sont entièrement sans gluten et sans lactose, vérifiés par FLORE avant le festival. <a href="/sans-gluten-sans-lactose/" style="color:var(--sky-deep);font-weight:700">En savoir plus</a></p>
-      </div>
-      <div class="info-card" data-aos="fade-up">
-        <div class="i-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
-        <h4>Objets interdits</h4>
-        <div class="big">Pour la sécurité de tous</div>
-        <p>Objets dangereux, verre, boissons et nourriture de l'extérieur interdits, sauf repas de bébé et régime médical. Gourde vide bienvenue. Le règlement complet sera publié avant l'événement.</p>
-      </div>
-      <div class="info-card" data-aos="fade-up" data-aos-delay="180">
-        <div class="i-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5M15 20c0-2 1-3.5 3-3.5"/></svg></div>
-        <h4>Famille &amp; enfants</h4>
-        <div class="big">Gratuit pour les -6 ans</div>
-        <p>Tarif Enfant de 6 à 14 ans : 10 € la journée, 5 € le soir. Gratuit en dessous. Un festival pensé pour les familles, poussettes bienvenues, espace pour souffler.</p>
-      </div>
-    </div>
+    <ul class="regles"><li><h3>Restauration</h3><p>Le food court et les bars sont entièrement sans gluten et sans lactose, vérifiés par FLORE avant le festival. <a href="/sans-gluten-sans-lactose/#garantie">Comment on le vérifie</a></p></li><li><h3>Objets interdits</h3><p>Objets dangereux, verre, boissons et nourriture de l'extérieur, sauf repas de bébé et régime médical. Gourde vide bienvenue&nbsp;: l'eau potable est gratuite. Le règlement complet sera publié avant l'événement.</p></li><li><h3>Famille et enfants</h3><p>Gratuit avant 6 ans, avec un billet Bambin à 0&nbsp;€ à prendre sur la billetterie. De 6 à 14 ans&nbsp;: 10&nbsp;€ la journée, 5&nbsp;€ le soir. Les moins de&nbsp;16&nbsp;ans viennent avec un adulte. Les poussettes sont les bienvenues, et pense au casque <span class="tenu">anti-bruit</span>.</p></li><li><h3>Payer</h3><p>Carte ou espèces selon le stand, pas de jetons ni de carte à recharger. Prévois un peu de monnaie.</p></li><li><h3>Sortir et revenir</h3><p>Oui, avec le bracelet FLORE posé à ta première entrée.</p></li><li><h3>Vestiaire</h3><p>Pas pour l'instant. Tout le festival se tient à l'intérieur&nbsp;: viens léger.</p></li></ul>
+    <p class="liens regles-plan"><a class="lien-main" href="/programme/?plan=services"><span>Entrée, toilettes&nbsp;: voir le plan</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ===================== SE LOGER ===================== -->
+<section class="bande" id="loger" style="--fond:var(--papier-2)">
+  <div class="wrap loger-fm">
+    <div><h2>Se loger</h2></div>
+    <div><h3>Hôtels</h3><p>Pour la nuit du samedi 17 au dimanche 18 avril.</p><p class="liens"><a class="lien-main" href="https://www.booking.com/searchresults.html?ss=Bourg-en-Bresse&checkin=2027-04-17&checkout=2027-04-18" target="_blank" rel="noopener"><span>Booking.com</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p></div>
+    <div><h3>Gîtes &amp; chambres d’hôtes</h3><p>La région regorge de gîtes au calme, parfaits entre copines ou en famille pour faire du festival un vrai <span class="tenu">week-end</span>.</p><p class="liens"><a class="lien-main" href="https://www.airbnb.fr/s/Bourg-en-Bresse--France/homes?checkin=2027-04-17&checkout=2027-04-18" target="_blank" rel="noopener"><span>Airbnb</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a><a class="lien-main" href="https://www.gites-de-france-ain.com/" target="_blank" rel="noopener"><span>Gîtes de France</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p></div>
+    <div class="loger-we"><h3>Le <span class="tenu">week-end</span> FLORE</h3><p>On t'a préparé un guide pour transformer ta venue en escapade : que voir et quoi faire autour du festival.</p><p class="liens"><a class="lien-main" href="/sejour/"><span>Découvrir le week-end</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p></div>
+  </div>
+  <div class="chien">
+    <figure><img src="https://enjoylife.b-cdn.net/Flore/web/pension-canine-bonnes-pattes-flore-festival.webp" alt="Gwenaëlle et son chien, Bonnes Pattes de l'Ain" loading="lazy"><figcaption class="etiq">15&nbsp;€ <span class="tenu">la journée</span></figcaption></figure>
+    <div class="chien-texte"><h3>Une pension pour ton chien, le temps de la fête</h3><p>Les animaux ne sont pas admis au festival, sauf les chiens d'assistance. Chez <strong>Bonnes Pattes de l'Ain</strong>, à Monthieux, à environ 40 minutes d'Ainterexpo, Gwenaëlle accueille le tien pour la journée dans sa maison familiale&nbsp;: un hectare pour courir, des copains à quatre pattes, une baignade s'il fait chaud. Tu profites de FLORE l'esprit tranquille, et il te raconte sa journée le soir. Réservation par SMS.</p><p class="liens"><a class="lien-main" href="https://www.bonnespattesdelain.fr" target="_blank" rel="noopener"><span>bonnespattesdelain.fr</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a><a class="lien-main" href="sms:0695051722"><span>SMS 06 95 05 17 22</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p></div>
   </div>
 </section>
 
 <!-- ===================== ACCESSIBILITÉ ===================== -->
-<section class="sec" id="accessibilite" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head center" data-aos="fade-up">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Accessibilité</span>
-      <h2>Une fête pour <span class="hl">vraiment tout le monde</span></h2>
-      <p>L'inclusion est notre raison d'être. Elle ne s'arrête pas à l'assiette.</p>
-    </div>
-    <div class="promesse-grid">
-      <div class="value-card" data-aos="fade-up">
-        <div class="v-ic" style="background:#E7F4FB"><img src="https://enjoylife.b-cdn.net/Flore/web/picto-accessibilite-flore-festival.webp" alt="" loading="lazy"></div>
-        <h3>Accès PMR</h3>
-        <p>Site de plain-pied, cheminements adaptés, plateformes et sanitaires accessibles, places dédiées aux personnes à mobilité réduite et à leur accompagnateur.</p>
-      </div>
-      <div class="value-card" data-aos="fade-up" data-aos-delay="80">
-        <div class="v-ic" style="background:#E4F2DA"><img src="https://enjoylife.b-cdn.net/Flore/web/picto-cocon-flore-festival.webp" alt="" loading="lazy"></div>
-        <h3>Le Cocon, zone calme</h3>
-        <p>Un espace apaisé pour souffler, à l'écart du bruit et de la foule. Pensé pour celles et ceux qui en ont besoin : hypersensibilité, fatigue, anxiété, ou juste l'envie d'une pause.</p>
-      </div>
-    </div>
+<section class="bande" id="accessibilite">
+  <div class="wrap accueil-tous">
+    <div class="at-tete"><h2>Accessibilité</h2></div>
+    <div class="at-un"><h3>En fauteuil roulant</h3><p>Rampes, ascenseurs, halls reliés de <span class="tenu">plain-pied</span> ou par des plans inclinés, plateformes et sanitaires accessibles, 40&nbsp;places de parking réservées. L'entrée est offerte à une personne qui t'accompagne, si ta carte mobilité inclusion porte la mention «&nbsp;besoin d'accompagnement&nbsp;»&nbsp;: <span class="tenu">écris-nous</span> avant ta venue à <a href="mailto:contact@flore-festival.fr" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">contact@flore-festival.fr</a>.</p></div>
+    <div class="at-un"><h3>Le Cocon, zone calme</h3><p>Un espace apaisé pour souffler, à l'écart du bruit et de la foule. Pensé pour celles et ceux qui en ont besoin : hypersensibilité, fatigue, anxiété, ou juste l'envie d'une pause.</p></div>
   </div>
 </section>
 
 <!-- ===================== SÉCURITÉ & PRÉVENTION ===================== -->
-<section class="sec" id="securite" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head center" data-aos="fade-up">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Sécurité &amp; prévention</span>
-      <h2>Faire la fête, <span class="hl">en confiance</span></h2>
-      <p>Une fête réussie, c'est d'abord une fête où chacun·e se sent en sécurité.</p>
-    </div>
-    <div class="promesse-grid">
-      <div class="value-card" data-aos="fade-up">
-        <div class="v-ic" style="background:#FCE2E9"><img src="https://enjoylife.b-cdn.net/Flore/web/picto-bienveillance-flore-festival.webp" alt="" loading="lazy"></div>
-        <h3>Sécurité &amp; prévention</h3>
-        <p>Tolérance zéro pour les violences et le harcèlement sexistes et sexuels : équipe formée, point d'écoute identifiable, dispositif d'alerte présent toute la journée. Contrôle bienveillant à l'entrée, objets dangereux interdits, des agents de sécurité sur place.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== ÉCO-RESPONSABILITÉ ===================== -->
-<section class="sec" id="eco" style="padding-top:0">
-  <div class="wrap">
-    <div class="manifesto" data-aos="fade-up" style="max-width:900px;margin:0 auto">
-      <span class="tag"><svg aria-hidden="true" class="daisy" style="width:16px;height:16px"><use href="#daisy"/></svg>Notre engagement éco</span>
-      <blockquote>Un festival qui respecte ce qu'il y a dans l'assiette respecte aussi ce qu'il y a autour. Tri sélectif, réduction du plastique, mobilité douce encouragée et approvisionnement raisonné : FLORE éclot sans abîmer.</blockquote>
-    </div>
-  </div>
+<section class="bande" id="securite" style="--fond:var(--papier-2)">
+  <div class="wrap secu-fm"><div><h2>Sécurité et&nbsp;prévention</h2></div><div><p class="info">Tolérance zéro pour les violences et le harcèlement sexistes et sexuels.</p><p>Une équipe formée et un point d'écoute identifiable sont là toute la journée, avec des agents de sécurité sur place&nbsp;: va les voir, sans hésiter. Un contrôle bienveillant est fait à l'entrée.</p></div></div>
 </section>
 
 <!-- ===================== CTA ===================== -->
-<section class="sec" id="cta" style="padding-top:0">
-  <div class="wrap" style="text-align:center">
-    <div class="sec-head center" data-aos="fade-up" style="margin-bottom:24px">
-      <h2>Prêt·e à <span class="hl">éclore</span> avec nous ?</h2>
-      <p style="margin:0 auto">Samedi 17 avril 2027, à Ainterexpo (Bourg-en-Bresse). La billetterie est ouverte : Pass Journée (11h-22h) ou Pass Soirée (18h-22h).</p>
-    </div>
-    <button type="button" class="btn btn-sun" data-open-drawer data-aos="fade-up">Réserver ma place
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-    </button>
-    <p style="margin-top:14px" data-aos="fade-up"><a href="/faq/" class="btn btn-ink">Toutes les questions</a></p>
-  </div>
+<section class="bande bleu-affiche sur-nuit" id="cta">
+  <div class="wrap"><h2>Prêt·e à éclore <span class="tenu">avec nous ?</span></h2><p class="chapo">Samedi 17 avril 2027, à Ainterexpo (<span class="tenu">Bourg-en-Bresse</span>). La billetterie est ouverte : Pass Journée (11h à 22h) ou Pass Soirée (18h à 22h).</p><div class="achat"><button type="button" class="btn btn-sun" data-open-drawer>Réserver ma place<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></button><a class="lien-main" href="/faq/"><span>Toutes les questions</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></div></div>
 </section>
 
 <!-- ===================== FOOTER ===================== -->
 <div class="ticket-drawer-backdrop" id="ticketDrawerBackdrop"></div>
 <div class="ticket-drawer" id="ticketDrawer" role="dialog" aria-modal="true" aria-label="Billetterie">
-  <button type="button" class="ticket-drawer-close" id="ticketDrawerClose" aria-label="Fermer la billetterie">✕</button>
+  <div class="drawer-tete">
+    <button type="button" class="ticket-drawer-close" id="ticketDrawerClose" aria-label="Fermer la billetterie">✕</button>
+    <p class="drawer-prix">Samedi 17&nbsp;avril 2027, Bourg-en-Bresse.<br>Prix par personne, hors frais de&nbsp;service.</p>
+  </div>
   <div class="ticket-drawer-inner">
     <div class="weez-widget-block" id="billetterie-widget">
       <div class="weez-skeleton" id="weez-skeleton" aria-hidden="true">
@@ -419,9 +183,9 @@
         <div class="weez-skeleton-bar" style="width:30%"></div>
       </div>
       <a title="Logiciel billetterie en ligne"
-         href="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0032FA"
+         href="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0C5D8E"
          class="weezevent-widget-integration"
-         data-src="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0032FA"
+         data-src="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0C5D8E"
          data-id="2235763"
          data-resize="1"
          data-width_auto="1"
@@ -431,13 +195,13 @@
          target="_blank">Billetterie Weezevent</a>
     </div>
     <div class="drawer-extras">
-      <a class="drawer-noel" href="/noel/carte-noel-flore.pdf" download="Carte-cadeau-FLORE-Noel.pdf">
-        <span><strong>Un cadeau pour Noël ?</strong>La carte à glisser sous le sapin avec le billet</span>
+      <a class="drawer-noel" href="/cadeau/carte-flore.pdf" download="Carte-FLORE.pdf">
+        <span><strong>Envie d'offrir une place ?</strong>La carte à offrir avec le billet</span>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
       </a>
       <a class="drawer-schar" href="/partenaires/schar/">
         <span>Avec le soutien de</span>
-        <img src="https://enjoylife.b-cdn.net/Flore/web/logo-schar-centre-flore-festival.webp" alt="Schär" width="1000" height="1000" loading="lazy">
+        <img src="/assets/fait-main/schar-blanc.webp" alt="Schär" width="640" height="504" loading="lazy">
       </a>
       <p class="drawer-causeries">
         <span>Partenaire des Causeries</span>
@@ -451,7 +215,7 @@
   /* Tiroirs fermés : pas d'ombre (elle débordait en bande grise sur le bord droit de l'écran) */
   .ticket-drawer{box-shadow:none}
   .weez-progress{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
-  .weez-progress-label{margin:0;font-family:'Telegraf',sans-serif;font-weight:800;font-size:.95rem;color:var(--ink)}
+  .weez-progress-label{margin:0;font-family:'Inter FLORE',sans-serif;font-weight:800;font-size:.95rem;color:var(--ink)}
   .weez-progress-track{height:8px;border-radius:100px;background:#eef2f6;overflow:hidden}
   .weez-progress-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--sky),var(--sky-deep));transform:scaleX(0);transform-origin:left center;transition:transform .25s linear}
   @media(prefers-reduced-motion:reduce){.weez-progress-fill{transition:none}}
@@ -460,7 +224,7 @@
   .drawer-noel{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--sky-pale);border-radius:18px;padding:16px 20px;color:var(--ink);text-decoration:none;transition:background .2s var(--ease)}
   .drawer-noel:hover{background:var(--sky-soft)}
   .drawer-noel span{font-size:.92rem;line-height:1.4;color:var(--ink-soft)}
-  .drawer-noel strong{display:block;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1rem;color:var(--ink)}
+  .drawer-noel strong{display:block;font-family:'Inter FLORE',sans-serif;font-weight:800;font-size:1rem;color:var(--ink)}
   .drawer-noel svg{width:22px;height:22px;flex-shrink:0;color:var(--sky-deep)}
   .drawer-schar{display:flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;color:rgba(255,255,255,.88);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
   .drawer-schar img{width:78px;height:auto;display:block}
@@ -539,7 +303,7 @@
     }
     ['pointerover', 'touchstart', 'focusin'].forEach(function(ev){
       document.addEventListener(ev, function(e){
-        if (e.target.closest && e.target.closest('[data-open-drawer]')) loadWeez();
+        if (window.floreAccord && window.floreAccord() && e.target.closest && e.target.closest('[data-open-drawer]')) loadWeez();
       }, { passive: true });
     });
     // Visiteur qui a accepté les cookies (mesure d'audience + publicité, cf. legal.js) : le widget
@@ -607,22 +371,19 @@
 </script>
 
 <div id="site-footer"></div>
-<script src="/assets/footer.js?v=20261225cz"></script>
+<script src="/assets/footer-fait-main.js?v=521539fcc"></script>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-  AOS.init({ duration:720, easing:'ease-out-cubic', once:true, offset:70, disable: function(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } });
 
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive:true });
 
-  // ---- Carte du lieu (Ainterexpo), même habillage que /guide/ ----
-  try {
-    const acZoom = window.innerWidth < 640 ? 5 : 5;
-    const acMap = L.map('acces-map', { scrollWheelZoom:false, touchZoom:true }).setView([46.1883, 5.2465], acZoom);
+  // ---- Carte du lieu (Ainterexpo), même habillage que /guide/. Leaflet n'arrive qu'à son approche ----
+  function poserCarte(){ try {
+    const acZoom = 8; // Bourg-en-Bresse, Lyon et Genève ensemble
+    const acMap = L.map('acces-map', { scrollWheelZoom:false, touchZoom:true });
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       subdomains: 'abc',
@@ -633,14 +394,26 @@
       html: '<span style="display:block;width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px rgba(21,57,91,.35);background:#DAEF52"></span>',
       iconSize: [22,22], iconAnchor: [11,11], popupAnchor: [0,-11]
     });
-    L.marker([46.1883, 5.2465], { icon: acIcon, title: 'Ainterexpo, Bourg-en-Bresse' }).addTo(acMap)
-      .bindPopup('<strong>Ainterexpo</strong><br>25 avenue du Maréchal Juin<br>01000 Bourg-en-Bresse')
-      .openPopup();
+    var repere = L.marker([46.1883, 5.2465], { icon: acIcon, title: 'Ainterexpo, Bourg-en-Bresse' });
+    franceDabord(acMap, repere, [46.10, 5.36], acZoom);
+    repere.addTo(acMap).bindPopup('<strong>Ainterexpo</strong><br>25 avenue du Maréchal Juin<br>01000 Bourg-en-Bresse');
   } catch(err) {
     if (window.console) console.warn('Carte accès indisponible.', err);
-  }
+  } }
+  (function(){
+    var boite = document.getElementById('acces-map');
+    function charger(){
+      var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      c.onload = c.onerror = function () { var j = document.createElement('script'); j.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; j.onload = poserCarte; document.body.appendChild(j); };
+      document.head.appendChild(c);
+    }
+    if (!('IntersectionObserver' in window)) return charger();
+    var o = new IntersectionObserver(function(l){ if (l[0].isIntersecting){ o.disconnect(); charger(); } }, { rootMargin:'300px' });
+    window.addEventListener('load', function(){ o.observe(boite); });
+  })();
 </script>
-<script src="/assets/transitions.js?v=20261215f1" defer></script>
-<script src="/legal.js?v=20261219ck2" defer></script>
+<script src="/legal.js?v=20261229lg4" defer></script>
+<script src="/assets/carte-france.js?v=61d1d3067" defer></script>
+<script src="/assets/fait-main.js?v=90a795fd0" defer></script>
 </body>
 </html>

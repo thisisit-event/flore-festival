@@ -1,0 +1,85 @@
+/* /a-propos/ : la salle encore vide, puis tous ceux qui vont la remplir. Tailles et écarts viennent de fait-main.css. */
+.fm .ap-tete{padding-bottom:0;z-index:0}
+.fm .ap-tete .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:calc(var(--moyen)*1.6);align-items:end}
+.fm .ap-tete h1{max-width:7.94em}
+.fm .ap-tete .chapo{margin:0}
+.fm .ap-tete .tete-quand{margin-top:var(--moyen)}
+.fm .ap-salle{z-index:2;margin-top:calc(var(--moyen)*1.3)}.fm .ap-salle img{height:min(46vw,64svh);object-position:50% 62%}
+/* l'origine */
+.fm .ap-origine .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:calc(var(--moyen)*2);align-items:start}
+.fm .ap-origine blockquote{margin:0;padding:0;border:0;background:none;color:inherit;quotes:none}
+.fm .ap-origine .lecture{font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .ap-origine .titre{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:calc(var(--info)*1.18);line-height:1.04;letter-spacing:var(--l-titre);text-wrap:pretty}
+.fm .ap-origine figure{margin:0}
+.fm .ap-origine figcaption{font-size:var(--texte);line-height:var(--i-lecture);margin-top:var(--serre)}
+/* les quatre valeurs : deux traits qui se croisent */
+.fm .va-tete{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:end}
+.fm .croix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:var(--grand)}
+.fm .croix>div{padding:0 var(--moyen) var(--grand) 0;border-right:3px solid #fff}
+.fm .croix>div:nth-child(even){padding:0 0 var(--grand) var(--moyen);border:0}
+.fm .croix>div:nth-child(n+3){border-top:3px solid #fff;padding-top:var(--moyen);padding-bottom:0}
+.fm .bande .croix h3{font-size:min(var(--titre),5.1vw);line-height:var(--i-titre);letter-spacing:var(--l-titre);margin:0 0 var(--serre)}
+.fm .croix p{font-size:var(--texte);line-height:var(--i-lecture);margin:0;max-width:29em}
+/* la carte */
+.fm .ap-carte{--fond:var(--ciel);padding-bottom:var(--moyen)}
+.fm .ap-carte .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:var(--moyen);align-items:center}
+.fm .ap-carte .chapo{margin-top:var(--serre)}
+.fm .france-map-wrap{max-width:none;margin:0 -40px 0 0}
+.fm .france-map-viewport{border-radius:0}
+.fm .france-map .dept,.fm .france-map .subdiv{fill:#fff;fill-opacity:.55;stroke:var(--ciel);stroke-width:1.4}
+.fm .france-map .dept.active,.fm .france-map .subdiv.active{fill:var(--bleu);fill-opacity:1}
+.fm .france-map .natborder{stroke:var(--encre);stroke-width:1.5}
+.fm .france-map .dept-pin,.fm .france-map .country-pin{filter:none}
+.fm .france-map-viewport.is-fullscreen{background:var(--ciel)}
+.fm .fmz-btn,.fm .fmz-btn:hover,.fm .fmz-btn:active{width:46px;height:46px;border-radius:var(--bord);background:#FFFFFB;color:var(--encre);border:2px solid var(--encre);box-shadow:none;transform:none}
+.fm .fmz-btn:hover{background:var(--encre);color:#fff}
+.fm .ca-pays{list-style:none;margin:var(--moyen) 0 0;padding:0;font-size:var(--texte);line-height:var(--i-texte)}
+.fm .ca-pays li{display:grid;grid-template-columns:5.2em 1fr;gap:12px;align-items:baseline;padding:9px 0;border-top:2px solid var(--encre)}
+.fm .ca-pays li b{font-weight:var(--gras-titre);--p:var(--police-titre);font-variant-numeric:tabular-nums}
+.fm .ca-pays li:first-child,.fm .ca-pays li:nth-child(2){font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info);font-weight:var(--gras-titre);--p:var(--police-titre);grid-template-columns:3.6em 1fr}
+/* la production : la vraie équipe, en grand */
+.fm .ap-prod{--fond:var(--nuit);padding:0}
+.fm .ap-photo{width:100%;aspect-ratio:2.25;object-fit:cover;object-position:50% 72%;display:block}
+.fm .ap-prod h2{max-width:none;text-wrap:wrap}
+.fm .ap-prod .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 calc(var(--moyen)*1.2);padding-top:var(--grand);padding-bottom:var(--grand)}
+.fm .ap-prod .surtitre,.fm .ap-prod h2{grid-column:1}.fm .ap-prod h2{align-self:start}
+.fm .ap-prod .chapo{grid-column:2;grid-row:1/3;margin:.2em 0 0}
+/* le lexique : une page de dictionnaire */
+.fm .lx-tete .chapo{margin-top:var(--serre)}
+.fm .ap-lexique dl{margin:var(--moyen) 0 0;border-top:6px solid #fff}
+.fm .ap-lexique dl>div{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 calc(var(--moyen)*1.4);align-items:end;padding:26px 0 22px;border-bottom:2px solid #fff}
+.fm .ap-lexique dt{font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre);font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .ap-lexique dd{margin:0;font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .ap-lexique .achat{margin-top:var(--moyen)}
+/* le don */
+.fm .ap-don{--fond:var(--ciel)}
+.fm .ap-don .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:calc(var(--moyen)*2);align-items:start}
+.fm .ap-don .chapo{margin-top:var(--serre)}
+.fm .ap-don .dessin{margin-top:var(--moyen)}
+.fm .ap-don .weez-widget-block{background:#FFFFFB;border-radius:0;box-shadow:none;border:0;padding:20px;margin:0;min-height:560px;max-width:none}
+@media(max-width:900px){
+  .fm .ap-tete .wrap,.fm .ap-origine .wrap,.fm .va-tete,.fm .ap-carte .wrap,.fm .ap-don .wrap{display:block}
+  .fm .ap-tete .chapo{margin-top:var(--moyen)}
+  .fm .ap-table{margin-top:var(--moyen)}
+  .fm .ap-salle img{height:74vw;object-position:62% 60%}
+  .fm .ap-origine figure,.fm .va-tete .chapo,.fm .france-map-wrap{margin-top:var(--moyen)}
+  .fm .croix{grid-template-columns:1fr;margin-top:var(--moyen)}
+  .fm .croix>div,.fm .croix>div:nth-child(even),.fm .croix>div:nth-child(n+3){border:0;border-top:3px solid #fff;padding:var(--serre) 0 var(--moyen)}
+  .fm .france-map-wrap{margin:var(--moyen) calc(var(--marge)*-1) 0}
+  .fm .ap-photo{aspect-ratio:1.35}
+  .fm .ap-prod .wrap{display:block;padding-top:calc(var(--grand)*.62);padding-bottom:calc(var(--grand)*.5)}.fm .ap-prod .chapo{margin-top:var(--serre)}
+  .fm .ap-lexique dl>div{grid-template-columns:1fr;gap:10px;padding:20px 0}
+  .fm .ap-don .dessin{display:none}
+  .fm .ap-don .weez-widget-block{margin:var(--moyen) calc(var(--marge)*-1 + 8px) 0;padding:14px 6px}
+}
+.fm .croix p,.fm .ap-lexique dd{text-wrap:pretty}
+/* « 2027 » finit la ligne au petit téléphone : la virgule s'en va */
+@media(max-width:409px){.fm .tete-quand .vg{display:none}}
+/* « Bourg-en-Bresse » ne se coupe pas aux traits d'union */
+.bb{white-space:nowrap}
+/* téléphone, aux vraies hauteurs d'écran : le bouton d'achat reste entier au-dessus du bandeau de cookies */
+@media(max-width:599px) and (min-aspect-ratio:1/2){.fm .ap-tete{padding-top:84px}}
+/* ordinateur : les boutons de la carte s'arrêtent sur la marge droite de la page (la carte, elle, dépasse de 40 px) */
+@media(min-width:901px){.fm .france-map-viewport:not(.is-fullscreen) .france-map-zoom{right:40px}}
+
+@media(min-width:901px){.fm .ap-carte .wrap{grid-template-rows:auto auto 1fr;align-items:start;row-gap:0}.fm .ca-texte{display:contents}.fm .ap-carte h2{grid-column:1/-1}.fm .ap-carte .chapo,.fm .ca-pays{grid-column:1}.fm .france-map-wrap{grid-column:2;grid-row:2/4}.fm .ap-prod .wrap{grid-template-columns:minmax(0,1.95fr) minmax(0,1fr)}}

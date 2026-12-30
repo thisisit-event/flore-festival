@@ -1,0 +1,256 @@
+/* /bourgenbresse/ et /bourgenbresse/estl/ : les deux pages d'arrivée des pubs. Tailles et écarts viennent de fait-main.css.
+   Sans .v-estl : l'affiche et ses cinq artistes. Avec .v-estl : l'annonce d'ESTL et le billet. */
+/* billet:debut. Un seul billet sur tout le site, celui de l'accueil : son papier (billet-large.webp), son bord déchiré, les points de la souche et du talon.
+   Bords relevés sur l'image ; --trou : la couleur du fond derrière les points. */
+.fm{--papier-billet:#F9FAF6 url(/assets/fait-main/billet-large.webp) -1235px 50%/2200px auto no-repeat;--bord-couche:polygon(0% 0.6px,3.448% 0.6px,6.897% 0.6px,10.34% 0.6px,13.79% 1.2px,17.24% 1.9px,20.69% 1.2px,24.14% 0.6px,27.59% 1.2px,31.03% 1.2px,34.48% 1.2px,37.93% 1.2px,41.38% 1.2px,44.83% 1.9px,48.28% 1.9px,51.72% 1.9px,55.17% 1.9px,58.62% 1.2px,62.07% 1.2px,65.52% 0.6px,68.97% 0,72.41% 0,75.86% 0,79.31% 0.6px,82.76% 0,86.21% 0,89.66% 0,93.1% 1.9px,96.55% 1.9px,100% 0,100% 6.667%,calc(100% - 1.2px) 13.33%,calc(100% - 1.2px) 20%,calc(100% - 1.2px) 26.67%,calc(100% - 0.6px) 33.33%,100% 40%,100% 46.67%,100% 53.33%,100% 60%,calc(100% - 0.6px) 66.67%,calc(100% - 0.6px) 73.33%,calc(100% - 0.6px) 80%,calc(100% - 1.2px) 86.67%,calc(100% - 1.2px) 93.33%,100% 100%,96.55% calc(100% - 1.2px),93.1% calc(100% - 1.2px),89.66% calc(100% - 1.9px),86.21% calc(100% - 1.9px),82.76% calc(100% - 1.2px),79.31% calc(100% - 1.2px),75.86% calc(100% - 1.2px),72.41% calc(100% - 1.2px),68.97% calc(100% - 1.2px),65.52% calc(100% - 1.2px),62.07% calc(100% - 1.2px),58.62% calc(100% - 0.6px),55.17% calc(100% - 0.6px),51.72% calc(100% - 0.6px),48.28% calc(100% - 1.2px),44.83% calc(100% - 1.2px),41.38% calc(100% - 1.2px),37.93% calc(100% - 1.2px),34.48% calc(100% - 0.6px),31.03% calc(100% - 1.2px),27.59% 100%,24.14% calc(100% - 1.2px),20.69% calc(100% - 1.2px),17.24% calc(100% - 1.2px),13.79% calc(100% - 1.2px),10.34% calc(100% - 1.2px),6.897% calc(100% - 0.6px),3.448% 100%,0% 100%);--bord-debout:polygon(0 0,100% 0,100% 6.667%,calc(100% - 1.2px) 13.33%,calc(100% - 1.2px) 20%,calc(100% - 1.2px) 26.67%,calc(100% - 0.6px) 33.33%,100% 40%,100% 46.67%,100% 53.33%,100% 60%,calc(100% - 0.6px) 66.67%,calc(100% - 0.6px) 73.33%,calc(100% - 0.6px) 80%,calc(100% - 1.2px) 86.67%,calc(100% - 1.2px) 93.33%,100% 100%,96.55% calc(100% - 1.2px),93.1% calc(100% - 1.2px),89.66% calc(100% - 1.9px),86.21% calc(100% - 1.9px),82.76% calc(100% - 1.2px),79.31% calc(100% - 1.2px),75.86% calc(100% - 1.2px),72.41% calc(100% - 1.2px),68.97% calc(100% - 1.2px),65.52% calc(100% - 1.2px),62.07% calc(100% - 1.2px),58.62% calc(100% - 0.6px),55.17% calc(100% - 0.6px),51.72% calc(100% - 0.6px),48.28% calc(100% - 1.2px),44.83% calc(100% - 1.2px),41.38% calc(100% - 1.2px),37.93% calc(100% - 1.2px),34.48% calc(100% - 0.6px),31.03% calc(100% - 1.2px),27.59% 100%,24.14% calc(100% - 1.2px),20.69% calc(100% - 1.2px),17.24% calc(100% - 1.2px),13.79% calc(100% - 1.2px),10.34% calc(100% - 1.2px),6.897% calc(100% - 0.6px),3.448% 100%,0% 100%,0 93.33%,1.2px 86.67%,1.2px 80%,1.2px 73.33%,0.6px 66.67%,0 60%,0 53.33%,0 46.67%,0 40%,0.6px 33.33%,0.6px 26.67%,0.6px 20%,1.2px 13.33%,1.2px 6.667%)}
+.billet-couche{clip-path:var(--bord-couche);-webkit-mask:radial-gradient(circle at 0 50%,transparent 3px,#000 3.7px) 0 0/100% 9px;mask:radial-gradient(circle at 0 50%,transparent 3px,#000 3.7px) 0 0/100% 9px}
+.billet-debout{clip-path:var(--bord-debout);-webkit-mask:radial-gradient(circle at 50% 0,transparent 3px,#000 3.7px) 0 0/9px 100%;mask:radial-gradient(circle at 50% 0,transparent 3px,#000 3.7px) 0 0/9px 100%}
+/* billet:fin */
+/* la couleur de chaque artiste, relevée sur le mur de sa photo : les mêmes que sur sa page (artiste.css). Un nouvel artiste sans couleur prend le papier et l'encre. */
+[data-artiste=estl],[data-teinte=estl],.bb-estl{--mur:#0C5D8E;--nom:#FBF3E9;--petit:#FBF3E9;--mot:#fff}
+[data-artiste=kristina-moe-hals],[data-teinte=kristina-moe-hals]{--mur:#0560D2;--nom:#fff;--petit:#fff;--mot:#fff}
+[data-artiste=rayann],[data-teinte=rayann]{--mur:#CF8F5A;--nom:#15395B;--petit:#0E1E3D;--mot:#0E1E3D}
+[data-artiste=margo],[data-teinte=margo]{--mur:#F2EFE5;--nom:#0E1E3D;--petit:#0E1E3D;--mot:#0E1E3D}
+[data-artiste=lily],[data-teinte=lily]{--mur:#D5D2BE;--nom:#3A5F29;--petit:#3A5F29;--mot:#15395B}
+html,.fm.bb{overflow-x:clip}
+.v-estl .h-affiche,html:not(.v-estl) .h-estl{display:none}
+/* ---------- en-tête : une page d'arrivée, donc pas de menu du site ---------- */
+.bb-top{position:fixed;inset:0 0 auto;z-index:60;color:#fff}
+.bb-top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px}
+.bb-top img{display:block;height:32px;width:auto;filter:brightness(0) invert(1)}
+.bb-top.scrolled{background:var(--bleu) var(--grain)}
+.bb-menu{display:flex;align-items:center;gap:var(--moyen)}
+.bb-menu .lien{background:none;border:0;color:inherit;font:inherit;font-weight:var(--gras-petit);--p:var(--police-titre);font-size:var(--texte);min-height:44px;padding:0;cursor:pointer}
+.bb-menu .lien:hover,.bb-menu .lien:focus-visible{text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:6px}
+/* « Billetterie » est un achat : lime tout le temps, comme dans le menu du site */
+.fm .bb-billetterie{background:var(--soleil);color:var(--encre);padding:12px 20px 11px;transform:rotate(-1.4deg);clip-path:polygon(1% 4%,99% 0,100% 95%,0 100%)}
+.fm.bb :focus-visible{outline-offset:3px}.fm .bb-top :focus-visible,.fm .bb-hero :focus-visible{outline-color:#fff}
+/* téléphone : la billetterie reste en haut ; dès que la page descend, le bouton flottant prend le relais */
+@media(max-width:900px){.bb-menu .lien{display:none}.bb-top .wrap{min-height:64px}.bb-top.scrolled{background:none;pointer-events:none}.bb-top.scrolled img,.bb-top.scrolled .bb-menu{visibility:hidden}}
+.fm button.lien-main{background:none;border:0;padding:0;font-family:inherit;cursor:pointer}
+.fm .bb-grille .info,.fm .bb-grille h3,.fm .bb-grille b{text-wrap:balance}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---------- premier écran ---------- */
+.fm .bb-hero{position:relative;overflow:hidden;padding:calc(76px + var(--moyen)) 0 var(--grand);min-height:min(100svh,900px);display:flex;align-items:center}
+.fm .bb-hero>.wrap{position:relative;z-index:2;width:100%}
+/* à l'ordinateur, tout tient dans la hauteur de l'écran (680 px et plus) : l'achat et le ruban Schär entiers */
+@media(min-width:901px){.fm .bb-hero{--titre:min(clamp(37px,5.3vw,77px),8.6svh);--info:min(clamp(23px,2.4vw,36px),3.9svh);--geant:min(clamp(64px,10vw,146px),17svh);--moyen:min(clamp(24px,2.5vw,36px),3svh)}}
+.fm .bb-ruban{position:absolute;right:64px;bottom:0;width:clamp(54px,6vw,76px);z-index:4;pointer-events:none}
+.fm .bb-ruban img{display:block;width:100%;height:auto}
+.h-affiche{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1fr);gap:var(--moyen);align-items:center}
+/* la date se voit autant que sur les autres pages ; blanche ici, le lime est aux noms */
+.fm .h-affiche .bb-quand strong{display:inline-block;--p:var(--police-titre);font-family:var(--police-titre);font-weight:var(--gras-titre);font-size:var(--info);line-height:var(--i-info);padding-bottom:.18em}
+.fm .h-affiche h1{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre);margin:0;text-wrap:balance}
+.fm .bb-noms{list-style:none;margin:var(--moyen) 0 0;padding:0;color:var(--soleil);line-height:1.12}
+.fm .bb-quand{font-size:var(--texte);line-height:var(--i-lecture);margin:var(--moyen) 0 0}
+.fm .bb-quand strong{font-weight:var(--gras-titre);--p:var(--police-titre)}
+/* les cinq photos entières, bord à bord : ESTL en grand, les quatre autres à égalité. Au survol, la lumière reste sur celle qu'on regarde. */
+.fm .cinq{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0;width:min(100%,74svh);justify-self:end;background:#0E1E3D}
+.fm .cinq button{display:block;padding:0;border:0;background:var(--mur);cursor:pointer;aspect-ratio:4/5;overflow:hidden;min-width:0}
+.fm .cinq .b-estl{grid-row:1/3}
+.fm .cinq img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .2s steps(3)}
+@media(hover:hover){.fm .cinq:hover button:not(:hover) img,.fm .cinq:has(:focus-visible) button:not(:focus-visible) img{filter:brightness(.42)}}
+.fm .cinq button:focus-visible{outline-offset:-5px;outline-color:var(--soleil)}
+/* ---------- premier écran ESTL : l'annonce et le billet ---------- */
+.h-estl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:center}
+.es-annonce{position:relative;grid-row:span 2;align-self:center}
+.es-fleur{display:block;width:min(100%,460px,44svh);height:auto;object-fit:cover}
+.fm .es-annonce h1{color:var(--soleil);margin:var(--serre) 0 0 -.03em;width:max-content}
+.fm .es-fest{margin:var(--serre) 0 0}
+.es-billet{background:var(--papier-billet);color:var(--encre);align-self:end;--trou:#0F5D95}
+.es-tete{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px 0}
+.fm .es-ou{margin:0;font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);line-height:var(--i-texte)}
+.fm .es-tete .note{margin:4px 0 0;text-wrap:balance}
+.es-radio{flex:none}.es-radio img{display:block;height:54px;width:auto}
+.es-lignes{margin:0;padding:14px 22px 16px;display:grid;gap:8px}
+.es-lignes div{display:grid;grid-template-columns:5.2em 1fr;align-items:baseline}
+.es-lignes dt,.es-lignes small{font-size:var(--note)}
+.es-lignes dd{margin:0;font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);line-height:var(--i-texte)}
+.es-lignes small{display:block;font-weight:400;--p:var(--police-texte)}
+.es-talon{padding:27px 22px 18px;background:radial-gradient(circle,var(--trou) 2.6px,transparent 3.3px) 0 0/9px 8px repeat-x}
+.es-prix{display:flex;align-items:baseline;justify-content:space-between;line-height:1;font-size:var(--texte);font-weight:var(--gras-petit);--p:var(--police-titre)}
+.fm .es-talon .btn{width:100%;justify-content:center;font-size:var(--texte);margin:13px 0 0;padding:16px 20px 15px}
+.fm .es-talon .note{margin:10px 0 0;text-wrap:balance}
+.es-clip{align-self:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(min-width:901px) and (max-height:740px){.v-estl .fm .bb-hero{padding-bottom:86px}.es-clip{grid-template-columns:minmax(0,.68fr) minmax(0,1fr)}.es-lignes{gap:5px}}
+/* ---------- photos et vidéos : un bord blanc égal, droit ---------- */
+.fm .bb-cadre{margin:0}
+.fm .bb-vid{position:relative;aspect-ratio:16/9;border:clamp(7px,.8vw,12px) solid #fff;background:var(--nuit);cursor:pointer;overflow:hidden}
+.fm .bb-vid img{display:block;width:100%;height:100%;object-fit:cover}
+/* la vignette du clip a deux bandes noires : on les laisse hors du cadre */
+.fm .bb-vid[data-clip="43u3XFk1SDo"] img{scale:1.36}
+.fm .bb-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* le rond de lecture est dans le coin, en bas à gauche : au milieu il cachait le visage */
+.fm .bb-play{position:absolute;left:clamp(10px,1.2vw,18px);bottom:clamp(10px,1.2vw,18px);width:clamp(52px,4.8vw,70px);aspect-ratio:1;display:grid;place-items:center;padding:0;border:0;background:#fff;color:var(--encre);border-radius:50% 48% 52% 49%/49% 52% 48% 51%;cursor:pointer}
+.fm .bb-play .lire{width:40%;height:auto;fill:currentColor;margin-left:8%}
+.fm .es-clip .bb-play{left:7px;bottom:7px;width:44px}
+.fm .bb-vid:hover .bb-play{background:var(--ciel)}.fm .bb-vid.joue .bb-play{display:none}
+.fm .btn .lire{width:19px;height:19px;fill:currentColor;flex:none}
+.fm .bb-cadre figcaption{margin-top:var(--serre);font-size:var(--texte);line-height:var(--i-texte)}
+.fm .bb-cadre figcaption .info{display:block;margin-bottom:6px}
+/* ---------- programmation ---------- */
+.fm .bb-titre{display:grid;gap:var(--serre);margin-bottom:calc(var(--moyen)*1.4)}
+.fm .bb-titre h2{max-width:11.49em}
+.fm .bb-titre p{margin:0}
+/* un seul mur d'affiches, bord à bord : ESTL en grand, les quatre autres dessous, chacun sur la couleur de sa photo. Les cadres blancs et la photo penchée séparaient ce qui va ensemble. */
+.fm .bb-estl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:center;background:var(--mur) var(--grain-doux);color:var(--mot)}
+.fm .bb-estl-txt{padding:var(--moyen) calc(var(--moyen)*1.6)}
+.fm .bb-estl>img{display:block;width:100%;height:auto}
+.fm .bb-estl .etiq{background-color:#fff}
+.fm .bb-estl h3.geant{color:var(--nom);margin:var(--serre) 0 0 -.04em;font-size:var(--geant);line-height:var(--i-geant);letter-spacing:var(--l-geant)}
+.fm .bb-estl .chapo{margin-top:var(--moyen)}
+.fm .bb-prix{font-size:var(--texte);line-height:var(--i-texte);font-weight:var(--gras-titre);--p:var(--police-titre);margin:var(--serre) 0 0;text-wrap:balance}
+.fm .bb-estl-btns{display:flex;flex-wrap:wrap;align-items:center;gap:var(--serre) var(--moyen);margin-top:var(--moyen)}
+.fm .bb-grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.fm .bb-carte{display:flex;flex-direction:column;align-items:flex-start;background:var(--mur,var(--papier)) var(--grain-doux);border:0;padding:0 0 20px;text-align:left;font:inherit;color:var(--mot,var(--encre));cursor:pointer;width:100%}
+.fm .bb-carte .ph{display:block;width:100%;aspect-ratio:4/5;overflow:hidden}
+.fm .bb-carte>:not(.ph){margin-left:20px;margin-right:16px}
+.fm .bb-carte strong{color:var(--petit,var(--encre))}
+.fm .bb-carte img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.fm .bb-carte strong{margin-top:18px}
+.fm .bb-carte small{font-size:var(--texte);line-height:var(--i-texte);margin-top:6px}
+.fm .bb-carte small{margin-bottom:var(--serre)}
+/* sur la même ligne d'une carte à l'autre, même quand un nom prend deux lignes */
+.fm .bb-carte .plus{font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);line-height:1.2;margin-top:auto;border-bottom:2.5px solid currentColor}
+.fm .bb-suite{margin:calc(var(--moyen)*1.6) 0 0}
+/* ---------- vidéos ---------- */
+.fm .bb-vgrille{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--moyen);align-items:end}
+/* les deux images finissent sur la même ligne, les deux noms commencent sur la même ligne */
+@media(min-width:901px){.fm .bb-vgrille{row-gap:0;align-items:stretch}.fm .bb-vgrille .bb-cadre{display:grid;grid-row:span 2;grid-template-rows:subgrid}.fm .bb-vgrille .bb-vid{align-self:end}}
+/* ---------- la journée : du matin au soir, trois bleus ---------- */
+.fm .bb-jour{padding-bottom:0}
+.fm .bb-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fm .bb-liste li{position:relative;display:flex;flex-direction:column;padding:calc(clamp(64px,7vw,104px) + var(--moyen)) var(--moyen) calc(var(--moyen)*1.5);background:#BFDCEB var(--grain)}
+.fm .bb-liste li:first-child{padding-left:max(var(--marge),calc((100vw - 1200px)/2))}
+.fm .bb-liste .midi{background-color:var(--bleu);color:#fff}
+/* le vichy : ce qui se mange */
+.fm .bb-liste .midi::before{content:"";position:absolute;inset:0 0 auto;height:clamp(64px,7vw,104px);background:repeating-linear-gradient(0deg,rgba(12,93,142,.55) 0 16px,transparent 16px 32px),repeating-linear-gradient(90deg,rgba(12,93,142,.55) 0 16px,transparent 16px 32px),#fff}
+.fm .bb-liste .soir{background-color:var(--nuit);color:#fff}
+.fm .bb-liste h3{font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info);margin:0 0 var(--serre)}
+.fm .bb-liste p{margin:0;max-width:24em}
+/* de 11h à 22h : un seul trait, au-dessus des trois plaisirs, pour ne donner d'heure à aucun */
+.fm .bb-heures{display:flex;align-items:center;gap:var(--serre);margin:var(--moyen) 0}
+.fm .bb-heures path{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.fm .bb-heures .ligne{flex:1;min-width:0;height:22px}
+.fm .bb-heures .pointe{flex:none;width:20px;height:24px;margin-left:calc(-18px - var(--serre))}
+.fm .bb-heures .h{font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre)}
+/* ---------- le lieu ---------- */
+.fm .bb-lieu-grille{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:start}
+.fm .bb-adresse{margin:var(--moyen) 0 var(--serre);line-height:1.08}
+.fm .bb-lieu .dessin{width:min(100%,360px);margin-top:var(--moyen)}.fm .bb-facade{display:block;width:min(100%,520px);height:auto;margin-top:var(--moyen);border:clamp(7px,.7vw,10px) solid #fff}
+.fm .bb-acces{list-style:none;margin:0;padding:0}
+.fm .bb-acces li{text-wrap:pretty;padding:18px 0;border-top:2px solid rgba(21,57,91,.3)}
+.fm .bb-acces li:first-child{border-top:0;padding-top:0}
+.fm .bb-acces strong{display:block;font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .bb-plus span{display:block;font-weight:var(--gras-titre);--p:var(--police-titre)}
+/* ---------- une porte : Noël, ou tout le festival ---------- */
+.fm .bb-porte{display:flex;align-items:center;justify-content:space-between;gap:var(--moyen) calc(var(--moyen)*2)}
+.fm .bb-porte .btn{flex:none;padding:16px 26px 15px}
+.fm .bb-noel h2{color:var(--soleil)}
+.fm .bb-tout{color:var(--encre)}
+.fm .bb-tout h2{color:inherit}
+/* ---------- partenaires : logos droits, sur blanc, mêmes tailles qu'avant ---------- */
+.fm .bb-parts{background:#fff}
+.fm .bb-parts h2{font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info);margin-bottom:var(--moyen)}
+.bb-rang1,.bb-rang2{display:grid;text-align:center}
+.bb-rang1{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-bottom:40px}
+.bb-rang2{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;padding-top:40px;border-top:2px solid rgba(21,57,91,.2)}
+.bb-part{display:grid;grid-row:span 2;grid-template-rows:subgrid;justify-items:center;row-gap:14px;text-decoration:none;color:var(--encre)}
+.bb-part img{align-self:end;height:var(--h);width:auto;max-width:100%;display:block}
+.bb-part span{align-self:start;font-size:var(--texte);font-weight:var(--gras-petit);--p:var(--police-titre);line-height:var(--i-texte)}
+.bb-part:hover span{text-decoration:underline;text-underline-offset:4px}
+/* ---------- pied ---------- */
+.bb-pied-haut{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:end}
+.bb-pied-logo{display:block;width:100%;max-width:520px;height:auto}
+.fm .bb-pied-date{font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);line-height:var(--i-lecture);margin:var(--moyen) 0 0}
+.bb-pied-liens{display:grid;gap:var(--serre)}
+.bb-pied-liens a{color:#fff;text-decoration:none;display:block;min-height:44px}
+.bb-pied-liens b,.bb-pied-liens small{display:block}.bb-pied-liens small{font-size:var(--texte);line-height:var(--i-texte);margin-top:4px}
+.bb-pied-liens a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.bb-pied-bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 var(--moyen);margin-top:calc(var(--moyen)*1.5);padding-top:var(--serre);border-top:2px solid rgba(255,255,255,.24)}
+.fm .bb-pied .lgl-link{background:none;border:0;color:#fff;font:inherit;min-height:44px;padding:0;margin-right:18px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fm .bb-pied .lgl-link:last-child{margin-right:0}
+/* ---------- fiche artiste (fenêtre) ---------- */
+.bb-fiche{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;padding:20px;background:rgba(14,30,61,.78);visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
+.bb-fiche.open{visibility:visible;opacity:1;transition:opacity .2s}
+/* fermée, la fiche attend hors de l'écran : son bouton d'achat, invisible mais « à l'écran », empêchait le bouton qui suit d'apparaître au téléphone */
+.bb-fiche-in{translate:0 200vh;transition:translate 0s .2s}.bb-fiche.open .bb-fiche-in{translate:0 0;transition:none}
+.bb-fiche-in{position:relative;width:min(900px,100%);max-height:calc(100dvh - 40px);overflow:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--mur,var(--papier)) var(--grain-doux);color:var(--mot,var(--encre))}
+.bb-fiche-in>img{display:block;width:100%;height:100%;min-height:320px;object-fit:cover;object-position:50% 20%}
+.bb-fiche-txt{padding:var(--moyen)}
+.fm .bb-fiche-txt h2{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre);color:var(--nom,var(--encre));margin:0 44px 0 0;overflow-wrap:anywhere}
+.fm .bb-tags{font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);margin:var(--serre) 0 var(--moyen)}
+.bb-ecouter{display:flex;flex-wrap:wrap;gap:0 24px;margin:var(--serre) 0 var(--moyen)}
+.bb-ecouter a{color:inherit;font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:4px}
+.bb-fermer{position:absolute;top:8px;right:8px;width:46px;height:46px;display:grid;place-items:center;border:0;background:#fff;color:var(--encre);cursor:pointer;z-index:2;border-radius:50% 48% 52% 49%}
+.fm .bb-fermer:focus-visible{border-radius:50% 48% 52% 49%}
+.fm .bb-fiche-txt .lecture{text-wrap:pretty}
+.bb-fermer svg{width:22px;height:22px;transform:rotate(45deg)}
+@media(max-width:900px){
+  /* tout tient dans le premier écran d'un téléphone de 844 px : les cinq noms, l'achat, les photos et le ruban Schär */
+  .fm .bb-hero{display:block;min-height:0;padding:72px 0 96px}
+  .h-affiche{grid-template-columns:minmax(0,1fr);gap:16px}
+  .fm .bb-noms,.fm .bb-quand{margin-top:14px}
+  .fm .bb-noms{display:flex;flex-wrap:wrap;gap:0 .34em}.fm .bb-noms li:not(:last-child)::after{content:" /" / "";font-weight:400;--p:var(--police-texte)}
+  .fm .cinq{width:auto;margin:0 calc(var(--marge)*-1)}
+  .fm .bb-ruban{right:20px;width:58px}
+  .v-estl .fm .bb-hero{padding:58px 0 calc(var(--grand) + 34px)}
+  .h-estl{grid-template-columns:minmax(0,1fr);gap:16px}
+  .es-annonce{grid-row:auto}
+  /* le nom à côté de la fleur, en bas à gauche : rien ne passe sur la photo */
+  .es-fleur{width:min(57%,30svh);margin:0 0 0 auto}
+  .fm .es-annonce h1{margin-top:-.86em}
+  .fm .es-fest{margin-top:6px}
+  .es-tete{padding:14px 18px 0}.es-lignes{padding:10px 18px 12px;gap:6px}.es-talon{padding:21px 18px 14px}
+  .fm .bb-estl,.fm .bb-vgrille,.fm .bb-lieu-grille,.bb-pied-haut{grid-template-columns:minmax(0,1fr)}
+  /* le mur prend toute la largeur du téléphone */
+  .fm .bb-estl,.fm .bb-grille{margin-left:calc(var(--marge)*-1);margin-right:calc(var(--marge)*-1)}
+  .fm .bb-estl-txt{padding:var(--moyen) var(--marge) calc(var(--moyen)*1.4)}
+  .fm .bb-grille{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fm .bb-carte>:not(.ph){margin-left:16px;margin-right:10px}.fm .bb-carte:nth-child(odd)>:not(.ph){margin-left:var(--marge)}
+  .fm .bb-liste{grid-template-columns:minmax(0,1fr)}
+  .fm .bb-liste li,.fm .bb-liste li:first-child{min-height:0;padding:var(--moyen) var(--marge) calc(var(--moyen)*1.4)}
+  .fm .bb-liste .midi{padding-top:calc(64px + var(--moyen))}
+  .fm .bb-lieu .dessin{width:62%}
+  .fm .bb-porte{flex-direction:column;align-items:flex-start}
+  .fm .bb-porte .btn{width:100%;justify-content:center}
+  .bb-pied-liens{gap:16px}
+  /* le bouton d'achat qui suit ne couvre pas les mentions en bas de page */
+  .fm .bb-pied{padding-bottom:88px}
+  .bb-rang1{gap:34px}.bb-rang2{gap:14px}.bb-rang2 span{font-size:var(--note)}
+  .bb-fiche-in{grid-template-columns:minmax(0,1fr)}.bb-fiche-in>img{height:300px;min-height:0}
+  /* l'achat reste en bas de la fiche pendant qu'on lit, sur sa bande bleue */
+  .bb-fiche-txt .btn-sun{position:sticky;bottom:16px;z-index:2;width:100%;justify-content:center}
+  .bb-fiche-txt::after{content:"";display:block;position:sticky;bottom:0;z-index:1;height:82px;margin:-66px calc(var(--moyen)*-1) calc(var(--moyen)*-1);background:var(--mur,var(--papier)) var(--grain-doux)}
+}
+@media(max-width:560px){.bb-rang1{grid-template-columns:minmax(0,1fr)}.es-clip{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}}
+.fm .drawer-schar{--p:var(--police-titre)}
+/* ---------- /bourgenbresse/estl/ au téléphone : le prix et le bouton au-dessus du bandeau de cookies (98 px en bas), de 553 à 844 px de haut.
+   Le nom et « au FLORE Festival » à gauche de la fleur, qui prend la hauteur restante. ---------- */
+@media(max-width:600px){
+  .v-estl .fm .bb-hero{--reste:480px;padding-top:56px}
+  .h-estl{gap:12px}
+  .es-annonce{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;column-gap:8px}
+  .es-fleur{grid-column:2;grid-row:1/3;width:max(112px,min(50vw,100vw - 2*var(--marge) - 2.52*var(--geant),(100svh - var(--reste))/1.1));margin:0}
+  .fm .es-annonce h1{grid-column:1;grid-row:1;align-self:end;margin-top:0}
+  .fm .es-fest{grid-column:1;grid-row:2;margin:7px 0 4px}
+}
+@media(max-width:600px) and (max-height:640px){
+  .v-estl .fm .bb-hero{--reste:421px}
+  .es-fleur{width:max(112px,min(38vw,(100svh - var(--reste))/1.1))}
+  .fm .es-annonce h1{font-size:min(64px,16vw)}.fm .es-fest{font-size:min(23px,5.6vw)}
+  .es-tete{padding:10px 18px 0;gap:10px}.es-radio img{height:46px}.es-lignes dd{font-size:15.5px}
+  /* date et horaires sur une ligne, sans leurs étiquettes (toujours lues par les lecteurs d'écran) */
+  .es-lignes{display:flex;flex-wrap:wrap;gap:3px 14px;padding:8px 18px 10px}.es-lignes div{display:block;position:relative}.es-lignes div:last-child{width:100%}
+  .es-lignes dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .es-talon{padding-top:18px}.fm .es-talon .btn{margin-top:7px}
+}
+/* ---------- finitions ---------- */
+.fm .bb-lieu h2{font-size:min(var(--titre),80px)}
+.es-clip figcaption strong{display:block}
+.fm .bb-vid{background:var(--bleu) var(--grain)}
+@media(hover:hover){
+  .fm .bb-play{transition:transform .22s cubic-bezier(.2,.9,.3,1),background .18s}
+  .fm .bb-carte:hover strong{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
+  .fm .bb-vid:hover .bb-play{transform:scale(1.07)}
+}

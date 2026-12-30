@@ -17,18 +17,18 @@
 
     '.lgl-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(11,24,50,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}',
     '.lgl-overlay[hidden]{display:none}',
-    '.lgl-overlay.open{opacity:1;visibility:visible}',
+    '.lgl-overlay.open{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}',
     '.lgl-card{position:relative;display:flex;flex-direction:column;background:#fff;width:100%;max-width:640px;max-height:86vh;border-radius:28px;box-shadow:0 40px 90px rgba(11,24,50,.4);transform:translateY(22px) scale(.97);transition:transform .34s cubic-bezier(.34,.1,.2,1)}',
     '.lgl-overlay.open .lgl-card{transform:translateY(0) scale(1)}',
     '.lgl-close{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border:none;border-radius:50%;background:var(--sky-pale,#E7F4FB);color:var(--ink,#15395B);font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}',
     '.lgl-close:hover{background:var(--sun,#DAEF52);transform:rotate(90deg)}',
-    '.lgl-body{overflow-y:auto;padding:44px 38px 34px;-webkit-overflow-scrolling:touch}',
-    '.lgl-kicker{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sun-deep,#92A824);margin-bottom:10px}',
-    '.lgl-body h2{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:800;font-size:1.85rem;line-height:1.1;letter-spacing:-.02em;color:var(--ink,#15395B);margin-bottom:12px}',
-    '.lgl-body h3{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:700;font-size:1.06rem;color:var(--sky-deep,#2E7FB8);margin:22px 0 6px}',
-    '.lgl-body p{font-family:\'Telegraf\',system-ui,sans-serif;font-size:.95rem;line-height:1.62;color:var(--ink-soft,#5C7993);margin-bottom:10px}',
+    '.lgl-body{overflow-y:auto;margin-top:60px;padding:0 38px 34px;-webkit-overflow-scrolling:touch}',
+    '.lgl-kicker{font-family:\'Inter FLORE\',system-ui,sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sun-deep,#92A824);margin-bottom:10px}',
+    '.lgl-body h2{font-family:\'Inter FLORE\',system-ui,sans-serif;font-weight:800;font-size:1.85rem;line-height:1.1;letter-spacing:-.02em;color:var(--ink,#15395B);margin-bottom:12px}',
+    '.lgl-body h3{font-family:\'Inter FLORE\',system-ui,sans-serif;font-weight:700;font-size:1.06rem;color:var(--sky-deep,#2E7FB8);margin:22px 0 6px}',
+    '.lgl-body p{font-family:\'Inter FLORE\',system-ui,sans-serif;font-size:.95rem;line-height:1.62;color:var(--ink-soft,#5C7993);margin-bottom:10px}',
     '.lgl-body ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}',
-    '.lgl-body li{font-family:\'Telegraf\',system-ui,sans-serif;font-size:.95rem;line-height:1.6;color:var(--ink-soft,#5C7993);padding-left:18px;position:relative}',
+    '.lgl-body li{font-family:\'Inter FLORE\',system-ui,sans-serif;font-size:.95rem;line-height:1.6;color:var(--ink-soft,#5C7993);padding-left:18px;position:relative}',
     '.lgl-body li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--sun,#DAEF52)}',
     '.lgl-body strong{color:var(--ink,#15395B);font-weight:700}',
     '.lgl-body a{color:var(--sky-deep,#2E7FB8);text-decoration:underline;font-weight:600}',
@@ -39,21 +39,21 @@
     '.lgl-cookie.show{transform:translateX(0)}',
     '.lgl-cookie .ck-top{display:flex;align-items:center;gap:9px;margin-bottom:7px}',
     '.lgl-cookie .ck-emoji{font-size:1.45rem;line-height:1}',
-    '.lgl-cookie h4{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:800;font-size:1.08rem;color:var(--ink,#15395B)}',
-    '.lgl-cookie p{font-family:\'Telegraf\',system-ui,sans-serif;font-size:.86rem;line-height:1.55;color:var(--ink-soft,#5C7993);margin-bottom:14px}',
+    '.lgl-cookie h4{font-family:\'Inter FLORE\',system-ui,sans-serif;font-weight:800;font-size:1.08rem;color:var(--ink,#15395B)}',
+    '.lgl-cookie p{font-family:\'Inter FLORE\',system-ui,sans-serif;font-size:.86rem;line-height:1.55;color:var(--ink-soft,#5C7993);margin-bottom:14px}',
     '.lgl-cookie .ck-court{display:none}',
     '.lgl-cookie .ck-learn{background:none;border:none;padding:0;font:inherit;color:var(--sky-deep,#2E7FB8);font-weight:700;text-decoration:underline;cursor:pointer}',
     '.lgl-cookie .ck-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}',
-    '.lgl-cookie .ck-ok{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:700;font-size:.9rem;background:var(--ink,#15395B);color:var(--white,#fff);border:none;cursor:pointer;padding:11px 22px;border-radius:100px;transition:transform .2s,background .2s}',
+    '.lgl-cookie .ck-ok{font-family:\'Inter FLORE\',system-ui,sans-serif;font-weight:700;font-size:.9rem;background:var(--ink,#15395B);color:var(--white,#fff);border:none;cursor:pointer;padding:11px 22px;border-radius:100px;transition:transform .2s,background .2s}',
     '.lgl-cookie .ck-ok:hover{transform:translateY(-2px);background:var(--navy,#0B1832)}',
-    '.lgl-cookie .ck-decline{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:700;font-size:.9rem;background:none;color:var(--ink-soft,#5C7993);border:1px solid rgba(21,57,91,.18);cursor:pointer;padding:10px 18px;border-radius:100px;transition:background .2s}',
+    '.lgl-cookie .ck-decline{font-family:\'Inter FLORE\',system-ui,sans-serif;font-weight:700;font-size:.9rem;background:none;color:var(--ink-soft,#5C7993);border:1px solid rgba(21,57,91,.18);cursor:pointer;padding:10px 18px;border-radius:100px;transition:background .2s}',
     '.lgl-cookie .ck-decline:hover{background:rgba(21,57,91,.06)}',
-    '.lgl-cookie .ck-more{font-family:\'Telegraf\',system-ui,sans-serif;font-size:.84rem;font-weight:600;color:var(--ink-soft,#5C7993);background:none;border:none;cursor:pointer;text-decoration:underline;width:100%;text-align:center;margin-top:2px}',
+    '.lgl-cookie .ck-more{font-family:\'Inter FLORE\',system-ui,sans-serif;font-size:.84rem;font-weight:600;color:var(--ink-soft,#5C7993);background:none;border:none;cursor:pointer;text-decoration:underline;width:100%;text-align:center;margin-top:2px}',
     '@media (pointer:coarse){.lgl-cookie .ck-more{position:relative}.lgl-cookie .ck-more::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}}',
     '.lgl-cookie .ck-custom{margin-top:14px;padding-top:14px;border-top:1px solid rgba(21,57,91,.1);display:flex;flex-direction:column;gap:14px}',
     '.lgl-cookie .ck-custom[hidden]{display:none}',
     '.lgl-cookie .ck-toggle{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}',
-    '.lgl-cookie .ck-toggle-text strong{display:block;font-family:\'Telegraf\',system-ui,sans-serif;font-weight:700;font-size:.86rem;color:var(--ink,#15395B)}',
+    '.lgl-cookie .ck-toggle-text strong{display:block;font-family:\'Inter FLORE\',system-ui,sans-serif;font-weight:700;font-size:.86rem;color:var(--ink,#15395B)}',
     '.lgl-cookie .ck-toggle-text small{display:block;font-size:.78rem;line-height:1.4;color:var(--ink-soft,#5C7993);margin-top:2px}',
     '.lgl-cookie .ck-switch{position:relative;flex:none;width:38px;height:22px;margin-top:2px}',
     '.lgl-cookie .ck-switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}',
@@ -63,14 +63,17 @@
     '.lgl-cookie .ck-switch input:checked ~ .ck-thumb{transform:translateX(16px)}',
     '.lgl-cookie .ck-switch input:disabled{cursor:not-allowed}',
     '.lgl-cookie .ck-switch input:disabled ~ .ck-track{opacity:.5}',
-    '.lgl-cookie .ck-save{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:700;font-size:.88rem;background:var(--ink,#15395B);color:var(--white,#fff);border:none;cursor:pointer;padding:10px 20px;border-radius:100px;align-self:flex-start;transition:background .2s,transform .2s}',
+    '.lgl-cookie .ck-save{font-family:\'Inter FLORE\',system-ui,sans-serif;font-weight:700;font-size:.88rem;background:var(--ink,#15395B);color:var(--white,#fff);border:none;cursor:pointer;padding:10px 20px;border-radius:100px;align-self:flex-start;transition:background .2s,transform .2s}',
     '.lgl-cookie .ck-save:hover{background:var(--navy,#0B1832);transform:translateY(-2px)}',
     'body.lgl-locked{overflow:hidden}',
-    '@media(max-width:480px){.lgl-cookie{left:14px;right:14px;bottom:14px;width:auto}.lgl-body{padding:42px 22px 28px}}',
+    '.lgl-body .lgl-langue{margin-bottom:14px;font-style:italic}',
+    /* Tant que le choix des cookies n'est pas fait, le bas de page s'allonge : le bandeau ne cache plus les mentions légales, les CGV ni les langues */
+    'body.fm:has(.lgl-cookie.show) .sf-bottom{padding-bottom:112px}',
+    '@media(max-width:480px){.lgl-cookie{left:14px;right:14px;bottom:14px;width:auto}.lgl-body{padding:0 22px 28px}}',
     /* Téléphone : barre fine en haut de l'écran (19/12/2026), phrase courte, elle ne cache plus les boutons du premier écran ; mêmes choix qu'avant */
     '@media(max-width:480px){.lgl-cookie{left:8px;right:8px;top:8px;bottom:auto;max-width:none;transform:translateY(-140%);padding:9px 12px;border-radius:14px}.lgl-cookie.show{transform:none}.lgl-cookie .ck-top,.lgl-cookie .ck-long{display:none}.lgl-cookie .ck-court{display:inline}.lgl-cookie p{font-size:.76rem;line-height:1.35;margin-bottom:7px}.lgl-cookie .ck-row{flex-wrap:nowrap;gap:6px}.lgl-cookie .ck-ok,.lgl-cookie .ck-decline{padding:7px 13px;font-size:.8rem;white-space:nowrap}.lgl-cookie .ck-more{width:auto;margin:0 0 0 auto;font-size:.74rem;white-space:nowrap}.lgl-cookie .ck-custom{margin-top:8px;padding-top:8px;gap:10px}}',
-    '@media(prefers-reduced-motion:reduce){.lgl-overlay,.lgl-card,.lgl-cookie{transition:none}.lgl-close:hover{transform:none}}',
-    '.lgl-manage-cookies{font-family:\'Telegraf\',system-ui,sans-serif;font-weight:700;font-size:.88rem;background:var(--sun,#DAEF52);color:var(--ink,#15395B);border:none;cursor:pointer;padding:10px 20px;border-radius:100px;transition:transform .2s,background .2s}',
+    '@media(prefers-reduced-motion:reduce){.lgl-overlay,.lgl-overlay.open,.lgl-card,.lgl-cookie{transition:none}.lgl-close:hover{transform:none}}',
+    '.lgl-manage-cookies{font-family:\'Inter FLORE\',system-ui,sans-serif;font-weight:700;font-size:.88rem;background:var(--sun,#DAEF52);color:var(--ink,#15395B);border:none;cursor:pointer;padding:10px 20px;border-radius:100px;transition:transform .2s,background .2s}',
     '.lgl-manage-cookies:hover{transform:translateY(-2px);background:var(--sun-deep,#92A824)}'
   ].join('');
 
@@ -86,6 +89,7 @@
     'N° RNA : W012014876.<br>' +
     'SIREN : 889 266 037.<br>' +
     'SIRET : 889 266 037 00023.<br>' +
+    'Licence d\'entrepreneur de spectacles vivants : n° 3-031205.<br>' +
     'Téléphone : 07 44 98 00 15<br>' +
     'E-mail : <a href="mailto:contact@mgentertainment.fr">contact@mgentertainment.fr</a><br>' +
     '</p>' +
@@ -107,7 +111,7 @@
     '<p>La marque « FLORE FESTIVAL » est déposée à l\'INPI par Morgan Spirli et exploitée par MG Entertainment avec son autorisation. Les autres contenus de ce site (textes, visuels, illustrations, identité graphique, mascotte « Florette » et logo) sont la propriété de MG Entertainment, sauf mention contraire. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation écrite préalable, est interdite.</p>' +
 
     '<h3>Crédits et ressources</h3>' +
-    '<p>Police d\'écriture : Telegraf. Animations au défilement : bibliothèque AOS (Animate On Scroll). Carte : Leaflet, fonds de carte © contributeurs OpenStreetMap. Certaines photos d\'illustration : Unsplash. Illustrations originales (mascotte Florette, motifs floraux) : MG Entertainment.</p>' +
+    '<p>Police d\'écriture : Inter FLORE. Animations au défilement : bibliothèque AOS (Animate On Scroll). Carte : Leaflet, fonds de carte © contributeurs OpenStreetMap. Certaines photos d\'illustration : Unsplash. Illustrations originales (mascotte Florette, motifs floraux) : MG Entertainment.</p>' +
 
     '<h3>Responsabilité</h3>' +
     '<p>MG Entertainment s\'efforce d\'assurer l\'exactitude des informations publiées (lieu, dates, tarifs, programmation). Celles-ci sont données à titre indicatif et susceptibles d\'évoluer ; les informations définitives seront communiquées avant l\'événement.</p>' +
@@ -127,6 +131,7 @@
     '<p>Ce site est volontairement minimaliste. Selon le formulaire utilisé :</p>' +
     '<ul>' +
       '<li><strong>Newsletter, liste d\'attente et formulaires de candidature</strong> (exposants, artistes, causeries, hébergement, Guide FLORE, Club Influence...) : les informations que vous saisissez (nom, e-mail, et selon le formulaire téléphone, adresse, présentation de votre activité) sont transmises via notre prestataire technique <strong>Web3Forms</strong>, qui nous les fait parvenir par e-mail.</li>' +
+      '<li><strong>Nos e-mails d\'information</strong> : si vous vous inscrivez à la newsletter ou à la liste d\'attente, votre adresse est enregistrée chez <strong>Brevo</strong>, le prestataire français qui envoie nos e-mails. Il nous indique si un message a été ouvert et quels liens ont été suivis, pour savoir ce qui vous intéresse. Chaque message contient un lien pour vous désinscrire en un clic.</li>' +
       '<li><strong>Demandes presse</strong> (page Espace presse) : votre identité, votre média, vos coordonnées et votre demande (accréditation, interview, question, visuels) sont enregistrées dans la base de données de FLORE, hébergée par <strong>Supabase</strong> dans l\'Union européenne, consultées seulement par l\'équipe presse de FLORE et conservées jusqu\'à un an après le festival, ou supprimées sur simple demande.</li>' +
       '<li><strong>Pack Partenaire Digital</strong> (page Nos partenaires) : la marque, le contact (nom, fonction, e-mail, téléphone facultatif) puis, dans l\'espace partenaire, les informations de facturation (raison sociale, adresse, SIRET et TVA facultatifs) sont enregistrés dans la base de données de FLORE, hébergée par <strong>Supabase</strong> dans l\'Union européenne, consultés seulement par l\'équipe partenariats et conservés le temps du partenariat puis selon les obligations comptables.</li>' +
       '<li><strong>Bénévoles</strong> (page Devenir bénévole, puis votre espace bénévole) : votre identité et votre e-mail lors de la demande, puis vos coordonnées, votre âge, vos disponibilités et vos préférences de mission saisis dans votre espace sont enregistrés dans la base de données de FLORE, hébergée par <strong>Supabase</strong> dans l\'Union européenne, consultées seulement par l\'équipe FLORE qui organise les bénévoles et conservées jusqu\'à un an après le festival, ou supprimées sur simple demande.</li>' +
@@ -147,7 +152,7 @@
     '<p>Vos données servent uniquement à répondre à votre demande, instruire votre candidature, traiter votre commande de billets ou de don, ou vous informer de l\'actualité du festival. Bases légales : votre consentement (newsletter, liste d\'attente, cookies de mesure et de publicité), l\'exécution du contrat ou de mesures précontractuelles (billetterie, candidatures), et nos obligations légales (comptabilité). Vos données ne sont ni vendues, ni cédées, ni transmises à des tiers à des fins commerciales.</p>' +
 
     '<h3>5. Destinataires et transferts hors de l\'Union européenne</h3>' +
-    '<p>Vos données sont destinées à l\'équipe de MG Entertainment et à ses prestataires techniques, dans la limite de leurs missions : Web3Forms (formulaires), Weezevent (billetterie), HelloAsso (dons), GitHub (hébergement du site), Google (mesure d\'audience) et Meta (mesure publicitaire, messages Instagram et Facebook). Certains sont situés hors de l\'Union européenne, notamment aux États-Unis. Ces transferts sont encadrés par le cadre de protection des données UE-États-Unis (Data Privacy Framework) lorsque le prestataire y adhère, ou à défaut par les clauses contractuelles types de la Commission européenne.</p>' +
+    '<p>Vos données sont destinées à l\'équipe de MG Entertainment et à ses prestataires techniques, dans la limite de leurs missions : Web3Forms (formulaires), Brevo (envoi des e-mails d\'information), Supabase (base de données, dans l\'Union européenne), Weezevent (billetterie), HelloAsso (dons), GitHub (hébergement du site), Google (mesure d\'audience) et Meta (mesure publicitaire, messages Instagram et Facebook). Certains sont situés hors de l\'Union européenne, notamment aux États-Unis. Ces transferts sont encadrés par le cadre de protection des données UE-États-Unis (Data Privacy Framework) lorsque le prestataire y adhère, ou à défaut par les clauses contractuelles types de la Commission européenne.</p>' +
 
     '<h3>6. Durée de conservation</h3>' +
     '<ul>' +
@@ -168,11 +173,11 @@
       '<li><strong>Google Analytics</strong> et <strong>Pixel Meta</strong> : déposés uniquement si vous les acceptez sur le bandeau cookies (tout accepter, ou un par un via « Personnaliser »). Refuser n\'affecte pas votre navigation.</li>' +
       '<li><strong>Contenus intégrés</strong> : les lecteurs YouTube et Spotify des fiches artistes ne se chargent que si vous cliquez dessus. Ces services peuvent alors déposer leurs propres traceurs. Le formulaire de don HelloAsso suit la même logique (voir point 2).</li>' +
       '<li><strong>Stockage local</strong> : nous mémorisons sur votre appareil votre choix sur les cookies, pour ne pas vous le redemander à chaque visite. Cette donnée reste dans votre navigateur.</li>' +
-      '<li><strong>Ressources techniques</strong> : pour afficher le site, certains fichiers sont chargés depuis des serveurs tiers : hébergement (GitHub Pages), images (bunny.net), bibliothèques d\'animation et de carte (unpkg), fonds de carte (OpenStreetMap), polices de caractères sur certaines pages (Google Fonts) et quelques photos (Unsplash). Ces serveurs reçoivent votre adresse IP, nécessaire pour vous transmettre les fichiers, sans traceur ni suivi de votre navigation de notre part.</li>' +
+      '<li><strong>Ressources techniques</strong> : pour afficher le site, certains fichiers sont chargés depuis des serveurs tiers : hébergement (GitHub Pages), images (bunny.net), bibliothèques d\'animation et de carte (unpkg), fonds de carte (OpenStreetMap) et quelques photos (Unsplash). Ces serveurs reçoivent votre adresse IP, nécessaire pour vous transmettre les fichiers, sans traceur ni suivi de votre navigation de notre part.</li>' +
     '</ul>' +
     '<p><button type="button" class="lgl-manage-cookies">Modifier mon choix sur les cookies</button></p>' +
 
-    '<p class="lgl-updated">Dernière mise à jour : 16 décembre 2026.</p>';
+    '<p class="lgl-updated">Dernière mise à jour : 25 décembre 2026.</p>';
 
   /* ---------- Conditions générales de vente (billetterie) ---------- */
   var CGV =
@@ -181,7 +186,7 @@
     '<p>Les présentes conditions régissent la vente des billets d\'accès au festival FLORE, organisé par MG Entertainment, association loi 1901.</p>' +
 
     '<h3>1. Objet et vendeur</h3>' +
-    '<p>Le vendeur et organisateur du festival est <strong>MG Entertainment</strong>, association loi 1901, 7 rue Pierre Bernin, 01800 Meximieux, SIRET 889 266 037 00023, <a href="mailto:contact@flore-festival.fr">contact@flore-festival.fr</a>. La billetterie est assurée par notre prestataire <strong>Weezevent</strong>, plateforme de billetterie en ligne, qui agit en tant que prestataire technique de paiement et d\'émission des billets.</p>' +
+    '<p>Le vendeur et organisateur du festival est <strong>MG Entertainment</strong>, association loi 1901, 7 rue Pierre Bernin, 01800 Meximieux, SIRET 889 266 037 00023, licence d\'entrepreneur de spectacles vivants n° 3-031205, <a href="mailto:contact@flore-festival.fr">contact@flore-festival.fr</a>. La billetterie est assurée par notre prestataire <strong>Weezevent</strong>, plateforme de billetterie en ligne, qui agit en tant que prestataire technique de paiement et d\'émission des billets.</p>' +
 
     '<h3>2. Prix</h3>' +
     '<p>Les prix des billets sont indiqués en euros, toutes taxes comprises (TTC). Ils peuvent inclure des frais de service, clairement affichés dans le panier avant validation du paiement. Le Pass Journée est proposé en tarif Prévente dans la limite des places disponibles, puis au tarif plein une fois ce contingent épuisé.</p>' +
@@ -336,10 +341,29 @@
     } catch (err) { return null; }
   }
 
+  /* Un refus efface aussi les cookies déjà posés lors d'un accord précédent (Google Analytics, Meta). */
+  function effacerTraceurs(analytics, marketing) {
+    var domaines = ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')];
+    document.cookie.split(';').forEach(function (c) {
+      var nom = c.split('=')[0].trim();
+      if ((!analytics && /^_(ga|gid|gat)/.test(nom)) || (!marketing && /^_fb[pc]$/.test(nom))) {
+        domaines.forEach(function (d) { document.cookie = nom + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
+      }
+    });
+  }
+
+  /* La billetterie Weezevent embarque des traceurs : les pages ne la préparent à l'avance
+     (survol, début d'appui) qu'avec un accord complet. Sinon elle attend l'ouverture. */
+  window.floreAccord = function () { var c = getConsent(); return !!(c && c.analytics && c.marketing); };
+
   function setConsent(value) {
     value.ts = Date.now();
     try { localStorage.setItem(STORE_KEY, JSON.stringify(value)); localStorage.removeItem(LEGACY_STORE_KEY); } catch (err) {}
   }
+
+  /* Les textes légaux n'existent qu'en français : sur les pages en langue, on le dit et la croix parle la langue de la page */
+  var FERMER = { fr: 'Fermer', en: 'Close', it: 'Chiudi', de: 'Schließen', es: 'Cerrar' }[cookieLang] || 'Fermer';
+  var EN_FRANCAIS = { en: 'This text is only available in French.', it: 'Questo testo è disponibile solo in francese.', de: 'Dieser Text ist nur auf Französisch verfügbar.', es: 'Este texto solo está disponible en francés.' }[cookieLang];
 
   function buildModal(id, labelId, html) {
     var ov = document.createElement('div');
@@ -351,8 +375,8 @@
     ov.hidden = true;
     ov.innerHTML =
       '<div class="lgl-card">' +
-        '<button type="button" class="lgl-close" aria-label="Fermer">&times;</button>' +
-        '<div class="lgl-body">' + html + '</div>' +
+        '<button type="button" class="lgl-close" aria-label="' + FERMER + '">&times;</button>' +
+        '<div class="lgl-body" lang="fr" tabindex="0">' + (EN_FRANCAIS ? '<p class="lgl-langue" lang="' + cookieLang + '">' + EN_FRANCAIS + '</p>' : '') + html + '</div>' +
       '</div>';
     document.body.appendChild(ov);
     return ov;
@@ -360,20 +384,23 @@
 
   function openModal(ov) {
     if (!ov) return;
+    window.clearTimeout(ov._ferme);
     lastFocus = document.activeElement;
     ov.hidden = false;
     document.body.classList.add('lgl-locked');
-    requestAnimationFrame(function () { ov.classList.add('open'); });
+    void ov.offsetWidth; /* la fenêtre doit être visible pour recevoir le clavier */
+    ov.classList.add('open');
+    ov.querySelector('.lgl-body').scrollTop = 0;
     var btn = ov.querySelector('.lgl-close');
-    if (btn) btn.focus();
+    if (btn) btn.focus({ preventScroll: true });
   }
 
   function closeModal(ov) {
     if (!ov) return;
     ov.classList.remove('open');
     document.body.classList.remove('lgl-locked');
-    window.setTimeout(function () { ov.hidden = true; }, 340);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    ov._ferme = window.setTimeout(function () { ov.hidden = true; }, 340);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 
   function init() {
@@ -412,9 +439,14 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
       var open = document.querySelector('.lgl-overlay.open');
-      if (open) closeModal(open);
+      if (!open) return;
+      if (e.key === 'Escape') { closeModal(open); return; }
+      if (e.key !== 'Tab') return;
+      /* la touche Tab tourne dans la fenêtre au lieu de filer dans la page cachée derrière */
+      var l = open.querySelectorAll('button, a[href], [tabindex="0"]'), un = l[0], fin = l[l.length - 1], ici = document.activeElement;
+      if (!open.contains(ici) || (!e.shiftKey && ici === fin)) { e.preventDefault(); un.focus(); }
+      else if (e.shiftKey && ici === un) { e.preventDefault(); fin.focus(); }
     });
 
     /* Bandeau cookies : choix mémorisé par finalité. Un consentement déjà donné
@@ -446,6 +478,7 @@
 
     function respond(analytics, marketing) {
       setConsent({ analytics: analytics, marketing: marketing });
+      effacerTraceurs(analytics, marketing);
       if (analytics) loadGA();
       if (marketing) loadMetaPixel();
       dismiss();

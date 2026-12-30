@@ -1,0 +1,34 @@
+/* /en/, /deutschland/, /espana/, /italia/ : l'accueil en quatre langues. La mise en page vient de accueil.css ; ici, seulement ce qui n'existe pas en français et les mots plus longs. */
+.fm .lg-geo,.fm .lg-visite,.fm .lg-pro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*1.6);align-items:end}
+.fm .lg-chips{list-style:none;margin:var(--moyen) 0 0;padding:0;border-bottom:2px solid var(--encre)}
+.fm .lg-chips li{font-weight:700;font-size:var(--texte);line-height:1.2;padding:12px 0 11px;border-top:2px solid var(--encre)}
+.fm .lg-pro .btn{margin-top:var(--moyen)}
+.fm #geo{--fond:var(--ciel)}.fm #visit{--fond:var(--papier)!important}
+/* le menu des langues porte des mots plus longs que le menu français */
+.fm.langue .nav-links{gap:20px}.fm.langue .nav-links>a{white-space:nowrap}.fm.langue .nav-links .nav-highlight+.btn-sun{margin-left:-10px}
+/* italien et espagnol : menus plus longs, sinon « El festival » passe à la ligne et touche le logo */
+@media(min-width:901px){html:is([lang^=es],[lang^=it]) .fm.langue .nav-links{gap:16px}html:is([lang^=es],[lang^=it]) .fm.langue .nav-links .nav-highlight+.btn-sun{margin-left:-6px}html:is([lang^=es],[lang^=it]) .fm.langue .nav-links>a:not(.btn,.nav-highlight),html:is([lang^=es],[lang^=it]) .fm.langue .nav-links .nav-trigger{font-size:17px}}
+@media(min-width:901px) and (max-width:1365px){html:is([lang^=es],[lang^=it]) .fm.langue .nav-links{gap:11px}html:is([lang^=es],[lang^=it]) .fm.langue .nav-links .nav-highlight+.btn-sun{margin-left:-1px}html:is([lang^=es],[lang^=it]) .fm.langue .nav-links>a:not(.btn,.nav-highlight),html:is([lang^=es],[lang^=it]) .fm.langue .nav-links .nav-trigger{font-size:15px}html:is([lang^=es],[lang^=it]) .fm.langue .nav :is(.btn-sun,.nav-highlight){font-size:15px;padding-left:13px}html:is([lang^=es],[lang^=it]) .fm.langue .nav .nav-highlight{padding-right:13px}}
+/* le grand titre reste à gauche du micro de la fleur */
+@media(min-width:901px){html[lang^=de] .fm .hero .hero-tagline{font-size:calc(var(--promesse)*.82)}html[lang^=de] .fm .hero p.lede{font-size:calc(var(--texte)*.94)}html[lang^=it] .fm .hero .hero-tagline{font-size:calc(var(--promesse)*.87)}html[lang^=es] .fm .hero .hero-tagline{font-size:calc(var(--promesse)*.91)}}
+.fm.langue .nav .btn-sun{width:auto}
+.fm.langue .dropdown .lang-flag,.fm.langue .nav-trigger .lang-flag{border-radius:2px}
+.fm.langue .mobile-menu .m-achat .btn-sun{padding-left:16px}
+@media(max-width:900px){.fm.langue .hero-billet .hb-sous{white-space:normal;padding-right:16px}.fm .lg-geo,.fm .lg-visite,.fm .lg-pro{grid-template-columns:minmax(0,1fr);gap:var(--serre)}.fm .lg-pro .btn{width:100%;justify-content:center;margin-top:var(--serre)}}
+@media(min-width:901px){.fm.langue .hero-cta{flex-wrap:nowrap}.fm.langue .hero-cta>*{white-space:nowrap;flex:none}}
+/* les mots du jour plus longs (« Nachmittag ») */
+@media(max-width:1199px){.fm.langue .heures li{grid-template-columns:minmax(0,7em) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* les titres traduits ont plus de « y » et de « g » qu'en français : un souffle de plus, sinon les lettres se touchent */
+.fm.langue .bande h2{line-height:calc(var(--i-titre) + .02)}
+.fm.langue .lineup-tete h2{font-size:min(var(--titre),calc((100vw - 2*var(--marge))/9.3))}
+.fm.langue .fl-dit h2{font-size:min(var(--geant),20.5vw)}
+/* pages qui n'existent qu'en français : on le dit avant l'appui */
+.fm.langue .sf-col a[hreflang=fr]:not(.vers-fr)::after,.fm.langue .lien-main[hreflang=fr]>span::after{content:"\00a0(FR)";font-size:.82em}
+.fm.langue .nav-highlight,.fm.langue .m-achat .m-programme{gap:6px}.fm.langue .nav-highlight small,.fm.langue .m-programme small{font-size:.72em}
+/* la souche du billet : phrases plus longues */
+.fm.langue .gb-souche{font-size:clamp(28px,2.8vw,40px)}
+/* l'étiquette anglaise est la plus longue : le billet s'élargit pour qu'elle reste dedans */
+@media(min-width:901px){html[lang^=en] .fm .hero-billet{width:max(47.6em,626px)}}
+/* allemand, au téléphone : la phrase est plus longue ; « Zwischen Lyon und Genf » tient sur une ligne */
+@media(max-width:599px){html[lang^=de] .fm .hero-tagline{font-size:calc(var(--promesse,7vw)*.92)}html[lang^=de] .fm .hero-billet .hb-sous,html[lang^=en] .fm .hero-billet .hb-sous{font-size:clamp(10.6px,2.95vw,13px)}}

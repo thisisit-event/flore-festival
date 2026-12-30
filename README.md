@@ -12,7 +12,7 @@ une journée de concerts, avec un food court et des bars entièrement sans glute
 
 Site statique multi-pages, sans build en production.
 
-- Police : Telegraf (`assets/fonts`), Inter pour `/programme/`
+- Polices : FLORE Titre pour les titres, Inter pour le reste (`assets/fonts`)
 - Animations au scroll : [AOS](https://github.com/michalsnik/aos) (CDN)
 - Hébergement : GitHub Pages + domaine `flore-festival.fr` (voir [CNAME](CNAME))
 

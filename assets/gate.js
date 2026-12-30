@@ -37,7 +37,7 @@
     '@keyframes fadeInGate{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}' +
     '@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}' +
     '#flore-gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;' +
-    'background:linear-gradient(180deg,#4FA0D2 0%,#3F93C4 45%,#2E7FB8 100%);font-family:"Telegraf",system-ui,sans-serif}' +
+    'background:linear-gradient(180deg,#4FA0D2 0%,#3F93C4 45%,#2E7FB8 100%);font-family:"Inter FLORE",system-ui,sans-serif}' +
     '.fg-card{background:#fff;border-radius:28px;padding:44px 38px;max-width:420px;width:100%;text-align:center;box-shadow:0 40px 100px rgba(11,24,50,.4);animation:fadeInGate .5s ease-out}' +
     '.fg-logo{width:120px;margin:0 auto 24px;display:block}' +
     '.fg-kicker{font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#92A824;margin:0 0 12px;animation:pulse 2s infinite}' +

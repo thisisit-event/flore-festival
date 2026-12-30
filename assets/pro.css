@@ -1,7 +1,7 @@
 /* FLORE Festival · modèle commun des pages « Espace Pro » (15/12/2026, v2 « régie »)
    Devenir partenaire, Demander un stand, Bénévoles, Club Influence, Presse.
    Même langage que l'espace pro (espace.flore-festival.fr) : fond crème, marine pour la structure,
-   lime réservé aux boutons d'action, coins 4-6 px, filets 1 px, Inter pour le texte, Telegraf pour les grands titres.
+   lime réservé aux boutons d'action, coins 4-6 px, filets 1 px, Inter pour le texte, Inter FLORE pour les grands titres.
    Structure : hero (porte bleue) → Ce que vous y gagnez → (partenaires : les 2 offres)
    → Comment ça se passe → rappel final (mêmes boutons). */
 
@@ -27,7 +27,7 @@
 .pro-hero{position:relative;z-index:2;color:#fff;padding:168px 0 64px;overflow:hidden;
   background:linear-gradient(180deg,rgba(14,30,61,.05) 30%,rgba(14,30,61,.5) 100%),url('/assets/pro/fond-flore.jpg') center/cover no-repeat,#2E7FB8}
 .pro-sur{margin:0 0 18px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:.92}
-.pro-hero h1{font:800 clamp(52px,7.4vw,104px)/.9 'Telegraf',sans-serif;letter-spacing:-.025em;color:#fff;margin:0 0 22px;max-width:11em;text-wrap:balance}
+.pro-hero h1{font:800 clamp(52px,7.4vw,104px)/.9 'Inter FLORE',sans-serif;letter-spacing:-.025em;color:#fff;margin:0 0 22px;max-width:11em;text-wrap:balance}
 .pro-hero h1 em{font-style:normal}
 .pro-lead{font-size:clamp(17px,1.5vw,19px);line-height:1.5;color:rgba(255,255,255,.92);max-width:36em;margin:0 0 30px}
 .pro-facts{display:flex;flex-wrap:wrap;gap:4px 0;list-style:none;margin:56px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.3);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.88)}
@@ -38,14 +38,14 @@
 .pro-sec + .pro-sec{margin-top:80px}
 .pro-head{max-width:680px;margin:0 0 28px}
 .pro-head .pro-sur{color:var(--p-douce);opacity:1;margin-bottom:10px}
-.pro-head h2{font:800 clamp(32px,4.4vw,48px)/1 'Telegraf',sans-serif;letter-spacing:-.02em;color:var(--p-marine);margin:0}
+.pro-head h2{font:800 clamp(32px,4.4vw,48px)/1 'Inter FLORE',sans-serif;letter-spacing:-.02em;color:var(--p-marine);margin:0}
 .pro-head h2 em{font-style:normal;color:var(--p-ciel)}
 .pro-head p{color:var(--p-douce);margin:12px 0 0}
 
 /* Ce que vous y gagnez : cartes blanches, filet 1 px, numéro */
 .pro-gains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .pro-gain{background:var(--p-blanc);border:1px solid var(--p-ligne);border-top:3px solid var(--p-marine);border-radius:var(--p-rayon);padding:20px 20px 22px}
-.pro-num{display:block;font:800 15px/1 'Telegraf',sans-serif;color:var(--p-ciel);letter-spacing:.02em;margin-bottom:14px}
+.pro-num{display:block;font:800 15px/1 'Inter FLORE',sans-serif;color:var(--p-ciel);letter-spacing:.02em;margin-bottom:14px}
 .pro-gain h3{font:700 18px/1.25 'Inter',system-ui,sans-serif;letter-spacing:-.01em;color:var(--p-encre);margin:0 0 6px}
 .pro-gain p{font-size:15px;color:var(--p-douce);line-height:1.5;margin:0}
 .pro-gain p b{color:var(--p-encre);font-weight:600}
@@ -53,7 +53,7 @@
 /* Comment ça se passe : frise numérotée */
 .pro-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:pro;position:relative}
 .pro-step{counter-increment:pro;position:relative;padding-top:58px}
-.pro-step::before{content:counter(pro);position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--p-marine);color:#fff;font:800 17px/1 'Telegraf',sans-serif}
+.pro-step::before{content:counter(pro);position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--p-marine);color:#fff;font:800 17px/1 'Inter FLORE',sans-serif}
 .pro-step::after{content:"";position:absolute;left:40px;right:-24px;top:19px;height:2px;background:var(--p-ligne-forte)}
 .pro-step:last-child::after{display:none}
 .pro-step small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--p-douce);margin-bottom:6px}
@@ -66,7 +66,7 @@
 .pro-offre-haut{padding:24px 26px;background:var(--p-marine);color:#fff}
 .pro-offre-haut h3{font:700 20px/1.2 'Inter',system-ui,sans-serif;color:#fff;margin:0 0 4px}
 .pro-offre-haut p{margin:0;color:rgba(255,255,255,.86);font-size:15px}
-.pro-prix{font:800 clamp(36px,4vw,46px)/1 'Telegraf',sans-serif;color:#fff;margin:18px 0 0}
+.pro-prix{font:800 clamp(36px,4vw,46px)/1 'Inter FLORE',sans-serif;color:#fff;margin:18px 0 0}
 .pro-prix small{font:600 15px 'Inter',system-ui,sans-serif;margin-left:6px;color:rgba(255,255,255,.86)}
 .pro-offre-corps{flex:1;display:flex;flex-direction:column;padding:22px 26px 26px}
 .pro-liste{list-style:none;margin:0;padding:0;display:grid}
@@ -80,7 +80,7 @@
 
 /* Rappel final */
 .pro-final{margin-top:80px;border-radius:var(--p-rayon);padding:40px 40px;background:var(--p-nuit);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px 40px}
-.pro-final h2{font:800 clamp(30px,3.8vw,44px)/1 'Telegraf',sans-serif;letter-spacing:-.02em;color:#fff;margin:0}
+.pro-final h2{font:800 clamp(30px,3.8vw,44px)/1 'Inter FLORE',sans-serif;letter-spacing:-.02em;color:#fff;margin:0}
 .pro-final h2 em{font-style:normal}
 .pro-final p{margin:10px 0 0;color:rgba(255,255,255,.82);font-size:15px}
 

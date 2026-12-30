@@ -1,0 +1,114 @@
+/* /devenir-partenaire/ */
+/* ---------- Espace Pro : tête de page et onglets, identiques sur les cinq pages professionnelles ---------- */
+.fm .tete.pro{--suite:var(--papier-2);padding:calc(84px + var(--moyen)) 0 0}
+.fm .pro .pro-corps{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 var(--moyen);align-items:end}
+.fm .pro .pro-texte{padding-bottom:calc(var(--moyen)*1.6)}
+.fm .pro .chapo{margin-top:var(--moyen);max-width:31em}
+.fm .pro .tete-quand{margin-top:var(--moyen)}
+.fm .pro .scene{position:relative;align-self:end}
+.fm .pro .scene img{display:block;width:100%;height:auto}
+.fm .pro-onglets{position:relative;z-index:5}
+.fm .pro-onglets .wrap{display:flex;align-items:flex-end;gap:var(--moyen)}
+.fm .pro-onglets-titre{flex:none;font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);line-height:1;padding-bottom:17px}
+.fm .pro-onglets-liste{display:flex;overflow-x:auto;scrollbar-width:none;margin-left:-18px}
+.fm .pro-onglets-liste::-webkit-scrollbar{display:none}
+.fm .pro-onglets-liste a{flex:none;display:flex;align-items:center;min-height:50px;padding:0 18px;font-size:var(--texte);line-height:1;color:#fff;text-decoration:none}
+.fm .pro-onglets-liste a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.fm .pro-onglets-liste a[aria-current]{font-weight:var(--gras-titre);--p:var(--police-titre);color:var(--encre);background:var(--suite) var(--grain);clip-path:polygon(9px 2%,99% 0,100% 100%,0 100%);padding:0 24px 0 26px}
+.fm .pro-onglets-liste a:focus-visible{outline-offset:-5px}.fm .pro-onglets-liste a[aria-current]:focus-visible{outline-color:var(--encre)}
+@media(max-width:900px){
+  .fm .tete.pro{padding-top:104px}
+  .fm .pro .pro-corps{grid-template-columns:minmax(0,1fr)}
+  .fm .pro .pro-texte{padding-bottom:0}
+  .fm .pro-onglets-titre{display:none}
+  .fm .pro-onglets .wrap{padding-right:0}
+  /* la barre défile : les noms s'effacent au bord de l'écran, et il reste une marge après le dernier onglet */
+  .fm .pro-onglets-liste{flex:1;min-width:0;margin-left:calc(var(--marge)*-1);padding-left:var(--marge);-webkit-mask:linear-gradient(90deg,transparent,#000 var(--marge),#000 calc(100% - var(--marge)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--marge),#000 calc(100% - var(--marge)),transparent)}
+  .fm .pro-onglets-liste::after{content:"";flex:none;width:calc(var(--marge) + 4px)}
+  .fm .pro-onglets-liste a{padding:0 10px}.fm .pro-onglets-liste a[aria-current]{padding:0 17px 0 19px}
+}
+.fm .bande h3{text-wrap:balance}
+/* ---------- dernière bande : la vraie salle ---------- */
+.fm .pro-fin{--fond:var(--nuit);padding-bottom:0}
+.fm .pro-fin .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--moyen);align-items:end}
+.fm .pro-fin h2+p{font-size:var(--texte);line-height:var(--i-lecture);margin:var(--serre) 0 0}
+.fm .pro-fin .achat{grid-column:2;grid-row:1/3;margin:0}
+.fm .fin-photo{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:92vh;object-fit:cover;margin-top:calc(var(--moyen)*1.8)}
+@media(max-width:900px){
+  .fm .pro-fin .wrap{display:block}
+  .fm .pro-fin .achat{margin-top:var(--moyen)}
+  .fm .fin-photo{aspect-ratio:1/1;margin-top:var(--moyen)}
+}
+
+/* tête : la vraie scène, encore vide, vue des gradins */
+@media(min-width:901px){.fm .vit-salle .vit-img img{object-position:50% 70%}.fm .vit-salle .vit-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.8),rgba(6,16,34,.55) 45%,rgba(6,16,34,0) 80%)}}
+/* gains : dix fauteuils de la salle, plus de huit sont pris. C'est le chiffre de la première ligne, en image */
+.fm .dp-gains{padding-top:0;padding-bottom:0}
+.fm .dp-rang{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(12px,2vw,28px);padding:var(--grand) max(var(--marge),calc((100vw - 1200px)/2)) calc(var(--grand)*.9);background:var(--nuit) var(--grain)}
+.fm .dp-rang svg{display:block;width:100%;height:auto}
+.fm .pris{fill:var(--soleil)}.fm .libre{fill:#2B4567}
+/* les places se prennent une par une quand on arrive devant le rang */
+.fm .dp-rang .pris{transition:fill .24s steps(2,jump-end) calc(var(--n)*110ms)}.fm .dp-rang.attend .pris{fill:#2B4567;transition:none}
+.fm .dp-gains .wrap>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 calc(var(--moyen)*2);padding-top:var(--grand)}.fm .dp-gains .wrap>div>*{grid-column:1}.fm .dp-gains .wrap>div>.dp-liste{grid-column:2;grid-row:1/4;margin-top:0}
+.fm .rang{display:block;width:min(74%,240px);height:auto}.fm .rang .pris{fill:var(--bleu)}.fm .rang .libre{fill:none;stroke:var(--encre);stroke-width:2.4;stroke-opacity:.5}
+.fm .dp-gains .wrap>div{padding-bottom:var(--grand)}
+.fm .dp-liste{margin:var(--moyen) 0 0}
+.fm .dp-liste>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--serre) var(--moyen);padding:18px 0;border-top:1.5px solid rgba(21,57,91,.35)}
+.fm .dp-liste dt{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info)}
+.fm .dp-liste dd{margin:0;font-size:var(--texte);line-height:var(--i-lecture)}
+/* offres : deux pans, papier à gauche, bleu de l'affiche à droite */
+.fm .dp-offres{--bord-page:max(var(--marge),calc((100vw - 1200px)/2));display:grid;grid-template-columns:1fr 1fr;background:var(--grain),linear-gradient(90deg,var(--papier) 50%,var(--bleu) 50%)}
+.fm .pan{padding:0 calc(var(--moyen)*1.8) var(--grand) var(--bord-page)}
+.fm .pan-tete{padding-top:var(--grand);padding-bottom:calc(var(--moyen)*2)}
+.fm .pan-tete h2{margin:0;text-wrap:balance}
+.fm .pan-metre{align-self:end;padding:0 0 calc(var(--moyen)*2) calc(var(--moyen)*1.8);overflow:hidden}
+.fm .pan-metre img{width:max(100%,620px);max-width:none}
+.fm .pan-mesure{padding-left:calc(var(--moyen)*1.8);padding-right:var(--bord-page)}
+.fm .pan h3{margin:0}
+.fm .pan .lecture{margin:var(--serre) 0 0;text-wrap:pretty}
+/* les deux offres se lisent sur les mêmes lignes : même place pour la phrase, prix à la même hauteur */
+@media(min-width:901px){.fm .pan .lecture{min-height:calc(var(--i-lecture)*2em)}}
+.fm .pan .prix{margin:var(--moyen) 0 0}
+.fm .pan ul{list-style:none;margin:var(--moyen) 0 0;padding:0}
+.fm .pan li{font-size:var(--texte);line-height:var(--i-texte);padding:12px 0;border-top:1.5px solid rgba(21,57,91,.3)}
+.fm .pan-mesure li{border-color:rgba(255,255,255,.4)}
+.fm .pan .mention{padding-top:16px;margin:0;border-top:1.5px solid rgba(21,57,91,.3)}
+.fm .pan-mesure .mention{border-color:rgba(255,255,255,.4)}
+.fm .pan{display:flex;flex-direction:column}.fm .pan .achat{margin-top:auto;padding-top:var(--moyen)}
+/* étapes : un rang de trois fauteuils qui se remplit */
+.fm .dp-etapes ol{list-style:none;margin:calc(var(--moyen)*1.6) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fm .dp-etapes li{display:flex;flex-direction:column}
+.fm .dp-etapes li>div{padding:var(--moyen) var(--moyen) 0 0}
+.fm .dp-etapes li h3{margin:4px 0 0}
+.fm .dp-etapes li p{font-size:var(--texte);line-height:var(--i-lecture);margin:var(--serre) 0 0}
+.fm .dp-lien{margin:var(--grand) 0 0}
+.fm .pro-fin .fin-photo{object-position:50% 82%}
+@media(max-width:900px){
+  .fm .dp-gains .wrap{display:flex;flex-direction:column;align-items:stretch;padding-bottom:0}
+  .fm .dp-gains .wrap>div{padding-bottom:var(--moyen)}
+  .fm .dp-rang{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 14px;padding:calc(var(--grand)*.6) var(--marge)}.fm .dp-gains .wrap>div{display:block}.fm .dp-gains .wrap>div>.dp-liste{margin-top:var(--moyen)}
+  .fm .dp-liste>div{grid-template-columns:minmax(0,1fr)}
+  .fm .dp-offres{background:var(--grain),var(--bleu)}
+  .fm .pan,.fm .pan-mesure{padding:0 var(--marge) calc(var(--grand)*.7)}
+  .fm .pan-tete{background:var(--papier) var(--grain-doux,none);padding-top:calc(var(--grand)*.7);padding-bottom:var(--moyen)}
+  .fm .pan-pack{background:var(--papier) var(--grain-doux,none)}
+  .fm .pan-metre{padding:var(--moyen) 0 var(--moyen) var(--marge)}
+  .fm .pan-metre img{width:560px}
+  .fm .dp-offres{display:flex;flex-direction:column}.fm .pan-metre{order:3}.fm .pan-mesure{order:4}
+  .fm .dp-etapes ol{display:block;margin-top:var(--moyen)}
+  .fm .dp-etapes li{flex-direction:row;align-items:flex-start;gap:18px}
+  .fm .rang{width:104px;flex:none;margin:6px 0 0}
+  .fm .dp-etapes li>div{padding:0 0 22px;flex:1}
+  .fm .dp-etapes li+li{margin-top:var(--moyen)}
+  .fm .dp-lien{margin-top:var(--moyen)}.fm .dp-lien .lien-main span{max-width:15em}
+}
+
+/* action de la page : papier, grande ; le lime est réservé à l'achat du billet */
+.fm .btn.agir{min-height:53px;padding:16px 30px 15px}
+/* « Bourg-en-Bresse » ne se coupe pas aux traits d'union */
+.bb{white-space:nowrap}
+/* « 2027 » finit la ligne au petit téléphone : la virgule s'en va */
+@media(max-width:409px){.fm .tete-quand .vg{display:none}}
+
+@media(min-width:901px){.fm .dp-gains .wrap>div{display:block}.fm .dp-gains .wrap>div>.dp-liste{margin-top:var(--moyen)}}
+.fm .dp-rang .info{grid-column:1/-1;color:#fff;margin:var(--serre) 0 0}

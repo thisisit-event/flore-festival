@@ -1,0 +1,50 @@
+/* /enfant-coeliaque/ : une glace sur un fauteuil, celle que l'enfant choisit comme les autres. Tailles et écarts viennent de fait-main.css. */
+.fm .en-tete h1{max-width:8.05em}
+.fm .en-tete .chapo{margin-top:var(--serre);max-width:27em}
+.fm main b{font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm main .bande p,.fm main .bande li{font-size:var(--texte);line-height:var(--i-lecture);margin:0}
+.fm main .bande p.info{font-size:var(--info);line-height:var(--i-texte);font-weight:400;--p:var(--police-texte)}
+.fm main .bande a:not(.btn):not(.lien-main){color:inherit;font-weight:var(--gras-titre);--p:var(--police-titre);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* manger */
+.fm .en-manger .info{margin:var(--serre) 0 var(--moyen)!important;max-width:30em}
+.fm .en-suite{display:grid;grid-template-columns:1fr 1fr;gap:var(--moyen) calc(var(--moyen)*2);border-top:3px solid var(--encre);padding-top:var(--serre)}
+/* vérifié */
+.fm .en-verif .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:calc(var(--moyen)*2)}
+.fm .en-verif .coche{list-style:none;margin:0;padding:0}
+.fm .en-verif .coche li{position:relative;padding:0 0 var(--serre) 62px;margin:0 0 var(--serre)}
+.fm .en-verif .coche li::before{content:"";position:absolute;left:0;top:-4px;width:40px;height:40px;background:var(--soleil);-webkit-mask:var(--pic) center/contain no-repeat;mask:var(--pic) center/contain no-repeat;--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M2.6 11.6C5 13.4 6.9 15.6 8.3 18.1 11 12 14.700 7.300 19.700 3.700' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* une autre allergie */
+.fm .en-allergie{--fond:var(--ciel)}
+.fm .en-allergie .wrap>div{display:grid;grid-template-columns:1fr 1fr;gap:var(--moyen) calc(var(--moyen)*2);margin-top:var(--moyen)}
+/* sur place : une liste qui se lit de loin */
+.fm .en-place ul{list-style:none;margin:var(--moyen) 0 0;padding:0}
+.fm main .bande.en-place li{font-size:var(--info);line-height:var(--i-texte);padding:18px 0 16px;border-top:3px solid var(--encre)}
+/* combien */
+.fm .en-prix{--fond:var(--nuit)}
+.fm .en-prix .tarifs{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:var(--moyen);align-items:end;margin-top:var(--moyen)!important}
+.fm .en-prix .tarifs span{display:block}
+.fm .en-prix .geant{display:block;color:var(--soleil);font-weight:var(--gras-titre);--p:var(--police-titre);margin:.1em 0 .16em;white-space:nowrap}
+.fm .en-achat{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:var(--moyen);align-items:center;margin-top:var(--moyen);border-top:3px solid #fff;padding-top:var(--moyen)}
+.fm .en-achat .achat{margin:0}
+/* le sac */
+.fm .en-sac{--fond:var(--ciel)}
+.fm .en-sac .wrap{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:calc(var(--moyen)*2);align-items:center}
+.fm .en-sac .info{margin:var(--serre) 0!important}
+@media(max-width:900px){
+  
+  .fm .en-suite,.fm .en-allergie .wrap>div{grid-template-columns:1fr;gap:var(--serre)}
+  .fm .en-verif .wrap,.fm .en-achat,.fm .en-sac .wrap{display:block}
+  .fm .en-verif .coche{margin-top:var(--moyen)}.fm .en-verif .coche li{padding-left:44px}.fm .en-verif .coche li::before{width:30px;height:30px}
+  .fm .en-allergie .wrap>div{margin-top:var(--serre)}
+  .fm .en-prix .tarifs{grid-template-columns:auto auto;justify-content:start;gap:var(--moyen)}.fm .en-prix .tarifs span:first-child{grid-column:1/-1}
+  .fm .en-achat .achat{margin-top:var(--moyen)}
+  .fm .en-sac .dessin{width:270px;height:auto;margin:0 auto var(--serre);display:block}
+}
+/* jamais un mot seul en dernière ligne, jamais une adresse coupée */
+.fm main .bande p,.fm main .bande li{text-wrap:pretty}
+/* « gratuit, 10 € 5 € » : de l'air entre les trois prix */
+@media(min-width:901px){.fm .en-prix .geant{font-size:calc(var(--geant)*.86)}}
+.fm .en-sac p a{white-space:nowrap}
+
+.fm main .bande.en-allergie p.info{margin:var(--moyen) 0 0;max-width:none}
+@media(min-width:901px){.fm .tete.deux.en-tete{padding-bottom:calc(var(--moyen)*3)}}

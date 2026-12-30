@@ -10,7 +10,7 @@
 <title>Devenez établissement partenaire · Kit hébergement FLORE Festival</title>
 <meta name="description" content="FLORE Festival référence des établissements offrant un accueil adapté au sans gluten et au sans lactose. Devenez établissement partenaire.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2D5479">
+<meta name="theme-color" content="#0C5D8E">
 <link rel="canonical" href="https://flore-festival.fr/hebergement/">
 <meta property="og:url" content="https://flore-festival.fr/hebergement/">
 
@@ -24,534 +24,174 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
-<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
-<style>
-  /* ===== Hero ===== */
-  .h-hero{padding:170px 0 0;background:linear-gradient(180deg,#56A2D2,var(--sky) 50%,var(--sky-deep));overflow:hidden;color:#fff;border-radius:0 0 var(--r-xl) var(--r-xl);position:relative}
-  .h-hero .sun-deco{position:absolute;top:-110px;right:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,var(--sun) 0%,var(--sun) 42%,rgba(218,239,82,.3) 60%,transparent 75%)}
-  .h-hero-wrap{display:flex;align-items:flex-end;gap:56px}
-  .h-hero-inner{max-width:560px;position:relative;z-index:2;padding-bottom:60px;flex:1 1 auto}
-  .h-hero h1{font-size:clamp(2.1rem,4.6vw,3.2rem);color:#fff;margin:16px 0 16px;line-height:1.08}
-  .h-hero h1 em{font-style:normal;color:var(--sun)}
-  .h-hero p{font-size:1.05rem;color:rgba(255,255,255,.94);max-width:42em;margin-bottom:16px;line-height:1.6}
-  .h-hero .btn-row{display:flex;gap:13px;flex-wrap:wrap;margin-top:20px}
-  .h-hero .btn-row .btn{white-space:normal;text-align:center;max-width:100%}
-  .h-note{display:inline-flex;align-items:flex-start;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 16px;font-size:.85rem;color:rgba(255,255,255,.92);margin-top:22px;max-width:42em}
-
-  .h-hero-media{flex:0 0 400px;align-self:stretch;position:relative;max-width:400px;min-width:0}
-  .h-hero-media .h-media-frame{position:relative;height:100%;min-height:440px;border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 30px 60px rgba(8,28,48,.32)}
-  .h-hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block}
-  .h-hero-media .h-media-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,24,50,0) 45%,rgba(9,32,54,.5) 100%)}
-  .h-hero-media .media-tag{position:absolute;left:18px;bottom:18px;z-index:2;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);border-radius:100px;padding:8px 16px;font-size:.8rem;font-weight:600;color:#fff}
-
-  @media(max-width:960px){
-    .h-hero{padding-top:150px}
-    .h-hero-wrap{flex-direction:column;align-items:stretch;gap:0}
-    .h-hero-media{order:-1;flex:none;width:100%;max-width:100%;margin:0 -24px}
-    .h-hero-media .h-media-frame{height:320px;min-height:0;border-radius:0}
-    .h-hero-inner{max-width:100%;padding:28px 0 48px}
-  }
-
-  /* ===== Contenu clair ===== */
-  .h-sheet{background:#fff}
-  .h-sec{padding:70px 0;border-bottom:1px solid var(--line)}
-  .h-sec:last-of-type{border-bottom:none}
-  .h-sec h2{font-size:clamp(1.7rem,3.4vw,2.3rem);color:var(--ink);margin-bottom:16px}
-  .h-sec .lead{color:var(--ink-soft);font-size:1.02rem;max-width:52em;margin-bottom:28px;line-height:1.7}
-
-  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  @media(max-width:860px){.why-grid{grid-template-columns:1fr}}
-  .cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:20px}
-  @media(max-width:720px){.cond-grid{grid-template-columns:1fr}}
-  .why-card{background:var(--sky-pale);border-radius:20px;padding:26px 24px}
-  .why-card .ic{font-size:1.7rem;display:block;margin-bottom:10px}
-  .why-card h3{font-size:1.08rem;color:var(--ink);margin-bottom:8px}
-  .why-card p{font-size:.92rem;color:var(--ink-soft);line-height:1.6}
-
-  .stat-row{display:flex;gap:18px;flex-wrap:wrap;margin:26px 0 10px}
-  .stat-item{flex:1 1 240px;background:var(--sun-pale);border:1.5px solid var(--sun);border-radius:18px;padding:20px 24px;display:flex;flex-direction:column;gap:4px}
-  .stat-item strong{font-family:'Telegraf',sans-serif;font-weight:800;font-size:2.3rem;color:var(--sky-deep);line-height:1}
-  .stat-item strong span{font-size:1.15rem;font-weight:700;color:var(--ink-soft)}
-  .stat-item .stat-label{font-size:.86rem;color:var(--ink-soft);font-weight:600;line-height:1.4}
-  .stat-caption{font-size:.85rem;color:var(--ink-soft);font-style:italic;margin:0 0 24px}
-  @media(max-width:680px){.stat-row{gap:14px}.stat-item{padding:18px 20px}}
-
-  .info-box{background:var(--sun-pale);border:1.5px solid var(--sun);border-radius:18px;padding:24px 26px;margin-top:20px}
-  .info-box p{color:var(--ink-soft);font-size:.94rem;line-height:1.65;margin:0}
-  .info-box p+p{margin-top:12px}
-
-  .bp-cols{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;margin-top:8px}
-  @media(max-width:860px){.bp-cols{grid-template-columns:1fr}}
-  .bp-list{list-style:none;display:flex;flex-direction:column;gap:12px}
-  .bp-list li{display:flex;gap:10px;font-size:.94rem;color:var(--ink);line-height:1.55}
-  .bp-list li::before{content:"✓";color:var(--sun-deep);font-weight:800;flex-shrink:0}
-  .bp-side h4{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:12px}
-  .tag-row{display:flex;flex-wrap:wrap;gap:8px}
-  .tag-row span{background:#f0f7fc;border-radius:100px;padding:7px 14px;font-size:.84rem;color:var(--ink);font-weight:600}
-  .bp-side+.bp-side{margin-top:24px}
-
-  .h-sec h3.sub{font-size:1.25rem;color:var(--ink);margin:40px 0 16px}
-
-  .dont-list{list-style:none;display:flex;flex-direction:column;gap:12px}
-  .dont-list li{display:flex;gap:10px;font-size:.94rem;color:var(--ink);line-height:1.55}
-  .dont-list li::before{content:"✕";color:#c0392b;font-weight:800;flex-shrink:0}
-
-  .rule-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:8px}
-  @media(max-width:720px){.rule-cols{grid-template-columns:1fr}}
-  .rule-cols h4{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
-
-  .phrase-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
-  @media(max-width:720px){.phrase-grid{grid-template-columns:1fr}}
-  .phrase-col{border-radius:18px;padding:24px 26px}
-  .phrase-col.yes{background:#e6f6ec}
-  .phrase-col.no{background:#fbeaea}
-  .phrase-col h4{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
-  .phrase-col.yes h4{color:#1e7a43}
-  .phrase-col.no h4{color:#c0392b}
-  .phrase-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-  .phrase-col ul li{font-size:.92rem;color:var(--ink);line-height:1.5;font-style:italic}
-
-  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  @media(max-width:860px){.steps-grid{grid-template-columns:1fr}}
-  .step-card{background:var(--sky-pale);border-radius:20px;padding:26px 24px}
-  .step-card .step-tag{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:12px}
-  .step-card ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-  .step-card ul li{display:flex;gap:8px;font-size:.9rem;color:var(--ink-soft);line-height:1.55}
-  .step-card ul li::before{content:"•";color:var(--sun-deep);font-weight:800;flex-shrink:0}
-
-  /* ===== Formulaire ===== */
-  .f-row{display:grid;gap:16px;margin-bottom:16px}
-  .f-row.two{grid-template-columns:1fr 1fr}
-  .f-row.three{grid-template-columns:1fr 1fr 1fr}
-  @media(max-width:640px){.f-row.two,.f-row.three{grid-template-columns:1fr}}
-  .f-field{display:flex;flex-direction:column;gap:5px;position:relative}
-  .f-field label{font-size:.78rem;font-weight:700;color:var(--ink);letter-spacing:.04em;text-transform:uppercase}
-  .f-field .hint{font-size:.78rem;color:var(--ink-soft);font-weight:500;text-transform:none}
-  .f-field input,.f-field textarea,.f-field select{border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit;font-size:.95rem;color:var(--ink);background:#fafcfe;transition:border-color .18s;width:100%;max-width:100%}
-  .f-field input:not([type=file]){text-overflow:ellipsis}
-  .f-field input:focus,.f-field textarea:focus,.f-field select:focus{outline:none;border-color:var(--sky)}
-  .f-field textarea{min-height:90px;resize:vertical}
-  .f-required{color:#E5484D;margin-left:2px}
-  .f-field input[type=file]{padding:9px 10px;background:#fff;cursor:pointer}
-
-  .addr-suggest{position:absolute;top:100%;left:0;right:0;z-index:30;margin-top:4px;background:#fff;border:1.5px solid var(--line);border-radius:14px;box-shadow:0 16px 34px rgba(21,57,91,.16);overflow:hidden}
-  .addr-suggest[hidden]{display:none}
-  .as-item{padding:11px 16px;font-size:.9rem;color:var(--ink);cursor:pointer;transition:background .15s}
-  .as-item:hover,.as-item.is-active{background:#f0f7fc}
-
-  .ck-list{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
-  .ck-item{display:flex;align-items:flex-start;gap:12px;cursor:pointer;background:#f7fafc;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .15s,background .15s}
-  .ck-item input{width:20px;height:20px;flex:0 0 auto;margin-top:1px;accent-color:var(--sky-deep);cursor:pointer}
-  .ck-item span{font-size:.94rem;color:var(--ink);line-height:1.5}
-  .ck-item:has(input:checked){background:var(--sun-pale);border-color:var(--sun-deep)}
-
-  .yn-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 0 18px}
-  .yn-row .q{font-size:1rem;color:var(--ink);font-weight:700;max-width:65%}
-  .yn-toggle{display:flex;gap:8px}
-  .yn-toggle button{border:1.5px solid var(--line);background:#fff;border-radius:100px;padding:8px 20px;font:inherit;font-weight:700;font-size:.86rem;color:var(--ink-soft);cursor:pointer;transition:all .18s}
-  .yn-toggle button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-  .offer-detail{display:none;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
-  .offer-detail.open{display:block}
-
-  .consent-row{display:flex;align-items:flex-start;gap:12px;background:#f0f7fc;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;margin-top:8px}
-  .consent-row input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;margin-top:2px;accent-color:var(--sky-deep);cursor:pointer}
-  .consent-row span{font-size:.9rem;color:var(--ink);line-height:1.5}
-
-  .btn-submit{background:var(--ink);color:#fff;border:none;font:inherit;font-weight:800;padding:15px 30px;border-radius:100px;cursor:pointer;transition:background .2s;width:100%;font-size:1rem}
-  .btn-submit:hover{background:var(--navy)}
-  .btn-submit:disabled{opacity:.6;cursor:default}
-  .form-msg{display:none;border-radius:12px;padding:14px 18px;margin-top:14px;font-size:.92rem;font-weight:600}
-  .form-msg.ok{background:#e6f6ec;color:#1e7a43;display:block}
-  .form-msg.err{background:#fbeaea;color:#c0392b;display:block}
-
-  .h-sec-form{background:var(--sky-pale)}
-  .form-card{background:#fff;border-radius:var(--r-lg);padding:38px;box-shadow:var(--shadow)}
-  .form-card h3{font-size:1.15rem;color:var(--ink);margin:28px 0 14px}
-  .form-card h3:first-child{margin-top:0}
-
-  /* ===== Mobile : plus d'air, moins de mur de champs, texte plus large ===== */
-  @media(max-width:680px){
-    .wrap{padding:0 18px}
-    .h-hero{padding-top:150px}
-    .h-hero h1{font-size:clamp(1.9rem,7.5vw,2.6rem)}
-    .h-hero p{font-size:1rem}
-    .h-hero-media{margin:0 -18px}
-    .h-hero-media .h-media-frame{height:240px}
-    .h-hero-inner{padding:22px 0 40px}
-    .h-note{display:block;margin-top:16px;padding:13px 15px}
-    .h-note+.h-note{margin-top:12px}
-    .h-sec{padding:52px 0}
-    .h-sec .lead{margin-bottom:24px}
-    .why-grid{gap:16px}
-    .why-card{padding:20px 18px}
-    .cond-grid{gap:16px}
-    .bp-cols{gap:28px}
-    .bp-list{gap:16px}
-    .bp-side+.bp-side{margin-top:28px}
-    .info-box{padding:20px 18px}
-    .info-box p+p{margin-top:14px}
-    .h-sec h3.sub{margin:32px 0 14px;font-size:1.1rem}
-    .rule-cols{gap:24px}
-    .phrase-grid{gap:16px}
-    .phrase-col{padding:20px 18px}
-    .steps-grid{gap:16px}
-    .step-card{padding:20px 18px}
-
-    .form-card{padding:24px 16px}
-    .form-card h3{margin:38px 0 18px;font-size:1.1rem}
-    .form-card h3:first-child{margin-top:0}
-    .f-row{gap:20px;margin-bottom:20px}
-    .f-field{gap:8px}
-    .f-field input,.f-field textarea,.f-field select{padding:14px 15px;font-size:1rem}
-    .ck-item{padding:13px 14px;gap:10px}
-    .ck-item span{font-size:.92rem}
-    .yn-row{flex-direction:column;align-items:flex-start;gap:12px;padding:4px 0 20px}
-    .yn-row .q{max-width:100%}
-    .offer-detail{padding-top:20px}
-    .consent-row{padding:18px 16px;margin-top:14px}
-    .btn-submit{padding:16px 24px}
-  }
-</style>
+<link rel="preconnect" href="https://enjoylife.b-cdn.net">
+<link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
+<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="stylesheet" href="/assets/hebergement.css?v=17e6d1695">
 </head>
-<body>
-
-<div class="sky-bg"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="clouds" aria-hidden="true">
-  <svg aria-hidden="true" class="cloud cA"><use href="#cloud"/></svg>
-  <svg aria-hidden="true" class="cloud cB"><use href="#cloud"/></svg>
-  <svg aria-hidden="true" class="cloud cC"><use href="#cloud"/></svg>
-  <svg aria-hidden="true" class="cloud cD"><use href="#cloud"/></svg>
-</div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="cloud" viewBox="0 0 230 110">
-      <g fill="currentColor">
-        <circle cx="62" cy="66" r="40"/><circle cx="108" cy="50" r="50"/>
-        <circle cx="158" cy="62" r="42"/><circle cx="196" cy="74" r="30"/>
-        <circle cx="32" cy="78" r="28"/><rect x="30" y="64" width="170" height="40" rx="20"/>
-      </g>
-    </symbol>
-    <symbol id="daisy" viewBox="0 0 100 100">
-      <g transform="translate(50 50)" fill="currentColor">
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(45)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(90)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(135)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(180)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(225)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(270)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(315)"/>
-      </g>
-      <circle cx="50" cy="50" r="13.5" fill="#DAEF52"/>
-    </symbol>
-  </defs>
-</svg>
+<body class="fm tete-visible">
 
 <!-- ===================== NAV ===================== -->
 <div id="site-nav"></div>
-<script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261225cz"></script>
+<script src="/assets/gate.js?v=44cd37487"></script>
+<script src="/assets/nav-fait-main.js?v=daa85c7d5"></script>
 
-<!-- HERO -->
-<header class="h-hero">
-  <div class="sun-deco"></div>
-  <div class="wrap h-hero-wrap">
-    <div class="h-hero-inner">
-      <span class="kicker on-dark">Kit partenaire hébergement</span>
-      <h1>Accueillez nos festivaliers, <em>en toute confiance</em></h1>
-      <p>FLORE Festival, premier festival sans gluten &amp; sans lactose, aura lieu le <strong>samedi 17 avril 2027</strong> à <strong>Bourg-en-Bresse</strong> (Ain). Nous référençons des établissements offrant un accueil adapté aux festivaliers en recherche d'un hébergement pour leur séjour.</p>
-      <div class="btn-row">
-        <a href="#form" class="btn btn-sun">Compléter notre fiche partenaire</a>
-      </div>
-      <div class="h-note">🤝&nbsp;Cette page fait suite à notre échange téléphonique : merci de compléter votre fiche pour rejoindre le réseau d'hébergements partenaires FLORE.</div>
+<header class="tete bleu-affiche hb-tete">
+  <div class="wrap">
+    <div>
+      <p class="surtitre">Kit partenaire hébergement</p>
+      <h1>Accueillez nos festivaliers, en toute confiance</h1>
+      <p class="chapo">FLORE Festival, le premier festival sans gluten et sans lactose, aura lieu le <strong>samedi 17 avril 2027</strong> à <strong><span class="tenu">Bourg-en-Bresse</span></strong> (Ain). Nous référençons des établissements offrant un accueil adapté aux festivaliers en recherche d'un hébergement pour leur séjour.</p>
+      <p class="hb-action"><a href="#form" class="btn btn-papier">Compléter votre fiche partenaire<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p>
+      <p class="note hb-note">Cette page fait suite à notre échange téléphonique : merci de compléter votre fiche pour rejoindre le réseau d'hébergements partenaires FLORE.</p>
     </div>
-    <div class="h-hero-media">
-      <div class="h-media-frame">
-        <img src="https://images.unsplash.com/photo-1629140727571-9b5c6f6267b4?auto=format&fit=crop&w=900&h=1100&q=75&crop=bottom" alt="Chambre d'hôtel confortable et lumineuse" loading="eager" width="900" height="1100">
-      </div>
-      <span class="media-tag">🏨&nbsp;Un accueil qui fait la différence</span>
-    </div>
+    <div class="hb-scene"><img class="dessin" src="/assets/fait-main/objets/tableau-cles.webp" alt="" width="560" height="542" decoding="async"><span class="etiq">Un accueil qui fait la différence</span></div>
   </div>
 </header>
 
-<div class="h-sheet">
-
-  <!-- OBJECTIF DE LA DEMARCHE -->
-  <section class="h-sec">
+<main>
+  <section class="bande hb-but">
     <div class="wrap">
-      <h2>L'objectif de cette démarche</h2>
-      <p class="lead">Permettre aux personnes atteintes de la maladie cœliaque et/ou intolérantes au lactose de séjourner chez vous et de prendre leur petit-déjeuner en toute confiance.</p>
-      <div class="info-box">
-        <p>Il ne s'agit pas de transformer votre établissement : la plupart des ajustements sont simples à mettre en place. Ce qui compte, c'est une équipe qui sait comment réagir, et une offre réellement adaptée, pas juste symbolique.</p>
+      <h2>L’objectif de cette démarche</h2>
+      <div>
+        <p class="info">Permettre aux personnes atteintes de la maladie cœliaque et/ou intolérantes au lactose de séjourner chez vous et de prendre leur <span class="tenu">petit-déjeuner</span> en toute confiance.</p>
+        <p class="chapo">Il ne s'agit pas de transformer votre établissement : la plupart des ajustements sont simples à mettre en place. Ce qui compte, c'est une équipe qui sait comment réagir, et une offre réellement adaptée, pas juste symbolique.</p>
       </div>
     </div>
   </section>
 
-  <!-- COMPRENDRE NOS DEUX EXIGENCES : SANS GLUTEN & SANS LACTOSE -->
-  <section class="h-sec">
+  <section class="bande lisse hb-deux">
     <div class="wrap">
       <h2>Comprendre nos deux exigences</h2>
-      <p class="lead">FLORE est un festival sans gluten <strong>et</strong> sans lactose : deux conditions différentes, toutes deux à prendre au sérieux.</p>
-      <div class="cond-grid">
-        <div class="why-card">
-          <span class="ic">🌾</span>
-          <h3>La maladie cœliaque (sans gluten)</h3>
-          <p>Une maladie auto-immune chronique : chez les personnes atteintes, l'ingestion de gluten (présent dans le blé, l'orge, le seigle, l'épeautre, le kamut et leurs dérivés) déclenche une réaction immunitaire qui endommage l'intestin grêle. Ce n'est ni une préférence alimentaire, ni un régime de confort, ni une allergie classique : le régime doit être strict, et une faible contamination peut suffire à provoquer des symptômes et des complications.</p>
-        </div>
-        <div class="why-card">
-          <span class="ic">🥛</span>
-          <h3>L'intolérance au lactose (sans lactose)</h3>
-          <p>Le lactose est le sucre naturellement présent dans le lait. En cas d'intolérance, l'organisme ne produit pas assez de lactase, l'enzyme qui le digère : des symptômes digestifs apparaissent alors (ballonnements, douleurs, troubles du transit). Contrairement à la maladie cœliaque, ce n'est pas une réaction immunitaire, et la tolérance varie selon les personnes. Sur FLORE, l'exigence reste la même : une vigilance réelle, pas une simple option.</p>
-        </div>
+      <p class="chapo">FLORE est un festival sans gluten <strong>et</strong> sans lactose : deux conditions différentes, toutes deux à prendre au sérieux.</p>
+      <div class="deux">
+        <article><h3>La maladie cœliaque (sans gluten)</h3>
+          <p>Une maladie auto-immune chronique : chez les personnes atteintes, l'ingestion de gluten (présent dans le blé, l'orge, le seigle, l'épeautre, le kamut et leurs dérivés) déclenche une réaction immunitaire qui endommage l'intestin grêle. Ce n'est ni une préférence alimentaire, ni un régime de confort, ni une allergie classique : le régime doit être strict, et une faible contamination peut suffire à provoquer des symptômes et des complications.</p></article>
+        <article><h3>L’intolérance au lactose (sans lactose)</h3>
+          <p>Le lactose est le sucre naturellement présent dans le lait. En cas d'intolérance, l'organisme ne produit pas assez de lactase, l'enzyme qui le digère : des symptômes digestifs apparaissent alors (ballonnements, douleurs, troubles du transit). Contrairement à la maladie cœliaque, ce n'est pas une réaction immunitaire, et la tolérance varie selon les personnes. Sur FLORE, l'exigence reste la même : une vigilance réelle, pas une simple option.</p></article>
       </div>
-      <div class="info-box">
-        <p>Dans les deux cas, les personnes concernées recherchent des établissements capables de proposer des aliments adaptés et de limiter au maximum les risques de contamination croisée.</p>
+      <p class="retenir">Dans les deux cas, les personnes concernées recherchent des établissements capables de proposer des aliments adaptés et de limiter au maximum les risques de contamination croisée.</p>
+    </div>
+  </section>
+
+  <section class="bande lisse sur-nuit bleu-affiche hb-accueil">
+    <div class="wrap">
+      <div><h2>Le bon accueil, dès l’arrivée</h2>
+      <p class="chapo">La façon dont votre équipe réagit compte souvent plus que la carte elle-même.</p></div>
+      <div class="suite">
+        <h3>Les bons réflexes</h3>
+        <p>Remercier le client de l'avoir signalé, écouter précisément sa demande, ne jamais minimiser. En cas de doute, vérifier et demander confirmation au responsable ou à la cuisine si nécessaire. La règle d'or : ne jamais répondre au hasard.</p>
+        <h3>Aller plus loin</h3>
+        <p>Un établissement partenaire peut aller <span class="tenu">au-delà</span> du minimum : une petite sélection ou un panier de produits compatibles à l'arrivée, par exemple. L'idée est de créer une expérience accueillante, pas seulement de gérer une contrainte.</p>
       </div>
     </div>
   </section>
 
-  <!-- LE BON ACCUEIL -->
-  <section class="h-sec">
+  <section class="bande lisse hb-matin">
     <div class="wrap">
-      <h2>Le bon accueil, dès l'arrivée</h2>
-      <p class="lead">La façon dont votre équipe réagit compte souvent plus que la carte elle-même.</p>
-      <div class="cond-grid">
-        <div class="why-card">
-          <span class="ic">👂</span>
-          <h3>Les bons réflexes</h3>
-          <p>Remercier le client de l'avoir signalé, écouter précisément sa demande, ne jamais minimiser. En cas de doute, vérifier et demander confirmation au responsable ou à la cuisine si nécessaire. La règle d'or : ne jamais répondre au hasard.</p>
-        </div>
-        <div class="why-card">
-          <span class="ic">🎁</span>
-          <h3>Aller plus loin</h3>
-          <p>Un établissement partenaire peut aller au-delà du minimum : une petite sélection ou un panier de produits compatibles à l'arrivée, par exemple. L'idée est de créer une expérience accueillante, pas seulement de gérer une contrainte.</p>
-        </div>
+      <h2><span class="tenu">Petit-déjeuner</span> : les bonnes pratiques</h2>
+      <p class="chapo">Nous savons qu'il n'est pas toujours possible de proposer un buffet entièrement sans gluten et sans lactose. En revanche, quelques aménagements simples peuvent faire toute la différence.</p>
+    </div>
+    <div class="hb-table" aria-hidden="true"><div class="wrap"><img class="dessin" src="/assets/fait-main/visiteurs/petit-dejeuner.webp" alt="" width="1100" height="293" loading="lazy"></div></div>
+    <div class="hb-nappe"><div class="wrap">
+      <div class="menu">
+        <div><h3><span class="tenu">Petit-déjeuner</span> sans gluten</h3><ul class=""><li>Pain individuel emballé</li><li>Biscottes sans gluten</li><li>Céréales sans gluten</li><li>Crackers</li><li>Galettes de riz</li></ul></div>
+        <div><h3><span class="tenu">Petit-déjeuner</span> sans lactose</h3><ul class=""><li>Lait sans lactose</li><li>Boissons végétales (amande, soja, riz, avoine sans gluten)</li><li>Yaourts sans lactose</li></ul></div>
+        <div class="m-large"><h3>Naturellement adaptés</h3><ul class=""><li>Fruits frais</li><li>Compotes</li><li>Œufs</li><li>Jambon</li><li>Fromage sans lactose</li><li>Beurre ou margarine sans lactose</li><li>Confitures individuelles</li><li>Miel</li><li>Jus de fruits</li></ul></div>
+        <p class="m-pied"><strong>Ce que nous attendons :</strong> une vraie offre, avec du choix, pas simplement un paquet de biscuits sans gluten posé à part.</p>
       </div>
+    </div></div>
+  </section>
+
+  <section class="bande lisse sur-nuit bleu-affiche hb-miettes">
+    <div class="wrap">
+      <div class="croisee">
+        <p class="info"><strong>La contamination croisée :</strong> un produit naturellement sans gluten peut devenir inadapté s'il entre en contact avec du gluten.</p>
+        <ul class="sources"><li>Miettes de pain</li><li>Farine</li><li>Grille-pain partagé</li><li>Planches</li><li>Couteaux</li><li>Pinces de service</li><li>Huile de friture (produits panés)</li></ul>
+      </div>
+      <ul class="coche gestes"><li>Lavage des mains avant la préparation.</li><li>Plan de travail nettoyé.</li><li>Ustensiles et planche dédiés, propres.</li><li>Beurre neuf ou portion individuelle.</li><li>Produits sans gluten conservés dans leur emballage d'origine.</li><li>Si possible, préparer la commande sans gluten avant les autres.</li></ul>
+    </div>
+    <div class="wrap pain">
+      <h3>Les règles d’or du pain sans gluten</h3>
+      <div class="pain-pic" aria-hidden="true"><img class="dessin" src="/assets/fait-main/visiteurs/grille-pain.webp" alt="" width="330" height="190" loading="lazy"></div>
+      <div><h4>Jamais</h4><ul class="barre"><li>Directement dans une corbeille ayant contenu du pain traditionnel</li><li>Coupé avec un couteau déjà utilisé</li><li>Toasté dans un grille-pain classique partagé</li></ul></div>
+      <div><h4>À privilégier</h4><ul class="coche"><li>Emballage individuel</li><li>Ustensiles propres, dédiés</li><li>Une méthode de chauffe évitant la contamination</li></ul></div>
     </div>
   </section>
 
-  <!-- PETIT-DEJEUNER BONNES PRATIQUES -->
-  <section class="h-sec">
+  <section class="bande lisse sur-nuit hb-equipe">
     <div class="wrap">
-      <h2>Petit-déjeuner : les bonnes pratiques</h2>
-      <p class="lead">Nous savons qu'il n'est pas toujours possible de proposer un buffet entièrement sans gluten et sans lactose. En revanche, quelques aménagements simples peuvent faire toute la différence.</p>
-
-      <div class="info-box">
-        <p><strong>La contamination croisée :</strong> un produit naturellement sans gluten peut devenir inadapté s'il entre en contact avec du gluten.</p>
+      <div class="eq-tete">
+        <h2>Votre équipe, en pratique</h2>
+        <p class="chapo">Le personnel de service n'a pas besoin d'être expert, mais doit savoir où sont les limites.</p>
+        <p class="chapo">Dans l'idéal, votre équipe connaît les ingrédients et les principaux allergènes de la carte, et sait identifier les sauces, desserts ou préparations pouvant contenir du gluten ou du lactose. En cas de doute : on demande confirmation, on ne devine pas.</p>
       </div>
-      <div class="tag-row" style="margin-top:14px">
-        <span>Miettes de pain</span><span>Farine</span><span>Grille-pain partagé</span><span>Planches</span><span>Couteaux</span><span>Pinces de service</span><span>Huile de friture (produits panés)</span>
+      <h3>Les mots qui rassurent (et ceux à éviter)</h3>
+      <div class="pancartes">
+        <div class="pancarte oui"><h4>À privilégier</h4><ul class=""><li>« Merci de nous l'avoir signalé »</li><li>« Nous allons vérifier ensemble »</li><li>« Nous avons des solutions adaptées »</li><li>« Je vais confirmer les ingrédients auprès de notre cuisine / responsable »</li></ul></div>
+        <div class="pancarte non"><h4>À éviter</h4><ul class=""><li>« Il y en a très peu »</li><li>« Vous pouvez simplement retirer le pain »</li><li>« Je pense que c'est bon »</li><li>« C'est juste une mode ? »</li><li>« Vous pouvez faire un petit écart »</li></ul></div>
       </div>
-
-      <div class="bp-cols" style="margin-top:32px">
-        <ul class="bp-list">
-          <li>Lavage des mains avant la préparation.</li>
-          <li>Plan de travail nettoyé.</li>
-          <li>Ustensiles et planche dédiés, propres.</li>
-          <li>Beurre neuf ou portion individuelle.</li>
-          <li>Produits sans gluten conservés dans leur emballage d'origine.</li>
-          <li>Si possible, préparer la commande sans gluten avant les autres.</li>
-        </ul>
-        <div>
-          <div class="bp-side">
-            <h4>Petit-déjeuner sans gluten</h4>
-            <div class="tag-row">
-              <span>Pain individuel emballé</span><span>Biscottes sans gluten</span><span>Céréales certifiées sans gluten</span><span>Crackers</span><span>Galettes de riz</span>
-            </div>
-          </div>
-          <div class="bp-side">
-            <h4>Petit-déjeuner sans lactose</h4>
-            <div class="tag-row">
-              <span>Lait sans lactose</span><span>Boissons végétales (amande, soja, riz, avoine certifiée SG)</span><span>Yaourts sans lactose</span>
-            </div>
-          </div>
-          <div class="bp-side">
-            <h4>Naturellement adaptés</h4>
-            <div class="tag-row">
-              <span>Fruits frais</span><span>Compotes</span><span>Œufs</span><span>Jambon</span><span>Fromage sans lactose</span><span>Beurre ou margarine sans lactose</span><span>Confitures individuelles</span><span>Miel</span><span>Jus de fruits</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="info-box" style="margin-top:28px">
-        <p><strong>Ce que nous attendons :</strong> une vraie offre, avec du choix, pas simplement un paquet de biscuits sans gluten posé à part.</p>
-      </div>
-
-      <h3 class="sub">Les règles d'or du pain sans gluten</h3>
-      <div class="rule-cols">
-        <div>
-          <h4 style="color:#c0392b">Jamais</h4>
-          <ul class="dont-list">
-            <li>Directement dans une corbeille ayant contenu du pain traditionnel</li>
-            <li>Coupé avec un couteau déjà utilisé</li>
-            <li>Toasté dans un grille-pain classique partagé</li>
-          </ul>
-        </div>
-        <div>
-          <h4 style="color:var(--sky-deep)">À privilégier</h4>
-          <ul class="bp-list">
-            <li>Emballage individuel</li>
-            <li>Ustensiles propres, dédiés</li>
-            <li>Une méthode de chauffe évitant la contamination</li>
-          </ul>
-        </div>
-      </div>
+      <p class="retenir"><strong>En cas d'erreur :</strong> informer immédiatement le client, s'excuser avec transparence, et remplacer entièrement la préparation ou le produit concerné. Ne jamais se contenter de retirer l'ingrédient problématique.</p>
     </div>
   </section>
 
-  <!-- VOTRE EQUIPE, EN PRATIQUE -->
-  <section class="h-sec">
+  <section class="bande lisse hb-liste">
     <div class="wrap">
-      <h2>Votre équipe, en pratique</h2>
-      <p class="lead">Le personnel de service n'a pas besoin d'être expert, mais doit savoir où sont les limites.</p>
-      <div class="info-box">
-        <p>Dans l'idéal, votre équipe connaît les ingrédients et les principaux allergènes de la carte, et sait identifier les sauces, desserts ou préparations pouvant contenir du gluten ou du lactose. En cas de doute : on demande confirmation, on ne devine pas.</p>
-      </div>
-
-      <h3 class="sub">Les mots qui rassurent (et ceux à éviter)</h3>
-      <div class="phrase-grid">
-        <div class="phrase-col yes">
-          <h4>À privilégier</h4>
-          <ul>
-            <li>« Merci de nous l'avoir signalé »</li>
-            <li>« Nous allons vérifier ensemble »</li>
-            <li>« Nous avons des solutions adaptées »</li>
-            <li>« Je vais confirmer les ingrédients auprès de notre cuisine / responsable »</li>
-          </ul>
-        </div>
-        <div class="phrase-col no">
-          <h4>À éviter</h4>
-          <ul>
-            <li>« Il y en a très peu »</li>
-            <li>« Vous pouvez simplement retirer le pain »</li>
-            <li>« Je pense que c'est bon »</li>
-            <li>« C'est juste une mode ? »</li>
-            <li>« Vous pouvez faire un petit écart »</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="info-box" style="margin-top:28px">
-        <p><strong>En cas d'erreur :</strong> informer immédiatement le client, s'excuser avec transparence, et remplacer entièrement la préparation ou le produit concerné. Ne jamais se contenter de retirer l'ingrédient problématique.</p>
-      </div>
+      <h2>Check-list rapide pour l’équipe</h2>
+      <dl>
+        <div><dt>Avant le service</dt><dd><ul class="coche"><li>Produits sans gluten et sans lactose disponibles</li><li>Ustensiles propres et identifiés</li><li>Équipe informée</li></ul></dd></div>
+        <div><dt>Pendant le service</dt><dd><ul class="coche"><li>Écouter, vérifier</li><li>Éviter les contaminations</li><li>Informer clairement</li></ul></dd></div>
+        <div><dt>Après le service</dt><dd><ul class="coche"><li>Signaler les difficultés rencontrées</li><li>Faire remonter les besoins pour améliorer le dispositif</li></ul></dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- CHECK-LIST RAPIDE -->
-  <section class="h-sec">
+  <section class="bande lisse sur-nuit bleu-affiche hb-pourquoi">
     <div class="wrap">
-      <h2>Check-list rapide pour l'équipe</h2>
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-tag">Avant le service</span>
-          <ul>
-            <li>Produits sans gluten et sans lactose disponibles</li>
-            <li>Ustensiles propres et identifiés</li>
-            <li>Équipe informée</li>
-          </ul>
-        </div>
-        <div class="step-card">
-          <span class="step-tag">Pendant le service</span>
-          <ul>
-            <li>Écouter, vérifier</li>
-            <li>Éviter les contaminations</li>
-            <li>Informer clairement</li>
-          </ul>
-        </div>
-        <div class="step-card">
-          <span class="step-tag">Après le service</span>
-          <ul>
-            <li>Signaler les difficultés rencontrées</li>
-            <li>Faire remonter les besoins pour améliorer le dispositif</li>
-          </ul>
-        </div>
+      <h2>Pourquoi devenir partenaire ?</h2>
+      <p class="chapo">En rejoignant notre réseau, vous gagnez en visibilité auprès d'une clientèle ciblée, en recherche active d'un hébergement adapté, avant même l'événement. En quelques mois, notre communauté est passée d'une centaine d'abonnés à plus de 15&nbsp;000 personnes, et nous attendons plusieurs milliers de festivaliers venus de toute la France et des pays limitrophes.</p>
+      <div class="chiffres">
+        <p><strong class="geant">72<span>/96</span></strong> <span>départements français déjà représentés parmi les acheteurs</span></p>
+        <p><strong class="geant">7</strong> <span>pays différents : France, Suisse, Belgique, Allemagne, Italie, Tunisie, Espagne</span></p>
       </div>
+      <p class="chapo">Et ce n'est qu'un début : une bonne partie de vos futurs clients viendra donc de loin, avec une vraie nuit sur place à prévoir.</p>
+      <div class="gains">
+        <div><h3>Une présentation sur mesure</h3><p>Une fiche présentant votre établissement, référencé comme Hébergement partenaire FLORE, publiée sur notre site.</p></div>
+        <div><h3>Un lien direct vers vous</h3><p>Un lien vers votre site internet, pour transformer la visite en réservation.</p></div>
+        <div><h3>Une visibilité ciblée</h3><p>Une présentation auprès de notre communauté, une mise en avant sur Instagram, et une présence directe auprès des milliers de festivaliers en recherche active d'un hébergement.</p></div>
+      </div>
+      <p class="retenir"><strong>Aucune participation financière n'est demandée.</strong> Ce partenariat repose uniquement sur votre engagement à proposer un accueil et des solutions réellement adaptés.</p>
     </div>
   </section>
 
-  <!-- POURQUOI DEVENIR PARTENAIRE -->
-  <section class="h-sec">
+  <section class="bande lisse hb-fourn">
     <div class="wrap">
-      <h2>Pourquoi devenir partenaire ?</h2>
-      <p class="lead">En rejoignant notre réseau, vous gagnez en visibilité auprès d'une clientèle ciblée, en recherche active d'un hébergement adapté, avant même l'événement. En quelques mois, notre communauté est passée d'une centaine d'abonnés à plus de 15&nbsp;000 personnes, et nous attendons plusieurs milliers de festivaliers venus de toute la France et des pays limitrophes.</p>
-
-      <div class="stat-row">
-        <div class="stat-item">
-          <strong>72<span>/96</span></strong>
-          <span class="stat-label">départements français déjà représentés parmi les acheteurs</span>
-        </div>
-        <div class="stat-item">
-          <strong>7</strong>
-          <span class="stat-label">pays différents : France, Suisse, Belgique, Allemagne, Italie, Tunisie, Espagne</span>
-        </div>
-      </div>
-      <p class="stat-caption">Et ce n'est qu'un début : une bonne partie de vos futurs clients viendra donc de loin, avec une vraie nuit sur place à prévoir.</p>
-
-      <div class="why-grid">
-        <div class="why-card">
-          <span class="ic">📋</span>
-          <h3>Une présentation sur mesure</h3>
-          <p>Une fiche présentant votre établissement, référencé comme Hébergement partenaire FLORE, publiée sur notre site.</p>
-        </div>
-        <div class="why-card">
-          <span class="ic">🔗</span>
-          <h3>Un lien direct vers vous</h3>
-          <p>Un lien vers votre site internet, pour transformer la visite en réservation.</p>
-        </div>
-        <div class="why-card">
-          <span class="ic">👀</span>
-          <h3>Une visibilité ciblée</h3>
-          <p>Une présentation auprès de notre communauté, une mise en avant sur Instagram, et une présence directe auprès des milliers de festivaliers en recherche active d'un hébergement.</p>
-        </div>
-      </div>
-      <div class="info-box" style="margin-top:24px">
-        <p><strong>Aucune participation financière n'est demandée.</strong> Ce partenariat repose uniquement sur votre engagement à proposer un accueil et des solutions réellement adaptés.</p>
-      </div>
+      <div><h2>Des fournisseurs pour vous aider</h2>
+      <p class="chapo">Une liste indicative et non exhaustive, si vous cherchez des fournisseurs pour vos produits sans gluten et sans lactose.</p></div>
+      <ul class="noms"><li>Le Petit Minotier</li><li>Transgourmet</li><li>Calicote sans gluten</li><li>Biocoop</li><li>La Compagnie des Desserts</li><li>Esprit Gourmand</li></ul>
     </div>
   </section>
 
-  <!-- FOURNISSEURS -->
-  <section class="h-sec">
+  <section class="bande lisse hb-fiche">
     <div class="wrap">
-      <h2>Des fournisseurs pour vous aider</h2>
-      <p class="lead">Une liste indicative et non exhaustive, si vous cherchez des fournisseurs pour vos produits sans gluten et sans lactose.</p>
-      <div class="tag-row">
-        <span>Le Petit Minotier</span><span>Transgourmet</span><span>Calicote sans gluten</span><span>Biocoop</span><span>La Compagnie des Desserts</span><span>Esprit Gourmand</span>
+      <div class="fi-cap">
+        <h2>Faire de <span class="tenu">Bourg-en-Bresse</span> une destination exemplaire</h2>
+        <p class="chapo">Quelques attentions, une équipe sensibilisée et des produits adaptés peuvent transformer une nuit d'hôtel en expérience mémorable. C'est cette ambition que nous voulons construire ensemble, avec vous.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- CONCLUSION -->
-  <section class="h-sec">
-    <div class="wrap">
-      <h2>Faire de Bourg-en-Bresse une destination exemplaire</h2>
-      <p class="lead">Quelques attentions, une équipe sensibilisée et des produits adaptés peuvent transformer une nuit d'hôtel en expérience mémorable. C'est cette ambition que nous voulons construire ensemble, avec vous.</p>
-    </div>
-  </section>
-
-  <!-- FORMULAIRE -->
-  <section class="h-sec h-sec-form" id="form">
-    <div class="wrap">
-      <h2>Complétons la fiche de votre établissement</h2>
-      <p class="lead">Suite à notre échange, merci de nous communiquer les informations suivantes. Ça prend quelques minutes. Après réception, nous reprenons contact directement avec vous pour valider ensemble les solutions que vous pouvez réellement proposer.</p>
-
-      <div class="form-card">
+      <div class="form-card" id="form">
+        <h2>Complétons la&nbsp;fiche de votre établissement</h2>
+        <p class="chapo">Suite à notre échange, merci de nous communiquer les informations suivantes. Ça prend quelques minutes. Après réception, nous reprenons contact directement avec vous pour valider ensemble les solutions que vous pouvez réellement proposer.</p>
         <form id="hb-form" novalidate>
           <input type="hidden" name="access_key" value="5329a055-6612-4be2-8339-09321d1091ea">
           <input type="hidden" name="subject" value="Kit partenaire hébergement · Informations établissement">
           <input type="hidden" name="from_name" value="Formulaire Hébergement FLORE">
           <input type="checkbox" name="botcheck" style="display:none">
-
-          <h3>Votre établissement</h3>
+          <div class="reg"><h3>Votre établissement</h3><div class="reg-champs">
           <div class="f-row">
             <div class="f-field"><label for="hb-nom">Nom <span class="f-required">*</span></label><input type="text" name="nom_etablissement" id="hb-nom" autocomplete="organization" required></div>
           </div>
           <div class="f-row">
-            <div class="f-field" style="position:relative">
+            <div class="f-field">
               <label for="hb-adresse">Adresse <span class="f-required">*</span></label>
               <input type="text" id="hb-adresse" name="adresse" placeholder="Commencez à taper, choisissez dans la liste..." autocomplete="off" required>
               <div class="addr-suggest" id="hb-addr-suggest" hidden></div>
@@ -566,8 +206,7 @@
             <div class="f-field"><label for="hb-email">E-mail <span class="f-required">*</span></label><input type="email" id="hb-email" name="email" autocomplete="email" required></div>
             <div class="f-field"><label for="hb-site">Site internet</label><input type="url" id="hb-site" name="site" autocomplete="url" placeholder="https://"></div>
           </div>
-
-          <h3>Petit-déjeuner</h3>
+          </div></div><div class="reg"><h3><span class="tenu">Petit-déjeuner</span></h3><div class="reg-champs">
           <div class="ck-list">
             <label class="ck-item"><input type="checkbox" name="petit_dej" value="Produits sans gluten"><span>Nous proposons du pain ou des viennoiseries sans gluten</span></label>
             <label class="ck-item"><input type="checkbox" name="petit_dej" value="Produits sans lactose"><span>Nous proposons des produits sans lactose (lait, yaourts...)</span></label>
@@ -575,13 +214,12 @@
             <label class="ck-item"><input type="checkbox" name="petit_dej" value="Attention à la contamination croisée"><span>Nous faisons attention à la contamination croisée (ustensiles dédiés, produits séparés)</span></label>
             <label class="ck-item"><input type="checkbox" name="petit_dej" value="Offre adaptable sur demande"><span>Nous pouvons adapter notre offre sur demande</span></label>
           </div>
-          <div class="f-row" style="margin-top:16px">
+          <div class="f-row">
             <div class="f-field"><label for="hb-petit-dej-detail">Précisez les produits proposés</label><textarea id="hb-petit-dej-detail" name="petit_dej_detail" placeholder="Optionnel"></textarea></div>
           </div>
-
-          <h3>Offre pour les festivaliers</h3>
+          </div></div><div class="reg"><h3>Offre pour les festivaliers</h3><div class="reg-champs">
           <div class="yn-row">
-            <span class="q">Seriez-vous prêt·e à proposer une offre préférentielle aux festivaliers FLORE ?<br><small style="font-weight:500;color:var(--ink-soft);text-transform:none;letter-spacing:normal">Si oui, vous pourrez préciser le type d'offre juste après.</small></span>
+            <span class="q">Seriez-vous prêt·e à proposer une offre préférentielle aux festivaliers FLORE ?<br><small>Si oui, vous pourrez préciser le type d'offre juste après.</small></span>
             <div class="yn-toggle" id="hb-offer-toggle">
               <button type="button" data-val="Oui">Oui</button>
               <button type="button" data-val="Non">Non</button>
@@ -592,54 +230,53 @@
             <div class="ck-list">
               <label class="ck-item"><input type="checkbox" name="type_offre" value="Remise en %"><span>Une remise en pourcentage</span></label>
               <label class="ck-item"><input type="checkbox" name="type_offre" value="Code promotionnel"><span>Un code promotionnel dédié aux festivaliers</span></label>
-              <label class="ck-item"><input type="checkbox" name="type_offre" value="Petit-déjeuner compris"><span>Le petit-déjeuner compris</span></label>
+              <label class="ck-item"><input type="checkbox" name="type_offre" value="Petit-déjeuner compris"><span>Le <span class="tenu">petit-déjeuner</span> compris</span></label>
               <label class="ck-item"><input type="checkbox" name="type_offre" value="Surclassement"><span>Un surclassement (chambre supérieure) selon disponibilité</span></label>
             </div>
-            <div class="f-row two" style="margin-top:14px">
+            <div class="f-row two">
               <div class="f-field"><label for="hb-type-offre-autre">Autre</label><input type="text" id="hb-type-offre-autre" name="type_offre_autre" placeholder="Précisez si besoin"></div>
             </div>
             <div class="f-row">
               <div class="f-field"><label for="hb-offre-conditions">Conditions</label><textarea id="hb-offre-conditions" name="offre_conditions" placeholder="Dates, code d'accès, quota de chambres..."></textarea></div>
             </div>
           </div>
-
-          <h3>Votre présentation</h3>
+          </div></div><div class="reg"><h3>Votre présentation</h3><div class="reg-champs">
           <div class="f-row">
             <div class="f-field"><label for="hb-presentation">Quelques lignes présentant votre établissement <span class="f-required">*</span></label><textarea name="presentation" id="hb-presentation" placeholder="Elles pourront être publiées sur notre site." required></textarea></div>
           </div>
-
-          <h3>Vos visuels</h3>
+          </div></div><div class="reg"><h3>Vos visuels</h3><div class="reg-champs">
           <div class="info-box">
-            <p>Merci de nous envoyer directement par e-mail à <a href="mailto:contact@flore-festival.fr" style="color:var(--ink);font-weight:700">contact@flore-festival.fr</a> (en précisant le nom de votre établissement en objet) :</p>
-            <p>• votre logo · 3 à 5 photos de votre établissement · une photo du petit-déjeuner, si possible.</p>
-            <p>Si les fichiers sont trop lourds pour un e-mail, un lien de transfert (WeTransfer, Google Drive...) fonctionne très bien aussi.</p>
+            <p>Merci de nous envoyer directement par <span class="tenu">e-mail</span> à <a href="mailto:contact@flore-festival.fr">contact@flore-festival.fr</a> (en précisant le nom de votre établissement en objet) :</p>
+            <ul><li>votre logo</li><li>3 à 5 photos de votre établissement</li><li>une photo du <span class="tenu">petit-déjeuner</span>, si possible.</li></ul>
+            <p>Si les fichiers sont trop lourds pour un <span class="tenu">e-mail</span>, un lien de transfert (WeTransfer, Google Drive...) fonctionne très bien aussi.</p>
           </div>
 
+          </div></div>
           <label class="consent-row">
             <input type="checkbox" id="hb-rgpd" required>
-            <span>J'accepte que ces informations soient utilisées par MG Entertainment / FLORE Festival dans le cadre de notre partenariat (<button type="button" class="lgl-link" data-legal="confidentialite" style="display:inline;min-height:0;padding:0;text-decoration:underline;color:inherit;font:inherit">politique de confidentialité</button>).</span>
+            <span>J'accepte que ces informations soient utilisées par MG Entertainment / FLORE Festival dans le cadre de notre partenariat <span class="tenu">(<button type="button" class="lgl-link" data-legal="confidentialite">politique de confidentialité</button>).</span></span>
           </label>
 
-          <button type="submit" class="btn-submit" id="hb-submit" style="margin-top:22px">Envoyer nos informations →</button>
+          <button type="submit" class="btn btn-papier btn-submit" id="hb-submit">Envoyer nos informations<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></button>
           <div class="form-msg" id="hb-msg"></div>
         </form>
       </div>
     </div>
   </section>
+</main>
 
-</div>
-
+<!-- ===================== FOOTER (partagé) ===================== -->
 <div id="site-footer"></div>
-<script src="/assets/footer.js?v=20261225cz"></script>
+<script src="/assets/footer-fait-main.js?v=521539fcc"></script>
 
 <script>
-(function(){
-  var nav = document.getElementById('nav');
-  var onScroll = function(){ nav && nav.classList.toggle('scrolled', window.scrollY > 30); };
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 30);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive:true });
-})();
-
+</script>
+<script>(function(){var b=document.body,t=document.querySelector('.tete');if(!t||!('IntersectionObserver' in window)){b.classList.remove('tete-visible');return}new IntersectionObserver(function(l){b.classList.toggle('tete-visible',l[l.length-1].isIntersecting)},{rootMargin:'-90px 0px 0px 0px'}).observe(t)})();</script>
+<script>
 (function(){
   var form = document.getElementById('hb-form');
 
@@ -731,7 +368,7 @@
       if (json.success){
         msg.className = 'form-msg ok';
         msg.textContent = "Informations bien reçues, merci ! Un oubli après l'envoi ? Écrivez-nous à contact@flore-festival.fr.";
-        btnSubmit.textContent = 'Envoyé ✓';
+        btnSubmit.textContent = 'Envoyé';
       } else {
         throw new Error(json.message || "Échec de l'envoi (raison inconnue).");
       }
@@ -740,13 +377,13 @@
       var detail = (err && err.message) ? err.message : 'erreur inconnue';
       msg.textContent = 'Envoi impossible (' + detail + '). Écrivez-nous à contact@flore-festival.fr si ça persiste.';
       btnSubmit.disabled = false;
-      btnSubmit.textContent = 'Envoyer nos informations →';
+      btnSubmit.textContent = 'Envoyer nos informations';
     }
     msg.scrollIntoView({ behavior:'smooth', block:'center' });
   });
 })();
 </script>
-<script src="/assets/transitions.js?v=20261215f1" defer></script>
-<script src="/legal.js?v=20261219ck2" defer></script>
+<script src="/assets/fait-main.js?v=90a795fd0" defer></script>
+<script src="/legal.js?v=20261229lg4" defer></script>
 </body>
 </html>

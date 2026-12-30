@@ -10,151 +10,82 @@
 <title>[TEST] FLORE · Le nouveau rendez-vous pop-rock de l'Ain</title>
 <meta name="description" content="Le 17 avril 2027 à Ainterexpo, Bourg-en-Bresse : une journée complète de concerts, food court et ambiance, entre Lyon et Genève.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2D5479">
+<meta name="theme-color" content="#0C5D8E">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
-<style>
-  /* Nav minimale : pas de mega-menu, pas de lien "Sans gluten & lactose" visible
-     ici à dessein. Cette page sert de destination QR code pour l'affichage local
-     (posters neutres "pop-rock"), le thème SG/SL est révélé plus bas, pas en entrée. */
-  .lite-nav{position:fixed;top:0;left:0;right:0;z-index:1100;padding:18px 0}
-  .lite-nav .wrap{display:flex;align-items:center;justify-content:space-between}
-  .lite-nav .logo{display:flex;align-items:center;gap:9px}
-  .lite-nav .logo-img{height:34px;width:auto;display:block;filter:drop-shadow(0 2px 7px rgba(11,24,50,.22))}
-
-  .hero-dl-item{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 16px;backdrop-filter:blur(6px);text-decoration:none;color:inherit}
-  .hero-datelieu{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0 26px}
-  .hero-dl-ic{width:34px;height:34px;object-fit:contain;flex-shrink:0}
-  .hero-dl-label{display:block;font-size:.72rem;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:1px}
-  .hero-dl-item strong{display:block;color:#fff;font-size:1.02rem;line-height:1.2;font-family:'Telegraf',sans-serif}
-  .hero-dl-sub{display:block;font-size:.76rem;line-height:1.2;color:rgba(255,255,255,.78);margin-top:1px}
-  .hero-dl-sub-strong{color:var(--sun);font-size:1.06rem;line-height:1.2;font-weight:800;font-family:'Telegraf',sans-serif}
-  @media(max-width:640px){.hero-datelieu{flex-direction:column}}
-
-  .pitch{padding:90px 0;text-align:center}
-  .pitch .wrap{max-width:720px}
-  .pitch h2{font-size:clamp(1.7rem,3.6vw,2.3rem);color:var(--ink);margin-bottom:18px}
-  .pitch p{font-size:1.08rem;color:var(--ink-soft);line-height:1.65}
-
-  .reveal{background:var(--sky-pale);padding:64px 0;text-align:center}
-  .reveal .wrap{max-width:640px}
-  .reveal .r-ic{font-size:2.2rem;margin-bottom:14px}
-  .reveal h3{font-size:1.4rem;color:var(--ink);margin-bottom:12px}
-  .reveal p{font-size:1rem;color:var(--ink-soft);line-height:1.6}
-
-  .ain-final{padding:80px 0 100px;text-align:center}
-  .ain-final h2{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--ink);margin-bottom:14px}
-  .ain-final p{color:var(--ink-soft);font-size:1.05rem;margin-bottom:28px}
-</style>
+<link rel="preconnect" href="https://enjoylife.b-cdn.net">
+<link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
+<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="stylesheet" href="/assets/pieces.css?v=502faa51c">
+<link rel="stylesheet" href="/assets/ain.css?v=1706b8d3d">
+<link rel="preload" as="image" href="/assets/fait-main/grain-fin.png?v=3">
 </head>
-<body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="daisy" viewBox="0 0 100 100">
-      <g transform="translate(50 50)" fill="currentColor">
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(45)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(90)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(135)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(180)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(225)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(270)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(315)"/>
-      </g>
-      <circle cx="50" cy="50" r="13.5" fill="#DAEF52"/>
-    </symbol>
-  </defs>
-</svg>
+<body class="fm ain">
 
 <header class="lite-nav">
   <div class="wrap">
-    <a href="/" class="logo" aria-label="FLORE Festival, accueil">
-      <img class="logo-img" src="/assets/logo-flore-white.png" alt="FLORE">
-    </a>
     <a href="/#billetterie" class="btn btn-sun">Réserver ma place</a>
   </div>
 </header>
 
-<header class="hero" id="accueil">
+<header class="ain-tete bleu-affiche sur-nuit" id="accueil">
   <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-text" data-aos="fade-up">
-        <span class="hero-tag"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Nouveau à Bourg-en-Bresse</span>
-        <h1><img src="/assets/logo-flore-white.png" alt="FLORE Festival 2027"></h1>
-        <p class="hero-tagline">Le nouveau rendez-vous pop-rock de l'Ain.</p>
-        <p class="lede">Concerts, food court et ambiance survoltée, le temps d'une journée complète à Ainterexpo.<br>Une vraie fête de printemps, à deux pas de chez toi.</p>
-
-        <div class="hero-datelieu" data-aos="fade-up">
-          <div class="hero-dl-item">
-            <img class="hero-dl-ic" src="https://enjoylife.b-cdn.net/Flore/web/picto-programmation-flore-festival.webp" alt="">
-            <div>
-              <span class="hero-dl-label">Date</span>
-              <strong>Samedi 17 avril 2027</strong>
-              <span class="hero-dl-sub hero-dl-sub-strong">11h &rarr; 22h</span>
-            </div>
-          </div>
-          <div class="hero-dl-item">
-            <img class="hero-dl-ic" src="https://enjoylife.b-cdn.net/Flore/web/picto-lieu-flore-festival.webp" alt="">
-            <div>
-              <span class="hero-dl-label">Lieu</span>
-              <strong>Ainterexpo, Bourg-en-Bresse</strong>
-              <span class="hero-dl-sub">Entre Lyon et Genève</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-cta">
-          <a href="/#billetterie" class="btn btn-sun">Réserver ma place
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-          <a href="/programme/" class="btn btn-ghost-w">Voir le programme</a>
-        </div>
-      </div>
-
-      <div class="hero-visual" data-aos="zoom-in" data-aos-delay="150">
-        <div class="florette-wrap">
-          <img class="florette-svg" src="https://enjoylife.b-cdn.net/Flore/web/illustration-flore-festival.webp" alt="Les univers du festival FLORE : scène, food court, boutique et causeries">
-        </div>
+    <p class="surtitre">Nouveau à <span class="tenu">Bourg-en-Bresse</span></p>
+    <h1><a href="/" aria-label="FLORE Festival, accueil"><img src="/assets/logo-flore-white.png" alt="FLORE Festival 2027" width="1800" height="780"></a></h1>
+    <p class="titre ain-promesse">Le nouveau <span class="tenu">rendez-vous</span> <span class="tenu">pop-rock</span> de l’Ain.</p>
+    <div class="ain-bas">
+      <p class="chapo">Concerts, food court et ambiance survoltée, le temps d'une journée complète à Ainterexpo.<br>Une vraie fête de printemps, à deux pas de chez toi.</p>
+      <div class="ain-quand">
+        <p><b class="info">Samedi 17 avril 2027</b>11h à 22h</p>
+        <p><b class="info">Ainterexpo, <span class="tenu">Bourg-en-Bresse</span></b>Entre Lyon et Genève. <span class="tenu">Tout se passe à l'intérieur.</span></p>
       </div>
     </div>
+    <div class="achat"><a href="/#billetterie" class="btn btn-sun">Réserver ma place<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a><a href="/programme/" class="lien-main"><span>Voir le programme</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></div>
   </div>
+  <picture class="ain-photo" aria-hidden="true"><img src="/assets/fait-main/lieu/scene.webp" srcset="/assets/fait-main/lieu/scene-s.webp 900w, /assets/fait-main/lieu/scene.webp 2000w" sizes="(max-width:900px) 210vw, 100vw" alt="" width="2000" height="1000" decoding="async"></picture>
 </header>
 
-<section class="pitch">
-  <div class="wrap">
-    <h2>C'est quoi, FLORE ?</h2>
-    <p>Une scène, un vrai food court, de la bonne musique et une ambiance de printemps, le temps d'une journée complète à Ainterexpo. Pas de prétention, juste une fête qu'on a envie de faire ensemble, entre Lyon et Genève.</p>
+<section class="bande" id="flore" style="--fond:var(--ciel)">
+  <div class="wrap ain-deux">
+    <div><h2>C’est quoi, FLORE ?</h2>
+    <p class="chapo">Une scène, un vrai food court, de la bonne musique et une ambiance de printemps, le temps d'une journée complète à Ainterexpo. Pas de prétention, juste une fête qu'on a envie de faire ensemble, entre Lyon et Genève.</p></div>
+    <div class="ain-objets" aria-hidden="true"><img data-src="/assets/fait-main/feutre/micro.webp?v=2" alt="" width="900" height="900"><img data-src="/assets/fait-main/feutre/burger.webp?v=2" alt="" width="900" height="900"></div>
   </div>
 </section>
 
-<section class="reveal" data-aos="fade-up">
-  <div class="wrap">
-    <div class="r-ic">🌼</div>
-    <h3>Et au fait...</h3>
-    <p>FLORE est aussi le premier festival sans gluten et sans lactose de France. Mais promis, tu n'as besoin de savoir que ça pour passer une super journée.</p>
+<section class="bande lisse sur-nuit" id="au-fait" style="--fond:var(--nuit)">
+  <div class="wrap ain-fait">
+    <p class="surtitre">Et au fait...</p>
+    <h2>FLORE est aussi le premier festival sans gluten et&nbsp;sans&nbsp;lactose de&nbsp;France.</h2>
+    <p class="chapo">Mais promis, tu n'as besoin de savoir que ça pour passer une super journée.</p>
   </div>
 </section>
 
-<section class="ain-final">
+<section class="place ain-final" id="reserver">
   <div class="wrap">
     <h2>On se retrouve le 17 avril ?</h2>
-    <p>La billetterie est ouverte : Pass Journée ou Pass Soirée, à toi de choisir.</p>
-    <a href="/#billetterie" class="btn btn-sun">Réserver ma place
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-    </a>
+    <p class="chapo">La billetterie est ouverte : Pass Journée 35&nbsp;€, Pass Soirée 19,99&nbsp;€ dès&nbsp;18h, hors frais de service.</p>
+    <div class="grand-billet">
+      <div class="gb-corps"><p class="gb-date"><span>Samedi</span> <b>17</b> <span>avril 2027</span></p><p>Ainterexpo, <span class="tenu">Bourg-en-Bresse,</span> <span class="tenu">de 11h à 22h.</span><br>Tout se passe à l'intérieur.</p><img class="gb-logo" src="/assets/fait-main/logo-marine.svg" alt="" width="2019" height="875" loading="lazy"></div>
+      <a class="gb-souche" href="/#billetterie"><span>Réserver <span class="tenu">ma place</span></span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a>
+    </div>
   </div>
 </section>
 
 <div id="site-footer"></div>
-<script src="/assets/footer.js?v=20261225cz"></script>
-
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>AOS.init({duration:700,easing:'ease-out-cubic',once:true,offset:60,disable:function(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}});</script>
-<script src="/legal.js?v=20261219ck2" defer></script>
+<script src="/assets/footer-fait-main.js?v=521539fcc"></script>
+<script src="/assets/fait-main.js?v=90a795fd0" defer></script>
+<script>
+/* les dessins du bas ne sont demandés qu'à l'approche */
+(function(){
+  function poser(i){ ['sizes','srcset','src'].forEach(function(k){ var v=i.getAttribute('data-'+k); if(v){ i.setAttribute(k,v); i.removeAttribute('data-'+k); } }); }
+  var L=[].slice.call(document.querySelectorAll('img[data-src]'));
+  if(!('IntersectionObserver' in window)) return L.forEach(poser);
+  var o=new IntersectionObserver(function(l){ l.forEach(function(x){ if(x.isIntersecting){ o.unobserve(x.target); poser(x.target); } }); },{rootMargin:'600px 0px'});
+  L.forEach(function(i){ o.observe(i); });
+})();
+</script>
+<script src="/legal.js?v=20261229lg4" defer></script>
 
 </body>
 </html>

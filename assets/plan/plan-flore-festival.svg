@@ -128,7 +128,7 @@
 <rect x="67.03" y="45.6" width="1.8" height="7.6" rx="0.3"/>
 <rect x="49.45" y="27.5" width="1.2" height="3.9" rx="0.3"/>
 </g>
-<g class="pf-halls" fill="#15395B" font-family="Telegraf, system-ui, sans-serif" font-weight="800" font-size="3.2">
+<g class="pf-halls" fill="#15395B" font-family="Inter FLORE, system-ui, sans-serif" font-weight="800" font-size="3.2">
 <text x="5.13" y="38.88">Hall A</text>
 <text x="68.13" y="7.61">Hall B</text>
 <text x="81.3" y="88.2" font-size="2.2" font-weight="400">Auditorium</text>

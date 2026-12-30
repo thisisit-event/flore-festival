@@ -10,7 +10,7 @@
 <title>Club Influence · Créatrices et créateurs sans gluten et sans lactose | FLORE Festival</title>
 <meta name="description" content="Tu crées du contenu sur le sans gluten ou le sans lactose ? Rejoins le Club Influence de FLORE Festival : deux invitations, jeux concours, contenus en collab et rencontres avec les marques du festival.">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#2D5479">
+<meta name="theme-color" content="#0C5D8E">
 <link rel="canonical" href="https://flore-festival.fr/club-influence/">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -32,9 +32,12 @@
 <meta name="twitter:title" content="Club Influence · FLORE Festival">
 <meta name="twitter:image" content="https://enjoylife.b-cdn.net/Flore/mail-flore-festival.png">
 
-<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
-<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
-<link rel="stylesheet" href="/assets/pro.css?v=20261215e">
+<link rel="preconnect" href="https://enjoylife.b-cdn.net">
+<link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
+<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="stylesheet" href="/assets/pieces.css?v=502faa51c">
+<link rel="stylesheet" href="/assets/club-influence.css?v=35bd0b2a0">
+<link rel="preload" as="image" href="/assets/fait-main/grain-fin.png?v=3">
 
 <script type="application/ld+json">
 {
@@ -47,40 +50,12 @@
 }
 </script>
 
-<style>
-  /* Vitrine des membres validés (assets/data/club.json), masquée tant qu'elle est vide */
-  .club-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-  .club-carte{background:#fff;border:1px solid #E3DDD0;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:8px}
-  .club-av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.5rem;color:var(--ink);background:#E3F1FA}
-  .club-carte b{font-size:1.05rem;color:var(--ink)}
-  .club-carte .club-ps{color:var(--sky-deep);font-weight:700;font-size:.92rem}
-  .club-carte p{margin:0;color:var(--ink-soft);font-size:.9rem;line-height:1.5}
-  .club-res{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-  .club-res a{font-size:.8rem;font-weight:700;color:var(--ink);background:#f0f7fc;border:1px solid #C9C1B1;border-radius:4px;padding:5px 10px;text-decoration:none}
-  .club-res a:hover{border-color:var(--sky-deep)}
-</style>
 </head>
 
-<body>
-
-<div class="sky-bg"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="clouds" aria-hidden="true">
-  <svg aria-hidden="true" class="cloud cA"><use href="#cloud"/></svg>
-  <svg aria-hidden="true" class="cloud cB"><use href="#cloud"/></svg>
-  <svg aria-hidden="true" class="cloud cC"><use href="#cloud"/></svg>
-  <svg aria-hidden="true" class="cloud cD"><use href="#cloud"/></svg>
-</div>
+<body class="fm achat-visible">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="cloud" viewBox="0 0 230 110">
-      <g fill="currentColor">
-        <circle cx="62" cy="66" r="40"/><circle cx="108" cy="50" r="50"/>
-        <circle cx="158" cy="62" r="42"/><circle cx="196" cy="74" r="30"/>
-        <circle cx="32" cy="78" r="28"/><rect x="30" y="64" width="170" height="40" rx="20"/>
-      </g>
-    </symbol>
     <symbol id="daisy" viewBox="0 0 100 100">
       <g transform="translate(50 50)" fill="currentColor">
         <ellipse cx="0" cy="-23" rx="8.6" ry="18"/>
@@ -98,79 +73,72 @@
 
 <!-- ===================== NAV ===================== -->
 <div id="site-nav"></div>
-<script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261225cz"></script>
+<script src="/assets/gate.js?v=44cd37487"></script>
+<script src="/assets/nav-fait-main.js?v=daa85c7d5"></script>
 
-<!-- ===================== ESPACE PRO · modèle commun (/assets/pro.css) ===================== -->
-<header class="pro-hero" id="intro">
-  <nav class="pro-onglets" aria-label="Espace Pro"><div class="wrap"><span class="pro-onglets-titre">Espace Pro</span><div class="pro-onglets-liste"><a href="/devenir-partenaire/">Partenaires</a><a href="/exposants/">Exposants</a><a href="/benevoles/">Bénévoles</a><a href="/presse/">Presse</a><a href="/club-influence/" aria-current="page">Club Influence</a></div></div></nav>
-  <script>(function(){var a=document.querySelector('.pro-onglets [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-16;})();</script>
-  <div class="wrap pro-hero-in">
-    <div>
-      <p class="pro-sur">Club Influence</p>
-      <h1>Rejoins le <em>Club Influence</em></h1>
-      <p class="pro-lead">Tu crées du contenu sur le sans gluten ou le sans lactose&nbsp;? On t'invite au festival et on crée avec toi. C'est gratuit, sans obligation de publication.</p>
-      <div class="pro-actions">
-        <a href="https://espace.flore-festival.fr/club/demande" class="pro-btn pro-btn-action">Rejoindre le club</a>
-        <a href="https://espace.flore-festival.fr/" class="pro-btn pro-btn-second">Se connecter</a>
-      </div>
-      <ul class="pro-facts"><li>Samedi 17 avril 2027</li><li>11h-22h</li><li>Ainterexpo, Bourg-en-Bresse</li></ul>
+<!-- ===================== TÊTE ===================== -->
+<header class="tete vit pro sur-nuit" id="intro">
+  <picture class="vit-img" aria-hidden="true"><source media="(max-width:900px)" srcset="/assets/fait-main/fauteuils/duo-tel.webp" width="900" height="1260"><img src="/assets/fait-main/fauteuils/duo.webp" alt="" width="1920" height="1000" decoding="async" fetchpriority="high"></picture>
+  <div class="wrap pro-corps">
+    <div class="pro-texte">
+      <p class="surtitre">Club Influence</p>
+      <h1>Rejoins le <br>Club Influence</h1>
+      <p class="chapo">Tu crées du contenu sur le sans gluten ou le sans lactose&nbsp;? On t'invite au festival et on crée avec toi. C'est gratuit, sans obligation de publication.</p>
+      <p class="tete-quand"><b>Samedi 17 avril 2027</b><br>Ainterexpo, <span class="tenu">Bourg-en-Bresse</span>, <span class="tenu">de 11h à 22h.</span> <span class="tenu">Tout se passe à l'intérieur.</span></p>
+      <div class="achat"><a class="btn btn-papier agir" href="https://espace.flore-festival.fr/club/?demande=demande">Rejoindre le club<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a><a class="lien-main" href="https://espace.flore-festival.fr/"><span>Se connecter</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></div>
     </div>
   </div>
+  <nav class="pro-onglets" aria-label="Espace Pro"><div class="wrap"><span class="pro-onglets-titre">Espace Pro</span><div class="pro-onglets-liste"><a href="/devenir-partenaire/">Partenaires</a><a href="/exposants/">Exposants</a><a href="/benevoles/">Bénévoles</a><a href="/presse/">Presse</a><a href="/club-influence/" aria-current="page">Club Influence</a></div></div></nav>
+  <script>(function(){var a=document.querySelector('.pro-onglets [aria-current]');function c(){if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-(a.parentNode.clientWidth-a.offsetWidth)/2}c();if(document.fonts)document.fonts.ready.then(c);})();</script>
 </header>
 
-<main class="pro-sheet">
+<main>
+<section class="bande ci-gains" id="gains" style="--fond:var(--papier)">
   <div class="wrap">
-    <section class="pro-sec" id="gains">
-      <div class="pro-head">
-        <p class="pro-sur">Ce que tu y gagnes</p>
-        <h2>Une vitrine engagée, <em>pas un deal commercial</em></h2>
-      </div>
-      <div class="pro-gains">
-        <article class="pro-gain"><span class="pro-num">01</span><h3>Toi + 1</h3><p><b>Deux invitations</b>, pour toi et la personne de ton choix, toute la journée du festival, de 11h à 22h.</p></article>
-        <article class="pro-gain"><span class="pro-num">02</span><h3>Ton code promo</h3><p>À partager avec ta communauté sur la billetterie.</p></article>
-        <article class="pro-gain"><span class="pro-num">03</span><h3>Jeux concours et collabs</h3><p>Tu proposes l'idée, FLORE la valide avec toi.</p></article>
-        <article class="pro-gain"><span class="pro-num">04</span><h3>Ta fiche vitrine</h3><p>Ton profil présenté sur cette page, à suivre avant le festival.</p></article>
-      </div>
-    </section>
-
-    <section class="pro-sec" id="etapes">
-      <div class="pro-head">
-        <p class="pro-sur">Comment ça se passe</p>
-        <h2>Trois étapes, <em>pas une de plus</em></h2>
-      </div>
-      <ol class="pro-steps">
-        <li class="pro-step"><small>La demande</small><h3>Tu fais ta demande</h3><p>Ton e-mail, ton compte Instagram et ton contenu en une phrase.</p></li>
-        <li class="pro-step"><small>La validation</small><h3>FLORE étudie ton profil</h3><p>Chaque profil est regardé par l'équipe.</p></li>
-        <li class="pro-step"><small>L'espace</small><h3>Tu entres dans ton espace</h3><p>Invitations, code promo, jeux concours et collabs.</p></li>
-      </ol>
-    </section>
-
-    <section class="pro-sec" id="le-club" hidden>
-      <div class="pro-head">
-        <p class="pro-sur">Ils et elles en font partie</p>
-        <h2>Le <em>Club Influence</em></h2>
-        <p>À croiser au festival le samedi 17 avril 2027, et à suivre dès maintenant.</p>
-      </div>
-      <div class="club-grille" id="club-grille"></div>
-    </section>
-
-    <section class="pro-final">
-      <div>
-        <h2>On t'attend <em>au club</em></h2>
-        <p>Samedi 17 avril 2027, à Ainterexpo, Bourg-en-Bresse.</p>
-      </div>
-      <div class="pro-actions">
-        <a href="https://espace.flore-festival.fr/club/demande" class="pro-btn pro-btn-action">Rejoindre le club</a>
-        <a href="https://espace.flore-festival.fr/" class="pro-btn pro-btn-second">Se connecter</a>
-      </div>
-    </section>
+    <div class="ci-tete"><p class="surtitre">Ce que tu y gagnes</p>
+    <h2>Une vitrine engagée, <br>pas un deal commercial</h2></div>
+    <article class="ci-un"><h3 class="geant">Toi + 1</h3><p><b>Deux invitations</b>, pour toi et la personne de ton choix, toute la journée du festival, de 11h à 22h.</p></article>
+    <div class="ci-suite">
+      <article><h3>Ton code promo</h3><p>À partager avec ta communauté sur la billetterie.</p></article>
+      <article><h3>Jeux concours et collabs</h3><p>Tu proposes l'idée, FLORE la valide avec toi.</p></article>
+      <article><h3>Ta fiche vitrine</h3><p>Ton profil présenté sur cette page, à suivre avant le festival.</p></article>
+    </div>
   </div>
+</section>
+
+<section class="bande ci-etapes" id="etapes" style="--fond:var(--papier-2)">
+  <div class="wrap">
+    <p class="surtitre">Comment ça se passe</p>
+    <h2>Ton entrée au club <br>en trois étapes</h2>
+  </div>
+  <ol>
+    <li class="st1"><span class="barre" aria-hidden="true"><i class="plein"></i><i></i><i></i></span><div><h3>Tu fais ta demande</h3><p>Ton e-mail, ton compte Instagram et ton contenu en une phrase.</p></div></li>
+    <li class="st2 sur-nuit"><span class="barre" aria-hidden="true"><i class="plein"></i><i class="plein"></i><i></i></span><div><h3>FLORE étudie ton profil</h3><p>Chaque profil est regardé par l'équipe.</p></div></li>
+    <li class="st3 sur-nuit"><span class="barre" aria-hidden="true"><i class="plein"></i><i class="plein"></i><i class="plein"></i></span><div><h3>Tu entres dans ton espace</h3><p>Invitations, code promo, jeux concours et collabs.</p></div></li>
+  </ol>
+</section>
+
+<section class="bande ci-club" id="le-club" style="--fond:var(--papier)" hidden>
+  <div class="wrap">
+    <p class="surtitre">Ils et elles en font partie</p>
+    <h2>Le Club Influence</h2>
+    <p class="chapo">À croiser au festival le samedi 17 avril 2027, et à suivre dès maintenant.</p>
+    <div class="club-grille" id="club-grille"></div>
+  </div>
+</section>
+
+<section class="bande bleu-affiche sur-nuit ci-fin">
+  <div class="wrap">
+    <h2>On t’attend au club</h2>
+    <p class="chapo">Samedi 17 avril 2027, à Ainterexpo, <span class="bb">Bourg-en-Bresse</span>.</p>
+    <div class="achat"><a class="btn btn-papier agir" href="https://espace.flore-festival.fr/club/?demande=demande">Rejoindre le club<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a><a class="lien-main" href="https://espace.flore-festival.fr/"><span>Se connecter</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></div>
+  </div>
+</section>
 </main>
 
 <!-- ===================== FOOTER (partagé) ===================== -->
 <div id="site-footer"></div>
-<script src="/assets/footer.js?v=20261225cz"></script>
+<script src="/assets/footer-fait-main.js?v=521539fcc"></script>
 
 <script>
   const nav = document.getElementById('nav');
@@ -182,18 +150,18 @@
   // Vitrine des membres validés (assets/data/club.json, généré par scripts/club/publier.py) : section masquée tant qu'elle est vide
   (function(){
     const NOMS = { instagram:'Instagram', tiktok:'TikTok', youtube:'YouTube', facebook:'Facebook', pinterest:'Pinterest', blog:'Blog', linkedin:'LinkedIn', twitch:'Twitch', autre:'Site' };
-    const COUL = ['#FFD84D','#BFE3F7','#F9C9D6','#CDEBBE','#FFE0B8'];
+    const COUL = ['#D7E8F1'];
     const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
     fetch('/assets/data/club.json?v=' + Math.floor(Date.now() / 36e5)).then(r => r.ok ? r.json() : null).then(d => {
       const L = (d && d.membres) || []; if (!L.length) return;
       document.getElementById('club-grille').innerHTML = L.map((m, i) => '<article class="club-carte"><span class="club-av" style="background:' + COUL[i % COUL.length] + '" aria-hidden="true">' + esc(m.prenom.charAt(0)) + '</span>' +
-        '<b>' + esc(m.prenom) + (m.ville ? ' · ' + esc(m.ville) : '') + '</b><span class="club-ps">@' + esc(m.pseudo) + '</span>' + (m.bio ? '<p>' + esc(m.bio) + '</p>' : '') +
+        '<b>' + esc(m.prenom) + (m.ville ? ', ' + esc(m.ville) : '') + '</b><span class="club-ps">@' + esc(m.pseudo) + '</span>' + (m.bio ? '<p>' + esc(m.bio) + '</p>' : '') +
         '<span class="club-res">' + m.reseaux.filter(x => /^https:\/\//.test(x.lien)).map(x => '<a href="' + esc(x.lien) + '" target="_blank" rel="noopener nofollow">' + (NOMS[x.reseau] || 'Lien') + '</a>').join('') + '</span></article>').join('');
       document.getElementById('le-club').hidden = false;
     }).catch(() => {});
   })();
 </script>
-<script src="/assets/transitions.js?v=20261215f1" defer></script>
-<script src="/legal.js?v=20261219ck2" defer></script>
+<script src="/assets/fait-main.js?v=90a795fd0" defer></script>
+<script src="/legal.js?v=20261229lg4" defer></script>
 </body>
 </html>

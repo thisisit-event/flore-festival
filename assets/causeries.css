@@ -1,0 +1,66 @@
+/* Les Causeries : bleu FLORE, fauteuils olive de l'auditorium, une liste qui se lit comme une page de livre. Tailles et écarts : fait-main.css */
+.cz-haut{position:relative;overflow:hidden;background:var(--grain),radial-gradient(90% 80% at 46% 62%,#0B699F 0%,#0A5F92 42%,#085485 72%,#054672 100%);color:#fff;padding:calc(76px + var(--grand)*.7) 0 0}
+.cz-haut .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 calc(var(--moyen)*1.8);align-items:end}
+.cz-haut h1{font-size:calc(var(--geant)*.97);font-weight:var(--gras-titre);--p:var(--police-titre);line-height:var(--i-geant);letter-spacing:var(--l-geant);margin:0;max-width:6.69em}
+.cz-avec{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:var(--moyen) 0 0;font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info)}
+.cz-avec img{width:clamp(168px,17vw,224px);height:auto;display:block}
+.cz-phrase,.cz-quand{margin:0;max-width:31em;font-size:var(--texte);line-height:var(--i-lecture)}
+.cz-quand{margin-top:var(--moyen)}
+.cz-quand strong{color:var(--soleil);font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info);font-weight:var(--gras-titre);--p:var(--police-titre)}
+.cz-agir p{margin:0;font-weight:var(--gras-petit);--p:var(--police-titre);font-size:var(--texte);line-height:var(--i-texte)}
+.cz-haut :focus-visible{outline-color:#fff}
+.cz-salle{display:block;width:100%;height:clamp(250px,26.25vw,520px);margin-top:var(--moyen)}
+/* un seul fauteuil dans la lumière : le tien */
+.cz-ombre{filter:brightness(.58)}
+.cz-intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--serre) calc(var(--moyen)*2);align-items:end;margin-bottom:var(--moyen)}
+.cz-intro p,.cz-liste p{margin:0;font-size:var(--texte);line-height:var(--i-lecture);max-width:36em}
+.cz-photo{position:relative;margin:0 calc(50% - 50vw) var(--grand)}
+.cz-photo img{display:block;width:100%;height:auto;aspect-ratio:2.1;max-height:86svh;object-fit:cover}
+.cz-photo figcaption{position:absolute;left:max(var(--marge),calc(50vw - 600px));bottom:var(--moyen)}
+.cz-liste{list-style:none;margin:0;padding:0}
+.cz-liste li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--serre) calc(var(--moyen)*2);align-items:baseline;padding:var(--moyen) 0}
+.cz-liste li::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--encre);-webkit-mask:var(--ligne) 0 0/100% 100% no-repeat;mask:var(--ligne) 0 0/100% 100% no-repeat}
+.cz-liste h3{margin:0;font-weight:var(--gras-titre);--p:var(--police-titre)}
+.cz-prog{margin-top:var(--grand)}.cz-prog[hidden]{display:none}
+.cz-prog h2{margin-bottom:var(--moyen)}
+.cz-prog ol{list-style:none;margin:0;padding:0}
+.cz-prog li{border-top:2px solid var(--encre)}
+.cz-prog li a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 30px;padding:20px 0 22px;color:var(--encre);align-items:baseline}
+.cz-prog li a.sans-heure{grid-template-columns:minmax(0,1fr)}
+.cz-prog time,.cz-prog strong{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info)}
+.cz-prog strong{display:block}.cz-prog span{display:block;margin-top:6px;font-size:var(--texte)}
+.cz-prog li a:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+/* le billet : le prix, la date, l'achat. Bleu comme le premier écran, souche percée */
+.fm .cz-billet{--t:0px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--moyen);margin-top:var(--grand);padding:calc(var(--moyen)*1.4) calc(var(--moyen)*1.5);background:var(--grain),var(--bleu);color:#fff;clip-path:polygon(0 0,100% .4%,100% calc(50% - 15px),calc(100% - 13px) 50%,100% calc(50% + 15px),99.9% 100%,.1% 99.6%,0 calc(50% + 15px),13px 50%,0 calc(50% - 15px))}
+.fm .cz-billet h2{margin:0 0 var(--serre)}
+.fm .cz-billet p{margin:0;max-width:44ch;line-height:var(--i-lecture);font-size:var(--texte)}
+.fm .cz-billet .achat{margin:0}
+.fm .cz-billet .btn-sun,.fm .cz-haut .btn-sun{border-color:var(--soleil)}
+.fm .cz-billet .btn-sun:focus-visible{outline-color:#fff}
+.cz-gutsense{--fond:#fff}
+.cz-gutsense .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:center}
+.cz-gutsense img{width:min(330px,80%);height:auto;display:block}
+.fm .cz-gutsense h2{font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info);margin:0 0 var(--serre)}
+.cz-gutsense p{margin:0;font-size:var(--texte);line-height:var(--i-lecture);max-width:38em}
+.cz-gutsense .cz-note{margin-top:var(--moyen);font-size:var(--note)}
+@media(max-width:900px){
+  .cz-haut{padding-top:104px}
+  .cz-haut .wrap,.cz-intro,.cz-liste li,.cz-gutsense .wrap{grid-template-columns:minmax(0,1fr)}
+  .cz-avec{margin-top:var(--moyen)}.cz-phrase{margin-top:var(--moyen)}.cz-quand{margin-top:calc(var(--moyen)*.6)}
+  .cz-salle{height:236px;margin-top:var(--moyen)}
+  .cz-photo img{aspect-ratio:4/3;object-position:30% 50%}
+  .cz-photo figcaption{left:var(--marge);bottom:16px}
+  .cz-photo,.cz-prog,.cz-billet{margin-bottom:var(--moyen)}
+  .fm .cz-billet{grid-template-columns:minmax(0,1fr);margin:var(--moyen) 0 0}
+  .cz-gutsense img{width:230px}
+}
+
+.fm .cz-place path{fill:#FFFFFB;stroke:none}.fm .cz-place text{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:31px;fill:var(--encre)}
+/* téléphone, aux vraies hauteurs d'écran : le bouton d'achat reste entier au-dessus du bandeau de cookies */
+@media(max-width:599px) and (min-aspect-ratio:1/2){.cz-haut{padding-top:84px}.cz-avec,.cz-phrase{margin-top:calc(var(--moyen)*.7)}}
+/* « Bourg-en-Bresse » ne se coupe pas aux traits d'union */
+.bb{white-space:nowrap}
+/* petit téléphone : « Réserver ma place » tient sur une ligne dans le billet */
+@media(max-width:389px){.fm .cz-billet .btn-sun{padding-left:12px;padding-right:12px}}
+
+@media(min-width:861px){.cz-intro{display:block}.cz-intro p{margin-top:var(--serre)}}

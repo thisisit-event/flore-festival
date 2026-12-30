@@ -1,0 +1,81 @@
+/* /faq/ : le fichier. Un intercalaire par thème, du papier au bleu nuit. Tailles et écarts viennent de fait-main.css. */
+/* ---------- tête : la question d'abord, le tiroir de fiches à droite ---------- */
+.fm .faq-tete{padding-bottom:0;z-index:0}
+.fm .faq-tete .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:var(--moyen);align-items:end}
+.fm .ft-texte{padding-bottom:var(--moyen)}
+.fm .faq-tete .chapo{margin-top:var(--serre);max-width:29em}
+.fm .faq-cherche{position:relative;max-width:31em;margin:var(--moyen) 0 0}
+.fm .faq-cherche input{width:100%;font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--texte);line-height:var(--i-info);color:var(--encre);background:#FFFFFB;border:0;border-radius:3px;padding:19px 18px 18px 56px;min-height:60px;-webkit-appearance:none;appearance:none}
+.fm .faq-cherche input::placeholder{color:#50677F;font-weight:400;--p:var(--police-texte);opacity:1}
+.fm .faq-cherche input:focus{outline:3px solid var(--soleil);outline-offset:3px}
+.fm .faq-cherche svg{position:absolute;z-index:1;left:18px;top:50%;width:26px;height:26px;margin-top:-13px;fill:none;stroke:var(--encre);stroke-width:2.7;stroke-linecap:round;pointer-events:none}
+.fm .faq-tete .tete-quand{margin-top:var(--moyen)}
+.fm .faq-themes{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:var(--moyen)}
+.fm .faq-themes a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre);line-height:var(--i-info);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.fm .faq-themes a:hover{color:var(--soleil)}
+.fm .ft-scene{align-self:end;justify-self:end;margin:0 -26px -30px 0}
+/* ---------- la recherche répond ici ---------- */
+.fm .faq-resultat{padding:0;--fond:var(--papier)}
+.fm .faq-statut{font-size:var(--info);font-weight:var(--gras-titre);--p:var(--police-titre);line-height:var(--i-info);margin:0;padding-top:var(--moyen)}
+.fm .faq-statut:empty{display:none}
+.fm .faq-vide{font-size:var(--texte);line-height:var(--i-lecture);padding:var(--moyen) 0}
+.fm .faq-vide q{quotes:"«\00a0" "\00a0»";font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .faq-theme[hidden],.fm .fq[hidden],.fm .faq-vide[hidden]{display:none}
+/* ---------- les intercalaires : l'onglet dépasse sur le précédent, le dessin est debout sur la tranche ---------- */
+.fm .fiche{color:var(--t,var(--encre));padding:var(--moyen) 0 calc(var(--grand)*1.5);scroll-margin-top:150px}
+.fm .fiche>.wrap{position:relative}
+.fm .f1{--fond:var(--papier);padding-top:var(--grand)}.fm .f2{--fond:#D7E8F1}.fm .f3{--fond:#B4D3E4}.fm .f4{--fond:#8FBFDA}
+.fm .f5{--fond:#2674A6;--t:#fff}.fm .f6{--fond:#0C5D8E;--t:#fff}.fm .f7{--fond:#15395B;--t:#fff}.fm .f8{--fond:var(--nuit);--t:#fff}
+.fm .bande .onglet{position:absolute;left:calc(var(--marge) + var(--g,0px) - 34px);bottom:calc(100% + var(--moyen) - 1px);background:var(--fond) var(--grain);color:var(--t,var(--encre));font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info);padding:17px 34px 12px;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 100%,0 100%);white-space:nowrap}
+.fm .f1 .onglet{position:static;display:inline-block;background:none;clip-path:none;padding:0 0 var(--serre)}
+.fm .f3{--g:14%}.fm .f4{--g:28%}.fm .f5{--g:6%}.fm .f6{--g:20%}.fm .f7{--g:34%}
+.fm .fiche-pic{position:absolute;right:var(--marge);bottom:calc(100% + var(--moyen) - 3px);display:flex;align-items:flex-end;pointer-events:none}
+.fm .fiche-pic .dessin{width:auto;height:auto;max-height:124px;max-width:210px}
+.fm .fiche .questions{margin-top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 calc(var(--moyen)*2);align-items:start}
+.fm .sur-nuit .questions details::after{background:rgba(255,255,255,.62)}
+.fm .fq-r{max-width:40em}
+.fm .fq-r p+p{margin-top:0}
+.fm .fq-lien,.fm .fq-r .lgl-link.fq-lien{color:inherit;font:inherit;font-weight:var(--gras-titre);--p:var(--police-titre);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fm .faq-vide .fq-lien,.fm .fq-r .lgl-link.fq-lien{--p:var(--police-texte);font-weight:700}/* un lien dans une phrase garde l'écriture de la phrase */
+.fm .fq-r .lgl-link.fq-lien{display:inline;min-height:0;padding:0;background:none;border:0;cursor:pointer;text-align:left}
+/* ---------- la dernière fiche est vierge : c'est la tienne ---------- */
+.fm .faq-fin{padding:var(--grand) 0 calc(var(--grand)*1.2)}
+.fm .faq-fin .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:calc(var(--moyen)*2);align-items:end}
+/* les lignes commencent sous le texte : elles ne le traversent plus */
+.fm .fin-fiche{position:relative;color:var(--encre);padding:var(--moyen) var(--moyen) 142px;border-top:5px solid var(--bleu-2);background:repeating-linear-gradient(180deg,#A9CDE0 0 2px,transparent 2px 38px) 0 100%/100% 116px no-repeat,var(--papier)}
+.fm .fin-fiche h2{max-width:7.94em}
+.fm .fin-fiche p{font-size:var(--texte);line-height:var(--i-lecture);margin:var(--serre) 0 0}
+.fm .fin-crayon{position:absolute;right:-30px;bottom:-34px}
+.fm .faq-achat .info{margin:0}
+@media(max-width:900px){
+  .fm .faq-tete .wrap,.fm .faq-fin .wrap{display:block}
+  .fm .ft-texte{padding-bottom:0}
+  .fm .faq-themes{gap:0 20px;margin-top:var(--serre)}
+  .fm .ft-scene{margin:20px auto -24px;width:min(300px,84%)}
+  .fm .fiche{padding:16px 0 120px;scroll-margin-top:130px}
+  .fm .f1{padding-top:calc(var(--grand)*.8)}
+  .fm .bande .onglet{left:10px;bottom:calc(100% + 15px);padding:14px 26px 10px 24px}
+  .fm .f1 .onglet{padding:0 0 4px}
+  .fm .f3 .onglet,.fm .f6 .onglet{left:32px}.fm .f5 .onglet{left:20px}
+  .fm .fiche-pic{right:20px;bottom:calc(100% + 13px)}.fm .fiche-pic .dessin{max-height:78px;max-width:116px}
+  .fm .fiche .questions{grid-template-columns:minmax(0,1fr)}
+  .fm .faq-fin{padding:calc(var(--grand)*.7) 0 var(--grand)}
+  .fm .fin-fiche{margin:0 -8px;padding:var(--moyen) 18px 122px;background-size:100% 100px,auto}
+  .fm .fin-crayon{right:-14px;bottom:-22px;width:236px}
+  .fm .faq-achat{margin-top:calc(var(--grand)*.9)}
+}
+/* téléphone : dès qu'on cherche, la date, les thèmes et le dessin s'effacent, les réponses montent sous le champ */
+@media(max-width:900px){.fm .faq-tete:has(#faqQ:not(:placeholder-shown)) :is(.tete-quand,.faq-themes,.ft-scene){display:none}.fm .faq-tete:has(#faqQ:not(:placeholder-shown)){padding-bottom:var(--moyen)}}
+/* le dernier thème n'a pas d'onglet au-dessous de lui : pas de réserve */
+.fm .faq-pile .f7{padding-bottom:var(--grand)}
+@media(max-width:900px){.fm .faq-pile .f7{padding-bottom:calc(var(--grand)*.7)}}
+/* jamais un mot seul en dernière ligne, jamais une adresse coupée */
+.fm .fq-r p,.fm .fin-fiche p{text-wrap:pretty}.fm .faq-pile a[href^="mailto:"]{white-space:nowrap}
+/* le burger, l'horloge et le micro ont du vide sous le trait : on les pose sur l'intercalaire, comme la voiture et le pot */
+.fm .f2 .fiche-pic .dessin{transform:translateY(12%)}.fm :is(.f4,.f7) .fiche-pic .dessin{transform:translateY(5.5%)}
+/* petit téléphone : le mot d’exemple finit par trois points, pas au milieu d’une lettre */
+.fm .faq-tete input::placeholder,.fm .faq-tete input:placeholder-shown{text-overflow:ellipsis}
+/* recherche : « 2 réponses » garde sa place, l'onglet du premier thème trouvé ne passe plus par-dessus */
+.fm .faq-statut:not(:empty){padding-bottom:calc(66px + var(--serre))}
+.fm .faq-resultat:has(+ .f1:not([hidden])) .faq-statut{padding-bottom:0}
+@media(max-width:900px){.fm .faq-statut:not(:empty){padding-bottom:calc(50px + var(--serre))}}

@@ -1,0 +1,64 @@
+/* /dossier/ */
+.fm .doc-page{position:relative;min-height:100vh;display:flow-root}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.fm .lite-nav{position:absolute;top:0;left:0;right:0;z-index:20;padding:22px 0 0}
+body.doc-fs-active .lite-nav{display:none}
+.fm .lite-nav a{display:inline-flex;align-items:center;min-height:44px}
+.fm .lite-nav .logo-img{height:44px;width:auto;display:block;filter:none}
+.fm .doc-hero{overflow:hidden;padding:calc(84px + var(--moyen)) 0 0}
+.fm .doc-hero .wrap{position:relative;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*1.5);align-items:end;padding-bottom:var(--grand)}
+.fm .doc-hero .surtitre{margin-bottom:var(--serre)}
+.fm .doc-hero h1{margin:0;color:#fff;width:min-content}
+.fm .doc-texte .info{margin:0;color:var(--soleil);text-wrap:balance}
+.fm .doc-texte .lecture{margin:var(--serre) 0 0}
+.fm .doc-hero .achat{grid-column:1/-1;margin-top:0}
+/* le lecteur : posé à plat, bord net */
+.fm .doc-viewer-wrap{padding:0 0 var(--grand);scroll-margin-top:0}
+.fm .doc-viewer{max-width:1200px;margin:0 auto;width:calc(100% - 2*var(--marge));background:#fff;color:var(--encre)}
+.fm .doc-viewer-head{display:flex;align-items:center;gap:var(--moyen);padding:12px 14px 12px 20px}
+.fm .dvh-txt{flex:1;min-width:0;font-size:var(--texte);line-height:var(--i-texte)}
+.fm .dvh-txt strong,.fm .dvh-txt span{display:block}
+.fm .dvh-dl{flex:none;padding:14px 20px 13px}
+.slide-stage{position:relative;aspect-ratio:16/9;background:#e7eef3;overflow:hidden;touch-action:pan-y}
+.slide-stage img{display:block;width:100%;height:100%;object-fit:contain;background:#e7eef3;cursor:pointer;user-select:none;-webkit-user-drag:none}
+.slide-arrow,.slide-fs{position:absolute;width:52px;height:52px;background:var(--nuit);color:#fff;border:0;border-radius:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.slide-arrow{top:50%;transform:translateY(-50%)}
+.slide-arrow:hover,.slide-fs:hover{background:var(--encre)}
+.slide-arrow:disabled{opacity:0;pointer-events:none}
+.slide-arrow svg,.slide-fs svg{width:22px;height:22px}
+.slide-prev{left:0}.slide-next{right:0}
+.slide-fs{top:0;right:0;width:46px;height:46px}
+.fm .slide-stage :focus-visible{outline:3px solid var(--soleil);outline-offset:-5px}
+.slide-counter{position:absolute;left:0;bottom:4px;background:var(--nuit);color:#fff;font-size:var(--texte);line-height:1;font-weight:var(--gras-titre);--p:var(--police-titre);padding:8px 12px 7px;font-variant-numeric:tabular-nums}
+.slide-progress-track{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--nuit)}
+.slide-progress{height:100%;width:5.26%;background:var(--soleil);transition:width .25s ease}
+#slideStage.is-fs{position:fixed;inset:0;z-index:2000;aspect-ratio:auto;background:#0E1E3D}
+#slideStage.is-fs img,#slideStage:fullscreen img{object-fit:contain;background:#0E1E3D}
+#slideStage:fullscreen{width:100%;height:100%;background:#0E1E3D}
+#slideStage:-webkit-full-screen{width:100%;height:100%;background:#0E1E3D}
+#slideStage:-webkit-full-screen img{object-fit:contain;background:#0E1E3D}
+#slideStage.is-fs .slide-fs,#slideStage:fullscreen .slide-fs{top:max(0px,env(safe-area-inset-top));right:max(0px,env(safe-area-inset-right));width:52px;height:52px}
+.fm .doc-page .legal-mini,.fm .doc-page .legal-mini .lgl-link{color:#fff}
+.fm .legal-mini{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;max-width:calc(1200px + 2*var(--marge));margin:0 auto;padding:0 var(--marge) var(--moyen);font-size:var(--note);line-height:var(--i-texte)}
+.fm .legal-mini .lgl-link{color:inherit;font-size:inherit;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){
+  .fm .doc-hero{padding-top:104px}
+  .fm .doc-hero h1{width:auto}
+  .fm .doc-hero .wrap{display:block;padding-bottom:calc(var(--grand)*.7)}
+  .fm .doc-texte{margin-top:var(--moyen)}
+  .fm .doc-hero .achat{max-width:none;margin-top:var(--moyen)}
+  .fm .doc-viewer{width:100%}
+  .fm .doc-viewer-head{padding:12px var(--marge)}
+  .slide-arrow{width:44px;height:52px}
+  .slide-arrow svg{width:18px;height:18px}
+  .slide-fs{width:44px;height:44px}
+  .slide-counter{padding:6px 9px 5px}
+  .fm .legal-mini{padding-bottom:var(--moyen)}
+  .fm .doc-hero .achat .agir{padding-left:14px;padding-right:14px;text-wrap:balance}
+}
+
+/* action de la page : papier, grande ; le lime est réservé à l'achat du billet */
+.fm .btn.agir{min-height:53px;padding:16px 30px 15px}
+/* « Bourg-en-Bresse » ne se coupe pas aux traits d'union */
+.bb{white-space:nowrap}

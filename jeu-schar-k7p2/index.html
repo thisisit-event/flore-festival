@@ -10,128 +10,101 @@
 <meta name="theme-color" content="#15395B">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
+<link rel="preconnect" href="https://enjoylife.b-cdn.net">
 <link rel="preconnect" href="https://widget.weezevent.com">
-<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
+<link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
+<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="preload" as="image" href="/assets/fait-main/grain-fin.png?v=3">
+<link rel="preload" as="image" href="/assets/fait-main/grain-doux.png">
 <style>
-  :root{--papier:#F4F5EC;--encre:#15395B;--ciel:#3F93C4;--lime:#DAEF52;--jaune:#FFD200}
-  body{background:var(--papier) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .2 0 0 0 0 .32 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");color:var(--encre)}
-  html,body{overflow-x:clip}
-  .jx h1,.jx h2,.jx h3{font-family:'Telegraf',sans-serif;font-weight:800;letter-spacing:-.02em;color:var(--encre)}
-  .jx .btn{border-radius:4px}
-  .jx .btn-sun{box-shadow:3px 3px 0 var(--encre);border:2px solid var(--encre);transition:transform .15s,box-shadow .15s}
-  .jx .btn-sun:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--encre)}
-  .jx .btn-encre{background:var(--encre);color:#fff;border:2px solid var(--encre);box-shadow:3px 3px 0 var(--lime)}
-  .jx .btn-encre:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--lime)}
-  .trait{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .souligne{position:relative;display:inline-block;white-space:nowrap;z-index:0}
-  .souligne .trait{position:absolute;left:-3%;bottom:-.12em;width:106%;height:.34em;stroke:var(--lime);stroke-width:7;z-index:-1}
-  .sticker{display:inline-block;font-family:'Telegraf',sans-serif;font-weight:800;font-size:.86rem;letter-spacing:.04em;text-transform:uppercase;padding:9px 16px 8px;background:var(--lime);color:var(--encre);transform:rotate(-3deg);clip-path:polygon(1% 8%,97% 0,100% 90%,3% 100%)}
+  .fm .jx-top{position:sticky;top:0;z-index:60;background:var(--papier) var(--grain-doux);border-bottom:1.5px solid rgba(21,57,91,.24)}
+  .fm .jx-top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .fm .jx-duo{display:flex;align-items:center;gap:14px;font-weight:var(--gras-titre);--p:var(--police-titre)}
+  .fm .jx-duo img.flore{height:30px;width:auto}
+  .fm .jx-duo .fois{font-size:var(--texte)}
+  .fm .jx-duo .ruban{position:relative;width:62px;height:70px}
+  .fm .jx-duo .ruban img{position:absolute;top:0;left:0;width:62px;height:96px;object-fit:cover;object-position:center top}
+  .fm .jx-top .btn{padding:12px 20px 11px}
 
-  /* En-tête */
-  .jx-top{position:sticky;top:0;z-index:60;background:var(--encre)}
-  .jx-top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
-  .jx-duo{display:flex;align-items:center;gap:14px;color:#fff;font-weight:800;font-family:'Telegraf',sans-serif}
-  .jx-duo img.flore{height:28px;width:auto;filter:brightness(0) invert(1)}
-  .jx-duo .fois{opacity:.7;font-size:1.1rem}
-  .jx-duo .ruban{position:relative;width:62px;height:70px}
-  .jx-duo .ruban img{position:absolute;top:0;left:0;width:62px;height:96px;object-fit:cover;object-position:center top;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
-  .jx-top .btn{padding:10px 18px;font-size:.92rem}
+  .fm .jx-hero{color:#fff;padding:calc(var(--grand)*.8) 0 var(--grand)}
+  .fm .jx-hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:calc(var(--moyen)*2);align-items:center}
+  .fm .jx-hero h1{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre);color:#fff;margin:0 0 var(--moyen);text-wrap:balance}
+  .fm .jx-hero h1 .souligne{color:var(--soleil)}
+  .fm .jx-hero .chapo{margin:0 0 var(--moyen);max-width:34em}
+  .fm .jx-btns{display:flex;flex-wrap:wrap;gap:14px}
+  .fm .jx-btns .btn,.fm .jx-fest .btn,.fm .jx-merci .btn{padding:16px 26px 15px;min-height:56px}
+  .fm .jx-colis{position:relative;background:#FFFFFB var(--grain-doux);color:var(--encre);border-radius:var(--bord);padding:calc(var(--moyen)*1.1) var(--moyen) var(--moyen)}
+  .fm .jx-colis .valeur{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:clamp(64px,8vw,128px);line-height:var(--i-geant);letter-spacing:var(--l-geant);white-space:nowrap}
+  .fm .jx-colis .valeur small{display:block;font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info);margin-top:var(--serre)}
+  .fm .jx-colis p{margin:var(--serre) 0 0;font-size:var(--texte);line-height:var(--i-lecture)}
+  .fm .jx-colis .tampon img{width:90px;height:140px;object-fit:cover;object-position:center top;display:block;margin:calc(var(--moyen)*-1.1) 0 var(--moyen)}
 
-  /* Haut de page */
-  .jx-hero{padding:64px 0 56px}
-  .jx-hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-  .jx-hero h1{font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:.98;margin:18px 0 22px}
-  .jx-hero p.chapo{font-size:1.18rem;line-height:1.5;max-width:34em;margin:0 0 28px}
-  .jx-hero p.chapo strong{font-weight:800}
-  .jx-btns{display:flex;flex-wrap:wrap;gap:14px}
-  .jx-colis{position:relative;background:var(--encre);color:#fff;padding:34px 30px 30px;transform:rotate(1.5deg);box-shadow:8px 8px 0 var(--lime)}
-  .jx-colis .valeur{font-family:'Telegraf',sans-serif;font-weight:800;font-size:clamp(4rem,9vw,7rem);line-height:.9;color:var(--lime);letter-spacing:-.04em}
-  .jx-colis .valeur small{display:block;font-size:.3em;letter-spacing:0;color:#fff;margin-top:10px}
-  .jx-colis p{margin:12px 0 0;font-size:1.02rem;line-height:1.45}
-  .jx-colis .tampon{position:absolute;top:0;right:26px;width:64px;height:100px}
-  .jx-colis .tampon img{width:64px;height:100px;object-fit:cover;object-position:center top;display:block}
+  .fm .jx-lots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--moyen);margin-top:calc(var(--moyen)*1.5)}
+  .fm .jx-lot{border-top:3px solid var(--encre);padding-top:18px}
+  .fm .jx-lot .quand{display:block;font-size:var(--texte);line-height:var(--i-texte);margin-bottom:4px}
+  .fm .jx-lot h3{margin:0;text-wrap:balance}
+  .fm .jx-lot p{margin:var(--serre) 0 0;font-size:var(--texte);line-height:var(--i-lecture)}
 
-  /* Sections */
-  .jx-sec{padding:64px 0}
-  .jx-sec h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.04;margin:0 0 30px}
-  .jx-lots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .jx-lot{background:#fff;border:2px solid var(--encre);box-shadow:4px 4px 0 var(--encre);padding:26px 24px}
-  .jx-lot h3{font-size:1.3rem;margin:0 0 10px}
-  .jx-lot p{margin:0;line-height:1.5;font-size:1rem}
-  .jx-lot .quand{display:block;font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ciel);margin-bottom:10px}
-  .jx-lot.grand{background:var(--lime)}
-  .jx-lot.grand .quand{color:var(--encre)}
+  .fm .jx-form-sec{--fond:var(--papier-2)}
+  .fm .jx-form-sec .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:start}
+  .fm .jx-form-sec .intro p{font-size:var(--texte);line-height:var(--i-lecture);margin:var(--serre) 0 0}
+  .fm .jx-form{background:#FFFFFB;border-radius:var(--bord);padding:var(--moyen)}
+  .fm .jx-champs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .fm .jx-champ{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .fm .jx-champ label{font-size:var(--texte);line-height:var(--i-texte);font-weight:var(--gras-titre);--p:var(--police-titre)}
+  .fm .jx-champ input{width:100%;font-weight:400;--p:var(--police-texte);font-size:var(--texte);line-height:var(--i-lecture);padding:12px 13px;border:0;border-bottom:3px solid var(--encre);border-radius:0;background:#EDF4F8;color:var(--encre)}
+  .fm .jx-champ input:focus{outline:3px solid var(--bleu);outline-offset:2px}
+  .fm .jx-cases{margin:var(--moyen) 0 0;display:flex;flex-direction:column;gap:14px}
+  .fm .jx-case{display:flex;gap:12px;align-items:flex-start;font-size:var(--texte);line-height:var(--i-lecture);cursor:pointer}
+  .fm .jx-case input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--encre)}
+  .fm .jx-case a{color:inherit;font-weight:var(--gras-petit);--p:var(--police-titre)}
+  .fm .jx-case .fac{font-weight:var(--gras-petit);--p:var(--police-titre)}
+  .fm .jx-pot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .fm .jx-form form .btn{width:100%;justify-content:center;margin-top:var(--moyen);padding:19px 30px 18px;min-height:58px}
+  .fm .jx-mentions{font-size:var(--note);line-height:var(--i-lecture);margin:16px 0 0;color:var(--encre-2)}
+  .fm .jx-mentions a{color:inherit}
+  .fm .jx-msg{display:none;margin-top:16px;padding:14px 16px;font-size:var(--texte);font-weight:var(--gras-petit);--p:var(--police-titre);line-height:var(--i-lecture)}
+  .fm .jx-msg.erreur{display:block;background:#FBE9E3;color:#8A1C0B}
+  .fm .jx-msg.apercu{display:block;background:var(--papier-2);color:var(--encre)}
+  .fm .jx-merci{display:none}
+  .fm .jx-merci h3{margin:0 0 var(--serre)}
+  .fm .jx-merci p{font-size:var(--texte);line-height:var(--i-lecture);margin:0 0 var(--serre)}
+  .fm .jx-merci .btn{margin-top:var(--serre)}
+  .fm .jx-form.fini form{display:none}
+  .fm .jx-form.fini .jx-merci{display:block}
 
-  /* Formulaire */
-  .jx-form-sec{background:var(--encre);color:#fff}
-  .jx-form-sec h2{color:#fff}
-  .jx-form-sec .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
-  .jx-form-sec .intro p{line-height:1.55;font-size:1.05rem;margin:0 0 14px;opacity:.92}
-  .jx-form{background:var(--papier);color:var(--encre);padding:32px;box-shadow:8px 8px 0 var(--lime)}
-  .jx-champs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .jx-champ{display:flex;flex-direction:column;gap:6px}
-  .jx-champ.large{grid-column:1/-1}
-  .jx-champ label{font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
-  .jx-champ input{font:inherit;font-size:1.02rem;padding:13px 14px;border:2px solid var(--encre);border-radius:4px;background:#fff;color:var(--encre)}
-  .jx-champ input:focus{outline:3px solid var(--lime);outline-offset:1px}
-  .jx-cases{margin:22px 0 6px;display:flex;flex-direction:column;gap:14px}
-  .jx-case{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;line-height:1.45;cursor:pointer}
-  .jx-case input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--encre)}
-  .jx-case a{color:var(--encre);font-weight:700}
-  .jx-case .fac{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ciel);margin-left:4px}
-  .jx-pot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .jx-form .btn{width:100%;margin-top:18px;font-size:1.05rem;padding:16px 20px}
-  .jx-mentions{font-size:.8rem;line-height:1.5;margin:16px 0 0;color:#4c6378}
-  .jx-mentions a{color:inherit}
-  .jx-msg{display:none;margin-top:16px;padding:14px 16px;border-radius:4px;font-weight:700;line-height:1.45}
-  .jx-msg.erreur{display:block;background:#FDE8E4;color:#8A1C0B}
-  .jx-msg.apercu{display:block;background:#FFF5C2;color:var(--encre)}
-  .jx-merci{display:none;text-align:left}
-  .jx-merci h3{font-size:1.7rem;margin:0 0 10px}
-  .jx-merci p{line-height:1.55;margin:0 0 18px}
-  .jx-form.fini form{display:none}
-  .jx-form.fini .jx-merci{display:block}
+  .fm .jx-fest .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:center}
+  .fm .jx-fest p{font-size:var(--texte);line-height:var(--i-lecture);margin:0 0 var(--serre)}
+  .fm .jx-fest .infos{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--info);line-height:1.1;letter-spacing:var(--l-info);margin:var(--moyen) 0}
+  .fm .jx-fest .infos span{color:var(--bleu)}
+  .fm .jx-fest .btn{margin-top:var(--serre)}
+  .fm .jx-fest video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
 
-  /* Le festival */
-  .jx-fest .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-  .jx-fest p{font-size:1.08rem;line-height:1.6;margin:0 0 16px}
-  .jx-fest .infos{font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.35rem;line-height:1.3;margin:0 0 24px}
-  .jx-fest .infos span{color:var(--ciel)}
-  .jx-fest video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border:2px solid var(--encre);box-shadow:8px 8px 0 var(--lime)}
-
-  /* Pied */
-  .jx-pied{background:var(--encre);color:#fff;padding:40px 0 110px;font-size:.88rem;line-height:1.6}
-  .jx-pied .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
-  .jx-pied a,.jx-pied .lgl-link{color:#fff;opacity:.85}
-  .jx-pied nav{display:flex;flex-wrap:wrap;gap:8px 22px}
-
-  .mobile-cta-float{border-radius:4px;border:2px solid var(--encre);box-shadow:3px 3px 0 var(--encre)}
+  .fm .jx-pied{--fond:var(--nuit);color:#fff;padding:var(--moyen) 0 110px;font-size:var(--note);line-height:var(--i-lecture)}
+  .fm .jx-pied .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+  .fm .jx-pied a,.fm .jx-pied .lgl-link{color:#fff;font-size:var(--note)}
+  .fm .jx-pied nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
 
   @media(max-width:900px){
-    .jx-hero{padding:40px 0 44px}
-    .jx-hero .wrap,.jx-form-sec .wrap,.jx-fest .wrap{grid-template-columns:1fr;gap:40px}
-    .jx-lots{grid-template-columns:1fr}
-    .jx-colis{margin:0 8px}
+    .fm .jx-hero{padding:calc(var(--moyen)*1.6) 0 calc(var(--grand)*.7)}
+    .fm .jx-fest .infos{font-size:clamp(17px,4.9vw,23px)}
+    .fm .jx-hero .wrap,.fm .jx-form-sec .wrap,.fm .jx-fest .wrap{grid-template-columns:minmax(0,1fr);gap:var(--moyen)}
+    .fm .jx-lots{grid-template-columns:minmax(0,1fr);gap:var(--moyen)}
+    .fm .jx-btns .btn,.fm .jx-fest .btn,.fm .jx-merci .btn{width:100%;justify-content:center}
+    .fm .jx-form{margin:0 calc(var(--marge)*-.4);padding:22px 18px}
   }
   @media(max-width:560px){
-    .jx-top .wrap{height:62px}
-    .jx-duo{gap:10px}
-    .jx-duo img.flore{height:22px}
-    .jx-duo .ruban{width:50px;height:62px}
-    .jx-duo .ruban img{width:50px;height:78px}
-    .jx-top .btn{padding:9px 13px;font-size:.84rem}
-    .jx-champs{grid-template-columns:1fr}
-    .jx-form{padding:24px 18px}
-    .jx-sec{padding:48px 0}
+    .fm .jx-top .wrap{height:62px}
+    .fm .jx-duo{gap:10px}
+    .fm .jx-duo img.flore{height:24px}
+    .fm .jx-duo .ruban{width:50px;height:62px}
+    .fm .jx-duo .ruban img{width:50px;height:78px}
+    .fm .jx-top .btn{padding:11px 15px 10px}
+    .fm .jx-champs{grid-template-columns:minmax(0,1fr)}
   }
 </style>
 </head>
-<body class="jx">
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs><filter id="trembl" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
-</svg>
+<body class="fm jx">
 
 <header class="jx-top">
   <div class="wrap">
@@ -145,15 +118,15 @@
 </header>
 
 <main>
-<section class="jx-hero">
+<section class="jx-hero bleu-affiche sur-nuit">
   <div class="wrap">
     <div>
-      <span class="sticker">Jeu gratuit</span>
-      <h1>Gagnez des colis Schär <span class="souligne">jusqu'au festival<svg class="trait" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#trembl)" d="M2 13 C 50 5, 110 17, 198 8"/></svg></span></h1>
+      <span class="surtitre garde">Jeu gratuit</span>
+      <h1>Gagnez des colis Schär <span class="souligne">jusqu'au festival</span></h1>
       <p class="chapo">FLORE et Schär vous offrent <strong>un colis de produits sans gluten chaque mois</strong>, et <strong>un grand colis de 250 €</strong> le jour du festival. Gratuit, sans obligation d'achat : une seule inscription vaut pour tous les tirages.</p>
       <div class="jx-btns">
-        <button type="button" class="btn btn-sun" data-aller="participer">Je participe</button>
-        <button type="button" class="btn btn-encre" data-open-drawer>Prendre mon billet</button>
+        <button type="button" class="btn btn-papier" data-aller="participer">Je participe</button>
+        <button type="button" class="btn btn-sun" data-open-drawer>Prendre mon billet</button>
       </div>
     </div>
     <div class="jx-colis">
@@ -164,7 +137,7 @@
   </div>
 </section>
 
-<section class="jx-sec">
+<section class="bande dechire">
   <div class="wrap">
     <h2>Ce que vous pouvez gagner</h2>
     <div class="jx-lots">
@@ -187,7 +160,7 @@
   </div>
 </section>
 
-<section class="jx-sec jx-form-sec" id="participer">
+<section class="bande jx-form-sec" id="participer">
   <div class="wrap">
     <div class="intro">
       <h2>Je participe</h2>
@@ -208,7 +181,7 @@
           <label class="jx-case"><input type="checkbox" id="jxSchar"><span>J'accepte que Dr. Schär France reçoive mes coordonnées (prénom, nom, e-mail, code postal) pour m'envoyer ses offres et nouveautés. <span class="fac">Facultatif</span></span></label>
           <label class="jx-case"><input type="checkbox" id="jxFlore"><span>Je souhaite recevoir les nouvelles de FLORE Festival. <span class="fac">Facultatif</span></span></label>
         </div>
-        <button type="submit" class="btn btn-sun">Je participe</button>
+        <button type="submit" class="btn btn-papier">Je participe</button>
         <div class="jx-msg" id="jxMsg" role="status" aria-live="polite"></div>
         <p class="jx-mentions">Jeu gratuit, sans obligation d'achat, organisé par MG Entertainment avec Dr. Schär France. Participer ne dépend pas des deux cases facultatives. Vos données : <a href="/confidentialite/" target="_blank" rel="noopener">confidentialité</a>. Instagram et Facebook ne sont ni organisateurs ni parrains du jeu.</p>
       </form>
@@ -216,18 +189,18 @@
         <h3>C'est noté, bonne chance !</h3>
         <p>Vous participez à tous les tirages jusqu'au 17 avril 2027. Les gagnants sont prévenus par e-mail.</p>
         <p>Et si vous veniez fêter ça le 17 avril ?</p>
-        <button type="button" class="btn btn-encre" data-open-drawer>Prendre mon billet</button>
+        <button type="button" class="btn btn-sun" data-open-drawer>Prendre mon billet</button>
       </div>
     </div>
   </div>
 </section>
 
-<section class="jx-sec jx-fest">
+<section class="bande jx-fest">
   <div class="wrap">
     <div>
       <h2>Le 17 avril, venez fêter ça</h2>
       <p class="infos">Samedi 17 avril 2027 <span>/</span> 11h à 22h<br>Ainterexpo, Bourg-en-Bresse<br><span>à une heure de Lyon et de Genève</span></p>
-      <p>FLORE, c'est le premier festival sans gluten et sans lactose de France : des concerts pop avec ESTL, Kristina Moe Hals, Lily, MARGO et RAYANN, un food court et des bars sans gluten et sans lactose, la Boutique et les Causeries.</p>
+      <p>FLORE, c'est le premier festival sans gluten et sans lactose de France : des concerts pop avec ESTL, Kristina Moe Hals, <span class="lily">Lily</span>, MARGO et RAYANN, un food court et des bars sans gluten et sans lactose, la Boutique et les Causeries.</p>
       <p>Une vraie journée de festival, pensée pour vous. Schär en est le partenaire fondateur.</p>
       <button type="button" class="btn btn-sun" data-open-drawer>Réserver ma place</button>
     </div>
@@ -236,7 +209,7 @@
 </section>
 </main>
 
-<footer class="jx-pied">
+<footer class="bande dechire sur-nuit jx-pied">
   <div class="wrap">
     <span>Le grand jeu FLORE x Schär · FLORE Festival, une organisation MG Entertainment</span>
     <nav aria-label="Informations">
@@ -252,19 +225,22 @@
 <!-- Billetterie : même widget et même tiroir que l'accueil, provenance « schar » -->
 <div class="ticket-drawer-backdrop" id="ticketDrawerBackdrop"></div>
 <div class="ticket-drawer" id="ticketDrawer" role="dialog" aria-modal="true" aria-label="Billetterie">
-  <button type="button" class="ticket-drawer-close" id="ticketDrawerClose" aria-label="Fermer la billetterie">✕</button>
+  <div class="drawer-tete">
+    <button type="button" class="ticket-drawer-close" id="ticketDrawerClose" aria-label="Fermer la billetterie">✕</button>
+    <p class="drawer-prix">Samedi 17&nbsp;avril 2027, Bourg-en-Bresse.<br>Prix par personne, hors frais de&nbsp;service.</p>
+  </div>
   <div class="ticket-drawer-inner">
     <div class="weez-widget-block" id="billetterie-widget">
       <a title="Logiciel billetterie en ligne"
-         href="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0032FA&amp;o=schar"
+         href="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0C5D8E&amp;o=schar"
          class="weezevent-widget-integration"
-         data-src="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0032FA&amp;o=schar"
+         data-src="https://widget.weezevent.com/ticket/E2235763/?code=15099&amp;locale=fr-FR&amp;width_auto=1&amp;color_primary=0C5D8E&amp;o=schar"
          data-id="2235763" data-resize="1" data-width_auto="1" data-noscroll="0" data-use-container="yes" data-type="neo"
          target="_blank">Billetterie Weezevent</a>
     </div>
   </div>
 </div>
-<style>#ticketDrawer .ticket-drawer-inner{flex-direction:column;justify-content:center;align-items:stretch}.ticket-drawer{box-shadow:none}.ticket-drawer.open{box-shadow:-28px 0 70px rgba(11,24,50,.32)}</style>
+<style>#ticketDrawer .ticket-drawer-inner{flex-direction:column;justify-content:center;align-items:stretch}</style>
 
 <script>
 (function(){
@@ -350,6 +326,6 @@
   }
 })();
 </script>
-<script src="/legal.js?v=20261219ck2" defer></script>
+<script src="/legal.js?v=20261229lg4" defer></script>
 </body>
 </html>

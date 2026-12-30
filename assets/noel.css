@@ -1,0 +1,28 @@
+/* /noel/ : la carte à offrir. Page sobre, archivée après le 31/12. Tailles et écarts viennent de fait-main.css. */
+.fm .nl-tete .nl-grille{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:center}
+.fm .nl-tete h1{font-size:clamp(52px,8.2vw,132px);line-height:.92;max-width:5.64em}
+.fm .nl-tete h1 em{font-style:normal;color:var(--soleil)}
+.fm .nl-tete .chapo{margin-top:var(--moyen);max-width:30em}
+.fm .nl-note{margin:calc(var(--serre)*2) 0 0}
+.fm .nl-carte{display:block;justify-self:end;width:min(100%,460px)}
+.fm .nl-carte img{display:block;width:100%;height:auto;box-sizing:border-box;border:9px solid #FFFFFB;transform:rotate(1.6deg)}
+.fm .nl-carte:hover img,.fm .nl-carte:focus-visible img{transform:none}
+.fm .nl-comment{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:start}
+.fm .nl-etapes{list-style:none;counter-reset:e;margin:0;padding:0}
+.fm .nl-etapes li{counter-increment:e;position:relative;display:grid;grid-template-columns:clamp(46px,6vw,92px) minmax(0,1fr);gap:0 var(--moyen);padding:var(--moyen) 0}
+.fm .nl-etapes li:first-child{padding-top:0}
+.fm .nl-etapes li+li::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--encre);-webkit-mask:var(--ligne) 0 0/100% 100% no-repeat;mask:var(--ligne) 0 0/100% 100% no-repeat}
+.fm .nl-etapes li::before{content:counter(e);font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--titre);line-height:.8;color:var(--bleu)}
+.fm .nl-etapes h3{margin:0}
+.fm .nl-etapes p{margin:var(--serre) 0 0;font-size:var(--texte);line-height:var(--i-lecture);max-width:34em}
+.fm .nl-deja{--fond:var(--ciel)}
+.fm .nl-deja .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:center}
+.fm .nl-deja .btn{margin-top:var(--moyen)}
+@media(max-width:900px){
+  .fm .nl-tete{padding-bottom:calc(var(--grand)*.8)}
+  .fm .nl-tete .nl-grille,.fm .nl-comment,.fm .nl-deja .wrap{grid-template-columns:minmax(0,1fr)}
+  .fm .nl-tete .chapo{margin-top:calc(var(--moyen)*.75)}
+  .fm .nl-note{text-wrap:balance}
+  .fm .nl-carte{justify-self:center;width:min(78%,320px);margin-top:var(--serre)}
+  .fm .nl-deja .dessin{width:150px;height:auto}
+}

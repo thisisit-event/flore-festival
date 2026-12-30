@@ -12,7 +12,7 @@
 <meta name="keywords" content="FLORE festival presse, dossier de presse festival, kit média festival, contact presse FLORE, festival sans gluten communiqué">
 <meta name="author" content="MG Entertainment">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#2D5479">
+<meta name="theme-color" content="#0C5D8E">
 <link rel="canonical" href="https://flore-festival.fr/presse/">
 <link rel="alternate" hreflang="fr" href="https://flore-festival.fr/presse/">
 
@@ -38,9 +38,12 @@
 <meta name="twitter:image" content="https://enjoylife.b-cdn.net/Flore/mail-flore-festival.png">
 <meta name="twitter:image:alt" content="FLORE Festival - logo">
 
-<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
-<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
-<link rel="stylesheet" href="/assets/pro.css?v=20261215e">
+<link rel="preconnect" href="https://enjoylife.b-cdn.net">
+<link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
+<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="stylesheet" href="/assets/pieces.css?v=502faa51c">
+<link rel="stylesheet" href="/assets/presse.css?v=02866df6a">
+<link rel="preload" as="image" href="/assets/fait-main/grain-fin.png?v=3">
 
 <script type="application/ld+json">
 {
@@ -54,26 +57,10 @@
 </script>
 </head>
 
-<body>
-
-<div class="sky-bg"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="clouds" aria-hidden="true">
-  <svg aria-hidden="true" class="cloud cA"><use href="#cloud"/></svg>
-  <svg aria-hidden="true" class="cloud cB"><use href="#cloud"/></svg>
-  <svg aria-hidden="true" class="cloud cC"><use href="#cloud"/></svg>
-  <svg aria-hidden="true" class="cloud cD"><use href="#cloud"/></svg>
-</div>
+<body class="fm achat-visible">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="cloud" viewBox="0 0 230 110">
-      <g fill="currentColor">
-        <circle cx="62" cy="66" r="40"/><circle cx="108" cy="50" r="50"/>
-        <circle cx="158" cy="62" r="42"/><circle cx="196" cy="74" r="30"/>
-        <circle cx="32" cy="78" r="28"/><rect x="30" y="64" width="170" height="40" rx="20"/>
-      </g>
-    </symbol>
     <symbol id="daisy" viewBox="0 0 100 100">
       <g transform="translate(50 50)" fill="currentColor">
         <ellipse cx="0" cy="-23" rx="8.6" ry="18"/>
@@ -91,70 +78,65 @@
 
 <!-- ===================== NAV ===================== -->
 <div id="site-nav"></div>
-<script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261225cz"></script>
+<script src="/assets/gate.js?v=44cd37487"></script>
+<script src="/assets/nav-fait-main.js?v=daa85c7d5"></script>
 
-<!-- ===================== ESPACE PRO · modèle commun (/assets/pro.css) ===================== -->
-<header class="pro-hero" id="intro">
-  <nav class="pro-onglets" aria-label="Espace Pro"><div class="wrap"><span class="pro-onglets-titre">Espace Pro</span><div class="pro-onglets-liste"><a href="/devenir-partenaire/">Partenaires</a><a href="/exposants/">Exposants</a><a href="/benevoles/">Bénévoles</a><a href="/presse/" aria-current="page">Presse</a><a href="/club-influence/">Club Influence</a></div></div></nav>
-  <script>(function(){var a=document.querySelector('.pro-onglets [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-16;})();</script>
-  <div class="wrap pro-hero-in">
-    <div>
-      <p class="pro-sur">Presse &amp; médias</p>
-      <h1>Racontez <em>FLORE</em></h1>
-      <p class="pro-lead">Journalistes et médias&nbsp;: accréditation, kit presse et communiqués du premier festival sans gluten et sans lactose, réunis dans votre espace presse.</p>
-      <div class="pro-actions">
-        <a href="https://espace.flore-festival.fr/presse/demande" class="pro-btn pro-btn-action">Demander mon accès</a>
-        <a href="https://espace.flore-festival.fr/" class="pro-btn pro-btn-second">Se connecter</a>
-      </div>
-      <ul class="pro-facts"><li>Samedi 17 avril 2027</li><li>11h-22h</li><li>Ainterexpo, Bourg-en-Bresse</li></ul>
+<!-- ===================== TÊTE ===================== -->
+<header class="tete deux pro bleu-affiche sur-nuit" id="intro">
+  <div class="wrap pro-corps">
+    <div class="pro-texte">
+      <p class="surtitre">Presse &amp; médias</p>
+      <h1>Racontez FLORE</h1>
+      <p class="chapo">Journalistes et médias&nbsp;: accréditation, kit presse et communiqués du premier festival sans gluten et sans lactose, réunis dans votre espace presse.</p>
+      <p class="tete-quand"><b>Samedi 17 avril 2027</b><br>Ainterexpo, <span class="tenu">Bourg-en-Bresse</span>, <span class="tenu">de 11h à 22h.</span> <span class="tenu">Tout se passe à l'intérieur.</span></p>
+      <div class="achat"><a class="btn btn-papier agir" href="https://espace.flore-festival.fr/presse/demande">Demander mon accès<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a><a class="lien-main" href="https://espace.flore-festival.fr/"><span>Se connecter</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></div>
     </div>
   </div>
+  <figure class="deux-img" aria-hidden="true"><img src="/assets/fait-main/fauteuils/micro.webp" srcset="/assets/fait-main/fauteuils/micro-s.webp 800w, /assets/fait-main/fauteuils/micro.webp 1400w" sizes="(max-width:900px) 100vw, 44vw" alt="" width="1400" height="1750" style="object-position:50% 74%" decoding="async" fetchpriority="high"></figure>
+  <nav class="pro-onglets" aria-label="Espace Pro"><div class="wrap"><span class="pro-onglets-titre">Espace Pro</span><div class="pro-onglets-liste"><a href="/devenir-partenaire/">Partenaires</a><a href="/exposants/">Exposants</a><a href="/benevoles/">Bénévoles</a><a href="/presse/" aria-current="page">Presse</a><a href="/club-influence/">Club Influence</a></div></div></nav>
+  <script>(function(){var a=document.querySelector('.pro-onglets [aria-current]');function c(){if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-(a.parentNode.clientWidth-a.offsetWidth)/2}c();if(document.fonts)document.fonts.ready.then(c);})();</script>
 </header>
 
-<main class="pro-sheet">
+<main>
+<section class="bande pr-une" id="gains" style="--fond:var(--papier)">
   <div class="wrap">
-    <section class="pro-sec" id="gains">
-      <div class="pro-head">
-        <p class="pro-sur">Ce que vous y gagnez</p>
-        <h2>Tout pour <em>votre sujet</em></h2>
-      </div>
-      <div class="pro-gains">
-        <article class="pro-gain"><span class="pro-num">01</span><h3>Votre accréditation</h3><p>Pour couvrir le festival sur place, le samedi 17 avril 2027.</p></article>
-        <article class="pro-gain"><span class="pro-num">02</span><h3>Le kit presse</h3><p><b>Dossier de presse</b>, <b>logos</b> et photos HD, prêts à l'emploi.</p></article>
-        <article class="pro-gain"><span class="pro-num">03</span><h3>Les communiqués</h3><p>Reçus directement dans votre espace, au fil des annonces.</p></article>
-        <article class="pro-gain"><span class="pro-num">04</span><h3>Des interviews</h3><p>Une demande d'interview se fait depuis votre espace&nbsp;: nous revenons vers vous.</p></article>
-      </div>
-    </section>
-
-    <section class="pro-sec" id="etapes">
-      <div class="pro-head">
-        <p class="pro-sur">Comment ça se passe</p>
-        <h2>Trois étapes, <em>pas une de plus</em></h2>
-      </div>
-      <ol class="pro-steps">
-        <li class="pro-step"><small>La demande</small><h3>Vous demandez votre accès</h3><p>Votre nom, votre média, votre sujet.</p></li>
-        <li class="pro-step"><small>La validation</small><h3>FLORE valide votre demande</h3><p>Puis ouvre votre espace presse.</p></li>
-        <li class="pro-step"><small>L'espace</small><h3>Vous accédez à votre espace</h3><p>Accréditation, kit presse, communiqués et interviews.</p></li>
-      </ol>
-    </section>
-
-    <section class="pro-final">
-      <div>
-        <h2>Votre espace presse, <em>en un clic</em></h2>
-        <p>Samedi 17 avril 2027, à Ainterexpo, Bourg-en-Bresse.</p>
-      </div>
-      <div class="pro-actions">
-        <a href="https://espace.flore-festival.fr/presse/demande" class="pro-btn pro-btn-action">Demander mon accès</a>
-        <a href="https://espace.flore-festival.fr/" class="pro-btn pro-btn-second">Se connecter</a>
-      </div>
-    </section>
+    <p class="surtitre">Ce que vous y gagnez</p>
+    <h2>Tout pour votre sujet</h2>
+    <div class="pr-colonnes">
+      <figure class="pr-photo"><img src="/assets/fait-main/lieu/gradins.webp" srcset="/assets/fait-main/lieu/gradins-s.webp 900w, /assets/fait-main/lieu/gradins.webp 1500w" sizes="(max-width:900px) 100vw, 640px" width="1500" height="1000" alt="La salle d'Ainterexpo, à Bourg-en-Bresse, vue depuis les gradins : des rangées de fauteuils bleus vides et, au fond, la scène." loading="lazy" decoding="async"><figcaption class="note vue">La vraie salle, à Ainterexpo</figcaption></figure>
+      <article><h3>Votre accréditation</h3><p>Pour couvrir le festival sur place, le samedi 17 avril 2027.</p></article>
+      <article><h3>Le kit presse</h3><p><b>Dossier de presse</b>, <b>logos</b> et photos HD, prêts à l'emploi.</p></article>
+      <article><h3>Les communiqués</h3><p>Reçus directement dans votre espace, au fil des annonces.</p></article>
+      <article><h3>Des interviews</h3><p>Une demande d'interview se fait depuis votre espace&nbsp;: nous revenons vers vous.</p></article>
+    </div>
   </div>
+</section>
+
+<section class="bande pr-etapes" id="etapes" style="--fond:var(--papier-2)">
+  <div class="wrap">
+    <p class="surtitre">Comment ça se passe</p>
+    <h2>Votre accès <br>en trois étapes</h2>
+    <ol>
+      <li><h3>Vous demandez votre accès</h3><p>Votre nom, votre média, votre sujet.</p></li>
+      <li><h3>FLORE valide votre demande</h3><p>Puis ouvre votre espace presse.</p></li>
+      <li><h3>Vous accédez à votre espace</h3><p>Accréditation, kit presse, communiqués et interviews.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bande bleu-affiche sur-nuit pr-fin">
+  <div class="wrap">
+    <div><h2>Demandez votre accès presse</h2>
+    <p class="chapo">Samedi 17 avril 2027, à Ainterexpo, <span class="bb">Bourg-en-Bresse</span>.</p>
+    <div class="achat"><a class="btn btn-papier agir" href="https://espace.flore-festival.fr/presse/demande">Demander mon accès<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a><a class="lien-main" href="https://espace.flore-festival.fr/"><span>Se connecter</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></div></div>
+    <img class="dessin" src="/assets/fait-main/objets/appareil.webp" alt="" width="625" height="481" loading="lazy">
+  </div>
+</section>
 </main>
 
 <!-- ===================== FOOTER (partagé) ===================== -->
 <div id="site-footer"></div>
-<script src="/assets/footer.js?v=20261225cz"></script>
+<script src="/assets/footer-fait-main.js?v=521539fcc"></script>
 
 <script>
   const nav = document.getElementById('nav');
@@ -162,7 +144,7 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive:true });
 </script>
-<script src="/assets/transitions.js?v=20261215f1" defer></script>
-<script src="/legal.js?v=20261219ck2" defer></script>
+<script src="/assets/fait-main.js?v=90a795fd0" defer></script>
+<script src="/legal.js?v=20261229lg4" defer></script>
 </body>
 </html>

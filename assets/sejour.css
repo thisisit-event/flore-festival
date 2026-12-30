@@ -1,0 +1,72 @@
+/* /sejour/ : le guide du week-end dans l'Ain. Tailles et écarts viennent de fait-main.css ; la tête partagée en deux vient de pieces.css. */
+.fm .sj-tete h1{max-width:9.2em}
+.fm .sj-tete h1 span:last-child{color:var(--soleil)}
+.fm .sj-dit{margin-top:var(--moyen)}.fm .sj-dit .chapo{max-width:30em}
+/* quatre vraies photos bord à bord, à la place des quatre tirages : le même format que les autres têtes de page */
+.fm .sj-vues{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:4px}
+.fm .sj-vues li{min-height:0;overflow:hidden}
+.fm .sj-vues img{display:block;width:100%;height:100%;object-fit:cover}
+.fm .sj-vues span{display:none}
+.fm .sj-intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--serre) calc(var(--moyen)*2);align-items:end}
+/* les filtres : des mots qu'on souligne */
+.fm .sj-onglets{display:flex;flex-wrap:wrap;gap:4px calc(var(--moyen)*1.1);margin:calc(var(--moyen)*1.6) 0 var(--moyen)}
+.fm .sj-onglets button{min-height:44px;padding:0;border:0;background:none;border-radius:0;color:var(--encre);font-size:var(--texte);line-height:var(--i-info);font-weight:var(--gras-titre);--p:var(--police-titre);cursor:pointer;border-bottom:4px solid transparent}
+.fm .sj-onglets button:hover{border-bottom-color:rgba(21,57,91,.35)}
+.fm .sj-onglets button.active{border-bottom-color:var(--encre)}
+.fm .sj-onglets .count{margin-left:.25em;color:var(--encre-2);font-weight:400;--p:var(--police-texte)}
+/* une photo, le temps de route posé dessus, un nom, une phrase. Quatre colonnes : onze lieux tombent juste quand le premier, le plus proche, en prend deux */
+.fm .act-grid{--h:clamp(220px,20.5vw,310px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--moyen)*1.5) calc(var(--moyen)*.7);align-items:start}
+.fm .act-card{position:relative;display:flex;flex-direction:column}
+.fm .act-card.is-hidden{display:none}
+.fm .act-card>img{display:block;width:100%;height:var(--h);object-fit:cover;background:var(--ciel)}
+.fm main:has(.sj-onglets .active[data-cat="tout"]) .act-card:first-child{grid-column:span 2}
+.fm .act-card .sj-fait{margin:0}
+.fm .act-card .sj-fait span:first-child{display:none}
+.fm .act-card .sj-fait span:last-child{position:absolute;left:0;top:calc(var(--h) - 34px);height:34px;display:flex;align-items:center;gap:.3em;padding:0 12px 0 0;background:var(--fond,#F8F8F3);font-size:var(--note);line-height:1}
+.fm .act-card h3{margin:14px 0 0;font-size:calc(var(--info)*.78)}
+.fm .act-card>p:not(.sj-fait){margin:var(--serre) 0 0;font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .act-card summary{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;list-style:none;font-size:var(--texte);font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .act-card summary::-webkit-details-marker{display:none}
+.fm .act-card summary span{border-bottom:2.5px solid currentColor;line-height:1.2;padding-bottom:1px}
+.fm .act-card summary svg{width:18px;height:18px;transition:transform .2s}.fm .act-card [open] summary svg{transform:rotate(45deg)}
+.fm .act-card details p{margin-top:4px}
+.fm .sj-fin .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--moyen) calc(var(--moyen)*2);align-items:center}
+.fm .sj-fin h2{max-width:11.49em}
+.fm .sj-fin .chapo{margin-top:var(--moyen)}
+.fm .sj-fin .achat{margin-top:var(--moyen)}
+@media(max-width:1100px){.fm .act-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:901px){
+  .fm .sj-vues{position:absolute;top:0;right:0;bottom:0;width:44vw}
+  .fm .sj-vues::after{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(rgba(10,30,56,.62),transparent)}
+}
+@media(max-width:900px){
+  .fm .sj-vues{margin-top:var(--moyen);height:104vw}
+  .fm .sj-intro,.fm .sj-fin .wrap{grid-template-columns:minmax(0,1fr)}
+  .fm .act-grid{--h:44vw;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fm .sj-fin .dessin{width:170px;height:auto}
+}
+/* téléphone : les lieux se font défiler du doigt, comme sur une appli de voyage ; le suivant dépasse toujours */
+@media(max-width:620px){
+  .fm .sj-onglets,.fm .act-grid{margin-left:calc(var(--marge)*-1);margin-right:calc(var(--marge)*-1);padding-left:var(--marge);padding-right:var(--marge);overflow-x:auto;scrollbar-width:none;scroll-padding-left:var(--marge)}
+  .fm .sj-onglets::-webkit-scrollbar,.fm .act-grid::-webkit-scrollbar{display:none}
+  .fm .sj-onglets{flex-wrap:nowrap;gap:22px;margin-top:var(--moyen);margin-bottom:18px}.fm .sj-onglets button{flex:none;white-space:nowrap}
+  .fm .act-grid{--h:78vw;display:flex;gap:14px;scroll-snap-type:x mandatory}
+  .fm .act-card{flex:0 0 76vw;scroll-snap-align:start}
+}
+
+@media(min-width:901px){.fm .tete.deux.sj-tete>.wrap>*{max-width:calc(56% - var(--moyen))}}
+
+/* Où dormir : les photos envoyées par le lieu à gauche, ses infos à droite */
+.fm #dormir{padding-top:0}
+.fm .sj-lieux{display:grid;gap:calc(var(--moyen)*1.8);margin-top:var(--moyen)}
+.fm .sj-lieu{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*1.6);align-items:center;scroll-margin-top:100px}
+.fm .sj-photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.fm .sj-photos img{flex:0 0 88%;width:88%;height:auto;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:start;background:var(--ciel)}
+.fm .sj-texte h3{margin:0;font-size:var(--info);line-height:1}
+.fm .sj-texte p,.fm .sj-texte dl{margin:var(--serre) 0 0;font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .sj-texte dt{font-weight:700;margin-top:10px}.fm .sj-texte dd{margin:0}
+.fm .sj-texte .lien-main{margin-top:var(--serre)}
+.fm .sj-texte .sj-offre{padding:12px 14px;background:var(--soleil)}
+.fm .sj-texte .sj-credit{font-size:var(--note)}
+@media(max-width:900px){.fm .sj-lieu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.fm .sj-photos{margin-left:calc(var(--marge)*-1);margin-right:calc(var(--marge)*-1);padding:0 var(--marge);scroll-padding-left:var(--marge);scrollbar-width:none}.fm .sj-photos::-webkit-scrollbar{display:none}}

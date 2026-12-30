@@ -87,7 +87,7 @@
     "kicker": "Organizza la visita",
     "title_pre": "Facile da raggiungere, da ",
     "title_hl": "ovunque",
-    "text": "In auto, tramite le autostrade A40/A39. In treno, la stazione di Bourg-en-Bresse è collegata direttamente a Lione, Ginevra e Parigi. In aereo, gli aeroporti più vicini sono Lione-Saint Exupéry (circa 50 minuti) e Ginevra (circa 1h15). Percorso completo su flore-festival.fr/infos-pratiques/."
+    "text": "In auto, tramite le autostrade A40/A39. In treno, la stazione di Bourg-en-Bresse è collegata direttamente a Lione, Ginevra e Parigi. In aereo, gli aeroporti più vicini sono Lione-Saint Exupéry (circa 50 minuti) e Ginevra (circa 1 h 15 min). Percorso completo (in francese) su flore-festival.fr/infos-pratiques/."
   },
   "faq": {
     "kicker": "Domande frequenti",
@@ -95,7 +95,7 @@
     "items": [
       {
         "q": "Cos'è esattamente il FLORE Festival?",
-        "a": "FLORE è il primo festival di musica e gastronomia senza glutine e senza lattosio: una giornata di concerti, food court, boutique e spazi benessere, tutto sullo stesso sito, con ogni prodotto verificato da FLORE prima del festival."
+        "a": "FLORE è il primo festival di musica e gastronomia senza glutine e senza lattosio: una giornata di concerti, food court, boutique e spazi benessere, tutto nello stesso luogo, con ogni prodotto verificato da FLORE prima del festival."
       },
       {
         "q": "È un festival solo per intolleranti o celiaci?",
@@ -107,7 +107,7 @@
       },
       {
         "q": "Quanto costano i biglietti?",
-        "a": "Pass Giornata (11-22): 35 €, oppure 29,99 € a persona con il Pass Duo per due, e 28 € a persona con il Pass Gruppo da 4 biglietti. Pass Serata (18-22): 19,99 €. Bambini dai 6 ai 14 anni: 10 € la giornata, 5 € la sera. Gratis sotto i 6 anni, con un biglietto Bambin a 0 € sulla biglietteria. Le commissioni di servizio della biglietteria si aggiungono al momento del pagamento."
+        "a": "Pass Giornata (11-22): 35 €, oppure 29,99 € a persona con il Pass Duo per due, e 28 € a persona con il Pass Gruppo da 4 adulti. Pass Serata (18-22): 19,99 €. Bambini dai 6 ai 14 anni: 10 € la giornata, 5 € la sera. Gratis sotto i 6 anni, con un biglietto Bambin a 0 € sulla biglietteria. Le commissioni di servizio della biglietteria si aggiungono al momento del pagamento."
       },
       {
         "q": "Il Pass Giornata comprende anche la serata?",
@@ -119,7 +119,7 @@
       },
       {
         "q": "Il biglietto include cibo e bevande?",
-        "a": "No: come in qualsiasi festival, concerto o parco divertimenti, il biglietto dà accesso al sito (palco, boutique, conferenze), ma il food court Jardin des Saveurs e i bar si pagano a parte, sul posto. È proprio questo che ci permette di mantenere un prezzo del biglietto così accessibile. Al Jardin des Saveurs ogni stand propone anche un formato mini a piccolo prezzo, per assaggiare più stand."
+        "a": "No: come in qualsiasi festival o concerto, il biglietto dà accesso al festival (palco, boutique, conferenze), ma il food court Jardin des Saveurs e i bar si pagano a parte, sul posto. È proprio questo che ci permette di mantenere un prezzo del biglietto così accessibile. Al Jardin des Saveurs ogni stand propone anche un formato mini a prezzo ridotto, per assaggiare in più stand."
       },
       {
         "q": "Il cibo è davvero sicuro per i celiaci?",
@@ -131,7 +131,7 @@
       },
       {
         "q": "Come arrivare?",
-        "a": "In auto: autostrada A40 o A39, uscita 7, circa 50 minuti da Lione e 1h15 da Ginevra, con parcheggio gratuito sul posto (oltre 2.000 posti). In treno: stazione di Bourg-en-Bresse (TGV da Parigi e Ginevra, TER da Lione), poi l'autobus linea 2, che raggiunge Ainterexpo in 10 minuti. In aereo: l'aeroporto di Lione-Saint Exupéry è a circa 50 minuti d'auto, quello di Ginevra a circa 1h15."
+        "a": "In auto: autostrada A40 o A39, uscita 7, circa 50 minuti da Lione e 1 h 15 min da Ginevra, con parcheggio gratuito sul posto (oltre 2.000 posti). In treno: stazione di Bourg-en-Bresse (TGV da Parigi e Ginevra, TER da Lione), poi l'autobus linea 2, che raggiunge Ainterexpo in 10 minuti. In aereo: l'aeroporto di Lione-Saint Exupéry è a circa 50 minuti d'auto, quello di Ginevra a circa 1 h 15 min."
       },
       {
         "q": "Posso ottenere un rimborso?",
@@ -160,17 +160,18 @@
     "smallnote": "Biglietteria ufficiale · Weezevent 🌸",
     "pass_day": "Pass Giornata",
     "pass_evening": "Pass Serata",
-    "pass_day_time": "11:00 → 22:00",
+    "pass_day_time": "dalle 11 alle 22",
     "pass_day_desc": "Tutto: palco, food court, shop e talk, dal primo concerto all'ultimo set.",
     "pass_day_price_old": "35 €",
     "pass_day_price": "da 29,99 €",
-    "pass_evening_time": "18:00 → 22:00",
+    "pass_evening_time": "dalle 18 alle 22",
     "pass_evening_desc": "Golden hour e serata danzante, se puoi venire solo nel tardo pomeriggio.",
     "pass_evening_price": "da 19,99 €",
-    "card_cta": "Iscriviti alla lista d'attesa →",
+    "card_cta": "Iscriviti alla lista d'attesa",
     "pass_kids_tag": "🧒 Pass Bambini da 5 € (6-14 anni)",
     "pass_infant_tag": "👶 Gratis sotto i 6 anni",
     "drawer_close": "Chiudi la biglietteria",
+    "drawer_note": "Prezzi a persona, commissioni di servizio escluse.",
     "soldout_ribbon": "Esaurito",
     "soldout_tag": "🔴 Prevendite esaurite",
     "wl_title": "Prevendite esaurite",
@@ -189,7 +190,7 @@
     "loading": "Caricamento dei biglietti…"
   },
   "pro": {
-    "title": "Un'azienda fuori dalla Francia?",
+    "title": "Un’azienda fuori dalla Francia?",
     "text": "Marchio, distributore o partner estero interessato a uno stand o una partnership a FLORE? Scrivici direttamente, ti risponderemo."
   },
   "footer": {
@@ -211,43 +212,45 @@
     "nav_spaces": "Gli spazi",
     "nav_lineup": "Line-up",
     "hero": {
-      "lede": "Concerti, food court e benessere, per una giornata. Tutto ciò che ami di un festival, senza rinunciare a nulla.",
+      "lede": "Concerti, food court e benessere, per una giornata.",
       "date_label": "Data",
       "date_value": "Sabato 17 aprile 2027",
-      "date_time": "11:00 → 22:00",
+      "date_time": "dalle 11 alle 22",
       "add_cal": "+ Aggiungi al calendario",
       "place_label": "Luogo",
       "place_value": "Ainterexpo, Bourg-en-Bresse",
       "place_sub": "Tra Lione e Ginevra",
-      "see_map": "Vedi sulla mappa →",
+      "see_map": "Vedi sulla mappa",
       "urgency": "⚠️ Prevendite esaurite",
-      "flower_alt": "Margherite, il fiore simbolo di FLORE Festival"
+      "flower_alt": "Margherite, il fiore simbolo di FLORE Festival",
+      "inside": "Tutto si svolge al coperto"
     },
     "situe": {
       "map_label": "Posizione di FLORE Festival, Ainterexpo, Bourg-en-Bresse",
       "kicker": "Il grande giorno si avvicina",
       "title": "Sabato 17 aprile 2027",
-      "loc": "📍 Ainterexpo, Bourg-en-Bresse, tra Lione e Ginevra",
-      "loc2": "Sito al coperto · parcheggio gratuito",
+      "loc": "Ainterexpo, Bourg-en-Bresse, tra Lione e Ginevra",
+      "loc2": "Struttura al coperto, parcheggio gratuito",
       "days": "giorni",
       "hours": "ore",
       "min": "min",
-      "sec": "sec"
+      "sec": "sec",
+      "vue": "Fotomontaggio nella vera sala"
     },
     "partners": {
       "kicker": "Rendono FLORE possibile",
-      "more": "Tutti i nostri partner →",
+      "more": "Tutti i nostri partner",
       "lead": "Sponsor fondatore",
       "sponsor": "Sponsor",
       "official": "Partner ufficiale",
       "media": "Partner media",
-      "talks": "Partner Causeries"
+      "talks": "Partner delle Causeries"
     },
     "values": {
       "kicker": "La nostra rivoluzione inclusiva",
       "title_pre": "Un festival dove tutti possono finalmente ",
       "title_hl": "sbocciare",
-      "intro_html": "FLORE è <strong>il primo festival senza glutine e senza lattosio</strong>: concerti e il Jardin des Saveurs, un food court e un bar interamente senza glutine e senza lattosio. Una vera giornata di festa, per chi non ha mai avuto scelta e per tutti gli altri.",
+      "intro_html": "FLORE è <strong>il primo festival senza glutine e senza lattosio</strong>: concerti e il Jardin des Saveurs, un food court e dei bar interamente senza glutine e senza lattosio. Una vera giornata di festa, per chi non ha mai avuto scelta e per tutti gli altri.",
       "cards": [
         {
           "t": "Senza glutine",
@@ -293,10 +296,10 @@
         },
         {
           "kicker": "Lo spazio espositori",
-          "p": "Lo spazio dei marchi e dei professionisti del senza glutine e senza lattosio. Drogheria, dolci, marchi senza glutine; qualche stand non alimentare legato al senza glutine e senza lattosio, su candidatura. <strong>un intero ecosistema da scoprire e provare sul posto</strong>.",
+          "p": "Lo spazio dei marchi e dei professionisti del senza glutine e senza lattosio. Alimentari, dolci, marchi senza glutine. <strong>Un intero ecosistema da scoprire e provare sul posto</strong>.",
           "li": [
             "Tutto senza glutine, il lattosio solo in prodotti confezionati",
-            "Qualche stand non alimentare legato al senza glutine e senza lattosio, su candidatura",
+            "Qualche stand non alimentare legato al senza glutine e senza lattosio",
             "Tutto ciò che aiuta ogni giorno con un'intolleranza o un disturbo intestinale"
           ]
         },
@@ -321,7 +324,7 @@
           ]
         },
         {
-          "kicker": "La zona safe",
+          "kicker": "La zona tranquilla",
           "p": "Uno spazio tranquillo per respirare, lontano dal rumore e dalla folla. Pensato per chi ne ha bisogno: ipersensibilità, stanchezza, ansia, o semplicemente voglia di una pausa.",
           "li": [
             "Zona tranquilla lontano dalla folla",
@@ -332,7 +335,7 @@
       ]
     },
     "journee": {
-      "kicker": "Percorso di esempio · non è il programma ufficiale",
+      "kicker": "Percorso di esempio, non è il programma ufficiale",
       "title_pre": "Dalle 11 alle 22, ",
       "title_hl": "una giornata da raccontare",
       "intro": "Ecco, a titolo di esempio, la giornata immaginaria di un festivaliero, non un programma ufficiale né orari fissati. In realtà, ognuno si muove liberamente tra il Palco, il Jardin des Saveurs, le Causeries, la Boutique e il Salon, al proprio ritmo.",
@@ -342,7 +345,7 @@
           "time": "Arrivo",
           "tag": "Apertura",
           "title": "Si aprono le porte",
-          "text": "Primi passi sul sito: ci si orienta e si scopre l'atmosfera."
+          "text": "Primi passi al festival: ci si orienta e si scopre l'atmosfera."
         },
         {
           "time": "Mattina",
@@ -387,7 +390,8 @@
       "title_pre": "La programmazione ",
       "title_hl": "si svela",
       "intro": "Gli artisti vengono annunciati nel corso delle settimane, in anteprima su Instagram.",
-      "cta": "Vedi il programma completo →"
+      "cta": "Vedi il programma completo",
+      "genres": "Chanson française=Chanson francese|Piano-voix=Piano e voce|Pop nordique=Pop nordico|Pop française=Pop francese"
     },
     "audience": {
       "kicker": "Per chi?",
@@ -408,7 +412,7 @@
       "nl_desc": "Programmazione, biglietteria, novità: una newsletter, mai spam.",
       "brand_text": "Il primo festival senza glutine e senza lattosio.",
       "event_date": "Sabato 17 aprile 2027, dalle 11 alle 22",
-      "event_place": "Ainterexpo, Bourg-en-Bresse, Francia",
+      "event_pays": "Francia",
       "col_festival": "Il festival",
       "l_concept": "Il concept",
       "l_spaces": "Gli spazi",
@@ -425,8 +429,24 @@
       "col_contact": "Contatti",
       "l_write": "Scrivici",
       "l_press": "Area stampa",
-      "copyright": "FLORE Festival · Una produzione MG Entertainment, associazione senza scopo di lucro",
+      "copyright": "FLORE Festival, una produzione MG Entertainment, associazione senza scopo di lucro",
       "lang_aria": "Lingua del sito"
+    },
+    "nav_programme": "Programma",
+    "film": {
+      "q": [
+        "E tu,",
+        "cosa",
+        "mangi?"
+      ],
+      "r": [
+        "Sempre la stessa domanda.",
+        "Il 17 aprile nessuno te la farà."
+      ],
+      "voir": "Guarda il film",
+      "son": "Attiva l'audio",
+      "couper": "Disattiva l'audio",
+      "alt": "Una sala da concerto vuota, in penombra. Una sola luce illumina una poltrona blu: Florette, una piccola bambola di feltro verde, è seduta e aspetta."
     }
   }
 }

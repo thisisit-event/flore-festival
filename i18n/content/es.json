@@ -64,14 +64,14 @@
     "quote": "FLORE no es un festival para gente a dieta. Es un festival, y punto, que además resulta ser sin gluten y sin lactosa, para que nadie tenga que elegir entre divertirse y comer tranquilo."
   },
   "geo": {
-    "kicker": "Un concepto que no existe todavía en España",
-    "title_pre": "El primero en su género, en ",
+    "kicker": "El primer festival sin gluten y sin lactosa",
+    "title_pre": "Del este de Francia, para ",
     "title_hl": "toda Europa",
-    "text": "FLORE nace en Ainterexpo, en Bourg-en-Bresse (este de Francia), con una ambición clara: convertirse en la referencia europea para quienes viven con intolerancias, mucho más allá de sus propias fronteras. Si en España no existe todavía un festival así, este es el momento de descubrirlo desde el principio.",
+    "text": "FLORE se celebra en Ainterexpo, en Bourg-en-Bresse, en el este de Francia: se llega fácilmente en coche, en tren o en avión.",
     "chips": [
       {
         "icon": "✨",
-        "label": "Un concepto único en Europa"
+        "label": "El primer festival sin gluten y sin lactosa"
       },
       {
         "icon": "🚄",
@@ -79,7 +79,7 @@
       },
       {
         "icon": "🌍",
-        "label": "Pensado para crecer a nivel internacional"
+        "label": "Entre Lyon y Ginebra"
       }
     ]
   },
@@ -87,7 +87,7 @@
     "kicker": "Organiza tu visita",
     "title_pre": "Fácil de llegar, desde ",
     "title_hl": "cualquier lugar",
-    "text": "En coche, por las autopistas A40/A39. En tren, la estación de Bourg-en-Bresse conecta directamente con Lyon, Ginebra y París. En avión, los aeropuertos más cercanos son Lyon-Saint Exupéry (unos 50 minutos) y Ginebra (1h15). Toda la información en flore-festival.fr/infos-pratiques/."
+    "text": "En coche, por las autopistas A40/A39. En tren, la estación de Bourg-en-Bresse conecta directamente con Lyon, Ginebra y París. En avión, los aeropuertos más cercanos son Lyon-Saint Exupéry (unos 50 minutos) y Ginebra (alrededor de 1 h 15 min). Toda la información (en francés) en flore-festival.fr/infos-pratiques/."
   },
   "faq": {
     "kicker": "Preguntas frecuentes",
@@ -99,19 +99,19 @@
       },
       {
         "q": "¿Es un festival solo para intolerantes o celíacos?",
-        "a": "En absoluto. FLORE es un festival para todo el mundo, que además resulta ser sin gluten y sin lactosa. Line-up, comida, ambiente: un festival como cualquier otro, simplemente sin el estrés alimentario habitual para quienes lo necesitan."
+        "a": "En absoluto. FLORE es un festival para todo el mundo, que además resulta ser sin gluten y sin lactosa. Cartel, comida, ambiente: un festival como cualquier otro, simplemente sin el estrés alimentario habitual para quienes lo necesitan."
       },
       {
         "q": "¿Cuándo y dónde tendrá lugar?",
-        "a": "Sábado 17 de abril de 2027, de 11h a 22h, en Ainterexpo, el recinto ferial de Bourg-en-Bresse, Francia (25 avenue du Maréchal Juin), entre Lyon y Ginebra. Todo se celebra bajo techo, llueva o no."
+        "a": "Sábado 17 de abril de 2027, de 11:00 a 22:00, en Ainterexpo, el recinto ferial de Bourg-en-Bresse, Francia (25 avenue du Maréchal Juin), entre Lyon y Ginebra. Todo se celebra bajo techo, llueva o no."
       },
       {
         "q": "¿Cuánto cuestan las entradas?",
-        "a": "Pase Día (11h a 22h): 35 €, o 29,99 € por persona con el Pase Dúo para dos, y 28 € por persona con el Pase Grupo a partir de 4 entradas. Pase Noche (18h a 22h): 19,99 €. Niños de 6 a 14 años: 10 € el día, 5 € la noche. Gratis para menores de 6 años, con una entrada Bambin a 0 € en la taquilla online. Los gastos de gestión de la taquilla se añaden al pagar."
+        "a": "Pase Día (de 11:00 a 22:00): 35 €, o 29,99 € por persona con el Pase Dúo para dos, y 28 € por persona con el Pase Grupo a partir de 4 adultos. Pase Noche (de 18:00 a 22:00): 19,99 €. Niños de 6 a 14 años: 10 € el día, 5 € la noche. Gratis para menores de 6 años, con una entrada Bambin a 0 € en la taquilla online. Los gastos de gestión de la taquilla se añaden al pagar."
       },
       {
         "q": "¿El Pase Día incluye la noche?",
-        "a": "Sí: el Pase Día da acceso de 11h a 22h, conciertos de la noche incluidos. No hace falta añadir un Pase Noche."
+        "a": "Sí: el Pase Día da acceso de 11:00 a 22:00, conciertos de la noche incluidos. No hace falta añadir un Pase Noche."
       },
       {
         "q": "¿Ya se venden las entradas?",
@@ -119,7 +119,7 @@
       },
       {
         "q": "¿La entrada incluye comida y bebida?",
-        "a": "No: como en cualquier festival, concierto o parque de atracciones, la entrada da acceso al recinto (escenario, tienda, charlas), pero el Jardin des Saveurs y los bares se pagan aparte, en el lugar. Es justo lo que nos permite mantener un precio de entrada tan accesible. En el Jardin des Saveurs, cada puesto ofrece además un formato mini a precio pequeño, para probar varios puestos."
+        "a": "No: como en cualquier festival o concierto, la entrada da acceso al recinto (escenario, tienda, charlas), pero el Jardin des Saveurs y los bares se pagan aparte, en el lugar. Es justo lo que nos permite mantener un precio de entrada tan accesible. En el Jardin des Saveurs, cada puesto ofrece además un formato mini a precio reducido, para probar en varios puestos."
       },
       {
         "q": "¿La comida es realmente segura para celíacos?",
@@ -131,7 +131,7 @@
       },
       {
         "q": "¿Cómo llegar?",
-        "a": "En coche: autopista A40 o A39, salida 7, a unos 50 minutos de Lyon y 1h15 de Ginebra, con aparcamiento gratuito en el recinto (más de 2.000 plazas). En tren: estación de Bourg-en-Bresse (TGV desde París y Ginebra, TER desde Lyon), y luego el autobús línea 2, que llega a Ainterexpo en 10 minutos. En avión: el aeropuerto de Lyon-Saint Exupéry está a unos 50 minutos en coche y el de Ginebra a 1h15 aproximadamente."
+        "a": "En coche: autopista A40 o A39, salida 7, a unos 50 minutos de Lyon y 1 h 15 min de Ginebra, con aparcamiento gratuito en el recinto (más de 2.000 plazas). En tren: estación de Bourg-en-Bresse (TGV desde París y Ginebra, TER desde Lyon), y luego el autobús línea 2, que llega a Ainterexpo en 10 minutos. En avión: el aeropuerto de Lyon-Saint Exupéry está a unos 50 minutos en coche y el de Ginebra a 1 h 15 min aproximadamente."
       },
       {
         "q": "¿Puedo pedir un reembolso?",
@@ -160,17 +160,18 @@
     "smallnote": "Taquilla oficial · Weezevent 🌸",
     "pass_day": "Pase Día",
     "pass_evening": "Pase Noche",
-    "pass_day_time": "11h → 22h",
+    "pass_day_time": "de 11:00 a 22:00",
     "pass_day_desc": "Todo: escenario, zona gastronómica, tienda y charlas, desde el primer concierto hasta el último set.",
     "pass_day_price_old": "35 €",
     "pass_day_price": "desde 29,99 €",
-    "pass_evening_time": "18h → 22h",
+    "pass_evening_time": "de 18:00 a 22:00",
     "pass_evening_desc": "Golden hour y noche de baile, si solo puedes venir a última hora del día.",
     "pass_evening_price": "desde 19,99 €",
-    "card_cta": "Apuntarme a la lista de espera →",
+    "card_cta": "Apuntarme a la lista de espera",
     "pass_kids_tag": "🧒 Pase Infantil desde 5 € (6-14 años)",
     "pass_infant_tag": "👶 Gratis menores de 6 años",
     "drawer_close": "Cerrar la venta de entradas",
+    "drawer_note": "Precios por persona, gastos de gestión no incluidos.",
     "soldout_ribbon": "Agotado",
     "soldout_tag": "🔴 Preventa agotada",
     "wl_title": "Preventa agotada",
@@ -190,7 +191,7 @@
   },
   "pro": {
     "title": "¿Una empresa fuera de Francia?",
-    "text": "¿Marca, distribuidor o socio de eventos interesado en un stand o una colaboración en FLORE? Escríbenos directamente, te responderemos."
+    "text": "¿Marca, distribuidor o empresa de eventos interesada en un stand o una colaboración en FLORE? Escríbenos directamente, te responderemos."
   },
   "footer": {
     "about": "El primer festival sin gluten y sin lactosa. Una producción de MG Entertainment, porque la fiesta debe estar abierta a todos.",
@@ -211,43 +212,45 @@
     "nav_spaces": "Los espacios",
     "nav_lineup": "Cartel",
     "hero": {
-      "lede": "Conciertos, zona gastronómica y bienestar, durante un día. Todo lo que te gusta de un festival, sin renunciar a nada.",
+      "lede": "Conciertos, zona gastronómica y bienestar, durante un día.",
       "date_label": "Fecha",
       "date_value": "Sábado 17 de abril de 2027",
-      "date_time": "11:00 → 22:00",
+      "date_time": "de 11:00 a 22:00",
       "add_cal": "+ Añadir al calendario",
       "place_label": "Lugar",
       "place_value": "Ainterexpo, Bourg-en-Bresse",
       "place_sub": "Entre Lyon y Ginebra",
-      "see_map": "Ver en el mapa →",
+      "see_map": "Ver en el mapa",
       "urgency": "⚠️ Preventa agotada",
-      "flower_alt": "Margaritas, la flor emblemática de FLORE Festival"
+      "flower_alt": "Margaritas, la flor emblemática de FLORE Festival",
+      "inside": "Todo ocurre bajo techo"
     },
     "situe": {
       "map_label": "Ubicación de FLORE Festival, Ainterexpo, Bourg-en-Bresse",
       "kicker": "El gran día se acerca",
       "title": "Sábado 17 de abril de 2027",
-      "loc": "📍 Ainterexpo, Bourg-en-Bresse, entre Lyon y Ginebra",
-      "loc2": "Recinto cubierto · aparcamiento gratuito",
+      "loc": "Ainterexpo, Bourg-en-Bresse, entre Lyon y Ginebra",
+      "loc2": "Recinto cubierto, aparcamiento gratuito",
       "days": "días",
       "hours": "horas",
       "min": "min",
-      "sec": "seg"
+      "sec": "seg",
+      "vue": "Fotomontaje en la sala real"
     },
     "partners": {
       "kicker": "Hacen posible FLORE",
-      "more": "Todos nuestros socios →",
+      "more": "Todos nuestros colaboradores",
       "lead": "Patrocinador fundador",
       "sponsor": "Patrocinador",
-      "official": "Socio oficial",
-      "media": "Socio de medios",
-      "talks": "Socio Causeries"
+      "official": "Colaborador oficial",
+      "media": "Medio colaborador",
+      "talks": "Colaborador de las Causeries"
     },
     "values": {
       "kicker": "Nuestra revolución inclusiva",
       "title_pre": "Un festival donde todos por fin pueden ",
       "title_hl": "florecer",
-      "intro_html": "FLORE es <strong>el primer festival sin gluten y sin lactosa</strong>: conciertos y el Jardin des Saveurs, una zona gastronómica y un bar totalmente sin gluten y sin lactosa. Un verdadero día de fiesta, para quienes nunca tuvieron elección y para todos los demás.",
+      "intro_html": "FLORE es <strong>el primer festival sin gluten y sin lactosa</strong>: conciertos y el Jardin des Saveurs, una zona gastronómica y bares totalmente sin gluten y sin lactosa. Un verdadero día de fiesta, para quienes nunca tuvieron elección y para todos los demás.",
       "cards": [
         {
           "t": "Sin gluten",
@@ -285,7 +288,7 @@
           "kicker": "La zona gastronómica",
           "p": "La zona gastronómica del festival, con su bar de cervezas. Todo lo que te gusta encontrar en un festival, solo que aquí <strong>todo es sin gluten y sin lactosa</strong>.",
           "li": [
-            "Puestos golosos del Jardin des Saveurs",
+            "Puestos de comida del Jardin des Saveurs",
             "Bar central: cervezas sin gluten",
             "Dulce, salado, goloso: ambiente de food court sin concesiones",
             "Un formato mini para probar en cada puesto del Jardin des Saveurs, para probarlo todo sin gastar demasiado"
@@ -293,10 +296,10 @@
         },
         {
           "kicker": "El espacio de expositores",
-          "p": "El espacio de las marcas y profesionales del sin gluten y sin lactosa. Ultramarinos, dulces, marcas sin gluten; algunos puestos no alimentarios ligados al sin gluten y sin lactosa, previa solicitud. <strong>todo un ecosistema para descubrir y probar en el lugar</strong>.",
+          "p": "El espacio de las marcas y profesionales del sin gluten y sin lactosa. Alimentación, dulces, marcas sin gluten. <strong>Todo un ecosistema para descubrir y probar en el lugar</strong>.",
           "li": [
             "Todo sin gluten, la lactosa solo en productos envasados",
-            "Algunos puestos no alimentarios ligados al sin gluten y sin lactosa, previa solicitud",
+            "Algunos puestos no alimentarios ligados al sin gluten y sin lactosa",
             "Todo lo que ayuda en el día a día con una intolerancia o un trastorno intestinal"
           ]
         },
@@ -316,7 +319,7 @@
           "p": "Un rincón más tranquilo para comer con calma, charlar y recargar energía entre dos momentos fuertes del día.",
           "li": [
             "Mesas y asientos para descansar",
-            "Encuentros con socios y expositores",
+            "Encuentros con colaboradores y expositores",
             "Una pausa entre dos conciertos"
           ]
         },
@@ -332,7 +335,7 @@
       ]
     },
     "journee": {
-      "kicker": "Recorrido de ejemplo · no es el programa oficial",
+      "kicker": "Recorrido de ejemplo, no es el programa oficial",
       "title_pre": "De 11:00 a 22:00, ",
       "title_hl": "un día que se cuenta",
       "intro": "Aquí tienes, a modo de ejemplo, el día imaginado de un festivalero, no un programa oficial ni horarios fijos. En realidad, cada uno circula libremente entre el Escenario, el Jardin des Saveurs, las Causeries, la Boutique y el Salon, a su ritmo.",
@@ -366,7 +369,7 @@
           "time": "Tarde",
           "tag": "La Boutique FLORE",
           "title": "Paseo goloso",
-          "text": "Descubres la Boutique FLORE y los puestos de los socios, entre dos degustaciones."
+          "text": "Descubres la Boutique FLORE y los puestos de los colaboradores, entre dos degustaciones."
         },
         {
           "time": "Final de la tarde",
@@ -387,12 +390,13 @@
       "title_pre": "El cartel ",
       "title_hl": "se desvela",
       "intro": "Los artistas se anuncian a lo largo de las semanas, primero en Instagram.",
-      "cta": "Ver el programa completo →"
+      "cta": "Ver el programa completo",
+      "genres": "Chanson française=Canción francesa|Piano-voix=Piano y voz|Pop nordique=Pop nórdico|Pop française=Pop francés"
     },
     "audience": {
       "kicker": "¿Para quién?",
-      "title_pre": "Una comunidad que ",
-      "title_hl": "se te parece",
+      "title_pre": "Gente ",
+      "title_hl": "como tú",
       "intro": "FLORE reúne a una comunidad comprometida y amable, en busca de eventos festivos y verdaderamente inclusivos.",
       "chips": [
         "Amantes de la música",
@@ -408,12 +412,12 @@
       "nl_desc": "Cartel, entradas, novedades: una newsletter, nunca spam.",
       "brand_text": "El primer festival sin gluten y sin lactosa.",
       "event_date": "Sábado 17 de abril de 2027, de 11:00 a 22:00",
-      "event_place": "Ainterexpo, Bourg-en-Bresse, Francia",
+      "event_pays": "Francia",
       "col_festival": "El festival",
       "l_concept": "El concepto",
       "l_spaces": "Los espacios",
       "l_lineup": "Cartel",
-      "l_partners": "Nuestros socios",
+      "l_partners": "Nuestros colaboradores",
       "col_info": "Información práctica",
       "l_visit": "Cómo llegar",
       "l_faq": "Preguntas frecuentes",
@@ -421,12 +425,28 @@
       "l_tickets": "Entradas",
       "l_exhib": "Expositores",
       "l_artists": "Artistas",
-      "l_partner": "Hazte socio",
+      "l_partner": "Colabora con FLORE",
       "col_contact": "Contacto",
       "l_write": "Escríbenos",
       "l_press": "Área de prensa",
-      "copyright": "FLORE Festival · Una producción de MG Entertainment, asociación sin ánimo de lucro",
+      "copyright": "FLORE Festival, una producción de MG Entertainment, asociación sin ánimo de lucro",
       "lang_aria": "Idioma del sitio"
+    },
+    "nav_programme": "Programa",
+    "film": {
+      "q": [
+        "¿Y tú",
+        "qué",
+        "comes?"
+      ],
+      "r": [
+        "Siempre la misma pregunta.",
+        "El 17 de abril nadie te la hará."
+      ],
+      "voir": "Ver el vídeo",
+      "son": "Activar el sonido",
+      "couper": "Quitar el sonido",
+      "alt": "Una sala de conciertos vacía, en penumbra. Una sola luz ilumina una butaca azul: Florette, una muñequita de fieltro verde, está sentada y espera."
     }
   }
 }

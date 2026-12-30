@@ -1,0 +1,36 @@
+/* Fiche d'une causerie (/causeries/<nom>/) : la salle bleue de /causeries/, les sorties et le cadre vidéo des fiches artistes. Se charge après causeries.css. */
+.fm .ca-haut .wrap{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);row-gap:var(--moyen)}
+.fm .ca-sorties{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;height:44px}
+.fm .ca-retour svg{transform:scaleX(-1)}.fm .ca-retour:hover svg{transform:scaleX(-1) translateX(5px)}
+.fm .ca-fermer{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;color:#fff}
+.fm .ca-fermer svg{width:26px;height:26px;transform:rotate(45deg)}
+.fm .ca-haut h1{font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre);color:#fff;max-width:10.45em;text-wrap:balance}
+.fm .ca-tags{display:flex;flex-wrap:wrap;gap:0 .9em;margin:var(--moyen) 0 0;font-size:var(--texte);line-height:var(--i-lecture);font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .ca-tags:empty,.fm .ca-qui:empty{display:none}
+.fm .ca-infos .cz-quand{margin:0}
+.fm .ca-infos .achat{margin-top:var(--moyen)}
+.fm .ca-haut .cz-salle{height:auto;aspect-ratio:1600/260}
+.fm .ca-propos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:start}
+.fm .ca-propos p{margin:0;font-size:var(--texte);line-height:var(--i-lecture);max-width:38em}
+.fm .ca-qui{margin-top:var(--moyen)}
+.fm .ca-qui .speaker{padding:var(--moyen) 0 0;margin-top:var(--moyen);border-top:2px solid var(--encre)}
+.fm .ca-qui .nom{font-weight:var(--gras-titre);--p:var(--police-titre);font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info)}
+.fm .ca-qui .role{margin-top:6px;font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .ca-revoir{--fond:var(--ciel)}
+.fm .ca-cadre{grid-column:2;grid-row:1/3}
+.fm .ca-revoir .wrap{grid-template-rows:auto 1fr}
+.fm .ca-revoir .btn{justify-self:start}
+.fm .ca-cadre>p:only-child,.fm .ca-cadre button,.fm .ca-cadre iframe{position:relative;box-sizing:border-box;display:grid;place-items:center;width:100%;aspect-ratio:16/9;margin:0;padding:0;border:clamp(8px,.8vw,12px) solid #FFFFFB;background:var(--nuit);color:#fff;font-size:var(--info);line-height:var(--i-info);text-align:center;font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .ca-cadre button{color:var(--encre);cursor:pointer}
+.fm .ca-cadre img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.fm .ca-cadre .lire{position:absolute;left:50%;top:50%;width:clamp(58px,6vw,88px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);padding:1.1em 1em 1.1em 1.25em;background:#fff;border-radius:50% 48% 52% 49%/49% 52% 48% 51%;fill:currentColor;box-sizing:border-box;font-size:16px}
+.fm .ca-cadre button:hover .lire,.fm .ca-cadre button:focus-visible .lire{background:var(--ciel)}
+.fm .ca-cadre>p:only-child{padding:0 1em;text-wrap:balance}
+.fm .ca-cadre .note{margin:var(--serre) 0 0}
+@media(max-width:900px){
+  .fm .ca-haut{padding-top:66px}
+  .fm .ca-haut .wrap{grid-template-columns:minmax(0,1fr)}
+  .fm .ca-haut .cz-salle{height:120px;aspect-ratio:auto}
+  .fm .ca-propos{grid-template-columns:minmax(0,1fr)}
+  .fm .ca-revoir .wrap{grid-template-rows:none}.fm .ca-cadre{grid-column:1;grid-row:auto}
+}

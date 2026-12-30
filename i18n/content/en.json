@@ -67,7 +67,7 @@
     "kicker": "At the heart of Europe",
     "title_pre": "A crossroads, not just a ",
     "title_hl": "corner of France",
-    "text": "FLORE takes place at Ainterexpo, in Bourg-en-Bresse: a region built for travellers from all directions, an easy reach from Switzerland, northern Italy and southern Germany, as well as the rest of France.",
+    "text": "FLORE takes place at Ainterexpo, in Bourg-en-Bresse: a region built for travellers from all directions, within easy reach of Switzerland, northern Italy and southern Germany, as well as the rest of France.",
     "chips": [
       {
         "icon": "🇨🇭",
@@ -87,7 +87,7 @@
     "kicker": "Plan your visit",
     "title_pre": "Easy to reach, from ",
     "title_hl": "anywhere",
-    "text": "By car, via the A40/A39 motorways. By train, Bourg-en-Bresse station connects directly to Lyon, Geneva and Paris. By plane, the closest airports are Lyon-Saint Exupéry (about 50 minutes away) and Geneva (about 1h15 away). Full route planner on flore-festival.fr/infos-pratiques/."
+    "text": "By car, via the A40/A39 motorways. By train, Bourg-en-Bresse station connects directly to Lyon, Geneva and Paris. By plane, the closest airports are Lyon-Saint Exupéry (about 50 minutes away) and Geneva (about 1 hr 15 min away). Full route planner (in French) on flore-festival.fr/infos-pratiques/."
   },
   "faq": {
     "kicker": "FAQ",
@@ -107,7 +107,7 @@
       },
       {
         "q": "How much are tickets?",
-        "a": "Day Pass (11am to 10pm): €35, or €29.99 per person with the Duo Pass for two, and €28 per person with the Group Pass from 4 tickets. Evening Pass (6pm to 10pm): €19.99. Children aged 6 to 14: €10 for the day, €5 for the evening. Free for under-6s, with a €0 Bambin ticket on the ticketing page. Ticketing service fees are added at checkout."
+        "a": "Day Pass (11am to 10pm): €35, or €29.99 per person with the Duo Pass for two, and €28 per person with the Group Pass from 4 adults. Evening Pass (6pm to 10pm): €19.99. Children aged 6 to 14: €10 for the day, €5 for the evening. Free for under-6s, with a €0 Bambin ticket on the ticketing page. Ticketing service fees are added at checkout."
       },
       {
         "q": "Does the Day Pass include the evening?",
@@ -119,7 +119,7 @@
       },
       {
         "q": "Does the ticket include food and drinks?",
-        "a": "No: like at any festival, concert or theme park, your ticket gives you access to the site (stage, shop, talks), but the Jardin des Saveurs food court and the bars are paid for separately, on site. That's exactly what keeps the ticket price so accessible. At the Jardin des Saveurs, every stand also offers a mini format at a small price, so you can try several."
+        "a": "No: as at any festival or concert, your ticket gives you access to the site (stage, shop, talks), but the Jardin des Saveurs food court and the bars are paid for separately, on site. That's exactly what keeps the ticket price affordable. At the Jardin des Saveurs, every stand also offers a mini format at a small price, so you can try several."
       },
       {
         "q": "Is the food really safe for coeliacs?",
@@ -131,7 +131,7 @@
       },
       {
         "q": "How do I get there?",
-        "a": "By car: A40 or A39 motorway, exit 7, about 50 minutes from Lyon and 1h15 from Geneva, with free parking on site (over 2,000 spaces). By train: Bourg-en-Bresse station (TGV from Paris and Geneva, TER from Lyon), then bus line 2, which reaches Ainterexpo in 10 minutes. By plane: Lyon-Saint Exupéry airport is about 50 minutes away by car, Geneva airport about 1h15."
+        "a": "By car: A40 or A39 motorway, exit 7, about 50 minutes from Lyon and 1 hr 15 min from Geneva, with free parking on site (over 2,000 spaces). By train: Bourg-en-Bresse station (TGV from Paris and Geneva, TER from Lyon), then bus line 2, which reaches Ainterexpo in 10 minutes. By plane: Lyon-Saint Exupéry airport is about 50 minutes away by car, Geneva airport about 1 hr 15 min."
       },
       {
         "q": "Can I get a refund?",
@@ -160,17 +160,18 @@
     "smallnote": "Official box office · Weezevent 🌸",
     "pass_day": "Day Pass",
     "pass_evening": "Evening Pass",
-    "pass_day_time": "11am → 10pm",
+    "pass_day_time": "11am to 10pm",
     "pass_day_desc": "Everything: stage, food court, shop and wellbeing talks, from the first act to the last set.",
     "pass_day_price_old": "€35",
     "pass_day_price": "from €29.99",
-    "pass_evening_time": "6pm → 10pm",
+    "pass_evening_time": "6pm to 10pm",
     "pass_evening_desc": "Golden hour and an evening of dancing, if you can only make it later in the day.",
     "pass_evening_price": "from €19.99",
-    "card_cta": "Join the waiting list →",
+    "card_cta": "Join the waiting list",
     "pass_kids_tag": "🧒 Kids Pass from €5 (ages 6-14)",
     "pass_infant_tag": "👶 Free under 6",
     "drawer_close": "Close ticketing",
+    "drawer_note": "Prices per person. Service fees are added at checkout.",
     "soldout_ribbon": "Sold out",
     "soldout_tag": "🔴 Presales sold out",
     "wl_title": "Presales sold out",
@@ -193,10 +194,10 @@
     "text": "Foreign brand, distributor or event partner interested in a stand or a partnership at FLORE? Write to us directly, we'll get back to you."
   },
   "footer": {
-    "about": "The first gluten-free and lactose-free festival. A MG Entertainment production, because the party should be open to everyone.",
+    "about": "The first gluten-free and lactose-free festival. An MG Entertainment production, because the party should be open to everyone.",
     "contact_heading": "Contact",
     "lang_switch": "Site en français",
-    "production_label": "A MG Entertainment production.",
+    "production_label": "An MG Entertainment production.",
     "country_label": "France",
     "newsletter_label": "Stay updated on FLORE announcements",
     "newsletter_placeholder": "your@email.com",
@@ -211,32 +212,34 @@
     "nav_spaces": "The spaces",
     "nav_lineup": "Line-up",
     "hero": {
-      "lede": "Concerts, food court and wellbeing, for one day. Everything you love about a festival, with nothing to give up.",
+      "lede": "Concerts, food court and wellbeing, for one day.",
       "date_label": "Date",
       "date_value": "Saturday 17 April 2027",
-      "date_time": "11am → 10pm",
+      "date_time": "11am to 10pm",
       "add_cal": "+ Add to calendar",
       "place_label": "Venue",
       "place_value": "Ainterexpo, Bourg-en-Bresse",
       "place_sub": "Between Lyon and Geneva",
-      "see_map": "See on the map →",
+      "see_map": "See on the map",
       "urgency": "⚠️ Presales sold out",
-      "flower_alt": "Daisies, the emblematic flower of FLORE Festival"
+      "flower_alt": "Daisies, the emblematic flower of FLORE Festival",
+      "inside": "Everything happens indoors"
     },
     "situe": {
       "map_label": "Location of FLORE Festival, Ainterexpo, Bourg-en-Bresse",
       "kicker": "The big day is coming",
       "title": "Saturday 17 April 2027",
-      "loc": "📍 Ainterexpo, Bourg-en-Bresse, between Lyon and Geneva",
-      "loc2": "Indoor venue · free parking",
+      "loc": "Ainterexpo, Bourg-en-Bresse, between Lyon and Geneva",
+      "loc2": "Indoor venue, free parking",
       "days": "days",
       "hours": "hours",
       "min": "min",
-      "sec": "sec"
+      "sec": "sec",
+      "vue": "Photomontage in the real hall"
     },
     "partners": {
       "kicker": "They make FLORE possible",
-      "more": "All our partners →",
+      "more": "All our partners",
       "lead": "Founding sponsor",
       "sponsor": "Sponsor",
       "official": "Official partner",
@@ -247,7 +250,7 @@
       "kicker": "Our inclusive revolution",
       "title_pre": "A festival where everyone can finally ",
       "title_hl": "bloom",
-      "intro_html": "FLORE is <strong>the first gluten-free and lactose-free festival</strong>: concerts and the Jardin des Saveurs, a food court and bar that are entirely gluten-free and lactose-free. A real day of celebration, for those who never had the choice and for everyone else.",
+      "intro_html": "FLORE is <strong>the first gluten-free and lactose-free festival</strong>: concerts and the Jardin des Saveurs, a food court and bars that are entirely gluten-free and lactose-free. A real day of celebration, for those who never had the choice and for everyone else.",
       "cards": [
         {
           "t": "Gluten-free",
@@ -293,10 +296,10 @@
         },
         {
           "kicker": "The exhibitors' space",
-          "p": "The space for brands and professionals working around gluten-free and lactose-free. Groceries, sweet treats, gluten-free brands; a few non-food stands linked to gluten-free and lactose-free living, on application. <strong>a whole ecosystem to discover and try on site</strong>.",
+          "p": "The space for brands and professionals working around gluten-free and lactose-free. Groceries, sweet treats, gluten-free brands. <strong>A whole ecosystem to discover and try on site</strong>.",
           "li": [
             "Everything is gluten-free, lactose only in sealed packaging",
-            "A few non-food stands linked to gluten-free and lactose-free living, on application",
+            "A few non-food stands linked to gluten-free and lactose-free living",
             "Everything that helps day to day with an intolerance or a gut disorder"
           ]
         },
@@ -326,13 +329,13 @@
           "li": [
             "A quiet area away from the crowd",
             "Support if needed",
-            "Hypersensitivity, fatigue, anxiety: you're welcome"
+            "Hypersensitivity, fatigue, anxiety: you are welcome here"
           ]
         }
       ]
     },
     "journee": {
-      "kicker": "Sample route · not the official schedule",
+      "kicker": "Sample route, not the official schedule",
       "title_pre": "From 11am to 10pm, ",
       "title_hl": "a day that tells a story",
       "intro": "Here is an example of an imagined festival-goer's day, not an official schedule or set times. In reality, everyone moves freely between the Stage, the Jardin des Saveurs, the Causeries, the Boutique and the Salon, at their own pace.",
@@ -387,19 +390,20 @@
       "title_pre": "The line-up ",
       "title_hl": "is being revealed",
       "intro": "Artists are announced over the coming weeks, first on Instagram.",
-      "cta": "See the full programme →"
+      "cta": "See the full programme",
+      "genres": "Chanson française=French chanson|Piano-voix=Piano and vocals|Pop nordique=Nordic pop|Pop française=French pop"
     },
     "audience": {
       "kicker": "Who is it for?",
-      "title_pre": "A community that ",
-      "title_hl": "looks like you",
+      "title_pre": "A community ",
+      "title_hl": "of people like you",
       "intro": "FLORE brings together a committed, caring community looking for festive and truly inclusive events.",
       "chips": [
         "Music lovers",
         "Curious foodies",
         "Families & friends",
         "Committed festival-goers",
-        "Intolerant & coeliac",
+        "Food-intolerant & coeliac",
         "Wellbeing-minded"
       ]
     },
@@ -408,7 +412,7 @@
       "nl_desc": "Line-up, ticketing, news: one newsletter, never any spam.",
       "brand_text": "The first gluten-free and lactose-free festival.",
       "event_date": "Saturday 17 April 2027, 11am to 10pm",
-      "event_place": "Ainterexpo, Bourg-en-Bresse, France",
+      "event_pays": "France",
       "col_festival": "The festival",
       "l_concept": "The concept",
       "l_spaces": "The spaces",
@@ -425,8 +429,24 @@
       "col_contact": "Contact",
       "l_write": "Write to us",
       "l_press": "Press area",
-      "copyright": "FLORE Festival · A MG Entertainment production, non-profit association",
+      "copyright": "FLORE Festival, an MG Entertainment production, non-profit association",
       "lang_aria": "Site language"
+    },
+    "nav_programme": "Programme",
+    "film": {
+      "q": [
+        "So what",
+        "do you",
+        "eat?"
+      ],
+      "r": [
+        "Always the same question.",
+        "On 17 April, nobody will ask you."
+      ],
+      "voir": "Watch the film",
+      "son": "Turn the sound on",
+      "couper": "Turn the sound off",
+      "alt": "An empty concert hall in the half-light. A single lamp shines on a blue seat, where Florette, a little green felt doll, sits and waits."
     }
   }
 }

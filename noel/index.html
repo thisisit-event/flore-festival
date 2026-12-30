@@ -10,7 +10,7 @@
 <title>Offrez FLORE à Noël · FLORE Festival 2027</title>
 <meta name="description" content="Offrez une journée à FLORE Festival, le 17 avril 2027 à Ainterexpo, Bourg-en-Bresse. Téléchargez la carte de Noël à glisser sous le sapin avec le billet.">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#2D5479">
+<meta name="theme-color" content="#0C5D8E">
 <link rel="canonical" href="https://flore-festival.fr/noel/">
 
 <meta property="og:type" content="website">
@@ -32,178 +32,73 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
-<style>
-  /* ===== Hero : ciel de nuit d'hiver, la carte en vedette ===== */
-  .page-hero.nl-hero{background:linear-gradient(165deg,var(--sky-deep) 0%,var(--twilight) 58%,var(--night) 100%);overflow:hidden}
-  .nl-hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;position:relative;z-index:2}
-  .page-hero h1{font-size:clamp(2.5rem,5.6vw,4.1rem);color:#fff;margin:16px 0 18px;line-height:1.02;text-wrap:balance}
-  .page-hero h1 em{font-style:normal;color:var(--sun)}
-  .page-hero p{font-size:1.12rem;line-height:1.55;color:rgba(255,255,255,.94);max-width:32em;margin:0}
-  .nl-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .nl-cta .btn{margin:0}
-  .nl-cta .btn svg{width:17px;height:17px;flex-shrink:0}
-  .nl-note{margin-top:14px!important;font-size:.86rem!important;color:rgba(255,255,255,.72)!important}
-
-  .nl-card{display:flex;justify-content:center;position:relative}
-  .nl-card a{display:block;width:min(380px,100%);transform:rotate(3deg);transition:transform .45s var(--ease);border-radius:10px;outline-offset:6px}
-  .nl-card a:hover,.nl-card a:focus-visible{transform:rotate(0) translateY(-6px)}
-  .nl-card img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 34px 70px rgba(5,12,30,.55),0 0 0 1px rgba(255,255,255,.08)}
-
-  @media(prefers-reduced-motion:reduce){.nl-card a{transition:none}}
-
-  /* ===== Étapes ===== */
-  .nl-head{text-align:center;max-width:640px;margin:0 auto 32px}
-  .nl-head h2{font-size:clamp(1.9rem,3.8vw,2.6rem);line-height:1.1;margin:12px 0 10px;text-wrap:balance}
-  .nl-head p{margin:0;font-size:1rem;line-height:1.6}
-  .nl-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1080px;margin:0 auto;padding:0;list-style:none;counter-reset:etape}
-  .nl-step{background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:30px 28px;display:flex;flex-direction:column;gap:10px;counter-increment:etape}
-  .nl-step::before{content:counter(etape);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--ink);font-family:'Telegraf',sans-serif;font-weight:800;font-size:1.25rem}
-  .nl-step h3{font-size:1.3rem;line-height:1.2;color:var(--ink);margin:6px 0 0;text-wrap:balance}
-  .nl-step p{margin:0;font-size:.98rem;line-height:1.6;color:var(--ink-soft)}
-  .nl-step .nl-act{margin-top:auto;padding-top:10px;font-weight:800;font-size:.95rem;color:var(--sky-deep);text-decoration:none;background:none;border:0;padding-left:0;cursor:pointer;font-family:inherit;text-align:left}
-  .nl-step .nl-act:hover{color:var(--ink)}
-
-  /* ===== Déjà vos billets ===== */
-  .nl-deja{max-width:880px;margin:0 auto;background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow);padding:40px 46px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
-  .nl-deja h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.14;color:var(--ink);margin:0 0 8px;text-wrap:balance}
-  .nl-deja p{margin:0;font-size:1rem;line-height:1.6;color:var(--ink-soft);max-width:46ch}
-  .nl-deja .btn{background:var(--ink);color:#fff}
-  .nl-deja .btn:hover{background:var(--navy)}
-  .nl-deja .btn svg{width:17px;height:17px}
-
-  @media(max-width:960px){
-    .nl-hero-grid{gap:36px}
-    .nl-steps{grid-template-columns:minmax(0,1fr);max-width:620px}
-  }
-  @media(max-width:720px){
-    .nl-hero-grid{grid-template-columns:minmax(0,1fr)}
-    .nl-card a{width:min(300px,82%)}
-    .nl-deja{grid-template-columns:minmax(0,1fr);padding:32px 24px;gap:22px}
-    .nl-deja .btn{justify-self:start}
-  }
-  @media(max-width:480px){
-    .nl-cta .btn{width:100%;justify-content:center}
-    .nl-step{padding:26px 22px}
-  }
-</style>
+<link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
+<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="stylesheet" href="/assets/noel.css?v=4ba81507b">
 </head>
-<body>
-
-<div class="sky-bg"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="clouds" aria-hidden="true">
-  <svg aria-hidden="true" class="cloud cA"><use href="#cloud"/></svg>
-  <svg aria-hidden="true" class="cloud cB"><use href="#cloud"/></svg>
-  <svg aria-hidden="true" class="cloud cC"><use href="#cloud"/></svg>
-  <svg aria-hidden="true" class="cloud cD"><use href="#cloud"/></svg>
-</div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="cloud" viewBox="0 0 230 110">
-      <g fill="currentColor">
-        <circle cx="62" cy="66" r="40"/><circle cx="108" cy="50" r="50"/>
-        <circle cx="158" cy="62" r="42"/><circle cx="196" cy="74" r="30"/>
-        <circle cx="32" cy="78" r="28"/><rect x="30" y="64" width="170" height="40" rx="20"/>
-      </g>
-    </symbol>
-    <symbol id="daisy" viewBox="0 0 100 100">
-      <g transform="translate(50 50)" fill="currentColor">
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(45)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(90)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(135)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(180)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(225)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(270)"/>
-        <ellipse cx="0" cy="-23" rx="8.6" ry="18" transform="rotate(315)"/>
-      </g>
-      <circle cx="50" cy="50" r="13.5" fill="#DAEF52"/>
-    </symbol>  </defs>
-</svg>
+<body class="fm">
 
 <!-- ===================== NAV ===================== -->
 <div id="site-nav"></div>
-<script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261225cz"></script>
+<script src="/assets/gate.js?v=44cd37487"></script>
+<script src="/assets/nav-fait-main.js?v=daa85c7d5"></script>
 
-<!-- ===================== HERO ===================== -->
-<header class="page-hero nl-hero" style="padding-bottom:80px">
-  <div class="wrap">
-    <div class="nl-hero-grid">
-      <div data-aos="fade-up">
-        <span class="kicker on-dark">Idée cadeau</span>
-        <h1>Offrez <em>FLORE</em> à Noël</h1>
-        <p>Une journée de musique, de bons plats et de belles rencontres, le samedi 17 avril 2027. Et une carte à glisser sous le sapin, pour que la surprise soit complète.</p>
-        <div class="nl-cta">
-          <a href="/#billetterie" class="btn btn-sun">Réserver les billets
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-          <a href="/noel/carte-noel-flore.pdf" download="Carte-cadeau-FLORE-Noel.pdf" class="btn btn-ghost-w">Télécharger la carte
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          </a>
-        </div>
-        <p class="nl-note">Carte au format A4 (PDF, 4 Mo), à remplir à l'écran ou à la main.</p>
-      </div>
-      <div class="nl-card" data-aos="fade-up" data-aos-delay="100">
-        <a href="/noel/carte-noel-flore.pdf" download="Carte-cadeau-FLORE-Noel.pdf" aria-label="Télécharger la carte de Noël FLORE (PDF)">
-          <img src="/noel/apercu-carte-noel.jpg" alt="La carte de Noël FLORE : Joyeux Noël, rendez-vous au Flore Festival, avec les cases Pour, De la part de et un espace pour votre message" width="860" height="1216">
-        </a>
-      </div>
+<header class="tete bleu-affiche nl-tete" id="intro">
+  <div class="wrap nl-grille">
+    <div>
+      <p class="surtitre">Idée cadeau</p>
+      <h1>Offrez <em>FLORE</em> à&nbsp;Noël</h1>
+      <p class="chapo">Une journée de musique, de bons plats et de belles rencontres, le samedi 17 avril 2027. Et une carte à glisser sous le sapin, pour que la surprise soit complète.</p>
+      <div class="achat"><a class="btn btn-sun" href="/#billetterie">Réserver les billets<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a><a class="lien-main" href="/noel/carte-noel-flore.pdf" download="Carte-cadeau-FLORE-Noel.pdf"><span>Télécharger la carte</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></div>
+      <p class="note nl-note">Carte au format A4 (PDF, 4 Mo), à remplir à l'écran ou à la main.</p>
     </div>
+    <a class="nl-carte" href="/noel/carte-noel-flore.pdf" download="Carte-cadeau-FLORE-Noel.pdf" aria-label="Télécharger la carte de Noël FLORE (PDF)"><img src="/noel/apercu-carte-noel.jpg" alt="La carte de Noël FLORE : Joyeux Noël, rendez-vous au Flore Festival, avec les cases Pour, De la part de et un espace pour votre message" width="860" height="1216" fetchpriority="high"></a>
   </div>
 </header>
 
-<!-- ===================== COMMENT FAIRE ===================== -->
-<section class="sec" id="comment" style="padding-top:72px">
-  <div class="wrap">
-    <div class="sec-head center nl-head" data-aos="fade-up">
-      <span class="kicker center">En trois étapes</span>
+<main>
+<section class="bande" id="comment">
+  <div class="wrap nl-comment">
+    <div>
+      <p class="surtitre">En trois étapes</p>
       <h2>Un cadeau prêt en quelques minutes</h2>
     </div>
-    <ol class="nl-steps">
-      <li class="nl-step" data-aos="fade-up">
-        <h3>Réservez les billets</h3>
-        <p>Sur notre billetterie, en quelques clics. Les billets arrivent directement dans votre boîte e-mail.</p>
-        <a href="/#billetterie" class="nl-act">Ouvrir la billetterie →</a>
-      </li>
-      <li class="nl-step" data-aos="fade-up" data-aos-delay="60">
-        <h3>Téléchargez la carte</h3>
+    <ol class="nl-etapes">
+      <li><div><h3>Réservez les billets</h3>
+        <p>Sur notre billetterie, en quelques clics. Les billets arrivent directement dans votre boîte <span class="tenu">e-mail</span>.</p>
+        <a class="lien-main" href="/#billetterie"><span>Ouvrir la billetterie</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></div></li>
+      <li><div><h3>Téléchargez la carte</h3>
         <p>Indiquez pour qui, de la part de qui, et ajoutez votre petit mot. À l'écran avant d'imprimer, ou à la main, comme vous préférez.</p>
-        <a href="/noel/carte-noel-flore.pdf" download="Carte-cadeau-FLORE-Noel.pdf" class="nl-act">Télécharger la carte →</a>
-      </li>
-      <li class="nl-step" data-aos="fade-up" data-aos-delay="120">
-        <h3>Glissez-la sous le sapin</h3>
-        <p>Imprimez la carte et joignez-y le billet imprimé. Attention, la carte seule ne permet pas d'entrer : c'est le billet qui sera scanné le jour J.</p>
-      </li>
+        <a class="lien-main" href="/noel/carte-noel-flore.pdf" download="Carte-cadeau-FLORE-Noel.pdf"><span>Télécharger la carte</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></div></li>
+      <li><div><h3>Glissez-la sous le sapin</h3>
+        <p>Imprimez la carte et joignez-y le billet imprimé. Attention, la carte seule ne permet pas d'entrer : c'est le billet qui sera scanné le jour J.</p></div></li>
     </ol>
   </div>
 </section>
 
-<!-- ===================== DÉJÀ VOS BILLETS ===================== -->
-<section class="sec" id="deja" style="padding-top:24px">
+<section class="bande nl-deja" id="deja">
   <div class="wrap">
-    <div class="nl-deja" data-aos="fade-up">
-      <div>
-        <h2>Vous avez déjà vos billets ?</h2>
-        <p>Il ne vous reste plus qu'à télécharger la carte pour les offrir.</p>
-      </div>
-      <a href="/noel/carte-noel-flore.pdf" download="Carte-cadeau-FLORE-Noel.pdf" class="btn">Télécharger la carte
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-      </a>
+    <img class="dessin" src="/assets/fait-main/objets/enveloppe.webp" alt="" width="250" height="179" loading="lazy">
+    <div>
+      <h2>Vous avez déjà vos billets&nbsp;?</h2>
+      <p class="chapo">Il ne vous reste plus qu'à télécharger la carte pour les offrir.</p>
+      <a class="btn btn-papier" href="/noel/carte-noel-flore.pdf" download="Carte-cadeau-FLORE-Noel.pdf">Télécharger la carte<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a>
     </div>
   </div>
 </section>
+</main>
 
+<!-- ===================== FOOTER (partagé) ===================== -->
 <div id="site-footer"></div>
-<script src="/assets/footer.js?v=20261225cz"></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="/assets/footer-fait-main.js?v=521539fcc"></script>
+
 <script>
-  AOS.init({ duration:720, easing:'ease-out-cubic', once:true, offset:70, disable: function(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } });
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 30);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
 </script>
-<script src="/assets/transitions.js?v=20261215f1" defer></script>
-<script src="/legal.js?v=20261219ck2" defer></script>
+<script src="/assets/fait-main.js?v=90a795fd0" defer></script>
+<script src="/legal.js?v=20261229lg4" defer></script>
 </body>
 </html>

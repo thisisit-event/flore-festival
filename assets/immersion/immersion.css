@@ -1,0 +1,21 @@
+/* FLORE, accueil : la salle qui fleurit, et le vent dans les fleurs. Le passage d'une page à l'autre est réglé dans fait-main.css. */
+/* La salle qui fleurit. Une image qui passe : jamais plus haute que l'écran, jamais retenue, allumée dès le premier regard.
+   Sans script, sur connexion lente ou en mouvement réduit : l'image finale. Sous l'image, un aperçu de 200 octets : jamais de noir. */
+.fi-salle{position:relative;background:#0C5D8E;color:#fff}
+.fi-scene{position:relative;height:85vh;height:min(85svh,1120px);min-height:420px;overflow:hidden;background:#0C5D8E}
+.fi-scene img,.fi-scene canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+/* l'image n'est demandée qu'une seconde et demie après l'arrivée : l'accueil et son bouton passent d'abord */
+.fi-js .fi-scene picture{display:none}
+.fi-fixe .fi-scene picture{animation:none}
+.fi-dit{position:absolute;inset:calc(var(--moyen,24px)*2) var(--marge,24px) calc(var(--moyen,24px)*1.5);display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;z-index:1}
+.fi-dit .titre{max-width:7.4em;margin:0 0 var(--serre,8px);color:#fff}
+.fi-dit .info{margin:0;color:#DAEF52}
+.fi-dit .info span{white-space:nowrap}
+.fi-dit .btn{margin-top:auto;pointer-events:auto}
+.fi-note{position:absolute;right:var(--marge,24px);bottom:calc(var(--moyen,24px)*1.5);margin:0;padding:5px 9px;background:#F8F8F3;color:#15395B;z-index:1}
+/* à l'ordinateur, le titre reste au-dessus de la grande marguerite, quelle que soit la fenêtre */
+@media(min-aspect-ratio:1/1){.fi-scene .titre{font-size:min(var(--titre,80px),max(34px,10.4vw - 74px))}}
+@media(max-aspect-ratio:1/1){.fi-scene{height:75vh;height:min(75svh,1000px);min-height:380px}}
+@media(max-width:900px){.fi-dit .btn{width:100%;justify-content:center}.fi-note{left:var(--marge,24px);right:auto;bottom:calc(var(--moyen,24px)*1.5 + 64px)}}
+@media(max-height:480px){.fi-dit .info{display:none}}
+/* petit téléphone : les guirlandes passent sous le nom du lieu */

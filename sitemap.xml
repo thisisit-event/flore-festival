@@ -223,6 +223,18 @@
     <loc>https://flore-festival.fr/artistes/lily/</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
+  <url>
+    <loc>https://flore-festival.fr/en-bref/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://flore-festival.fr/venir-de-suisse/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://flore-festival.fr/enfant-coeliaque/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
   <!-- GUIDE:debut -->
   <!-- GUIDE:fin -->
 </urlset>

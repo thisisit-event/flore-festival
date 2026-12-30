@@ -10,100 +10,15 @@
 <title>FLORE Festival · Dossier de présentation 2027</title>
 <meta name="description" content="Dossier de présentation FLORE Festival 2027 : partenaires, exposants, médias.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2D5479">
+<meta name="theme-color" content="#0C5D8E">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
-<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
-<style>
-  .lite-nav{position:fixed;top:0;left:0;right:0;z-index:1100;padding:22px 0}
-  body.doc-fs-active .lite-nav{display:none}
-  .lite-nav .wrap{display:flex;align-items:center;justify-content:center}
-  .lite-nav .logo-img{height:30px;width:auto;display:block;filter:drop-shadow(0 2px 7px rgba(11,24,50,.22))}
-
-  .doc-hero{position:relative;display:flex;align-items:center;justify-content:center;
-    padding:130px 24px 48px;text-align:center;
-    background:linear-gradient(168deg,#56A2D2 0%,#3F93C4 46%,#29688F 100%);overflow:hidden}
-  .doc-card{position:relative;z-index:2;max-width:680px}
-  .doc-kicker{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.18);
-    border:1.5px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:100px;
-    font-family:'Telegraf',sans-serif;font-weight:600;font-size:.82rem;color:#fff;margin-bottom:20px}
-  .doc-kicker .daisy{width:16px;height:16px;flex-shrink:0}
-  .doc-card h1{font-size:clamp(2rem,4.4vw,2.8rem);color:#fff;margin-bottom:8px;line-height:1.05}
-  .doc-sub{font-family:'Telegraf',sans-serif;font-weight:700;color:var(--sun);font-size:1.05rem;margin-bottom:14px}
-  .doc-card p{color:rgba(255,255,255,.92);font-size:1rem;line-height:1.6;max-width:42em;
-    margin:0 auto 24px}
-  .doc-strap{display:inline-block;color:#fff;font-weight:700;margin-bottom:8px}
-  .doc-dl{display:inline-flex;align-items:center;gap:10px}
-  .doc-dl svg{width:17px;height:17px;flex-shrink:0}
-
-  .doc-cta-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-  .doc-links{display:flex;align-items:center;justify-content:center;gap:10px}
-  .doc-links a{display:inline-flex;align-items:center;gap:8px}
-  .doc-links svg{width:16px;height:16px;flex-shrink:0}
-  @media(max-width:560px){
-    .doc-cta-row{flex-direction:column;align-items:stretch;gap:10px}
-    .doc-cta-row .doc-dl{width:100%}
-    .doc-links{flex-direction:column;width:100%;gap:10px}
-    .doc-links a{width:100%;white-space:nowrap}
-  }
-
-  html{scroll-behavior:smooth}
-  .doc-viewer-wrap{background:#fff;padding:0 24px 64px;scroll-margin-top:24px}
-  .doc-viewer{max-width:900px;margin:-32px auto 0;position:relative;z-index:3;
-    border-radius:var(--r-lg,24px);overflow:hidden;box-shadow:0 30px 70px rgba(11,24,50,.28);
-    background:#fff;border:1px solid var(--line)}
-  .doc-viewer-head{display:flex;align-items:center;gap:12px;padding:16px 22px;
-    background:var(--ink,#15395B);color:#fff}
-  .doc-viewer-head .dvh-ic{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.14);
-    display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .doc-viewer-head .dvh-ic svg{width:17px;height:17px}
-  .doc-viewer-head .dvh-txt{flex:1;min-width:0}
-  .doc-viewer-head .dvh-txt strong{display:block;font-family:'Telegraf',sans-serif;font-size:.92rem}
-  .doc-viewer-head .dvh-txt span{display:block;font-size:.76rem;color:rgba(255,255,255,.65);margin-top:1px}
-  .doc-viewer-head .dvh-dl{display:flex;align-items:center;gap:7px;flex-shrink:0;
-    background:var(--sun);color:var(--ink);font-family:'Telegraf',sans-serif;font-weight:700;
-    font-size:.8rem;padding:8px 14px;border-radius:100px;text-decoration:none}
-  .doc-viewer-head .dvh-dl svg{width:14px;height:14px}
-  .doc-viewer-head .dvh-dl span{display:none}
-  @media(min-width:560px){.doc-viewer-head .dvh-dl span{display:inline}}
-  .slide-stage{position:relative;aspect-ratio:16/9;background:#e7eef3;overflow:hidden;
-    touch-action:pan-y}
-  .slide-stage img{display:block;width:100%;height:100%;object-fit:contain;background:#e7eef3;
-    cursor:pointer;user-select:none;-webkit-user-drag:none}
-  .slide-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;
-    border-radius:50%;background:rgba(21,57,91,.55);color:#fff;border:0;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;transition:background .15s,opacity .15s}
-  .slide-arrow:hover{background:rgba(21,57,91,.82)}
-  .slide-arrow:disabled{opacity:0;pointer-events:none}
-  .slide-arrow svg{width:20px;height:20px}
-  .slide-prev{left:14px}
-  .slide-next{right:14px}
-  .slide-counter{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;background:rgba(21,57,91,.65);color:#fff;
-    font-family:'Telegraf',sans-serif;font-size:.76rem;font-weight:600;padding:5px 12px;
-    border-radius:100px;font-variant-numeric:tabular-nums}
-  .slide-progress-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(21,57,91,.12)}
-  .slide-progress{height:100%;width:4.76%;background:var(--sun);transition:width .25s ease}
-  .slide-fs{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;
-    background:rgba(21,57,91,.55);color:#fff;border:0;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;transition:background .15s}
-  .slide-fs:hover{background:rgba(21,57,91,.82)}
-  .slide-fs svg{width:16px;height:16px}
-  #slideStage.is-fs{position:fixed;inset:0;z-index:2000;aspect-ratio:auto;border-radius:0;background:#0c1622}
-  #slideStage.is-fs img{object-fit:contain;background:#0c1622}
-  #slideStage.is-fs .slide-fs{top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));
-    width:40px;height:40px;background:rgba(255,255,255,.14)}
-  #slideStage.is-fs .slide-fs:hover{background:rgba(255,255,255,.26)}
-  #slideStage:fullscreen{width:100%;height:100%;background:#0c1622}
-  #slideStage:fullscreen img{object-fit:contain;background:#0c1622}
-  #slideStage:fullscreen .slide-fs{top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));
-    width:40px;height:40px;background:rgba(255,255,255,.14)}
-  #slideStage:-webkit-full-screen{width:100%;height:100%;background:#0c1622}
-  #slideStage:-webkit-full-screen img{object-fit:contain;background:#0c1622}
-  @media(max-width:560px){.slide-arrow{width:34px;height:34px}.slide-arrow svg{width:16px;height:16px}}
-</style>
+<link rel="preconnect" href="https://enjoylife.b-cdn.net">
+<link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
+<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="stylesheet" href="/assets/dossier.css?v=150db7d16">
 </head>
-<body>
+<body class="fm achat-visible">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -123,6 +38,7 @@
   </defs>
 </svg>
 
+<div class="bleu-affiche sur-nuit doc-page">
 <header class="lite-nav">
   <div class="wrap">
     <a href="/" aria-label="FLORE Festival, accueil">
@@ -132,41 +48,27 @@
 </header>
 
 <section class="doc-hero">
-  <div class="doc-card">
-    <span class="doc-kicker"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Dossier de présentation 2027</span>
-    <h1>FLORE Festival</h1>
-    <p class="doc-sub">Partenaires · Exposants · Médias</p>
-    <p><strong class="doc-strap">Le premier festival musical &amp; gourmand<br>sans gluten et sans lactose.</strong><br>Samedi 17 avril 2027, Ainterexpo, Bourg-en-Bresse.</p>
-    <div class="doc-cta-row">
-      <a class="btn btn-sun doc-dl" href="#pdf-viewer">
-        Voir le dossier de présentation
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
-      <div class="doc-links">
-        <a class="btn btn-ghost-w" href="/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1v-9"/></svg>
-          flore-festival.fr
-        </a>
-        <a class="btn btn-ghost-w" href="https://www.instagram.com/flore.festival/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
-          Instagram
-        </a>
-      </div>
+  <div class="wrap">
+    <div class="doc-titre">
+      <p class="surtitre garde">Dossier de présentation 2027</p>
+      <h1 class="geant">FLORE Festival</h1>
     </div>
+    <div class="doc-texte">
+      <p class="info">Le premier festival <span class="tenu">sans gluten</span> <span class="tenu">et sans lactose.</span></p>
+      <p class="lecture">Partenaires, exposants, médias. <br>Samedi 17 avril 2027, Ainterexpo, <span class="bb">Bourg-en-Bresse</span>.</p>
+    </div>
+    <div class="achat"><a class="btn btn-papier agir doc-dl" href="#pdf-viewer">Voir le dossier de présentation<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a><a class="lien-main" href="/"><span>flore-festival.fr</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a><a class="lien-main" href="https://www.instagram.com/flore.festival/" target="_blank" rel="noopener"><span>Instagram</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></div>
   </div>
 </section>
 
 <div class="doc-viewer-wrap" id="pdf-viewer">
   <div class="doc-viewer">
     <div class="doc-viewer-head">
-      <span class="dvh-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>
       <span class="dvh-txt">
         <strong>Dossier de présentation 2027</strong>
-        <span>PDF · 7 Mo</span>
+        <span>PDF, 7 Mo</span>
       </span>
-      <a class="dvh-dl" href="/dossier/FLORE_2027_Presentation.pdf?v=20261215p19b" download="FLORE_2027_Presentation.pdf">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-        <span>Télécharger</span>
+      <a class="btn btn-papier dvh-dl" href="/dossier/FLORE_2027_Presentation.pdf?v=20261215p19b" download="FLORE_2027_Presentation.pdf">Télécharger
       </a>
     </div>
     <div class="slide-stage" id="slideStage">
@@ -299,9 +201,10 @@
 })();
 </script>
 
-<script src="/legal.js?v=20261219ck2" defer></script>
+<script src="/assets/fait-main.js?v=90a795fd0" defer></script>
+<script src="/legal.js?v=20261229lg4" defer></script>
 
-<p class="legal-mini">© 2026 FLORE Festival · MG Entertainment · <button type="button" class="lgl-link" data-legal="mentions">Mentions légales</button> · <button type="button" class="lgl-link" data-legal="confidentialite">Confidentialité &amp; cookies</button> · <button type="button" class="lgl-link" data-legal="cgv">CGV</button></p>
-<style>.legal-mini{display:block;width:fit-content;max-width:calc(100% - 32px);margin:28px auto 40px;padding:8px 18px;border-radius:100px;background:rgba(255,255,255,.88);color:#5C7993;font-size:.78rem;line-height:1.6;text-align:center;position:relative;z-index:2}.legal-mini .lgl-link{min-height:0;padding:0;display:inline;font-size:inherit;color:inherit;text-decoration:underline}@media(max-width:759px){.legal-mini{margin-bottom:110px;border-radius:18px}}</style>
+<p class="legal-mini"><span>© 2026 FLORE Festival, MG Entertainment</span> <button type="button" class="lgl-link" data-legal="mentions">Mentions légales</button> <button type="button" class="lgl-link" data-legal="confidentialite">Confidentialité &amp; cookies</button> <button type="button" class="lgl-link" data-legal="cgv">CGV</button></p>
+</div>
 </body>
 </html>

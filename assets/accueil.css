@@ -1,0 +1,265 @@
+/* Accueil (et ses quatre langues). Une construction par bloc, un fond par bloc, une seule marguerite dans toute la page.
+   Tailles et écarts viennent de fait-main.css.
+   Le rythme : bleu de l'affiche, salle dans la pénombre, papier, bleu pâle, lime, bleu, matières, matin vers nuit, papier, bleu pâle, papier, tissu. */
+
+/* ---------- premier écran ---------- */
+/* 26/12 : le logo, une phrase, le billet, le bouton. Rien ne se répète ; le slogan ouvre la section suivante */
+.fm .hero h1{margin:0 0 .55em}.fm .hero h1 img{filter:none;display:block;width:33em}.fm .hero .hero-tagline{display:block;color:#fff;margin:.62em 0 0;font-style:inherit}.fm .hero p.lede{margin-bottom:1.5em}
+/* la marguerite : à l'ordinateur elle occupe toute la hauteur à droite ; au téléphone elle prend exactement la place qui reste sous le bouton */
+.fm .hero .dan{left:71.5%;font-size:11.4em;z-index:2;bottom:-.1em}
+@media(min-width:901px) and (max-width:1240px){.fm .hero .dan{left:79%;font-size:min(10.4em,10.6vw)}}
+@media(min-width:901px) and (max-width:1120px){.fm .hero .dan{left:82.5%;font-size:8.7vw}}
+.fm .hero .dan .fixe{left:-.7em;width:4.8em}
+@media(max-width:900px){
+  .fm .hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(9.6em,1fr)}
+  .fm .hero .wrap{grid-row:1;width:100%}
+  .fm .hero h1{margin-bottom:1.15em}.fm .hero h1 img{width:min(100%,21.6em)}
+  .fm .hero .foule{position:relative;inset:auto;grid-row:2;align-self:stretch;height:auto;container-type:size}
+  .fm .hero .dan{left:45%;top:.16em;bottom:auto;font-size:min(23.5cqw,37cqh)}
+}
+/* téléphone : la phrase tient sur deux lignes, dans les cinq langues */
+@media(max-width:599px){.fm .hero{--promesse:min(6.5vw,30px)}html[lang^=de] .fm .hero,html[lang^=it] .fm .hero{--promesse:min(6.1vw,28px)}}
+/* téléphone dans son navigateur : tout se resserre, la fleur garde sa tête et ses deux mains */
+@media(max-width:599px) and (min-aspect-ratio:1/2){
+  .fm .hero .wrap{padding-top:4.7em}
+  .fm .hero h1{margin-bottom:.95em}.fm .hero h1 img{width:min(100%,19.4em)}
+  .fm .hero-billet{margin-bottom:.95em}.fm .hero-billet a,.fm .hero-billet .hb-lieu{padding-top:.9em;padding-bottom:1em}.fm .hero-billet .hb-dedans{margin-bottom:.7em}
+}
+@media(max-width:599px) and (min-aspect-ratio:10/16){
+  .fm .hero{grid-template-rows:auto minmax(7.4em,1fr)}
+  .fm .hero .wrap{padding-top:4.1em}
+  .fm .hero h1{margin-bottom:.6em}.fm .hero h1 img{width:14.4em}
+  .fm .hero .hero-tagline{font-size:var(--info);margin-top:.4em}
+  .fm .hero-billet{margin-bottom:.7em}.fm .hero-billet a,.fm .hero-billet .hb-lieu{padding-top:.7em;padding-bottom:.95em}.fm .hero-billet .hb-dedans{margin:-.75em 0 .55em}
+  .fm .hero-cta .btn{padding-top:13px;padding-bottom:12px}
+}
+@media(max-width:900px) and (max-height:480px){.fm .hero{font-size:14px}}
+@media(max-width:374px){.fm .hero{--promesse:6.6vw;--info:min(23px,6.2vw)}}
+@media(max-width:350px){.fm .hero{font-size:4.1vw}.fm .hero .hero-billet{zoom:.9}.fm .hero-cta .btn .fleche{display:none}}
+@media(min-width:600px) and (max-width:900px){.fm .hero .hero-billet{max-width:none}.fm .hero h1 img{width:17.4em}.fm .hero{grid-template-rows:auto minmax(11em,1fr)}.fm .hero .wrap{padding-top:4.6em}.fm .hero .herbe-t{height:3.1em}}
+@media(max-width:900px){.fm .hero-dessous{padding-bottom:26px}.fm .hd-liens{gap:4px 24px}}
+@media(max-width:374px){.fm .hero-billet strong{font-size:15.6px}.fm .hero-billet .hb-sous{font-size:12.4px}}
+@media(max-width:350px){.fm .hero-billet strong{font-size:15.2px}.fm .hero-billet .hb-sous{font-size:12.6px}}
+/* ---------- premier écran à l'ordinateur : tout tient, à toutes les hauteurs ---------- Au moins 24 px libres sous les boutons, de 1024x600 à 1920x1080. */
+@media(min-width:901px){
+  .fm .hero{height:max(100svh,600px)}
+  .fm .hero .wrap{padding-top:max(6em,94px)}
+  .fm .hero-cta{flex-wrap:nowrap}.fm .hero-cta>*{flex:none;white-space:nowrap}
+  /* le billet : la date à gauche au milieu, le lieu et « à l'intérieur » à droite ; rien ne passe sur les pointillés */
+  .fm .hero-billet .hb-date{grid-row:1/3;align-self:center;padding-top:1.2em;padding-bottom:1.2em}
+  .fm .hero-billet .hb-lieu{padding-top:1.7em;padding-bottom:.7em}
+  .fm .hero-billet{width:max(45em,580px)}
+  .fm .hero-billet .hb-dedans{grid-column:2;justify-self:start;margin:0 0 1.5em 7.7%;padding:.46em .6em .4em;white-space:nowrap}
+}
+@media(min-width:901px) and (max-height:830px){
+  .fm .hero h1 img{width:30em}
+  .fm .hero-billet .hb-lieu{padding-top:1.45em}
+}
+@media(min-width:901px) and (max-height:740px){
+  .fm .hero h1 img{width:25em}
+  .fm .hero-billet em{display:none}.fm .hero-billet{margin-bottom:1.1em}
+  .fm .hero-cta .btn{padding:.52em .95em .46em}
+}
+@media(min-width:901px) and (max-height:665px){.fm .hero p.lede{display:none}.fm .hero h1{margin-bottom:1em}}
+
+
+/* ---------- Florette : une salle vide, une lumière, un fauteuil ----------
+   Deux images de la même salle, l'une sans la lampe, l'autre avec. La lampe s'allume quand on arrive, en quatre images, comme un vieux projecteur.
+   Sans script ou avec « réduire les animations » : elle est allumée d'emblée. */
+.fm .florette{position:relative;overflow:hidden;background:#071a2e;color:#fff;min-height:min(92svh,860px);display:grid;align-items:center}
+.fm .fl-image,.fm .fl-image picture,.fm .fl-image img{position:absolute;inset:0;width:100%;height:100%}
+.fm .fl-image img{object-fit:cover;object-position:82% 60%}
+.fm-js .fm .florette:not(.allume) .fl-lampe{opacity:0}
+.fm-js .fm .florette.allume .fl-lampe{animation:lampe .9s step-end both}
+@keyframes lampe{0%{opacity:0}18%{opacity:.75}30%{opacity:.12}46%{opacity:.55}56%{opacity:.35}68%,100%{opacity:1}}
+.fm .fl-dit{position:relative;z-index:1;width:100%;padding-top:var(--moyen);padding-bottom:var(--moyen)}
+.fm .fl-dit h2{margin:0;max-width:5.2em;font-size:min(var(--geant),calc((100vw - 2*var(--marge))/4.86))}.fm .fl-dit h2 span{white-space:nowrap}.fm .fl-dit h2 .hl{color:var(--soleil)}
+.fm .fl-dit .chapo{margin:var(--moyen) 0;max-width:24em}
+.fm .fl-dit .btn{gap:12px;padding:14px 24px 13px 20px}.fm .lire{width:17px;height:17px;flex:none}
+@media(max-width:900px){
+  .fm .florette{min-height:min(90svh,780px);align-items:start}
+  .fm .fl-image img{object-position:50% 100%}
+  .fm .fl-dit{padding-top:calc(var(--grand)*.62);display:flex;flex-direction:column;align-items:flex-start;min-height:inherit}
+  .fm .fl-dit .chapo{margin:16px 0 0;max-width:19em}
+  .fm .fl-dit .btn{margin-top:auto;margin-bottom:12px}
+}
+@media(min-width:600px) and (max-width:900px){
+  .fm .florette{min-height:74vw;align-items:center}.fm .fl-image img{object-position:92% 60%}
+  .fm .fl-dit{display:block;min-height:0;padding-top:var(--moyen)}.fm .fl-dit h2{font-size:10.6vw}.fm .fl-dit .btn{margin:var(--moyen) 0 0}
+}
+/* le film : un cadre noir, la vidéo entière, trois boutons qui disent ce qu'ils font */
+.fm .film{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#050d18;color:#fff}
+.fm .film::backdrop{background:#050d18}
+.fm .film[open]{display:grid;place-items:center}
+.fm .film-cadre{position:relative;height:min(100dvh,177.8vw);aspect-ratio:9/16}
+.fm .film video{display:block;width:100%;height:100%;object-fit:cover;background:#071a2e}
+.fm .film-fermer,.fm .film-son{position:absolute;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:rgba(5,13,24,.72);color:#fff;border:2px solid #fff;font-size:var(--texte);font-weight:700;cursor:pointer}
+.fm :is(.film-fermer,.film-son):hover{background:#fff;color:#0B1A2E}
+.fm .film-fermer{top:max(12px,env(safe-area-inset-top));right:12px}.fm .film-fermer svg{width:18px;height:18px;transform:rotate(45deg)}
+.fm .film-son{left:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+.fm .film-billet{position:absolute;left:50%;bottom:max(64px,calc(env(safe-area-inset-bottom) + 64px));transform:translateX(-50%)!important;white-space:nowrap;padding:16px 26px 15px;opacity:0;visibility:hidden}
+.fm .film.fini .film-billet{opacity:1;visibility:visible}
+.fm .film-cadre button:focus-visible{outline:3px solid var(--soleil);outline-offset:2px}
+@media(min-width:901px){.fm .film-cadre{height:min(94dvh,900px)}.fm .film-fermer{left:calc(100% + 16px);right:auto;top:0;white-space:nowrap}.fm .film-son{left:calc(100% + 16px);bottom:0;white-space:nowrap}}
+
+/* ---------- la date : le nombre de jours, énorme, et la carte jusqu'au bord ---------- */
+.fm #situe{padding:0}
+.fm .situe-deux{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch}
+.fm .situe-texte{padding:var(--grand) var(--moyen) var(--grand) max(var(--marge),calc((100vw - 1200px)/2))}
+.fm .jours{display:flex;align-items:flex-end;gap:.12em;margin:0;--p:var(--police-titre);font-weight:var(--gras-titre);font-size:clamp(150px,19.4vw,304px);line-height:.74;color:var(--bleu)}
+.fm p.jours b{font-family:var(--police-titre)!important;font-weight:var(--gras-titre)!important}
+.fm .jours span{font-size:.265em;line-height:.8;color:var(--encre)}
+.fm .cd-phrase{display:flex;flex-wrap:wrap;gap:0 .8em;margin:var(--moyen) 0;font-size:var(--texte);line-height:var(--i-info)}
+.fm .cd-phrase span{white-space:nowrap}
+.fm p.cd-phrase b{font-size:var(--info);font-family:var(--police-titre)!important;font-weight:var(--gras-titre)!important;display:inline-block;min-width:1.06em}
+.fm .situe-texte h3{font-size:var(--info);line-height:var(--i-info);margin:0 0 var(--serre)}
+.fm .situe-loc{font-size:var(--texte);line-height:var(--i-lecture);margin:0}
+.fm .situe-carte{position:relative;min-height:460px}
+.fm #situe-map{position:absolute;inset:0;z-index:0;background:#C9DCE7}
+/* la couleur de la carte est dans fait-main.css, la même pour tout le site */
+@media(max-width:900px){
+  .fm .situe-deux{grid-template-columns:minmax(0,1fr)}
+  .fm .situe-texte{padding:calc(var(--grand)*.62) var(--marge) calc(var(--grand)*.5)}
+  .fm .jours{font-size:min(41vw,300px)}
+  .fm .cd-phrase{margin:22px 0}
+  .fm .situe-carte{min-height:300px}
+}
+
+/* ---------- partenaires : des cartons blancs, nets, à plat. Tailles, ordre et mentions inchangés ---------- */
+.fm .sponsors-strip{--fond:var(--ciel);margin:0;overflow-x:clip}
+.fm .sponsors-card{background:none;box-shadow:none;border-radius:0;padding:0}
+.fm .sponsors-head{margin-bottom:var(--moyen);flex-direction:row;align-items:baseline;justify-content:space-between;text-align:left}
+.fm .bande .corde-titre{font-size:var(--info);line-height:var(--i-info);letter-spacing:var(--l-info)}
+.fm .sponsors-more{font-size:var(--texte);font-weight:700;color:var(--encre);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fm .sponsor-tile,.fm .sponsor-tile:hover{background:#fff;border:0;border-radius:0;box-shadow:none;transform:none}
+.fm .sponsor-tile:hover .sponsor-tier{text-decoration:underline;text-underline-offset:3px}
+.fm .sponsor-tier,.fm .sponsor-tile--lead .sponsor-tier{background:none;padding:0;color:var(--encre);font-size:var(--note);line-height:var(--i-texte);letter-spacing:0;text-transform:none;font-weight:var(--gras-petit);--p:var(--police-titre)}
+.fm .sponsors-rest.is-scroll .sponsor-tile{margin-right:14px}
+.fm .sponsors-rest.is-marquee{padding:0;margin:0}
+@media(max-width:640px){
+  /* téléphone : tous les logos entiers, sans rien faire défiler */
+  .fm .sponsors-head{gap:0 20px;margin-bottom:16px}
+  .fm .sponsors-body.is-moving{display:grid;grid-template-columns:minmax(0,1fr);margin:0;gap:10px}.fm .sponsors-body.is-moving .sponsors-rest{display:block;margin:0;padding:0}
+  .fm .sponsors-rest,.fm .sponsors-rest.is-marquee,.fm .sponsors-rest.is-scroll{display:block;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .fm .sponsors-rest .sponsors-rest-track,.fm .sponsors-rest.is-marquee .sponsors-rest-track,.fm .sponsors-rest.is-scroll .sponsors-rest-track{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:auto;animation:none}
+  .fm .sponsors-rest .sponsor-tile[aria-hidden]{display:none}
+  .fm .sponsors-rest .sponsor-tile,.fm .sponsors-rest.is-marquee .sponsor-tile,.fm .sponsors-rest.is-scroll .sponsor-tile{margin:0;padding:14px 7px 13px;gap:8px;min-width:0}
+  .fm .sponsor-logo{height:100px}
+  .fm .sponsor-logo img{height:calc(var(--h)*.95);max-width:100%;object-fit:contain}
+}
+
+/* ---------- le concept : la phrase en grand, puis quatre promesses qui se lisent comme une affiche ---------- */
+.fm #festival{--fond:var(--soleil);--g:var(--grain)}
+.fm .fest-tete{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:calc(var(--moyen)*.8) calc(var(--moyen)*1.6)}
+.fm .fest-tete>div{grid-column:1/-1}.fm .fest-tete .chapo{grid-column:2}
+.fm #festival h2{font-size:var(--geant);line-height:var(--i-geant)}
+.fm .promesses{list-style:none;margin:var(--moyen) 0 0;padding:0;border-bottom:3px solid var(--encre)}
+.fm .promesses li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 calc(var(--moyen)*1.6);align-items:center;border-top:3px solid var(--encre);padding:calc(var(--moyen)*.72) 0 calc(var(--moyen)*.62)}
+.fm .promesses li:has(.pr-objet){grid-template-columns:minmax(0,1.35fr) minmax(0,.62fr) clamp(150px,14vw,200px)}
+.fm .promesses h3{margin:0;font-size:clamp(min(46px,10.7vw),5.2vw,76px);line-height:var(--i-titre)}
+.fm .promesses p{margin:0;font-size:var(--texte);line-height:var(--i-lecture);max-width:27em}
+/* un vrai objet par promesse, posé sur le lime : il déborde un peu de sa ligne, comme sur une table */
+.fm .pr-objet{width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin:-30px 0;justify-self:end;position:relative;z-index:1}
+.fm .fest-lien{margin:var(--moyen) 0 0}
+@media(max-width:900px){
+  .fm .fest-tete{grid-template-columns:minmax(0,1fr);gap:var(--serre)}.fm .fest-tete .chapo{grid-column:1}
+  .fm #festival h2{font-size:min(12.35vw,84px)}
+  .fm .promesses li{grid-template-columns:minmax(0,1fr)!important;gap:6px;padding:18px 0 17px;position:relative}
+  .fm .promesses li:has(.pr-objet) p{padding-right:92px}.fm .pr-objet{position:absolute;right:-8px;bottom:6px;width:98px;height:98px;margin:0}
+}
+
+/* ---------- la programmation : le mur de photos est dans pieces.css ---------- */
+.fm .lineup-tete{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*1.5);align-items:end}
+/* le slogan ouvre la section, sur toute la largeur et sur deux lignes, dans les cinq langues */
+.fm #festival .fest-tete{grid-template-columns:minmax(0,1fr);gap:var(--serre)}.fm #festival .fest-tete>*{grid-column:1}.fm #festival .fest-tete h2{font-size:min(112px,calc((min(100vw,1310px) - 2*var(--marge))/11.4));max-width:none}.fm .fest-tete h2 .tenu{display:block}.fm #festival .fest-tete .chapo{justify-self:start;max-width:44em}
+.fm .par-schar{grid-column:1/-1;display:flex;align-items:center;gap:20px;margin:0;font-size:var(--info);--p:var(--police-titre);font-weight:var(--gras-titre);line-height:var(--i-info);letter-spacing:var(--l-info)}.fm .par-schar img{width:clamp(96px,8.6vw,128px);height:auto;order:-1}
+@media(max-width:599px){.fm .par-schar{font-size:var(--texte);gap:16px}.fm .par-schar img{width:92px}}
+@media(max-width:900px){.fm .lineup-tete{grid-template-columns:minmax(0,1fr);gap:var(--serre)}.fm .lineup-tete h2{font-size:min(var(--titre),calc((100vw - 2*var(--marge))/8.5))}}
+
+/* ---------- les six univers : six bandes, chacune dans sa matière. On tire la bande pour voir ce qu'il y a dedans ---------- */
+.fm #espaces{padding-bottom:0}
+.fm .esp-tete{max-width:46em;margin-bottom:var(--moyen)}.fm .esp-tete .chapo{margin-top:var(--serre)}
+.fm .patchwork{margin:0 calc(50% - 50vw)}
+.fm .tissu{--uni:#0E1E3D;--mat:none;position:relative;background:var(--uni) var(--grain);color:#fff;overflow:hidden}
+.fm .t-jardin,.fm .t-boutique,.fm .t-salon{color:var(--encre)}
+.fm .t-jardin{--uni:#FFFFFB}.fm .t-boutique{--uni:#DAEF52}.fm .t-causeries{--uni:#0C5D8E}.fm .t-salon{--uni:#9CC6DC}.fm .t-cocon{--uni:#4F8038}
+.fm .tissu summary{list-style:none;cursor:pointer;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:clamp(104px,9.6vw,146px);padding:14px max(var(--marge),calc((100vw - 1200px)/2)) 12px}
+.fm .tissu summary::-webkit-details-marker{display:none}
+.fm .cousue{position:relative;z-index:1;display:block}
+.fm .cousue .e-kicker{display:block;font-size:var(--texte);line-height:1.2}
+.fm .bande .cousue h3{margin:3px 0 0;font-size:clamp(min(33px,8.1vw),4.7vw,68px);line-height:var(--i-titre)}
+.fm .cousue .e-partner{display:block;font-size:var(--texte);line-height:1.2;font-weight:700;margin-top:5px}
+.fm .tissu summary svg.plus{position:relative;z-index:1;width:44px;height:44px;padding:11px;box-sizing:border-box;background:#FFFFFB;color:var(--encre);transition:transform .2s steps(4)}
+.fm .tissu summary svg.plus use{transform-box:view-box;transform-origin:50% 50%;transition:transform .2s steps(4)}.fm .tissu[open] summary svg.plus use{transform:rotate(45deg)}.fm .t-jardin summary svg.plus{background:var(--encre);color:#FFFFFB}
+/* la matière : à droite, elle avance d'un cran quand on touche la bande */
+.fm .matiere{position:absolute;top:0;bottom:0;right:0;width:40%;background:var(--mat);transition:filter .2s steps(3)}
+/* le bord de la matière ne bouge pas : aucun nom ne passe dessus. Au survol et à l'ouverture, elle s'éclaire. */
+.fm .tissu summary:hover .matiere,.fm .tissu[open] .matiere{filter:brightness(1.12) saturate(1.1)}
+.fm .t-scene{--mat:radial-gradient(60% 46% at 38% 100%,rgba(248,240,214,.55),transparent 70%),conic-gradient(from 168deg at 61% -46%,transparent 0 7deg,rgba(248,240,214,.42) 10deg 21deg,transparent 25deg),conic-gradient(from 150deg at 92% -60%,transparent 0 24deg,rgba(143,190,219,.38) 28deg 39deg,transparent 44deg)}
+.fm .t-jardin{--mat:repeating-linear-gradient(0deg,rgba(12,93,142,.5) 0 22px,transparent 22px 44px),repeating-linear-gradient(90deg,rgba(12,93,142,.5) 0 22px,transparent 22px 44px),#FFFFFB}
+.fm .t-boutique{--mat:url(/assets/fait-main/matieres/papier-lime.webp) 40% 62%/760px auto}
+.fm .t-causeries{--mat:url(/assets/fait-main/matieres/fauteuils.webp) 0 34%/cover}
+.fm .t-salon{--mat:url(/assets/fait-main/matieres/lin.webp) 0 0/300px}
+.fm .t-cocon{--mat:url(/assets/fait-main/matieres/feutre-vert.webp) 0 0/320px}
+.fm .tissu .e-body{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4px calc(var(--moyen)*1.6);padding:8px max(var(--marge),calc((100vw - 1200px)/2)) var(--moyen);font-size:var(--texte);line-height:var(--i-lecture)}
+.fm .tissu .e-body p{margin:0}.fm .tissu .e-body .e-prog{grid-column:1/-1;margin-top:var(--serre)}
+.fm .tissu .e-body ul{list-style:none;margin:0;padding:0}
+.fm .tissu .e-body li{position:relative;padding:0 0 6px 22px;font-size:inherit;color:inherit;line-height:var(--i-lecture)}
+.fm .tissu .e-body li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:4px;background:currentColor}
+.fm .tissu :focus-visible{outline-color:currentColor;outline-offset:-4px}
+@media(max-width:900px){
+  .fm .tissu summary{min-height:104px;padding:14px 18px 12px var(--marge)}
+  .fm .matiere{width:26%}
+  .fm .tissu .e-body{grid-template-columns:minmax(0,1fr);padding:4px var(--marge) 24px;gap:12px}
+}
+
+/* ---------- la journée : du matin clair à la nuit. À l'ordinateur, le haut des colonnes suit la course du soleil ---------- */
+.fm #journee{--fond:var(--papier);padding-bottom:0}
+.fm .jour-tete{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*1.6);align-items:end}
+.fm .heures{list-style:none;margin:var(--moyen) 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr)}
+.fm .heures li{--h:#D7E8F1;--haut:0px;position:relative;background:var(--h) var(--grain);color:var(--encre);margin-top:var(--haut);padding:22px 14px 34px 18px}
+.fm .heures .h2{--h:#B4D3E4}.fm .heures .h3{--h:#9CC6DC}.fm .heures .h4{--h:#86B9D5}.fm .heures .h5{--h:#2674A6;color:#fff}.fm .heures .h6{--h:#0C5D8E;color:#fff}.fm .heures .h7{--h:#0E1E3D;color:#fff}
+.fm .heures .h-quand{font-size:var(--texte);font-weight:700;line-height:var(--i-info);margin:0 0 18px}
+.fm .heures .h-ou{font-size:var(--note);line-height:1.2;margin:0 0 5px}
+.fm .heures h3{margin:0 0 .45em;font-size:clamp(22px,1.95vw,29px);line-height:var(--i-info)}
+.fm .heures div p:last-child{font-size:calc(var(--note) + 1px);line-height:var(--i-lecture);margin:0}
+.fm .jour-achat{background:#0E1E3D var(--grain);padding:var(--moyen) 0;color:#fff}.fm .jour-achat .achat{margin:0}.fm .jour-achat .btn-sun{border-color:var(--soleil)}
+@media(min-width:1200px){
+  .fm .heures .h1{--haut:112px;padding-left:max(var(--marge),calc((100vw - 1200px)/2))}.fm .heures .h2{--haut:52px}.fm .heures .h3{--haut:12px}.fm .heures .h4{--haut:0px}.fm .heures .h5{--haut:24px}.fm .heures .h6{--haut:70px}.fm .heures .h7{--haut:128px;padding-right:28px}
+  .fm .heures{grid-template-columns:calc(max(var(--marge),(100vw - 1200px)/2) + 158px) repeat(6,minmax(0,1fr))}
+}
+@media(max-width:1199px){
+  .fm .heures{grid-template-columns:1fr}
+  .fm .heures li{padding:18px var(--marge) 20px;display:grid;grid-template-columns:minmax(0,5.6em) minmax(0,1fr);gap:14px}
+  .fm .heures .h-quand{margin:0}.fm .heures h3{font-size:var(--info)}.fm .heures .h-ou,.fm .heures div p:last-child{font-size:var(--texte)}
+}
+@media(max-width:900px){.fm .jour-tete{grid-template-columns:minmax(0,1fr);gap:var(--serre)}}
+
+/* ---------- pour qui ---------- */
+.fm .public-fm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--moyen) calc(var(--moyen)*1.6);margin-top:var(--moyen);align-items:start}
+.fm .public-fm ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--moyen)}
+.fm .public-fm li{font-weight:700;font-size:var(--texte);line-height:1.2;padding:12px 0 11px;border-top:2px solid var(--encre)}
+@media(max-width:900px){
+  .fm .public-fm{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px}.fm .public-fm ul{column-gap:18px}
+}
+
+/* ---------- don : une ligne, un bouton ---------- */
+.fm #don{--fond:var(--ciel);padding:calc(var(--grand)*.62) 0}
+.fm .don-fm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--moyen) calc(var(--moyen)*1.6);align-items:start}
+.fm #don h2{font-size:var(--info);line-height:var(--i-info)}
+.fm #don .chapo{margin:0 0 20px}
+.fm .don-fm .chapo a{color:inherit;font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
+.fm #don .btn{padding:13px 22px 12px}
+@media(max-width:900px){.fm .don-fm{grid-template-columns:minmax(0,1fr);gap:var(--serre)}.fm #don{padding:calc(var(--grand)*.5) 0}}
+
+/* ---------- questions ---------- */
+.fm .faq-fm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:calc(var(--moyen)*2.2);align-items:start}
+.fm .faq-gauche{position:sticky;top:104px}.fm .faq-gauche .chapo{margin:var(--serre) 0 var(--moyen)}
+.fm .questions .faq-a a{color:inherit!important}
+@media(max-width:900px){.fm .faq-fm{grid-template-columns:1fr;gap:var(--serre)}.fm .faq-gauche{position:static}.fm .faq-gauche .chapo{margin-bottom:0}}
+.fm .faq-toutes{margin:var(--moyen) 0 0;text-align:left}
+.fm .surtitre{text-wrap:balance}
+
+@media(max-width:599px){.fm #festival .fest-tete h2{font-size:min(12.35vw,84px)}.fm .fest-tete h2 .tenu{white-space:normal}}
+
+.fm .sponsors-more.lien-main{text-decoration:none}

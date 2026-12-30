@@ -1,0 +1,41 @@
+/* /plan-interactif/ : le plan imprimé, posé sur le bleu de l'affiche. Ici, seulement la mise en page ; le plan, sa liste et sa fiche ont leur style dans /programme/plan.js.
+   Tailles et écarts viennent de fait-main.css. */
+.fm .mobile-cta-float{display:none!important}
+/* le bleu de l'affiche, #0C5D8E mesuré grain compris : le grain éclaircit un peu, l'aplat dessous est donc #085B8D */
+.fm .pl.bleu-affiche{background:var(--grain),#085B8D}
+.fm .pl{padding:76px 0 var(--grand)}
+.fm .pl-tete{padding:0 var(--marge)}
+.fm .pl-tete h1{margin:0;color:#fff;font-size:var(--titre);line-height:var(--i-titre);letter-spacing:var(--l-titre)}
+.fm .pl-tete p{margin:var(--serre) 0 0;font-size:var(--texte);line-height:var(--i-texte)}
+.fm .pl-tete .pl-prov{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:var(--note)}
+.fm .pl-prov .etiq{flex:none;font-size:var(--note);padding:6px 9px 4px}
+/* le plan va d'un bord à l'autre du téléphone, sans cadre */
+.fm .pl-vue{width:100%;aspect-ratio:112/105;margin:14px 0 6px}
+.fm .pl-cote{padding:0 var(--marge)}
+.fm .pl-pied{margin:var(--moyen) 0 0;font-size:var(--texte);line-height:var(--i-lecture);max-width:34em}
+.fm #pl-fiche{position:fixed;left:0;right:0;bottom:0;z-index:200;max-height:62vh}
+.fm .pl-grille .plf-liste button{font-size:16px}
+@media(min-width:600px) and (max-width:899px){
+  .fm .pl-vue{width:min(100%,calc(100vh - 210px));margin-left:auto;margin-right:auto}
+  .fm .pl-grille .plf-liste button{font-size:20px;min-height:54px}
+  .fm #pl-fiche .plf-t,.fm #pl-fiche .plf-b{padding-left:var(--marge)}
+}
+@media(min-width:900px){
+  .fm .pl{padding:84px 0 24px}
+  .fm .pl-grille{position:relative;display:grid;grid-template-columns:clamp(310px,25vw,390px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0 clamp(16px,2vw,40px);box-sizing:border-box;max-width:calc(1320px + 2*var(--marge));height:calc(100vh - 108px);min-height:610px;max-height:1060px;margin:0 auto;padding:0 var(--marge);overflow:hidden}
+  .fm .pl-tete,.fm .pl-cote{padding:0}
+  .fm .pl-tete{grid-area:1/1;padding-top:12px}
+  .fm .pl-tete h1{font-size:clamp(46px,4.6vw,72px)}
+  .fm .pl-vue{grid-area:1/2/3/3;width:auto;height:100%;aspect-ratio:auto;margin:0}
+  /* agrandi, le dessin continue jusqu'au bord de l'écran au lieu de s'arrêter net */
+  .fm .pl{overflow:hidden}.fm .pl-grille{overflow:visible}
+  .fm .pl-vue{overflow:visible;clip-path:inset(0 -60vw -24px calc(-1*clamp(16px,2vw,40px)))}.fm .pl-vue .plf-svg{overflow:visible}
+  .fm .pl-cote{grid-area:2/1;min-height:0;overflow:hidden auto;scrollbar-width:none;padding:clamp(10px,2.4vh,28px) 0 0}
+  .fm .pl-grille .plf-ls{grid-template-columns:minmax(0,1fr)}
+  .fm .pl-grille .plf-ls button{font-size:19px;min-height:clamp(36px,5.1vh,50px)}
+  .fm .pl-grille .plf-sv button{font-size:16px;min-height:40px}
+  .fm .pl-pied{margin-top:10px;font-size:var(--note);line-height:var(--i-lecture)}
+  /* la fiche prend la place de la liste, au même endroit : l'œil ne cherche pas */
+  .fm #pl-fiche{position:relative;grid-area:2/1;align-self:start;margin-top:clamp(10px,2.4vh,28px);z-index:4;max-height:calc(100% - 28px);transform:none;transition:none}
+  .fm .pris .pl-cote{visibility:hidden}
+}

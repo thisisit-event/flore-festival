@@ -1,0 +1,61 @@
+/* /artistes/ : le courrier des candidatures. Tailles et écarts viennent de fait-main.css.
+   Une seule image, la montagne d'enveloppes : plus de cinq cents personnes ont écrit. Plus aucune fleur. */
+/* ---------- premier écran ---------- */
+.fm .courrier{padding-bottom:clamp(170px,17vw,300px)}
+.fm .courrier h1{max-width:8.57em}
+.fm .courrier .chapo{margin-top:var(--moyen);max-width:30em}
+.fm .courrier .tete-quand{margin-top:var(--moyen)}
+.fm .courrier-tas{position:absolute;left:0;right:0;bottom:-2px;z-index:3;pointer-events:none}
+.fm .courrier-tas picture>img{display:block;width:100%;height:auto}
+/* le seul mouvement : les derniers plis arrivent sur le tas, une fois. Douze images par seconde, comme le teaser */
+.fm .plis{position:absolute;inset:0}
+.fm .plis img{position:absolute;left:var(--x);bottom:var(--y);width:max(68px,6.6%);height:auto;margin-left:-3.3%;transform:rotate(var(--r));animation:poste 1.5s var(--t) both}
+/* ils entrent par la droite, sous le menu, et ne passent sur aucun mot */
+@keyframes poste{0%{translate:62vw -16vw;rotate:-50deg;animation-timing-function:steps(7,end)}40%{translate:26vw -13vw;rotate:16deg;animation-timing-function:steps(6,end)}72%{translate:7vw -4vw;rotate:-11deg;animation-timing-function:steps(5,end)}100%{translate:0 0;rotate:0deg}}
+/* au téléphone le texte prend toute la largeur : les plis arrivent par la gauche, sous le bouton, et ne passent jamais sur une ligne */
+@keyframes poste-t{0%{translate:-116vw -8vw;rotate:-50deg;animation-timing-function:steps(7,end)}48%{translate:-46vw -9vw;rotate:16deg;animation-timing-function:steps(6,end)}76%{translate:-15vw -3vw;rotate:-9deg;animation-timing-function:steps(4,end)}100%{translate:0 0;rotate:0deg}}
+/* ---------- le compte : la section est l'enveloppe, avec son liseré de courrier par avion ---------- */
+.fm .courrier+.bande{padding-top:calc(var(--grand)*.9)}
+.fm .courrier+.bande::before,.fm .courrier+.bande::after{content:""!important;position:absolute;left:0;right:0;top:0;bottom:auto;height:clamp(12px,1.2vw,18px);margin:0;transform:none;-webkit-mask:none;mask:none;background:repeating-linear-gradient(118deg,var(--bleu) 0 26px,transparent 26px 48px,var(--corail) 48px 74px,transparent 74px 96px)}
+.fm .courrier+.bande::after{top:auto;bottom:0}
+.fm .etat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:end}
+.fm .compte p{margin:0}
+.fm .compte .etiq{transform:none;background:var(--ciel)}
+.fm .compte .geant{font-size:clamp(150px,18.4vw,300px);line-height:.8;margin:calc(var(--moyen)*.7) 0 0 -.03em;color:var(--bleu);white-space:nowrap}
+.fm .compte .info{margin-top:var(--serre)}
+.fm .etat-txt .chapo{margin-top:var(--moyen)}
+/* ---------- comment on répond : deux cas, deux colonnes, rien d'autre ---------- */
+.fm .rep-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:end}
+.fm .rep-tete .trait{white-space:nowrap}
+.fm .cas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--moyen) calc(var(--moyen)*2);margin-top:calc(var(--moyen)*2)}
+.fm .cas>div{border-top:3px solid var(--encre);padding-top:calc(var(--serre)*1.6)}
+.fm .cas .surtitre{font-weight:400;--p:var(--police-texte)}
+.fm .cas h3{margin:0 0 var(--serre)}
+.fm .cas .lecture{margin:0;max-width:30em}
+.fm .relance{margin:calc(var(--moyen)*2) 0 0;max-width:24em;text-wrap:balance}
+/* ---------- merci ---------- */
+.fm .merci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:end}
+/* « q » au-dessus de « d » : un souffle de plus, sinon les lettres se touchent */
+.fm .merci h2{line-height:calc(var(--i-titre) + .02)}
+.fm .merci-liens{display:flex;flex-wrap:wrap;gap:var(--serre) var(--moyen);margin:var(--moyen) 0 0}
+.fm .merci .note{margin:var(--moyen) 0 0;text-wrap:balance}
+@media(max-width:900px){
+  .fm .courrier{padding-bottom:62vw}
+  .fm .plis img{width:19%;margin-left:-9.5%;animation-name:poste-t}
+  /* elle bouche le seul creux du tas */
+  .fm .plis img:nth-child(4){left:91%;bottom:-1%}
+  .fm .etat,.fm .rep-tete,.fm .merci,.fm .cas{grid-template-columns:minmax(0,1fr)}
+  .fm .etat{gap:calc(var(--moyen)*1.6)}
+  .fm .compte .geant{font-size:43vw}
+  .fm .cas{gap:calc(var(--moyen)*1.4)}
+  .fm .relance{margin-top:calc(var(--moyen)*1.6)}
+  .fm .merci-liens{flex-direction:column;gap:4px}
+}
+/* petit écran : le bouton reste au-dessus du bandeau de cookies, la date et l'heure sur une ligne */
+@media(max-width:600px) and (max-height:640px){
+  .fm .courrier{padding-top:78px}
+  
+  
+}
+@media(max-width:389px){.fm .courrier h1{font-size:min(36px,9.6vw)}.fm .courrier .tete-quand b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fm .plis img{animation:none}}

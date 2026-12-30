@@ -1,0 +1,211 @@
+/* Les cinq fiches artistes (/artistes/<nom>/). Tailles et écarts viennent de fait-main.css.
+   L'idée : le mur de sa photo devient la page. La vraie photo est entière, avec son vrai fond ; la couleur du reste est mesurée sur le bord de cette photo, à la même hauteur.
+   Plus de fleur, plus de détourage. */
+/* ---------- les cinq couleurs : --mur (l'aplat), --nom (le nom, en grand), --petit (le nom en petit : contraste d'au moins 4,5), --mot (le texte), --champ (le mur qui continue, à l'ordinateur), --em (largeur du nom, en em), --fx --fy (où est le visage, pour la lumière) ---------- */
+/* le rouge des roses du carrelage, le blanc cassé de sa robe */
+.c-estl{--mur:#0C5D8E;--nom:#FBF3E9;--petit:#FBF3E9;--mot:#fff;--champ:linear-gradient(#0F6499,#0D6093 24%,#0C5D8E 50%,#0A527E 100%);--em:1.99;--fx:.56;--fy:.227}
+/* le bleu électrique qui l'éclaire */
+.c-kristina-moe-hals{--mur:#0560D2;--nom:#fff;--petit:#fff;--mot:#fff;--champ:linear-gradient(#1278E5,#1C79E5 10%,#1070DF 22%,#0163D4 35%,#0055C6 48%,#0050C0 58%,#0048B2 100%);--em:4.15;--fx:.5;--fy:.31}
+/* l'ocre du mur au soleil */
+.c-rayann{--mur:#CF8F5A;--nom:#15395B;--petit:#0E1E3D;--mot:#0E1E3D;--champ:linear-gradient(#D3945E,#DA9D66 10%,#E1A36F 21%,#DFA26F 31%,#CF8E58 41%,#C98752 51%,#BF7E49 61%,#B77744 72%,#B57643 100%);--em:3.47;--fx:.56;--fy:.28}
+/* le noir et le blanc d'un clavier : elle chante au piano */
+.c-margo{--mur:#F2EFE5;--nom:#0E1E3D;--petit:#0E1E3D;--mot:#0E1E3D;--champ:linear-gradient(#E2DFD2,#E5E3D6 10%,#EEECE1 20%,#F1EEE3 35%,#F1EEE3 52%,#EDEAE0 70%,#E6E1D5 90%,#E4DFD3);--em:2.95;--fx:.46;--fy:.25}
+/* le vert tilleul de son studio */
+.c-lily{--mur:#D5D2BE;--nom:#4F8038;--petit:#3A5F29;--mot:#15395B;--champ:linear-gradient(#BDB9A6 0%,#C7C2AF 10%,#CECBB7 20%,#D2CFBB 30%,#D6D3BF 40%,#D4D2BD 50%,#CFCDB8 60%,#C7C6AF 70%,#C0BCA9 80%,#B1AD9A 90%,#A29F8A 100%);--em:1.62;--fx:.51;--fy:.42}
+
+/* ---------- premier écran ---------- */
+.fm .artiste{--cote:3.4vw;--haut:34svh;--menu:0px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;overflow:clip;color:var(--mot);background:var(--mur)}
+.fm .artiste::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain-doux),var(--champ)}
+.fm .artiste.nom-deux{--haut:18.4svh}
+/* ses cheveux passeraient sous le menu : sa photo commence juste en dessous. Elle est cadrée serré (estl-serre) : ni feuilles ni fenêtre, on ne voit plus qu'elle et la frise */
+.fm .artiste.c-estl{--menu:76px;--haut:30svh}
+@media(min-width:901px){.fm .artiste{--moyen:min(clamp(24px,2.5vw,36px),3.3svh)}}
+.fm .art-photo{position:relative;margin:var(--menu) 0 0;grid-column:1;grid-row:1}
+.fm .art-photo img{display:block;width:100%;height:auto}
+.fm .photo-droite .art-photo{grid-column:2}
+@media(min-width:901px){
+  /* la photo se fond dans l'aplat sur ses premiers centièmes, du mur seulement. Pas celle d'ESTL : sa page n'a pas la couleur du mur, le bord reste net */
+  .fm .artiste:not(.c-estl) .art-photo img{-webkit-mask:linear-gradient(var(--sens),transparent var(--bord-photo,0%),#000 calc(var(--bord-photo,0%) + 5%));mask:linear-gradient(var(--sens),transparent var(--bord-photo,0%),#000 calc(var(--bord-photo,0%) + 5%))}
+  /* un seul grain pour les deux moitiés : nul sur la personne, plein sous le texte, et une montée de 440 px entre les deux. Avant, il comptait double à la jonction : on voyait une ligne */
+  .fm .artiste{--sens:270deg}.fm .photo-droite{--sens:90deg}
+  .fm .artiste::before{background:var(--champ)}
+  .fm .art-photo::after{content:"";position:absolute;z-index:2;top:calc(var(--menu)*-1);bottom:0;left:0;width:100vw;pointer-events:none;background:var(--grain-doux);--fondu:linear-gradient(var(--sens),#000 calc(50% - 120px),rgba(0,0,0,.4) calc(50% + 90px),transparent calc(50% + 320px));-webkit-mask:var(--fondu);mask:var(--fondu)}
+  .fm .photo-droite .art-photo::after{left:-50vw}
+  .fm .artiste.c-estl{--visage:calc(var(--menu) + 13.5vw)}
+  .fm .c-estl .art-photo{height:calc(75vw - var(--menu));overflow:hidden}
+  .fm .c-estl .art-photo::after{content:none}.fm .artiste.c-estl::before{background:var(--grain-doux),var(--champ)}
+  /* Lily : il y avait trop de mur au-dessus d'elle. La photo est agrandie de 12 % et remontée pour que ses yeux tombent au tiers de l'écran, quelle que soit sa taille. On n'enlève que du mur : cheveux, coudes et taille restent entiers */
+  .fm .c-lily{--leve:max(0px,min(36.9vw - 33.3svh,25.2vw - 84px));--bord-photo:2%;--fx:.474;--visage:calc(38.6vw - var(--leve))}
+  .fm .c-lily::before{background:var(--champ) 0 calc(var(--leve)*-1)/100% 84vw no-repeat,#A29F8A}
+  .fm .c-lily .art-photo{min-height:calc(84vw - var(--leve))}
+  .fm .c-lily .art-photo img{position:absolute;top:calc(var(--leve)*-1);left:-4.87vw;width:56vw;max-width:none;height:84vw}
+  .fm .c-lily .art-texte{min-height:min(100svh,84vw - var(--leve))}
+}
+@media(min-width:901px) and (max-width:1100px){.fm .artiste.c-lily{--haut:27svh}}
+.fm .art-texte{--place:calc(50vw - var(--cote) - 2.6vw);--taille:min(calc(var(--place)/var(--em)),var(--haut));position:sticky;top:0;z-index:4;grid-column:2;grid-row:1;align-self:start;box-sizing:border-box;min-height:min(100svh,75vw);display:flex;flex-direction:column;padding:84px 0 0 var(--cote)}
+/* --aplomb : le nom tombe à l'aplomb du logo et des textes du dessous, même sur un très grand écran */
+.fm .photo-droite{--aplomb:max(var(--marge),calc(50vw - 600px))}
+.fm .photo-droite .art-texte{--place:calc(50vw - var(--aplomb) + 4.5vw);grid-column:1;padding-left:var(--aplomb)}
+.fm .art-retour{align-self:flex-start;color:inherit}
+.fm .art-retour svg{transform:scaleX(-1)}.fm .art-retour:hover svg{transform:scaleX(-1) translateX(5px)}
+.fm .art-mots{margin:auto 0;padding:var(--serre) 0;max-width:calc(50vw - var(--cote) - 2.6vw)}
+.fm .art-sous{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:calc(var(--serre)*1.7) 0 0}
+/* le « y » descend : les deux mots se rangent à sa gauche */
+.fm .c-lily .art-sous{flex-direction:column;gap:5px}
+.fm .artiste .surtitre,.fm .artiste .etiq{margin:0}
+.fm .artiste .etiq{position:relative;z-index:1;transform:none;margin-bottom:calc(var(--serre)*1.4)}
+.fm .artiste h1{font-size:var(--taille);line-height:.8;letter-spacing:0;color:var(--nom);max-width:none;margin:0 0 0 -.03em;white-space:nowrap}
+.fm .art-genres{font-size:var(--texte);line-height:var(--i-info);margin:0}
+.fm .artiste .tete-quand{margin-top:var(--moyen);color:inherit}
+.fm .artiste .tete-quand b{color:inherit;padding:0}
+.fm .artiste .achat{margin-top:calc(var(--moyen)*.75)}
+.fm .artiste .achat .lire{width:17px;height:17px;fill:currentColor;transform:none}
+.fm .art-ou{font-size:var(--texte);line-height:var(--i-lecture);margin:calc(var(--moyen)*.6) 0 0}
+.fm .artiste .btn-sun{border-color:var(--encre)}.fm .artiste.sombre .btn-sun{border-color:var(--soleil)}
+.fm .artiste :focus-visible{outline-color:currentColor}
+/* le crédit, le long du bord de la photo */
+.fm .art-credit{position:absolute;right:.9vw;top:16px;z-index:3;margin:0;color:#3E5670;writing-mode:vertical-rl}.fm .sombre .art-credit{color:rgba(255,255,255,.86);top:96px}.fm .c-estl.sombre .art-credit{color:var(--encre);top:16px;right:4px}
+/* précédent, suivant : deux onglets, chacun à la couleur de celui ou celle qu'on va voir */
+.fm .art-voisins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-left:calc(var(--cote)*-1)}
+.fm .photo-droite .art-voisins{margin-left:calc(var(--aplomb)*-1)}
+/* le premier onglet part du bord de l'écran : on lui rend cette marge, sinon le nom y est coupé sur un grand écran */
+@media(min-width:901px){.fm .photo-droite .art-voisins{grid-template-columns:calc((50vw + var(--aplomb) - 24px)/2) minmax(0,1fr)}}
+.fm .art-voisins a{display:flex;align-items:center;gap:14px;min-height:76px;box-sizing:border-box;padding:10px 24px;background:var(--mur) var(--grain-doux);color:var(--petit);text-decoration:none}
+.fm .photo-droite .art-voisins a:first-child{padding-left:var(--aplomb)}
+.fm .art-voisins b{font-size:var(--info);line-height:var(--i-info);font-weight:var(--gras-titre);--p:var(--police-titre);text-wrap:balance}
+.fm .art-voisins svg{width:34px;height:18px;flex:none;transition:transform .18s}
+.fm .art-voisins a:first-child svg{transform:scaleX(-1)}
+.fm .art-voisins a:last-child{justify-content:flex-end;text-align:right}
+.fm .art-voisins a:hover svg{transform:translateX(5px)}.fm .art-voisins a:first-child:hover svg{transform:scaleX(-1) translateX(5px)}
+.fm .art-voisins a:focus-visible{outline-offset:-5px}
+/* ici on n'entre pas par la porte du site (fait-main.css) : c'est la lumière qui ouvre. Sinon, deux mouvements d'affilée */
+@view-transition{navigation:none}
+/* le seul mouvement de la page : le projecteur est déjà sur le visage, puis la scène s'allume. Douze images par seconde, une seule fois. Rien n'attend : la photo est là dessous */
+@property --feu{syntax:'<length-percentage>';inherits:false;initial-value:0px}
+.fm .artiste::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;--vx:calc(var(--fx)*50vw + var(--dx,0vw));--vy:var(--visage,calc(var(--menu) + var(--fy)*75vw));background:radial-gradient(circle at var(--vx) var(--vy),transparent var(--feu),rgba(8,14,32,.9) calc(var(--feu)*1.22 + 30px));animation:allume 1.15s both}
+.fm .photo-droite::after{--dx:50vw}
+@keyframes allume{0%{--feu:11vw;opacity:1;animation-timing-function:steps(1,end)}26%{--feu:12.5vw;opacity:1;animation-timing-function:steps(9,end)}92%{--feu:92vw;opacity:.75}100%{--feu:120vw;opacity:0}}
+
+/* ---------- le menu posé sur un mur clair : à l'encre ---------- */
+.clair .nav:not(.scrolled) .logo-un{filter:none}
+.clair .nav:not(.scrolled) .nav-links>a:not(.btn),.clair .nav:not(.scrolled) .nav-trigger,.clair .nav:not(.scrolled) .nav-highlight-mobile{color:var(--encre)}
+.clair .nav:not(.scrolled) .nav-toggle span{background:var(--encre)}
+.clair .nav:not(.scrolled) :focus-visible{outline-color:var(--encre)}
+
+/* ---------- portrait ---------- */
+/* le bord de la photo est net : pas de papier déchiré dessus */
+.fm .artiste+.bande::before{content:none!important}
+.fm .art-portrait{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:start}
+.fm .art-bio p{margin:0 0 1em;max-width:38em}
+.fm .bio-more summary{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:var(--gras-titre);--p:var(--police-titre);cursor:pointer;list-style:none}
+.fm .bio-more summary::-webkit-details-marker{display:none}
+.fm .bio-more summary span{border-bottom:2.5px solid currentColor;line-height:1.2;padding-bottom:1px}
+.fm .bio-more summary svg{width:20px;height:20px}.fm .bio-more[open] summary svg{transform:rotate(45deg)}
+.fm .bio-more[open] summary{margin-bottom:var(--serre)}
+/* ---------- le mot de l'équipe, à sa couleur ---------- */
+.fm #coup-de-coeur{--fond:var(--mur);color:var(--nom)}
+.fm .art-coeur{margin:0}
+.fm .art-coeur .info{margin:0;max-width:26em;font-size:calc(var(--info)*1.18);line-height:1.04;text-wrap:pretty}
+.fm .art-coeur footer{margin-top:var(--moyen);font-weight:var(--gras-titre);--p:var(--police-titre)}
+/* ---------- écouter : le bouton, tout de suite ---------- */
+.fm .art-ecouter{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--moyen) calc(var(--moyen)*2);align-items:start}
+.fm .lecteur-son .btn{font-size:calc(var(--info)*.78);padding:.7em 1em .66em}
+.fm .lecteur-son .note{margin:var(--serre) 0 0;color:rgba(255,255,255,.86)}
+.fm .lecteur-son iframe{display:block;width:100%;border:0}
+.fm .btn .lire{width:.9em;height:.9em;fill:currentColor;flex:none}
+/* ---------- en vidéo : de grands tirages, bord blanc égal, droits ---------- */
+.fm .art-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--moyen);margin-top:var(--moyen);align-items:start}
+.fm .art-videos .cadre:first-child{grid-column:1/-1}
+.fm .art-videos.n2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.fm .art-videos.n2 .cadre:first-child{grid-column:auto}
+.fm .cadre{margin:0}
+.fm .cadre button,.fm .cadre iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:var(--nuit) var(--grain);cursor:pointer;color:var(--encre)}
+.fm .cadre img{display:block;width:100%;height:100%;object-fit:cover}
+.fm .cadre .lire{position:absolute;left:50%;top:50%;width:clamp(58px,6vw,88px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);padding:1.1em 1em 1.1em 1.25em;background:#fff;border-radius:50%;fill:currentColor;box-sizing:border-box}
+.fm .cadre button:hover .lire,.fm .cadre button:focus-visible .lire{background:var(--soleil)}
+.fm .cadre figcaption{margin-top:var(--serre);font-size:var(--texte);line-height:var(--i-texte);font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .art-videos+.note{margin:var(--serre) 0 0}
+/* la vignette du clip d'ESTL a deux bandes noires : on les laisse hors du cadre */
+.fm .cadre [data-lecteur*="43u3XFk1SDo"]{overflow:hidden}.fm .cadre [data-lecteur*="43u3XFk1SDo"] img{scale:1.36}
+.fm .art-liens{display:flex;flex-wrap:wrap;gap:0 var(--moyen);margin:var(--moyen) 0 0;align-items:center}
+.fm .art-partager{background:none;border:0;padding:0;font-family:inherit;color:inherit;cursor:pointer}
+/* ---------- les autres artistes : le mur d'affiches, bord à bord, photos entières ---------- */
+.fm #autres{padding-bottom:calc(var(--grand)*.7)}
+.fm .art-mur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:calc(var(--moyen)*1.4)}
+.fm .affiche{display:flex;flex-direction:column;background:var(--mur) var(--grain-doux);color:var(--petit);text-decoration:none}
+.fm .affiche img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 40%}
+.fm .affiche.c-estl img{object-position:50% 0}
+.fm .affiche img:not([src]){visibility:hidden}
+.fm .affiche b{display:block;padding:.34em .4em .42em;font-size:min(var(--titre),4.9vw);line-height:.84;font-weight:var(--gras-titre);--p:var(--police-titre)}
+.fm .affiche:hover b,.fm .affiche:focus-visible b{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
+.fm .affiche:focus-visible{outline-offset:-6px}
+.fm #autres .achat{margin-top:calc(var(--moyen)*1.6)}
+@media(min-width:901px){.fm .art-portrait>:first-child{position:sticky;top:112px}}
+/* ---------- tablette et téléphone : la photo prend toute la largeur, le nom monte dessus ---------- */
+@media(max-width:900px){
+  .fm .artiste,.fm .artiste.nom-deux{--place:calc(100vw - var(--marge)*2);--reste:226px;--court:94vw;--haut:24svh;--etiq:0px;--h:max(var(--court),min(var(--long,150vw),100svh - var(--reste) - var(--menu)));display:block;padding-top:var(--menu)}
+  /* sa robe est aussi claire que son nom : il se pose dessous. Au téléphone, le visage et la frise, coupés au-dessus des mains */
+  /* à la première visite, le choix des cookies prend les 89 derniers pixels de l'écran : photo et nom laissent « Réserver ma place » entier au-dessus, dès 640 px de haut */
+  .fm .artiste.c-estl{--menu:58px;--monte:.09;--haut:18svh;--reste:calc(16svh + 302px);--court:150px;--long:100vw}
+  .fm .c-estl .art-photo{overflow:hidden}.fm .c-estl .art-photo img{position:absolute;top:calc(-1*clamp(0px,56vw - var(--h),7vw));left:-21.3%;width:134.3%;max-width:none;height:auto}
+  .fm .artiste.c-estl .etiq{order:1;align-self:flex-start;margin:13px 0 0}.fm .artiste.c-estl h1~*{order:2}
+  /* sa veste est noire comme son nom : posé dessus, il se perdrait. Il se pose juste dessous */
+  .fm .artiste.c-margo{--monte:.08;--reste:338px;--court:75vw}
+  /* sa photo s'arrête à l'ourlet de la chemise : plus bas, le pantalon noir mangeait le nom. Elle est entière à l'ordinateur et sur le mur d'affiches */
+  .fm .artiste.c-rayann{--long:135vw;--reste:278px}
+  /* deux lignes : seule l'étiquette monte sur la photo, le nom reste sur son bleu */
+  .fm .artiste.nom-deux{--haut:12.5svh;--monte:0;--etiq:30px;--cale:.15;--reste:386px;--court:65vw}
+  /* trop de mur vide au-dessus d'elle : si l'écran est court, c'est le mur qui se coupe */
+  .fm .artiste.c-lily{--cale:.4;--reste:314px;--court:80vw}
+  .fm .artiste::before{background:var(--grain-doux),var(--mur)}
+  .fm .art-photo::after{content:none}
+  .fm .art-credit{right:7px;top:10px}.fm .sombre .art-credit{top:70px}.fm .c-estl.sombre .art-credit{top:10px}
+  .fm .art-photo{margin:0;height:var(--h)}
+  .fm .art-photo img{height:100%;object-fit:cover;object-position:50% calc(var(--cale,0)*100%)}
+  .fm .art-texte,.fm .photo-droite .art-texte{--place:calc(100vw - var(--marge)*2);position:static;height:auto;min-height:0;max-height:none;padding:0}
+  /* le menu du téléphone a déjà son bouton Programme, juste au-dessus */
+  .fm .art-retour{display:none}
+  .fm .art-mots{position:relative;margin:calc(var(--taille)*var(--monte,-.5) - var(--etiq)) 0 0;padding:0 var(--marge) 22px;max-width:none;display:flex;flex-direction:column;align-items:flex-start}
+  .fm .artiste .etiq{margin-bottom:9px}
+  .fm .art-sous{margin-top:12px}
+  .fm .artiste .tete-quand{margin-top:14px;line-height:1}
+  .fm .artiste .achat{align-self:stretch;margin-top:12px;flex-wrap:nowrap;gap:20px}
+  .fm .artiste .achat .btn{width:auto;flex:1 1 auto;max-width:340px;padding-left:14px;padding-right:14px;white-space:nowrap}
+  .fm .art-ou{margin-top:12px;line-height:1.25}
+  .fm .art-voisins,.fm .photo-droite .art-voisins{margin:0}
+  .fm .art-voisins a,.fm .photo-droite .art-voisins a:first-child{min-height:68px;padding:10px var(--marge);gap:10px}
+  .fm .art-voisins b{font-size:clamp(20px,5.6vw,30px)}
+  .fm .art-voisins svg{width:28px;height:15px}
+  .fm .artiste::after,.fm .photo-droite::after{--vx:calc(var(--fx)*100vw);--vy:calc(var(--menu) + var(--fy)*150vw - var(--cale,0)*max(0px,150vw - var(--h)))}
+  @keyframes allume{0%{--feu:22vw;opacity:1;animation-timing-function:steps(1,end)}26%{--feu:25vw;opacity:1;animation-timing-function:steps(9,end)}92%{--feu:170vw;opacity:.75}100%{--feu:220vw;opacity:0}}
+  .fm .art-portrait,.fm .art-ecouter{grid-template-columns:minmax(0,1fr)}
+  .fm .lecteur-son .btn{font-size:var(--texte);width:100%;justify-content:center}
+  .fm .art-videos,.fm .art-videos.n2{grid-template-columns:minmax(0,1fr)}
+  .fm .art-liens{flex-direction:column;align-items:flex-start}
+  .fm .art-mur{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fm .affiche b{font-size:min(var(--titre),9.8vw)}
+}
+@media(max-width:380px){.fm .artiste .achat{gap:12px}.fm .artiste .achat .lien-main{font-size:16px;gap:7px;white-space:nowrap}.fm .artiste .achat .btn{padding-left:9px;padding-right:9px;gap:8px}}
+@media(max-width:350px){.fm .artiste .achat .btn .fleche{display:none}}
+/* très petit écran (iPhone SE dans Safari : 553 px de haut) : la date et le bouton passent juste sous le nom, avant la scène et le style */
+@media(max-width:599px) and (max-height:600px){
+  .fm .artiste.artiste h1~.tete-quand{order:1}.fm .artiste.artiste h1~.achat{order:2}.fm .artiste.artiste h1~.art-sous{order:4}.fm .artiste.artiste h1~.art-ou{order:5}.fm .artiste.artiste .etiq{order:3;margin:12px 0 0}.fm .artiste.artiste.c-lily h1~.tete-quand{margin-top:34px}
+  .fm .artiste.c-estl{--reste:calc(16svh + 212px)}.fm .artiste.nom-deux{--etiq:-10px;--reste:333px;--court:55vw}.fm .artiste.c-margo{--reste:308px;--court:60vw}.fm .artiste.c-rayann{--reste:258px;--court:70vw}.fm .artiste.c-lily{--reste:284px;--court:68vw}
+}
+/* tablette debout : même ordre, et le bouton reste dans le premier écran */
+@media(min-width:600px) and (max-width:900px) and (min-height:700px){
+  .fm .artiste{--reste:352px;--court:60vw;--haut:17svh}
+  .fm .artiste.c-lily{--reste:374px;--court:60vw}.fm .artiste.c-rayann{--reste:352px}.fm .artiste.c-estl{--reste:470px;--court:60vw}.fm .c-estl .art-photo img{left:0;width:100%}.fm .artiste.c-margo{--reste:440px;--court:60vw}
+  .fm .artiste.nom-deux{--reste:480px;--court:60vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fm .artiste::after{content:none}}
+@media(hover:hover){.fm .cadre .lire{transition:transform .22s cubic-bezier(.2,.9,.3,1),background .18s}.fm .cadre button:hover .lire{transform:translate(-50%,-50%) scale(1.07)}}
+@media print{.fm .artiste::after{content:none}}
+/* téléphone couché : la photo et le texte côte à côte, sinon le premier écran ne montrait qu'un front */
+@media(max-width:900px) and (max-height:500px) and (orientation:landscape){
+  .fm .artiste,.fm .artiste.nom-deux{--haut:30svh;--menu:0px;display:grid;grid-template-columns:42vw minmax(0,1fr)}
+  .fm .art-photo,.fm .photo-droite .art-photo{grid-column:1;height:63vw}
+  .fm .art-texte,.fm .photo-droite .art-texte{--place:50vw;grid-column:2;padding-top:66px}
+  .fm .art-mots{margin-top:0}
+  .fm .artiste.c-estl{--haut:30svh}.fm .artiste.c-estl .art-texte{padding-top:10px}.fm .c-estl .art-photo img{top:0;left:-21.3%;width:134.3%}
+  .fm .artiste::after,.fm .photo-droite::after{--vx:calc(var(--fx)*42vw);--vy:calc(var(--fy)*63vw)}
+}

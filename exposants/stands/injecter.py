@@ -4,7 +4,7 @@
 Sources : les SVG de ce dossier (affiches fournies par Morgan).
 On n'en garde que le dessin du stand (groupe id="dessin") et le texte de la légende :
   - le dessin est recadré sur le stand, sans l'en-tête, le titre ni le pied de l'affiche ;
-  - le mot « FLORE » de l'enseigne devient le logo du site, la police devient Telegraf ;
+  - le mot « FLORE » de l'enseigne devient le logo du site, la police devient Inter ;
   - l'enseigne est réduite (ECHELLE_ENSEIGNE) et les 3 dessins sont mis à la même échelle ;
   - la légende (5 éléments numérotés) devient du vrai texte HTML à côté du dessin ;
   - les pastilles 1 à 5 du dessin deviennent des zones interactives.
@@ -132,7 +132,7 @@ def carte(cle, nom, taille, hall, usage, dessin, boite, k, cadre_commun, pastill
     vx, vy = (x0 + w / 2) * k - W / 2, (y0 + h) * k - H  # centré, posé sur la même ligne de sol
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx:.1f} {vy:.1f} {W:.1f} {H:.1f}" '
-        f'font-family="Telegraf, system-ui, sans-serif" class="stand-svg" role="img" '
+        f'font-family="Inter FLORE, system-ui, sans-serif" class="stand-svg" role="img" '
         f'aria-label="Dessin du stand {html.escape(nom)}, {html.escape(taille)}">\n'
         f'<g transform="scale({k:.4f})">\n{dessin.strip()}\n</g>\n</svg>'
     )

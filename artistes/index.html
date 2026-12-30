@@ -10,7 +10,7 @@
 <title>Candidatures artiste · FLORE Festival 2027</title>
 <meta name="description" content="Plus de 500 candidatures reçues pour la première édition de FLORE. Comment nous répondons aux artistes, et pourquoi nous n'envoyons pas de refus.">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#2D5479">
+<meta name="theme-color" content="#0C5D8E">
 <link rel="canonical" href="https://flore-festival.fr/artistes/">
 
 <meta property="og:type" content="article">
@@ -31,62 +31,15 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<link rel="preconnect" href="https://enjoylife.b-cdn.net" crossorigin>
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/flore.css?v=20261224m">
-<style>
-  /* ===== Hero ===== */
-  .art-hero-inner{max-width:760px;position:relative;z-index:2}
-  .page-hero h1{font-size:clamp(2.3rem,5.4vw,3.8rem);color:#fff;margin:16px 0 18px;line-height:1.04;text-wrap:balance}
-  .page-hero h1 em{font-style:normal;color:var(--sun)}
-  .page-hero p{font-size:1.1rem;line-height:1.55;color:rgba(255,255,255,.94);max-width:38em;margin:0}
-
-  /* ===== État des candidatures ===== */
-  .art-etat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);max-width:900px;margin:0 auto;background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
-  .art-etat-stat{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--sun);padding:44px 24px}
-  .art-etat-stat b{font-weight:800;font-size:clamp(3.6rem,8vw,5rem);line-height:.95;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-  .art-etat-stat span{margin-top:10px;font-weight:800;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-  .art-etat-txt{padding:40px 42px}
-  .art-pill{display:inline-flex;align-items:center;gap:8px;background:var(--sky-pale);color:var(--sky-deep);border-radius:100px;padding:7px 14px;font-weight:800;font-size:.8rem;letter-spacing:.04em}
-  .art-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-  .art-etat-txt h2{font-size:clamp(1.5rem,2.6vw,1.9rem);line-height:1.15;color:var(--ink);margin:16px 0 10px;text-wrap:balance}
-  .art-etat-txt p{margin:0;font-size:1rem;line-height:1.6;color:var(--ink-soft)}
-
-  /* ===== Comment on vous répond ===== */
-  .art-reponse .sec-head{margin-bottom:40px}
-  .art-cas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px;margin:0 auto}
-  .art-cas-it{background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:30px 30px 32px}
-  .art-cas-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin-bottom:18px;background:var(--sun)}
-  .art-cas-it.is-attente .art-cas-ic{background:var(--sky-pale)}
-  .art-cas-ic svg{width:25px;height:25px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .art-cas-it small{display:block;font-weight:800;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:6px}
-  .art-cas-it h3{font-size:1.35rem;line-height:1.2;color:var(--ink);margin:0 0 10px}
-  .art-cas-it p{margin:0;font-size:.98rem;line-height:1.6;color:var(--ink-soft)}
-  .art-relance{max-width:900px;margin:20px auto 0;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);border-radius:var(--r-md);padding:18px 22px;color:#fff}
-  .art-relance svg{flex:0 0 auto;width:24px;height:24px;fill:none;stroke:var(--sun);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .art-relance p{margin:0;font-size:.98rem;line-height:1.5}
-
-  /* ===== Merci ===== */
-  .art-merci-sec{padding-top:24px}
-  .art-merci{max-width:760px;margin:0 auto;background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow);padding:48px 44px 44px;text-align:center}
-  .art-merci .kicker,.art-merci .kicker svg.daisy{color:var(--sky-deep)}
-  .art-merci h2{font-size:clamp(1.9rem,3.8vw,2.6rem);line-height:1.1;color:var(--ink);margin:12px 0 14px;text-wrap:balance}
-  .art-merci>p{max-width:34em;margin:0 auto;font-size:1.02rem;line-height:1.6;color:var(--ink-soft)}
-  .art-merci .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-  .art-merci .btn{margin:0}
-  .art-merci small{display:block;margin-top:16px;font-size:.86rem;color:var(--ink-soft)}
-
-  @media(max-width:760px){
-    .art-etat{grid-template-columns:minmax(0,1fr)}
-    .art-etat-stat{padding:30px 20px}
-    .art-etat-txt{padding:28px 24px 30px}
-    .art-cas{grid-template-columns:minmax(0,1fr);gap:14px}
-    .art-cas-it{padding:24px 22px 26px}
-    .art-merci{padding:36px 22px 32px}
-  }
-</style>
+<link rel="preconnect" href="https://enjoylife.b-cdn.net">
+<link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
+<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="stylesheet" href="/assets/artistes.css?v=bd9e788fb">
+<link rel="preload" as="image" href="/assets/fait-main/grain-fin.png?v=3">
+<link rel="preload" as="image" href="/assets/fait-main/artistes/tas.webp" media="(min-width:901px)">
+<link rel="preload" as="image" href="/assets/fait-main/artistes/tas-s.webp" media="(max-width:900px)">
 </head>
-<body>
+<body class="fm">
 
 <div class="sky-bg"></div>
 <div class="grain" aria-hidden="true"></div>
@@ -123,94 +76,74 @@
 
 <!-- ===================== NAV ===================== -->
 <div id="site-nav"></div>
-<script src="/assets/gate.js?v=3"></script>
-<script src="/assets/nav.js?v=20261225cz"></script>
+<script src="/assets/gate.js?v=44cd37487"></script>
+<script src="/assets/nav-fait-main.js?v=daa85c7d5"></script>
 
-<!-- ===================== HERO ===================== -->
-<header class="page-hero" style="--hero-img:url('https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=1600&q=80');--hero-pos:45%;padding-bottom:64px">
+<!-- ===================== PREMIER ÉCRAN : la montagne d'enveloppes ===================== -->
+<header class="tete bleu-affiche courrier" id="top">
   <div class="wrap">
-    <div class="art-hero-inner" data-aos="fade-up">
-      <span class="kicker on-dark"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Candidatures artiste</span>
-      <h1>Merci pour votre <em>enthousiasme</em></h1>
-      <p>Plus de 500 candidatures reçues pour la première édition de FLORE. On ne s'attendait pas à un tel élan : merci à chacune et à chacun d'entre vous.</p>
-    </div>
+    <p class="surtitre">Candidatures artiste</p>
+    <h1>Merci pour votre enthousiasme</h1>
+    <p class="chapo">Plus de 500 candidatures reçues pour la première édition de FLORE. On ne s'attendait pas à un tel élan : merci à chacune et à chacun d'entre vous.</p>
+    <p class="tete-quand"><b>Samedi 17 avril 2027</b><br>Ainterexpo, <span class="tenu">Bourg-en-Bresse</span>, <span class="tenu">de 11h à 22h.</span> <span class="tenu">Tout se passe à l'intérieur.</span></p>
+    <div class="achat"><a class="btn btn-sun" href="/#billetterie">Réserver ma place<svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></div>
   </div>
+  <div class="courrier-tas" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="/assets/fait-main/artistes/tas-s.webp" width="860" height="470"><img src="/assets/fait-main/artistes/tas.webp" alt="" width="1720" height="460" fetchpriority="high"></picture><div class="plis"><img src="/assets/fait-main/artistes/pli-1.webp" alt="" width="273" height="192" style="--x:58%;--y:30%;--r:-14deg;--t:0.15s"><img src="/assets/fait-main/artistes/pli-2.webp" alt="" width="273" height="192" style="--x:86%;--y:42%;--r:19deg;--t:0.4s"><img src="/assets/fait-main/artistes/pli-3.webp" alt="" width="273" height="192" style="--x:71%;--y:66%;--r:-7deg;--t:0.65s"><img src="/assets/fait-main/artistes/pli-4.webp" alt="" width="273" height="192" style="--x:94%;--y:14%;--r:-22deg;--t:0.8s"><img src="/assets/fait-main/artistes/pli-5.webp" alt="" width="273" height="192" style="--x:64%;--y:12%;--r:11deg;--t:1s"><img src="/assets/fait-main/artistes/pli-6.webp" alt="" width="273" height="192" style="--x:79%;--y:52%;--r:26deg;--t:1.2s"></div></div>
 </header>
 
 <!-- ===================== ÉTAT DES CANDIDATURES ===================== -->
-<section class="sec" id="candidature" style="padding-top:64px;padding-bottom:40px">
-  <div class="wrap">
-    <div class="art-etat" data-aos="fade-up">
-      <div class="art-etat-stat"><b>500+</b><span>candidatures reçues</span></div>
-      <div class="art-etat-txt">
-        <span class="art-pill">Candidatures closes pour le moment</span>
-        <h2>On prend le temps de tout étudier</h2>
-        <p>Face à ce volume, nous avons fermé temporairement les candidatures pour étudier chaque projet avec l'attention qu'il mérite.</p>
-      </div>
+<section class="bande lisse" id="candidature">
+  <div class="wrap etat">
+    <div class="compte">
+      <p class="etiq">Candidatures closes pour le moment</p>
+      <p class="geant">500+</p>
+      <p class="info">candidatures reçues</p>
+    </div>
+    <div class="etat-txt">
+      <h2>On prend le&nbsp;temps de&nbsp;tout étudier</h2>
+      <p class="chapo">Face à ce volume, nous avons fermé temporairement les candidatures pour étudier chaque projet avec l'attention qu'il mérite.</p>
     </div>
   </div>
 </section>
 
 <!-- ===================== COMMENT ON VOUS RÉPOND ===================== -->
-<section class="sec art-reponse" id="reponse" style="padding-top:56px">
+<section class="bande lisse" id="reponse" style="--fond:var(--ciel)">
   <div class="wrap">
-    <div class="sec-head center" data-aos="fade-up">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Comment on vous répond</span>
-      <h2>Pourquoi on n'envoie <span class="hl">pas de refus</span></h2>
-      <p>Une programmation se construit jusqu'au dernier moment : un créneau qui se libère, une couleur qui manque à la journée, une rencontre. Un projet mis de côté aujourd'hui peut devenir une évidence demain. Alors plutôt que de fermer des portes trop tôt, on préfère les laisser ouvertes.</p>
+    <div class="rep-tete">
+      <div><p class="surtitre">Comment on vous répond</p><h2>Pourquoi on n’envoie <span class="trait">pas de refus</span></h2></div>
+      <p class="chapo">Une programmation se construit jusqu'au dernier moment : un créneau qui se libère, une couleur qui manque à la journée, une rencontre. Un projet mis de côté aujourd'hui peut devenir une évidence demain. Alors plutôt que de fermer des portes trop tôt, on préfère les laisser ouvertes.</p>
     </div>
-
-    <div class="art-cas">
-      <div class="art-cas-it" data-aos="fade-up">
-        <div class="art-cas-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="m8.5 11 2.2 2.2L15.5 8.5"/></svg></div>
-        <small>Si on vous contacte</small>
-        <h3>Votre projet est retenu</h3>
-        <p>On revient vers vous directement, par e-mail ou par téléphone, pour en parler ensemble.</p>
-      </div>
-      <div class="art-cas-it is-attente" data-aos="fade-up" data-aos-delay="80">
-        <div class="art-cas-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10M7 21h10"/><path d="M8 3v3.5a4 4 0 0 0 1.6 3.2L12 11.5l2.4-1.8A4 4 0 0 0 16 6.5V3"/><path d="M8 21v-3.5a4 4 0 0 1 1.6-3.2l2.4-1.8 2.4 1.8a4 4 0 0 1 1.6 3.2V21"/></svg></div>
-        <small>Si vous n'avez pas de nouvelles</small>
-        <h3>En réflexion, ou pas pour 2027</h3>
-        <p>Soit votre candidature est encore en réflexion, soit elle ne trouvera pas sa place dans la programmation 2027. Ce n'est jamais un jugement sur votre talent.</p>
-      </div>
+    <div class="cas">
+      <div><p class="surtitre garde">Si on vous contacte</p><h3>Votre projet est retenu</h3><p class="lecture">On revient vers vous directement, par <span class="tenu">e-mail</span> ou par téléphone, pour en parler ensemble.</p></div>
+      <div><p class="surtitre garde">Si vous n'avez pas de nouvelles</p><h3>En réflexion, ou pas pour 2027</h3><p class="lecture">Soit votre candidature est encore en réflexion, soit elle ne trouvera pas sa place dans la programmation 2027. Ce n'est jamais un jugement sur votre talent.</p></div>
     </div>
-
-    <div class="art-relance" data-aos="fade-up">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
-      <p>Pas besoin de nous relancer : si votre projet est retenu, c'est nous qui revenons vers vous.</p>
-    </div>
+    <p class="relance info">Pas besoin de nous relancer : si votre projet est retenu, c’est nous qui revenons vers vous.</p>
   </div>
 </section>
 
 <!-- ===================== MERCI ===================== -->
-<section class="sec art-merci-sec">
-  <div class="wrap">
-    <div class="art-merci" data-aos="fade-up">
-      <span class="kicker center"><svg aria-hidden="true" class="daisy"><use href="#daisy"/></svg>Merci</span>
-      <h2>Merci pour chaque candidature</h2>
-      <p>Chaque maquette, chaque message, chaque envie de jouer à FLORE nous a touchés. Votre élan nous porte pour construire une première édition à la hauteur.</p>
-      <div class="btn-row">
-        <a href="/programme/" class="btn btn-sun">Voir la programmation</a>
-        <a href="https://www.instagram.com/flore.festival" target="_blank" rel="noopener" class="btn btn-ghost">Suivre FLORE sur Instagram</a>
-      </div>
-      <small>Les artistes sont annoncés au fil des semaines, en avant-première sur Instagram.</small>
+<section class="bande lisse bleu-affiche sur-nuit" id="merci">
+  <div class="wrap merci">
+    <div><p class="surtitre">Merci</p><h2>Merci pour chaque candidature</h2></div>
+    <div>
+      <p class="chapo">Chaque maquette, chaque message, chaque envie de jouer à FLORE nous a touchés. Votre élan nous porte pour construire une première édition à la hauteur.</p>
+      <p class="merci-liens"><a class="lien-main" href="/programme/"><span>Voir la programmation</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a> <a class="lien-main" href="https://www.instagram.com/flore.festival" target="_blank" rel="noopener"><span>Suivre FLORE sur Instagram</span><svg class="d fleche" aria-hidden="true"><use href="/assets/fait-main/signes.svg#fleche"/></svg></a></p>
+      <p class="note">Les artistes sont annoncés au fil des semaines, en avant-première sur Instagram.</p>
     </div>
   </div>
 </section>
 
 <!-- ===================== FOOTER ===================== -->
 <div id="site-footer"></div>
-<script src="/assets/footer.js?v=20261225cz"></script>
+<script src="/assets/footer-fait-main.js?v=521539fcc"></script>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-  AOS.init({ duration:720, easing:'ease-out-cubic', once:true, offset:70, disable: function(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } });
   const nav = document.getElementById('nav');
   const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 30);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive:true });
 </script>
-<script src="/assets/transitions.js?v=20261215f1" defer></script>
-<script src="/legal.js?v=20261219ck2" defer></script>
+<script src="/assets/fait-main.js?v=90a795fd0" defer></script>
+<script src="/legal.js?v=20261229lg4" defer></script>
 </body>
 </html>

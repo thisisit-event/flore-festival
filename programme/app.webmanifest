@@ -1,0 +1,20 @@
+{
+  "id": "/programme/",
+  "name": "FLORE, le programme de poche",
+  "short_name": "FLORE",
+  "description": "Le programme, le plan et ton choix au FLORE Festival, samedi 17 avril 2027 à Bourg-en-Bresse.",
+  "lang": "fr",
+  "start_url": "/programme/?o=ecran-accueil",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0C5D8E",
+  "theme_color": "#F8F8F3",
+  "icons": [
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "shortcuts": [
+    { "name": "Mon programme", "url": "/programme/?vue=mon-programme" },
+    { "name": "Le plan", "url": "/programme/?plan" }
+  ]
+}
