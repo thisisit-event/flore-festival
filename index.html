@@ -182,7 +182,7 @@
 </script>
 
 <link rel="stylesheet" href="/assets/flore.css?v=d06b0b000">
-<link rel="stylesheet" href="/assets/fait-main.css?v=50f63f102">
+<link rel="stylesheet" href="/assets/fait-main.css?v=dba7aba53">
 <link rel="stylesheet" href="/assets/pieces.css?v=502faa51c">
 <link rel="stylesheet" href="/assets/accueil.css?v=63408da60">
 <link rel="preload" as="image" href="/assets/fait-main/grain-fin.png?v=3">
@@ -773,19 +773,25 @@
 <!-- ===================== TIROIR DON ASSOCIATION ===================== -->
 <div class="ticket-drawer-backdrop" id="donDrawerBackdrop"></div>
 <div class="ticket-drawer" id="donDrawer" role="dialog" aria-modal="true" aria-label="Faire un don">
-  <button type="button" class="ticket-drawer-close" id="donDrawerClose" aria-label="Fermer le don">✕</button>
+  <div class="drawer-tete">
+    <button type="button" class="ticket-drawer-close" id="donDrawerClose" aria-label="Fermer le don">✕</button>
+    <p class="drawer-prix">Ton don à l'association<br>qui porte FLORE.</p>
+  </div>
+  <p class="don-secours">Le formulaire ne s'affiche pas ? <a href="https://www.helloasso.com/associations/mg-entertainment/formulaires/1" target="_blank" rel="noopener">Fais ton don sur HelloAsso</a></p>
   <div class="ticket-drawer-inner">
     <div class="weez-widget-block" id="don-widget">
-      <div class="weez-skeleton" id="don-skeleton" aria-hidden="true">
+      <div class="weez-skeleton" id="don-skeleton" role="status">
+        <p>Le formulaire arrive…</p>
         <div class="weez-skeleton-bar" style="width:45%"></div>
         <div class="weez-skeleton-card"></div>
         <div class="weez-skeleton-card"></div>
         <div class="weez-skeleton-bar" style="width:30%"></div>
       </div>
-      <iframe id="haWidgetLight" allowtransparency="true" allow="payment" scrolling="auto" title="Faire un don à MG Entertainment sur HelloAsso" data-src="https://www.helloasso.com/associations/mg-entertainment/formulaires/1/widget?view=form" style="width: clamp(300px, 100%, 26rem); display:block; margin: 0 auto; border: none;" onload="window.addEventListener('message', function(e) { const dataHeight = e.data.height; const haWidgetElement = document.getElementById('haWidgetLight'); if (dataHeight > parseFloat(haWidgetElement.height || 0)) { haWidgetElement.height = dataHeight + 'px';} const sk = document.getElementById('don-skeleton'); if (sk) { sk.classList.add('is-hidden'); setTimeout(function(){ sk.remove(); }, 300); }})"></iframe>
+      <iframe id="haWidgetLight" allowtransparency="true" allow="payment" scrolling="auto" title="Faire un don à MG Entertainment sur HelloAsso" data-src="https://www.helloasso.com/associations/mg-entertainment/formulaires/1/widget?view=form" style="width: clamp(300px, 100%, 26rem); display:block; margin: 0 auto; border: none; height:1100px"></iframe>
     </div>
   </div>
 </div>
+<script src="/assets/don.js?v=ff63c662c"></script>
 <script>
   (function(){
     var drawer = document.getElementById('donDrawer');
@@ -800,11 +806,6 @@
       haLoaded = true;
       var f = document.getElementById('haWidgetLight');
       if (f && f.getAttribute('data-src')) f.src = f.getAttribute('data-src');
-      // Filet de sécurité : masque le skeleton même si le widget ne renvoie jamais de message
-      setTimeout(function(){
-        var sk = document.getElementById('don-skeleton');
-        if (sk) { sk.classList.add('is-hidden'); setTimeout(function(){ sk.remove(); }, 300); }
-      }, 6000);
     }
     ['pointerover', 'touchstart', 'focusin'].forEach(function(ev){
       document.addEventListener(ev, function(e){

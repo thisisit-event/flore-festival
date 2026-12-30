@@ -430,3 +430,16 @@ body .leaflet-container .leaflet-tile-pane{filter:grayscale(1) contrast(1.15) br
 
 /* carte à offrir : lien masqué pour le moment */
 .fm .drawer-noel{display:none!important}
+
+/* partenaires sous la billetterie : une seule ligne discrète, Schär en premier. Gutsense reste à 156 px, le minimum de sa charte ; son contrat (3.2) prévoit ce logo ici */
+.fm .drawer-extras{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:16px 28px;margin-top:26px}
+.fm .drawer-extras>.weez-progress{flex-basis:100%}
+.fm .drawer-schar,.fm .drawer-causeries{flex-direction:column;justify-content:flex-start;gap:12px;margin:0;opacity:1}
+.fm .drawer-schar span,.fm .drawer-causeries span{--p:'Inter FLORE',sans-serif;font-family:'Inter FLORE',sans-serif;font-size:13px;font-weight:400;font-stretch:normal;font-style:normal;line-height:1.3;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.85)}
+.fm .drawer-schar img{width:96px}
+.fm .drawer-causeries img{width:156px;margin-top:13px}
+
+/* tiroir du don : même tête bleue que la billetterie, lien de secours toujours visible */
+.fm .don-secours{margin:18px 0 14px;font-size:var(--note);line-height:1.45;text-align:center;color:var(--encre)}
+.fm .don-secours a{font-weight:700;color:var(--encre);text-decoration:underline;text-underline-offset:4px}
+.fm #don-skeleton p{margin:0 0 14px;text-align:center;font-size:var(--note)}
