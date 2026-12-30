@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-28T11:28+01:00",
+ "maj": "2026-12-30T14:23+01:00",
  "lieux": [
+  {
+   "slug": "defi01-live-escape-game",
+   "nom": "Défi01 Live Escape Game",
+   "type": "activite",
+   "commune": "Bourg-en-Bresse",
+   "adresse": "35 Avenue de Marboz, 01000 Bourg-en-Bresse",
+   "site": "https://defi01.fr/",
+   "photos": [
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/defi01-live-escape-game-photo-a-flore-festival.webp",
+     "credit": "Jerem' Photographie"
+    },
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/defi01-live-escape-game-photo-b-flore-festival.webp",
+     "credit": "Jerem' Photographie"
+    }
+   ],
+   "distance_km": 5.0,
+   "duree_min": 8,
+   "lat": 46.22395,
+   "lng": 5.22873,
+   "offre": {
+    "type": "code",
+    "texte": "10 % de réduction sur les réservations faites sur leur site avant le 20 avril, billet FLORE à présenter sur place",
+    "code": "FLORE10"
+   },
+   "infos": {
+    "presentation": "Et si vous décidiez de vivre une aventure inoubliable en famille ou entre amis ? Des énigmes, des fous rires et des moments de complicité ! Découvrez les secrets d'Houdini, trouvez le meurtrier du Restaurant, plongez dans le monde merveilleux d'Alice, affrontez les mystères d'une sorcière, partez à l'aventure sur les traces d'Indiana Jones, tentez le cambriolage du siècle ! Chez Défi01, les familles sont les bienvenues ! Des aventures accessibles dès 8 ans. Les plus petits peuvent accompagner leur famille. 1 place gratuite pour un enfant de moins de 8 ans par équipe !",
+    "telephone": "06 34 52 02 17",
+    "instagram": "@defi01_escape_game_bourg",
+    "horaires": "De 10h00 à 23h00, 7j/7",
+    "duree": "1 heure",
+    "age": "À partir de 8 ans",
+    "reservation": "Obligatoire, sur le site internet",
+    "accessibilite": "Oui",
+    "parking": "Oui",
+    "dimanche": "Oui, ouvert 7j/7"
+   },
+   "pastilles": [
+    "offre",
+    "dimanche"
+   ],
+   "lien_fiche": "https://flore-festival.fr/sejour/defi01-live-escape-game/"
+  },
   {
    "slug": "appart-city-classic-bourg-en-bresse",
    "nom": "Appart'City Classic Bourg-en-Bresse",
