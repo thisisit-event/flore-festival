@@ -231,16 +231,35 @@
 
   /* --- Entreprise : /cse-r7k4/?pour=Nom affiche le nom et note la provenance cse-nom --- */
   var q = new URLSearchParams(location.search);
-  var pour = (q.get('pour') || '').replace(/\s+/g, ' ').trim().slice(0, 48);
+  /* Version « tarif entreprise » (Morgan, 02/01/2027) : /equipe-r7k4/?pour=Nom arrive ici en ?entreprise=Nom. Même prix, même module, autres mots. */
+  var ent = q.has('entreprise');
+  var pour = (q.get(ent ? 'entreprise' : 'pour') || '').replace(/\s+/g, ' ').trim().slice(0, 48);
   function slug(t){ return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); }
   var o = (q.get('o') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
   if (!o) o = pour ? 'cse-' + slug(pour) : 'cse';
   if (o.indexOf('cse') !== 0) o = 'cse-' + o;
-  if (pour){
-    var p = document.getElementById('pourPastille'); p.lastChild.textContent = 'Pour les salariés de ' + pour;
-    document.getElementById('billetPour').textContent = 'Offre CSE, ' + pour;
+  if (ent && o.indexOf('cse-ent') !== 0) o = ('cse-ent' + o.slice(3)).slice(0, 60);
+  function mots(t){
+    if (!ent) return t;
+    [["Offre réservée aux CSE", "Offre privée entreprise"], ["Réservé aux CSE", "Offre privée, réservée aux entreprises de l'Ain"], ["Offre CSE", "Offre privée entreprise"],
+     ["Le kit de l'élu", "Le kit à partager"], ["Les questions des élus", "Vos questions"], ["Pour le CSE, rien", "Pour vous, rien"], ["du CSE et la salle", "d'affichage et la salle"],
+     ["Le CSE ne paie que s'il", "L'entreprise ne paie que si elle"], ["votre CSE", "votre entreprise"], ["tarif CSE", "tarif entreprise"], ["Tarif CSE", "Tarif entreprise"],
+     ["vos salariés", "votre équipe"]].forEach(function(m){ t = t.split(m[0]).join(m[1]); });
+    return t;
   }
-  var lienPage = location.origin + '/cse-r7k4/' + (pour ? '?pour=' + encodeURIComponent(pour) : '');
+  if (ent){
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nt;
+    while ((nt = tw.nextNode())) if (!/^(SCRIPT|STYLE)$/.test(nt.parentNode.nodeName)){ var mt = mots(nt.nodeValue); if (mt !== nt.nodeValue) nt.nodeValue = mt; }
+    document.title = document.title.replace('Offre CSE', 'Offre privée entreprise');
+    document.querySelectorAll('a[href*="subject=CSE"]').forEach(function(a){ a.href = a.href.replace('subject=CSE', 'subject=Entreprise'); });
+    document.querySelectorAll('.docs a, .docs img').forEach(function(e){ ['href', 'src'].forEach(function(k){ var v = e.getAttribute(k); if (v) e.setAttribute(k, v.replace('/kit/affiche-cse-', '/kit/affiche-entreprise-').replace('intranet-cse-', 'equipe-')); }); });
+    history.replaceState(null, '', '/equipe-r7k4/' + (pour ? '?pour=' + encodeURIComponent(pour) : ''));
+  }
+  if (pour){
+    var p = document.getElementById('pourPastille'); p.lastChild.textContent = (ent ? 'Pour l\'équipe de ' : 'Pour les salariés de ') + pour;
+    document.getElementById('billetPour').textContent = mots('Offre CSE, ') + pour;
+  }
+  var lienPage = location.origin + (ent ? '/equipe-r7k4/' : '/cse-r7k4/') + (pour ? '?pour=' + encodeURIComponent(pour) : '');
 
   /* --- Le clip : lu sur place, au clic --- */
   var clip = document.getElementById('clip');
@@ -265,7 +284,7 @@
     'Tarif CSE : 10 € l\'adulte au lieu de 19,99 €, gratuit pour les moins de 16 ans accompagnés d\'un adulte, avec un billet par enfant (hors frais de service). Deux parents et deux enfants : 20 € au lieu de 49,98 €. Accès à tout le festival de 18 h à 22 h.\n\n' +
     'Parking gratuit. Food court et bars sur place, entièrement sans gluten et sans lactose : tout le monde mange de tout.\n\n' +
     'Réservez avant le 5 avril 2027 : ' + lienPage;
-  document.getElementById('kitMessage').textContent = msg;
+  document.getElementById('kitMessage').textContent = mots(msg);
   document.getElementById('kitLien').value = lienPage;
   document.addEventListener('click', function(ev){
     var b = ev.target.closest('[data-copier]'); if (!b) return;
