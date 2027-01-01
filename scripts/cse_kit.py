@@ -9,6 +9,7 @@ Sorties dans cse-r7k4/kit/ :
   visuel-intranet-cse-flore-festival.png     1200 × 628, intranet, newsletter, aperçu des liens (scripts/cse_kit/visuel.html)
 Tout visuel produit ici est montré à Morgan et validé avant usage (BAT).
 """
+raise SystemExit("Ancien style, remplacé le 02/01/2027 : le kit CSE se fabrique avec nouveau-style-2027/documents/sources/rendre.py affiche visuel, puis se copie dans cse-r7k4/kit/.")
 import asyncio
 from pathlib import Path
 from playwright.async_api import async_playwright
