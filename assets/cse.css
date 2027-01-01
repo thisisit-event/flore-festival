@@ -164,7 +164,7 @@ html,.fm.cse{overflow-x:clip}
 .fm .doc{color:var(--encre);text-decoration:none;display:block;font-size:var(--texte);line-height:var(--i-texte)}
 .doc img{display:block;width:100%;height:auto;border:7px solid #fff;transition:transform .2s}
 .doc.penchee img{transform:rotate(-1.6deg)}.doc.penchee:hover img{transform:rotate(0)}
-.doc-txt{display:block;margin-top:14px}.fm .doc strong{display:block}
+.doc-txt{display:block;margin-top:14px}.fm .doc strong,.fm .doc em{display:block}
 .fm .doc em{display:inline-block;font-style:normal;font-weight:var(--gras-titre);--p:var(--police-titre);font-family:var(--p);text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:5px;margin-top:6px}
 /* ---------- questions et contact ---------- */
 /* « avec aussi » : les trois artistes de la journée en photo, dans l'ordre de la phrase */
