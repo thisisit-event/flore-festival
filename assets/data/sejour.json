@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30T14:24+01:00",
+ "maj": "2027-01-02T11:10+01:00",
  "lieux": [
   {
    "slug": "defi01-live-escape-game",
@@ -89,6 +89,83 @@
    },
    "pastilles": [],
    "lien_fiche": "https://flore-festival.fr/sejour/#appart-city-classic-bourg-en-bresse"
+  },
+  {
+   "slug": "cit-hotel-logis-de-brou",
+   "nom": "Cit'Hotel Logis de Brou",
+   "type": "hotel",
+   "commune": "Bourg-en-Bresse",
+   "adresse": "132 Bd de Brou, 01000 Bourg-en-Bresse",
+   "site": "https://premium.logishotels.com/fo/booking/233/7162/dates",
+   "photos": [
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/cit-hotel-logis-de-brou-photo-a-flore-festival.webp",
+     "credit": "Cit'Hotel Logis de Brou"
+    },
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/cit-hotel-logis-de-brou-photo-b-flore-festival.webp",
+     "credit": "Cit'Hotel Logis de Brou"
+    }
+   ],
+   "distance_km": 1.8,
+   "duree_min": 3,
+   "lat": 46.19788,
+   "lng": 5.2379,
+   "offre": {
+    "type": "billet",
+    "texte": "5 % de réduction sur le tarif public",
+    "code": ""
+   },
+   "infos": {
+    "presentation": "Découvrez le charme du Cit'Hotel Logis de Brou à Bourg-en-Bresse. Niché face au majestueux monastère royal de Brou, joyau de l'architecture gothique et monument incontournable des amateurs d'histoire et d'art, notre hôtel de 30 chambres climatisées vous offre un séjour inoubliable. Chaque chambre est dotée d'un balcon, avec pour certaines une vue imprenable sur le monastère. Profitez d'une atmosphère paisible, grâce à une insonorisation de qualité et à un accès Wi-Fi gratuit.",
+    "telephone": "04 74 22 11 55",
+    "site": "https://premium.logishotels.com/fo/booking/233/7162/dates",
+    "arrivee_depart": "Arrivée de 15h à 22h",
+    "parking": "Gratuit",
+    "petit_dej": "Buffet, de 7h à 10h",
+    "accessibilite": "Non accessible en fauteuil"
+   },
+   "pastilles": [
+    "offre"
+   ],
+   "lien_fiche": "https://flore-festival.fr/sejour/cit-hotel-logis-de-brou/"
+  },
+  {
+   "slug": "hotel-panorama-360",
+   "nom": "Hôtel Panorama 360",
+   "type": "hotel",
+   "commune": "Bourg-en-Bresse",
+   "adresse": "22 Rue Gustave Léger, 01000 Bourg-en-Bresse",
+   "site": "https://www.bourgenbresse-panorama360.com/",
+   "photos": [
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/hotel-panorama-360-photo-a-flore-festival.webp",
+     "credit": "ALDRONE / Hôtel Panorama 360"
+    },
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/hotel-panorama-360-photo-b-flore-festival.webp",
+     "credit": "ALDRONE / Hôtel Panorama 360"
+    },
+    {
+     "url": "https://enjoylife.b-cdn.net/Flore/sejour/hotel-panorama-360-photo-c-flore-festival.webp",
+     "credit": "ALDRONE / Hôtel Panorama 360"
+    }
+   ],
+   "distance_km": 3.2,
+   "duree_min": 5,
+   "lat": 46.20902,
+   "lng": 5.23168,
+   "offre": null,
+   "infos": {
+    "presentation": "Au 6e étage de notre hôtel 4 étoiles, le SKYBAR 360 et sa terrasse de 50 m² offrent une vue panoramique sur Bourg-en-Bresse et le Revermont. Ouvert dès 15h, il vous accueille pour une pause gourmande, des cocktails signature et des tapas, puis pour dîner face à la ville à partir de 18h. Un lieu convivial, ouvert à tous, que vous séjourniez à l'hôtel ou que vous soyez simplement de passage.",
+    "telephone": "04 81 51 10 10",
+    "instagram": "@hotelpanorama360bourgenbresse",
+    "site": "https://www.bourgenbresse-panorama360.com/",
+    "petit_dej": "Buffet à volonté sucré-salé, chaud et froid, avec des options sans gluten. De 6h30 à 9h30 en semaine (jusqu'à 10h30 pendant les vacances scolaires) et de 7h30 à 10h30 les week-ends et jours fériés.",
+    "accessibilite": "Accessible en fauteuil"
+   },
+   "pastilles": [],
+   "lien_fiche": "https://flore-festival.fr/sejour/hotel-panorama-360/"
   }
  ]
 }

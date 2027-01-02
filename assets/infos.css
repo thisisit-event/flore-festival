@@ -6,11 +6,11 @@
 .fm .bande h3{margin:0 0 6px}
 /* une seule façon de ranger : un filet, un titre, une phrase, un lien. Trois colonnes à l'ordinateur, deux sur tablette, une au téléphone */
 .acces-fm{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--moyen)}
-.facons,.loger-fm,.accueil-tous{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--moyen)*1.3) var(--moyen)}
+.facons,.accueil-tous{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--moyen)*1.3) var(--moyen)}
 .accueil-tous{grid-template-columns:repeat(2,minmax(0,1fr))}
-.loger-fm>:first-child,.at-tete{grid-column:1/-1}
-.facons li,.loger-fm>:not(:first-child),.at-un{display:flex;flex-direction:column;padding:18px 0 0;border-top:2px solid var(--encre)}
-.facons li>div{display:flex;flex-direction:column;flex:1}.facons .liens,.loger-fm .liens{margin-top:auto;padding-top:6px}
+.at-tete{grid-column:1/-1}
+.facons li,.at-un{display:flex;flex-direction:column;padding:18px 0 0;border-top:2px solid var(--encre)}
+.facons li>div{display:flex;flex-direction:column;flex:1}.facons .liens{margin-top:auto;padding-top:6px}
 .fm .acces-tete h2{max-width:none}.fm .bande sup{font-size:.72em;line-height:0}
 .fm #acces-map{height:clamp(320px,27vw,400px);background:#D7E8F1;z-index:0}
 .facons{list-style:none;margin:0;padding:0}
@@ -37,17 +37,25 @@
 .facons p:not(.liens) a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:var(--gras-petit);--p:var(--police-titre)}
 @media(max-width:900px){.horaires{margin-top:var(--serre)}}
 @media(max-width:900px){
-  .facons,.loger-fm{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facons{grid-template-columns:repeat(2,minmax(0,1fr))}
   .chien,.place-fm,.regles li,.secu-fm{grid-template-columns:minmax(0,1fr)}
   .acces-carte{margin:0 calc(var(--marge)*-1)}.fm #acces-map{height:270px}.acces-carte .liens{padding:0 var(--marge)}
   .chien{margin-top:var(--moyen)}.chien figure{min-height:0;height:87vw}/* hauteur en clair : Safari écrasait aspect-ratio à zéro */.chien-texte{padding:var(--moyen) var(--marge) calc(var(--grand)*.62)}
   .chien figcaption{right:var(--marge);bottom:16px}
   .regles{margin-top:0}.regles li{gap:4px}
 }
-@media(max-width:639px){.facons,.loger-fm,.accueil-tous{grid-template-columns:minmax(0,1fr);gap:var(--moyen)}.facons .liens,.loger-fm .liens{padding-top:0}}
+@media(max-width:639px){.facons,.accueil-tous{grid-template-columns:minmax(0,1fr);gap:var(--moyen)}.facons .liens{padding-top:0}}
 /* jamais un mot seul en dernière ligne, jamais une adresse coupée */
 .fm .bande p{text-wrap:pretty}
 /* un lien court ne se coupe pas en deux */
 .fm .regles p a,.facons p:not(.liens) a{white-space:nowrap}
 /* la façade : c'est elle qu'on cherche des yeux en arrivant */
 .fm .deux-img picture{display:contents}.fm .deux-img img{object-position:46% 60%}
+/* se loger : les hôtels qui nous ont répondu, en grand ; les autres en liste */
+.lg-tete .chapo{margin-top:var(--serre)}
+.lg-rang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--moyen)*1.3) var(--moyen);margin-top:calc(var(--moyen)*1.3)}.lg-rang.n1,.lg-rang.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lg-carte{display:flex;flex-direction:column;min-width:0}.lg-ph{position:relative;display:block}.lg-ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--ciel)}
+.fm .bande .lg-carte h3{margin:16px 0 4px}.fm .bande .lg-mot{margin:0;font-size:var(--texte);line-height:var(--i-lecture)}.lg-carte .liens{margin-top:auto;padding-top:10px}
+.lg-bas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--moyen)*1.3) calc(var(--moyen)*2);margin-top:calc(var(--moyen)*2)}.fm .bande .lg-bas h3{font-size:var(--info)}.lg-plus h3:not(:first-child){margin-top:var(--moyen)!important}
+.fm .lg-bas .we-autres{margin:0;grid-column:auto}.fm .lg-bas .we-autres ul{display:block}
+@media(max-width:900px){.lg-rang,.lg-rang.n1,.lg-rang.n2,.lg-bas{grid-template-columns:minmax(0,1fr)}.lg-bas{margin-top:calc(var(--moyen)*1.6)}}

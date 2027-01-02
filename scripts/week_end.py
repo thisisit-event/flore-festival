@@ -39,12 +39,16 @@ def ou(l): return l['sorte'] + (', ' + e(l['commune']) if l['commune'] not in l[
 def image(l, i, tailles):
     p = l['photos'][i]
     return f'src="{p}"' + (f' srcset="{l["petite"]} 660w, {p} 1320w" sizes="{tailles}"' if i == 0 and l.get('petite') else '')
+def suite(l): return ''.join(', ' + e(x.strip()) for x in l['offre']['texte'].split(',')[1:])   # les conditions du lieu, toujours affichées
+def remise(l):   # l'offre donnée par le lieu, visible dès la liste
+    o = l['offre'] or {}
+    return f'<p class="we-remise"><b>{e(o["texte"].split(",")[0])}</b>' + (f'<span>Code {e(o["code"])}{suite(l)}</span>' if o.get('code') else '<span>Pour les festivaliers FLORE</span>') + '</p>' if o.get('texte') else ''
 def carte(l, large=False):
     P = l['photos'][:5]; n = len(P)
     ph = ''.join(f'<img {image(l, i, "(max-width:900px) 80vw, " + ("(max-width:1399px) 720px, " if large else "") + "360px")} alt="{e(l["alt"] or l["nom"] + ", " + l["sorte"].lower() + " à " + l["commune"]) if i == 0 else ""}" width="1400" height="934" loading="lazy" decoding="async">' for i, p in enumerate(P))
     plus = ('<span class="we-pts" aria-hidden="true">' + '<i></i>' * n + '</span>' + f'<button class="we-fl av" type="button" aria-label="Photo précédente">{FL}</button><button class="we-fl ap" type="button" aria-label="Photo suivante">{FL}</button>') if n > 1 else ''
     return f'''<article class="we-carte" data-slug="{l['slug']}"><div class="we-ph{' plus' if n > 1 else ''}"><div class="we-film">{ph}</div>{plus}<span class="we-min"><b>{l['min']} min</b></span></div>
-<h3><a href="/sejour/{l['slug']}/">{T(l['nom'])}</a></h3><p class="we-ou">{ou(l)}</p><p>{e(l['court'])}</p></article>'''
+<h3><a href="/sejour/{l['slug']}/">{T(l['nom'])}</a></h3><p class="we-ou">{ou(l)}</p><p>{e(l['court'])}</p>{remise(l)}</article>'''
 def tete(titre, desc, url, fil, extra='', photo=None, alt=''):
     t = src[:src.index('</head>')]
     t = re.sub(r'<title>.*?</title>', lambda m: f'<title>{e(titre)}</title>', t)
@@ -94,6 +98,29 @@ page += '<body class="fm">\n' + NAV + HEADER + f'''
 <script type="application/json" id="we-lieux">{don(lieux, autres)}</script>
 {PIED}'''
 ecrire('/sejour/index.html', page)
+
+# --- « Se loger » dans les infos pratiques : les hôtels qui nous ont répondu d'abord, entre les deux repères LOGER
+DORT = sorted([l for l in lieux if l['cat'] == 'dormir'], key=lambda l: (not (l['offre'] or {}).get('texte'), l['min']))
+def hotel(l):
+    res = f'<a class="lien-main" href="{e(l["site"])}" target="_blank" rel="noopener"><span>Réserver chez eux</span>{FL}</a>' if l['site'] else ''
+    return f'''<article class="lg-carte"><a class="lg-ph" href="/sejour/{l['slug']}/" tabindex="-1" aria-hidden="true"><img src="{l['photos'][0]}" alt="" width="1400" height="934" loading="lazy" decoding="async"><span class="we-min"><b>{l['min']} min</b></span></a>
+<h3>{T(l['nom'])}</h3><p class="lg-mot">{e(l['court'])}</p>{remise(l)}<p class="liens"><a class="lien-main" href="/sejour/{l['slug']}/"><span>Photos et infos</span>{FL}</a>{res}</p></article>'''
+inf = lire(R + '/infos-pratiques/index.html'); D1, D2 = '<!-- LOGER : fabriqué par scripts/week_end.py -->', '<!-- /LOGER -->'
+if D1 in inf and DORT:
+    ext = lambda u, t: f'<a class="lien-main" href="{u}" target="_blank" rel="noopener"><span>{t}</span>{FL}</a>'
+    codes = ''.join(f'<p class="we-remise"><b><a href="/sejour/{l["slug"]}/">{e(l["nom"])}</a> : {e(l["offre"]["texte"].split(",")[0])}</b><span>Code {e(l["offre"]["code"])}{suite(l)}</span></p>' for l in lieux if l['cat'] != 'dormir' and (l['offre'] or {}).get('code'))
+    a, z = inf.index(D1) + len(D1), inf.index(D2)
+    inf = inf[:a] + f'''
+  <div class="wrap lg">
+    <div class="lg-tete"><h2>Se loger</h2><p class="chapo">Ces hôtels ont préparé leur fiche pour les festivaliers FLORE. Tu réserves directement chez eux, pour la nuit du samedi 17 au dimanche 18 avril. Les minutes sont en voiture, jusqu'au festival.</p></div>
+    <div class="lg-rang n{min(len(DORT), 3)}">{''.join(map(hotel, DORT))}</div>
+    <div class="lg-bas"><div>{liste}</div>
+    <div class="lg-plus"><h3>Plutôt un gîte ou un appart&nbsp;?</h3><p>Entre copines ou en famille, il y a aussi des maisons au calme dans tout le coin.</p><p class="liens">{ext('https://www.gites-de-france-ain.com/', 'Gîtes de France')}{ext('https://www.airbnb.fr/s/Bourg-en-Bresse--France/homes?checkin=2027-04-17&checkout=2027-04-18', 'Airbnb')}{ext('https://www.booking.com/searchresults.html?ss=Bourg-en-Bresse&checkin=2027-04-17&checkout=2027-04-18', 'Booking.com')}</p>
+    <h3>Et le dimanche&nbsp;?</h3><p>Lacs, villages, escape game&nbsp;: nos idées pour rester un peu plus.</p>{codes}<p class="liens"><a class="lien-main" href="/sejour/"><span>Découvrir le week-end</span>{FL}</a></p></div></div>
+  </div>
+  ''' + inf[z:]
+    inf = re.sub(r'/assets/week-end\.css\?v=\w+', v('/assets/week-end.css'), inf); inf = re.sub(r'/assets/infos\.css\?v=\w+', v('/assets/infos.css'), inf)
+    with open(R + '/infos-pratiques/index.html', 'w', encoding='utf-8') as f: f.write(inf)
 
 # --- une page par lieu
 def dist(a, b): return ((a['lat'] - b['lat'])**2 + ((a['lng'] - b['lng']) * .69)**2)**.5

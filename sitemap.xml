@@ -177,6 +177,23 @@
     <image:image><image:loc>https://enjoylife.b-cdn.net/Flore/sejour/appart-city-classic-bourg-en-bresse-salle-de-bain-flore-festival.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://flore-festival.fr/sejour/cit-hotel-logis-de-brou/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://enjoylife.b-cdn.net/Flore/sejour/cit-hotel-logis-de-brou-photo-a-flore-festival.webp</image:loc></image:image>
+    <image:image><image:loc>https://enjoylife.b-cdn.net/Flore/sejour/cit-hotel-logis-de-brou-photo-b-flore-festival.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://flore-festival.fr/sejour/hotel-panorama-360/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://enjoylife.b-cdn.net/Flore/sejour/hotel-panorama-360-photo-b-flore-festival.webp</image:loc></image:image>
+    <image:image><image:loc>https://enjoylife.b-cdn.net/Flore/sejour/hotel-panorama-360-photo-a-flore-festival.webp</image:loc></image:image>
+    <image:image><image:loc>https://enjoylife.b-cdn.net/Flore/sejour/hotel-panorama-360-photo-c-flore-festival.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://flore-festival.fr/sejour/lac-de-bouvent/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>

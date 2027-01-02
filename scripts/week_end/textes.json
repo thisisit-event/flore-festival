@@ -16,5 +16,22 @@
   "sorte": "Escape game",
   "court": "Un escape game en famille ou entre amis, dès 8 ans, ouvert tous les jours.",
   "repere": "Défi01"
+ },
+ "hotel-panorama-360": {
+  "court": "Un 4 étoiles avec terrasse au 6e étage, et des options sans gluten au petit-déjeuner.",
+  "ordre_photos": [
+   1,
+   0,
+   2
+  ],
+  "repere": "Panorama 360"
+ },
+ "cit-hotel-logis-de-brou": {
+  "court": "Face au monastère royal de Brou, 30 chambres climatisées, chacune avec son balcon.",
+  "ordre_photos": [
+   0,
+   1
+  ],
+  "repere": "Logis de Brou"
  }
 }

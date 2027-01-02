@@ -22,6 +22,8 @@
 .fm .we-fl{display:none;position:absolute;z-index:3;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;align-items:center;justify-content:center;border:0;background:var(--fond);color:var(--encre);cursor:pointer}.fm .we-fl svg{width:24px;height:13px}.fm .we-fl.av{left:0}.fm .we-fl.ap{right:0}.fm .we-fl.av svg{transform:scaleX(-1)}
 @media(hover:hover){.fm .we-ph:hover .we-fl,.fm .we-fl:focus-visible{display:flex}}
 .fm .we-carte p{margin:4px 0 0;font-size:var(--texte);line-height:var(--i-lecture)}.fm .we-carte .we-ou{color:var(--encre-2);margin-top:6px}
+/* l'offre du lieu */
+.fm .we-remise,.fm .bande p.we-remise{display:flex;flex-wrap:wrap;gap:2px 12px;margin:12px 0 0;padding:11px 14px 10px;background:#FFFFFB;border:2px solid var(--encre);font-size:var(--texte);line-height:1.25}.fm .we-remise b{flex-basis:100%}
 /* un nombre impair de lieux : le premier prend la largeur, pas de trou */
 @media(min-width:901px){.fm .we-rang:not(.we-dormir,.trois)>.we-carte:first-child:nth-last-child(odd){grid-column:span 2}.fm .we-rang:not(.we-dormir,.trois)>.we-carte:first-child:nth-last-child(odd) img{aspect-ratio:2/1}}
 /* les autres hôtels : une simple liste, le nom et le temps de route */
