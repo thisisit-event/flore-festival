@@ -267,6 +267,7 @@ if (location.hash) {
       '<nav class="m-main" aria-label="Menu principal">' +
         mLink('/programme/', 'Programme') +
         mLink('/infos-pratiques/', 'Infos pratiques') +
+        mLink('/sejour/#dormir', 'Se loger') +
         mLink('/faq/', 'Questions fréquentes') +
         mLink(h('festival'), 'Le festival') +
         mLink('/sans-gluten-sans-lactose/', 'Sans gluten et sans lactose') +

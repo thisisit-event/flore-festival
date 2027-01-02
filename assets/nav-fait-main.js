@@ -265,6 +265,7 @@ if (location.hash) {
       '<div class="m-achat">' + billetBtn + '<a href="/programme/" class="m-programme btn"' + cur('/programme/') + '>Programme</a></div>' +
       '<nav class="m-main" aria-label="Menu principal">' +
         mLink('/infos-pratiques/', 'Infos pratiques') +
+        mLink('/sejour/#dormir', 'Se loger') +
         mLink('/faq/', 'Questions fréquentes') +
         mLink(h('festival'), 'Le festival') +
         mLink('/sans-gluten-sans-lactose/', 'Sans gluten et sans lactose') +

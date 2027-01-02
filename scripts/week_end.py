@@ -101,21 +101,6 @@ page += '<body class="fm">\n' + NAV + HEADER + f'''
 {PIED}'''
 ecrire('/sejour/index.html', page)
 
-# --- « Se loger » dans les infos pratiques : les hôtels qui nous ont répondu d'abord, entre les deux repères LOGER
-DORT = sorted([l for l in lieux if l['cat'] == 'dormir'], key=lambda l: (not (l['offre'] or {}).get('texte'), l['min']))
-inf = lire(R + '/infos-pratiques/index.html'); D1, D2 = '<!-- LOGER : fabriqué par scripts/week_end.py -->', '<!-- /LOGER -->'
-if D1 in inf and DORT:
-    nb = ('Un hôtel' if len(DORT) == 1 else {2: 'Deux', 3: 'Trois', 4: 'Quatre', 5: 'Cinq', 6: 'Six'}.get(len(DORT), str(len(DORT))) + ' hôtels')
-    a, z = inf.index(D1) + len(D1), inf.index(D2)
-    inf = inf[:a] + f'''
-  <div class="wrap lg">
-    <h2>Se loger</h2><p class="chapo">{nb} à moins de {max(l['min'] for l in DORT) + 1} minutes du festival en voiture{', et un avantage pour les festivaliers FLORE' if any((l['offre'] or {}).get('texte') for l in DORT) else ''}. Photos, carte, gîtes et réservation : tout est sur une seule page.</p>
-    <p class="achat"><a class="btn btn-papier" href="/sejour/#dormir">Voir où dormir{FL}</a></p>
-  </div>
-  ''' + inf[z:]
-    inf = re.sub(r'/assets/week-end\.css\?v=\w+', v('/assets/week-end.css'), inf); inf = re.sub(r'/assets/infos\.css\?v=\w+', v('/assets/infos.css'), inf)
-    with open(R + '/infos-pratiques/index.html', 'w', encoding='utf-8') as f: f.write(inf)
-
 # --- une page par lieu
 def dist(a, b): return ((a['lat'] - b['lat'])**2 + ((a['lng'] - b['lng']) * .69)**2)**.5
 for d in os.listdir(R + '/sejour'):   # un lieu retiré des données : sa page part avec lui

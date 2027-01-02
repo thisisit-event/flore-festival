@@ -14,8 +14,8 @@
 .fm .acces-tete h2{max-width:none}.fm .bande sup{font-size:.72em;line-height:0}
 .fm #acces-map{height:clamp(320px,27vw,400px);background:#D7E8F1;z-index:0}
 .facons{list-style:none;margin:0;padding:0}
-.fm #loger{padding-bottom:0}
-.chien{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-top:var(--grand);background:#FFFFFB;align-items:stretch}
+.fm #chien{padding:0}
+.chien{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#FFFFFB;align-items:stretch}
 .chien figure{position:relative;margin:0;min-height:440px}
 .chien figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 38%}
 .chien figcaption{position:absolute;right:var(--moyen);bottom:var(--moyen)}
@@ -40,7 +40,7 @@
   .facons{grid-template-columns:repeat(2,minmax(0,1fr))}
   .chien,.place-fm,.regles li,.secu-fm{grid-template-columns:minmax(0,1fr)}
   .acces-carte{margin:0 calc(var(--marge)*-1)}.fm #acces-map{height:270px}.acces-carte .liens{padding:0 var(--marge)}
-  .chien{margin-top:var(--moyen)}.chien figure{min-height:0;height:87vw}/* hauteur en clair : Safari écrasait aspect-ratio à zéro */.chien-texte{padding:var(--moyen) var(--marge) calc(var(--grand)*.62)}
+  .chien figure{min-height:0;height:87vw}/* hauteur en clair : Safari écrasait aspect-ratio à zéro */.chien-texte{padding:var(--moyen) var(--marge) calc(var(--grand)*.62)}
   .chien figcaption{right:var(--marge);bottom:16px}
   .regles{margin-top:0}.regles li{gap:4px}
 }
@@ -51,5 +51,3 @@
 .fm .regles p a,.facons p:not(.liens) a{white-space:nowrap}
 /* la façade : c'est elle qu'on cherche des yeux en arrivant */
 .fm .deux-img picture{display:contents}.fm .deux-img img{object-position:46% 60%}
-/* se loger : la liste des hôtels vit sur /sejour/#dormir */
-.lg .chapo{margin-top:var(--serre)}.fm .lg .achat{margin:var(--moyen) 0 0}
