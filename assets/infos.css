@@ -51,11 +51,5 @@
 .fm .regles p a,.facons p:not(.liens) a{white-space:nowrap}
 /* la façade : c'est elle qu'on cherche des yeux en arrivant */
 .fm .deux-img picture{display:contents}.fm .deux-img img{object-position:46% 60%}
-/* se loger : les hôtels qui nous ont répondu, en grand ; les autres en liste */
-.lg-tete .chapo{margin-top:var(--serre)}
-.lg-rang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--moyen)*1.3) var(--moyen);margin-top:calc(var(--moyen)*1.3)}.lg-rang.n1,.lg-rang.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.lg-carte{display:flex;flex-direction:column;min-width:0}.lg-ph{position:relative;display:block}.lg-ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--ciel)}
-.fm .bande .lg-carte h3{margin:16px 0 4px}.fm .bande .lg-mot{margin:0;font-size:var(--texte);line-height:var(--i-lecture)}.lg-carte .liens{margin-top:auto;padding-top:10px}
-.lg-bas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--moyen)*1.3) calc(var(--moyen)*2);margin-top:calc(var(--moyen)*2)}.fm .bande .lg-bas h3{font-size:var(--info)}.lg-plus h3:not(:first-child){margin-top:var(--moyen)!important}
-.fm .lg-bas .we-autres{margin:0;grid-column:auto}.fm .lg-bas .we-autres ul{display:block}
-@media(max-width:900px){.lg-rang,.lg-rang.n1,.lg-rang.n2,.lg-bas{grid-template-columns:minmax(0,1fr)}.lg-bas{margin-top:calc(var(--moyen)*1.6)}}
+/* se loger : la liste des hôtels vit sur /sejour/#dormir */
+.lg .chapo{margin-top:var(--serre)}.fm .lg .achat{margin:var(--moyen) 0 0}

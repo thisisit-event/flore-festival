@@ -78,13 +78,15 @@ cle = lambda t: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', t.lower())
 faits = {cle(l['nom']) for l in lieux} | {cle(l['site'].split('?')[0]) for l in lieux if l['site']}
 autres = [h for h in charge(W + 'autres-hotels.json') if cle(h['nom']) not in faits and cle(h['site'].split('?')[0]) not in faits]
 for h in autres: h['cle'] = 'h-' + cle(h['nom'])
+ext = lambda u, t: f'<a class="lien-main" href="{u}" target="_blank" rel="noopener"><span>{t}</span>{FL}</a>'
+gites = f'''<div class="we-gites"><h3>Plutôt un gîte ou un appart&nbsp;?</h3><p>Entre copines ou en famille, il y a aussi des maisons au calme dans tout le coin.</p><p class="liens">{ext('https://www.gites-de-france-ain.com/', 'Gîtes de France')}{ext('https://www.airbnb.fr/s/Bourg-en-Bresse--France/homes?checkin=2027-04-17&checkout=2027-04-18', 'Airbnb')}{ext('https://www.booking.com/searchresults.html?ss=Bourg-en-Bresse&checkin=2027-04-17&checkout=2027-04-18', 'Booking.com')}</p></div>'''
 liste = '<div class="we-autres"><h3>Aussi à côté</h3><ul>' + ''.join(f'<li><a data-slug="{h["cle"]}" href="{e(h["site"])}" target="_blank" rel="noopener"><span>{e(re.sub(" Bourg-en-Bresse(?: Sud)?", "", h["nom"]))}</span><b>{h["min"]} min</b></a></li>' for h in autres) + '</ul></div>' if autres else ''
 blocs = onglets = ''
 for k, court, titre in CATS:
-    L = sorted([l for l in lieux if l['cat'] == k], key=lambda l: l['min'])
+    L = sorted([l for l in lieux if l['cat'] == k], key=lambda l: (k == 'dormir' and not (l['offre'] or {}).get('texte'), l['min']))
     if not L: continue
     onglets += f'<button type="button" data-cat="{k}" aria-pressed="false">{court}</button>'
-    blocs += f'<section class="we-bloc" data-cat="{k}" id="{k}"><h2>{titre}</h2><div class="we-rang{" we-dormir" if k == "dormir" else ""}">' + ''.join(carte(l, i == 0 and k != 'dormir') for i, l in enumerate(L)) + (liste if k == 'dormir' else '') + '</div></section>\n'
+    blocs += f'<section class="we-bloc" data-cat="{k}" id="{k}"><h2>{titre}</h2><div class="we-rang{" we-dormir" if k == "dormir" else ""}">' + ''.join(carte(l, i == 0 and k != 'dormir') for i, l in enumerate(L)) + (liste + gites if k == 'dormir' else '') + '</div></section>\n'
 page = tete('Où dormir et que faire autour de Bourg-en-Bresse · Week-end FLORE', "Où dormir et que faire autour de Bourg-en-Bresse le week-end du 17 avril 2027 : hôtels, lacs, villages et grands espaces de l'Ain.", '/sejour/', [('Accueil', '/'), ('Prolonge ton week-end', '/sejour/')],
             '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Où dormir et que faire autour de Bourg-en-Bresse', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': l['nom'], 'url': f'https://flore-festival.fr/sejour/{l["slug"]}/'} for i, l in enumerate(lieux)]}, ensure_ascii=False).replace('</', '<\\/') + '</script>\n')
 page += '<body class="fm">\n' + NAV + HEADER + f'''
@@ -101,22 +103,14 @@ ecrire('/sejour/index.html', page)
 
 # --- « Se loger » dans les infos pratiques : les hôtels qui nous ont répondu d'abord, entre les deux repères LOGER
 DORT = sorted([l for l in lieux if l['cat'] == 'dormir'], key=lambda l: (not (l['offre'] or {}).get('texte'), l['min']))
-def hotel(l):
-    res = f'<a class="lien-main" href="{e(l["site"])}" target="_blank" rel="noopener"><span>Réserver chez eux</span>{FL}</a>' if l['site'] else ''
-    return f'''<article class="lg-carte"><a class="lg-ph" href="/sejour/{l['slug']}/" tabindex="-1" aria-hidden="true"><img src="{l['photos'][0]}" alt="" width="1400" height="934" loading="lazy" decoding="async"><span class="we-min"><b>{l['min']} min</b></span></a>
-<h3>{T(l['nom'])}</h3><p class="lg-mot">{e(l['court'])}</p>{remise(l)}<p class="liens"><a class="lien-main" href="/sejour/{l['slug']}/"><span>Photos et infos</span>{FL}</a>{res}</p></article>'''
 inf = lire(R + '/infos-pratiques/index.html'); D1, D2 = '<!-- LOGER : fabriqué par scripts/week_end.py -->', '<!-- /LOGER -->'
 if D1 in inf and DORT:
-    ext = lambda u, t: f'<a class="lien-main" href="{u}" target="_blank" rel="noopener"><span>{t}</span>{FL}</a>'
-    codes = ''.join(f'<p class="we-remise"><b><a href="/sejour/{l["slug"]}/">{e(l["nom"])}</a> : {e(l["offre"]["texte"].split(",")[0])}</b><span>Code {e(l["offre"]["code"])}{suite(l)}</span></p>' for l in lieux if l['cat'] != 'dormir' and (l['offre'] or {}).get('code'))
+    nb = ('Un hôtel' if len(DORT) == 1 else {2: 'Deux', 3: 'Trois', 4: 'Quatre', 5: 'Cinq', 6: 'Six'}.get(len(DORT), str(len(DORT))) + ' hôtels')
     a, z = inf.index(D1) + len(D1), inf.index(D2)
     inf = inf[:a] + f'''
   <div class="wrap lg">
-    <div class="lg-tete"><h2>Se loger</h2><p class="chapo">Ces hôtels ont préparé leur fiche pour les festivaliers FLORE. Tu réserves directement chez eux, pour la nuit du samedi 17 au dimanche 18 avril. Les minutes sont en voiture, jusqu'au festival.</p></div>
-    <div class="lg-rang n{min(len(DORT), 3)}">{''.join(map(hotel, DORT))}</div>
-    <div class="lg-bas"><div>{liste}</div>
-    <div class="lg-plus"><h3>Plutôt un gîte ou un appart&nbsp;?</h3><p>Entre copines ou en famille, il y a aussi des maisons au calme dans tout le coin.</p><p class="liens">{ext('https://www.gites-de-france-ain.com/', 'Gîtes de France')}{ext('https://www.airbnb.fr/s/Bourg-en-Bresse--France/homes?checkin=2027-04-17&checkout=2027-04-18', 'Airbnb')}{ext('https://www.booking.com/searchresults.html?ss=Bourg-en-Bresse&checkin=2027-04-17&checkout=2027-04-18', 'Booking.com')}</p>
-    <h3>Et le dimanche&nbsp;?</h3><p>Lacs, villages, escape game&nbsp;: nos idées pour rester un peu plus.</p>{codes}<p class="liens"><a class="lien-main" href="/sejour/"><span>Découvrir le week-end</span>{FL}</a></p></div></div>
+    <h2>Se loger</h2><p class="chapo">{nb} à moins de {max(l['min'] for l in DORT) + 1} minutes du festival en voiture{', et un avantage pour les festivaliers FLORE' if any((l['offre'] or {}).get('texte') for l in DORT) else ''}. Photos, carte, gîtes et réservation : tout est sur une seule page.</p>
+    <p class="achat"><a class="btn btn-papier" href="/sejour/#dormir">Voir où dormir{FL}</a></p>
   </div>
   ''' + inf[z:]
     inf = re.sub(r'/assets/week-end\.css\?v=\w+', v('/assets/week-end.css'), inf); inf = re.sub(r'/assets/infos\.css\?v=\w+', v('/assets/infos.css'), inf)

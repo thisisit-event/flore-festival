@@ -53,5 +53,6 @@
     G.forEach(function(g,k){g.tabIndex=0;g.setAttribute('role','button');g.setAttribute('aria-label','Voir en grand : '+g.alt);g.addEventListener('click',function(){ouvrir(k)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();ouvrir(k)}})});
     var T=document.querySelector('.we-tout');if(T)T.addEventListener('click',function(){ouvrir(0)})}
   // anciennes adresses : /sejour/#appart-city-classic-bourg-en-bresse mène à la page du lieu
-  var v=decodeURIComponent(location.hash.slice(1));if(plan&&v){if(L0.some(function(l){return l.s===v}))location.replace('/sejour/'+v+'/');else if(document.querySelector('.we-bloc[data-cat="'+CSS.escape(v)+'"]'))choisir(v)}
+  function parAdresse(){var v=decodeURIComponent(location.hash.slice(1));if(!plan||!v)return;if(L0.some(function(l){return l.s===v}))location.replace('/sejour/'+v+'/');else if(document.querySelector('.we-bloc[data-cat="'+CSS.escape(v)+'"]')){choisir(v);requestAnimationFrame(function(){document.getElementById('activites').scrollIntoView()})}}
+  parAdresse();addEventListener('hashchange',parAdresse);
 })();

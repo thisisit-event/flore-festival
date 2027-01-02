@@ -229,7 +229,7 @@ if (location.hash) {
         '<div class="nav-item"><a class="nav-trigger" href="/infos-pratiques/"' + cur('/infos-pratiques/') + '>Infos pratiques ' + caret + '</a>' +
           '<div class="dropdown mega">' +
             item('/infos-pratiques/#acces', 'https://enjoylife.b-cdn.net/Flore/web/picto-voiture-flore-festival.webp', 'Accès &amp; transport', 'Voiture, train, avion, bus') +
-            item('/infos-pratiques/#loger', 'https://enjoylife.b-cdn.net/Flore/web/picto-loger-flore-festival.webp', 'Se loger', 'Hôtels, gîtes, le week-end') +
+            item('/sejour/#dormir', 'https://enjoylife.b-cdn.net/Flore/web/picto-loger-flore-festival.webp', 'Se loger', 'Hôtels, gîtes et bons plans') +
             item('/infos-pratiques/#sur-place', 'https://enjoylife.b-cdn.net/Flore/web/picto-sur-place-flore-festival.webp', 'Sur place', 'Horaires, restauration, services') +
             item('/infos-pratiques/#accessibilite', 'https://enjoylife.b-cdn.net/Flore/web/picto-accessibilite-flore-festival.webp', 'Accessibilité', 'PMR &amp; le Cocon') +
             item('/infos-pratiques/#securite', 'https://enjoylife.b-cdn.net/Flore/web/picto-medical-flore-festival.webp', 'Sécurité &amp; prévention', 'Dispositif &amp; écoute') +
